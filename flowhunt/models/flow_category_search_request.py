@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +29,8 @@ class FlowCategorySearchRequest(BaseModel):
     """ # noqa: E501
     cat_name: Optional[StrictStr] = Field(default=None, description="The agent category name")
     limit: Optional[StrictInt] = Field(default=None, description="The limit of the search")
-    __properties: ClassVar[List[str]] = ["cat_name", "limit"]
+    offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The search offset")
+    __properties: ClassVar[List[str]] = ["cat_name", "limit", "offset"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,7 +84,8 @@ class FlowCategorySearchRequest(BaseModel):
 
         _obj = cls.model_validate({
             "cat_name": obj.get("cat_name"),
-            "limit": obj.get("limit")
+            "limit": obj.get("limit"),
+            "offset": obj.get("offset")
         })
         return _obj
 

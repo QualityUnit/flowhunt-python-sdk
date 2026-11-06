@@ -13,9 +13,10 @@ Name | Type | Description | Notes
 **transport** | **str** |  | 
 **auth_type** | **str** |  | 
 **has_credentials** | **bool** | True if encrypted credentials are stored on this connector | 
+**provider_label** | **str** | Non-secret display label for a per-user OAuth provider. Echoed back so the edit form can prefill it; every other auth field is a secret and is never returned. | [optional] 
 **headers** | **Dict[str, str]** | Non-secret custom headers | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | [optional] 
 
 ## Example
 

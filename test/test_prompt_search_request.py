@@ -41,7 +41,8 @@ class TestPromptSearchRequest(unittest.TestCase):
                 description = 'search text',
                 prompt_text = 'search text',
                 prompt_url = 'https://www.flowhunt.io/prompts/1',
-                limit = 100
+                limit = 100,
+                offset = 0
             )
         else:
             return PromptSearchRequest(

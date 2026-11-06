@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **frequency** | **str** | Frequency for periodic issues | [optional] 
 **next_run** | **datetime** | Reschedule this issue to run at a specific UTC time. Must be in the future. | [optional] 
 **tag_ids** | **List[str]** | Tag IDs | [optional] 
+**runner_id** | **str** | Switch the issue&#39;s pin. Set to a runner_id to bias future runs toward that local runner; explicit null clears the pin so the dispatcher resolves via project priority instead. Omitting the field leaves the current pin untouched. | [optional] 
+**preferred_harness** | **str** | Switch the per-issue harness override. Same RunnerKind/detected_agents validation as on create. Explicit null clears the override so the dispatcher uses the resolved runner&#39;s priority-entry harness, falling back to its &#x60;kind&#x60;. | [optional] 
 
 ## Example
 

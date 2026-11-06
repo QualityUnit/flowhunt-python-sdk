@@ -8,11 +8,12 @@ Name | Type | Description | Notes
 **transaction_id** | **str** | Transaction ID | 
 **workspace_id** | **str** | Workspace ID | 
 **user_id** | **str** | User ID or user to whom is transaction assigned | 
-**created_at** | **datetime** | Transaction creation date | 
+**created_at** | **str** | Transaction creation date | 
 **transaction_type** | [**TransactionType**](TransactionType.md) | Transaction type | 
 **context_id** | **str** | Context ID - identification of transaction context - eg chatbot id | 
 **context_desc** | **str** | Context description - description of transaction context | [optional] 
 **amount** | **int** | Amount of credits | 
+**flow_id** | **str** | Flow that produced the charge, when applicable | [optional] 
 
 ## Example
 

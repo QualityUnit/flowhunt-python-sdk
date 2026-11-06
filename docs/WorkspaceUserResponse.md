@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **name** | **str** | Name of the user | 
 **avatar_url** | **str** | Avatar URL of the user | [optional] 
 **role** | [**Role**](Role.md) | Role of the user (A - Admin, E - Editor, M - member, G - Guest) | 
+**activated** | **bool** | Whether the user has activated their FlowHunt account. Unactivated members can be stored as e.g. AmICited uptime alert recipients but do not receive notifications until they activate. | [optional] [default to False]
 
 ## Example
 

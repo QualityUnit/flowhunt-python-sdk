@@ -31,14 +31,13 @@ class ImageInferenceRequest(BaseModel):
     """ # noqa: E501
     base_model: BaseFoundationModel = Field(description="The base model to use for inference")
     prompt: StrictStr = Field(description="The prompt to use for inference")
-    image_fts: List[StrictStr] = Field(description="The list of image FTs to use for inference")
     number_of_outputs: Optional[Annotated[int, Field(le=4, strict=True, ge=1)]] = Field(default=1, description="The number of outputs to generate")
     aspect_ratio: Optional[AspecRatio] = Field(default=None, description="The aspect ratio of the output images")
     steps: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=None, description="The number of steps to take in the inference process")
     guidance_scale: Optional[Union[Annotated[float, Field(le=10.0, strict=True, ge=0.0)], Annotated[int, Field(le=10, strict=True, ge=0)]]] = Field(default=None, description="The guidance scale to use in the inference process")
     styles: Optional[List[StrictStr]] = Field(default=None, description="The list of styles to use in the inference process")
     effects: Optional[List[StrictStr]] = Field(default=None, description="The list of effects to use in the inference process")
-    use_ai_agent: Optional[StrictBool] = Field(default=None, description="Whether to use the AI agent in the inference process")
+    use_ai_agent: Optional[StrictBool] = Field(default=False, description="Whether to use the AI agent in the inference process")
     reference_images: Optional[List[StrictStr]] = Field(default=None, description="URLs of reference images for models that support them (GPT-IMAGE-1, NANO_BANANA, GEMINI_2_5_FLASH)")
     reference_videos: Optional[List[StrictStr]] = Field(default=None, description="URLs of reference videos for models that support them.")
     duration: Optional[StrictInt] = Field(default=None, description="Duration in seconds for video models")
@@ -46,7 +45,7 @@ class ImageInferenceRequest(BaseModel):
     generate_audio: Optional[StrictBool] = Field(default=None, description="Whether to generate audio for video models that support it")
     start_image: Optional[List[StrictStr]] = Field(default=None, description="URLs of start images for image-to-video models")
     last_frame: Optional[List[StrictStr]] = Field(default=None, description="URLs of last frames for image-to-video models that support it")
-    __properties: ClassVar[List[str]] = ["base_model", "prompt", "image_fts", "number_of_outputs", "aspect_ratio", "steps", "guidance_scale", "styles", "effects", "use_ai_agent", "reference_images", "reference_videos", "duration", "resolution", "generate_audio", "start_image", "last_frame"]
+    __properties: ClassVar[List[str]] = ["base_model", "prompt", "number_of_outputs", "aspect_ratio", "steps", "guidance_scale", "styles", "effects", "use_ai_agent", "reference_images", "reference_videos", "duration", "resolution", "generate_audio", "start_image", "last_frame"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,14 +100,13 @@ class ImageInferenceRequest(BaseModel):
         _obj = cls.model_validate({
             "base_model": obj.get("base_model"),
             "prompt": obj.get("prompt"),
-            "image_fts": obj.get("image_fts"),
             "number_of_outputs": obj.get("number_of_outputs") if obj.get("number_of_outputs") is not None else 1,
             "aspect_ratio": obj.get("aspect_ratio"),
             "steps": obj.get("steps"),
             "guidance_scale": obj.get("guidance_scale"),
             "styles": obj.get("styles"),
             "effects": obj.get("effects"),
-            "use_ai_agent": obj.get("use_ai_agent"),
+            "use_ai_agent": obj.get("use_ai_agent") if obj.get("use_ai_agent") is not None else False,
             "reference_images": obj.get("reference_images"),
             "reference_videos": obj.get("reference_videos"),
             "duration": obj.get("duration"),

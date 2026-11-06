@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.google_ads_recommendation import GoogleAdsRecommendation
@@ -36,7 +35,7 @@ class GoogleAdsKeywordRecommendation(BaseModel):
     group_name: StrictStr = Field(description="Group Name")
     keyword_id: StrictStr = Field(description="Keyword ID")
     keyword: StrictStr = Field(description="Keyword")
-    created_at: Optional[datetime] = Field(default=None, description="Created At")
+    created_at: Optional[StrictStr] = Field(default=None, description="Created At")
     recommendations: Optional[List[GoogleAdsRecommendation]] = Field(default=None, description="Recommendet actions")
     __properties: ClassVar[List[str]] = ["workspace_id", "customer_id", "campaign_id", "campaign_name", "group_id", "group_name", "keyword_id", "keyword", "created_at", "recommendations"]
 

@@ -1219,6 +1219,7 @@ class ChatbotsApi:
     ) -> ChatbotResponse:
         """Get Chatbot
 
+        Return a chatbot's configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot's appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
 
         :param chatbot_id: (required)
         :type chatbot_id: str
@@ -1290,6 +1291,7 @@ class ChatbotsApi:
     ) -> ApiResponse[ChatbotResponse]:
         """Get Chatbot
 
+        Return a chatbot's configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot's appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
 
         :param chatbot_id: (required)
         :type chatbot_id: str
@@ -1361,6 +1363,7 @@ class ChatbotsApi:
     ) -> RESTResponseType:
         """Get Chatbot
 
+        Return a chatbot's configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot's appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
 
         :param chatbot_id: (required)
         :type chatbot_id: str

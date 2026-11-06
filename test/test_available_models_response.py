@@ -45,6 +45,15 @@ class TestAvailableModelsResponse(unittest.TestCase):
                     },
                 custom_model_families = {
                     'key' : 'openai'
+                    },
+                workspace_default_model = '',
+                workspace_model_primary = {
+                    'key' : ''
+                    },
+                flowhunt_auto_models = {
+                    'key' : [
+                        ''
+                        ]
                     }
             )
         else:

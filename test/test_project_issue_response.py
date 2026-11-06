@@ -72,7 +72,9 @@ class TestProjectIssueResponse(unittest.TestCase):
                 updated_at = '',
                 created_by = '',
                 run_user_comment_id = '',
-                session_id = ''
+                session_id = '',
+                runner_id = '',
+                preferred_harness = ''
             )
         else:
             return ProjectIssueResponse(

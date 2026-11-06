@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**frequency** | [**ScheduleFrequency**](ScheduleFrequency.md) | Frequency of the schedule (D - Daily, W - Weekly, M - Monthly, Y - Yearly) | [optional] 
+**frequency** | [**ScheduleFrequency**](ScheduleFrequency.md) | Frequency of the schedule (D - Daily, W - Weekly, M - Monthly, Q - Quarterly, Y - Yearly) | [optional] 
 **status** | [**ScheduleStatus**](ScheduleStatus.md) | Status of the schedule (N - New, F - Finished, P - Pending, E - Error, C - Cancelled | [optional] 
 **with_screenshot** | [**BoolChar**](BoolChar.md) | Flag to take screenshot of all scheduled urls. Some domains doesn&#39;t support screenshots! | [optional] 
 **with_browser** | [**BoolChar**](BoolChar.md) | Flag to use instance of real browser for crawling | [optional] 

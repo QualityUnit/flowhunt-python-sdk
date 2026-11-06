@@ -26,34 +26,6 @@ class TestZendeskChannelApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_admin_ui(self) -> None:
-        """Test case for admin_ui
-
-        Admin Ui
-        """
-        pass
-
-    def test_channelback(self) -> None:
-        """Test case for channelback
-
-        Channelback
-        """
-        pass
-
-    def test_events_callback(self) -> None:
-        """Test case for events_callback
-
-        Events Callback
-        """
-        pass
-
-    def test_manifest(self) -> None:
-        """Test case for manifest
-
-        Manifest
-        """
-        pass
-
     def test_messaging_webhook(self) -> None:
         """Test case for messaging_webhook
 

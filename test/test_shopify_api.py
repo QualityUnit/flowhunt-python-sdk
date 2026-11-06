@@ -26,6 +26,13 @@ class TestShopifyApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_content_updated(self) -> None:
+        """Test case for content_updated
+
+        Content Updated
+        """
+        pass
+
     def test_customer_data_request(self) -> None:
         """Test case for customer_data_request
 
@@ -51,20 +58,6 @@ class TestShopifyApi(unittest.TestCase):
         """Test case for shop_redact
 
         Shop Redact
-        """
-        pass
-
-    def test_subscription_cancel(self) -> None:
-        """Test case for subscription_cancel
-
-        Subscription Cancel
-        """
-        pass
-
-    def test_subscription_update(self) -> None:
-        """Test case for subscription_update
-
-        Subscription Update
         """
         pass
 

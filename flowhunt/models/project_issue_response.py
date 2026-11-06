@@ -44,7 +44,9 @@ class ProjectIssueResponse(BaseModel):
     created_by: StrictStr = Field(description="Created by user ID")
     run_user_comment_id: Optional[StrictStr] = Field(default=None, description="ID of the user comment that should focus the next task run. Set when the user reopens an issue with a comment; cleared after the task dispatcher consumes it.")
     session_id: Optional[StrictStr] = Field(default=None, description="ID of the flow session that ran (or is running) this issue. Used to deep-link from the issue drawer to the run detail view.")
-    __properties: ClassVar[List[str]] = ["id", "project_id", "workspace_id", "title", "description", "status", "issue_type", "frequency", "next_run", "last_run", "tag_ids", "comments", "created_at", "updated_at", "created_by", "run_user_comment_id", "session_id"]
+    runner_id: Optional[StrictStr] = Field(default=None, description="If set, this task is dispatched to a local runner identified by this ID instead of the cloud agent_team_workflow. Picker UI renders the runner's friendly name from `/v2/runners`.")
+    preferred_harness: Optional[StrictStr] = Field(default=None, description="Coding-agent harness the runner should pick at /claim time for this issue (claude_code, cursor, codex, other). Null ⇒ the dispatcher couldn't infer one and the daemon may pick any installed adapter.")
+    __properties: ClassVar[List[str]] = ["id", "project_id", "workspace_id", "title", "description", "status", "issue_type", "frequency", "next_run", "last_run", "tag_ids", "comments", "created_at", "updated_at", "created_by", "run_user_comment_id", "session_id", "runner_id", "preferred_harness"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -120,7 +122,9 @@ class ProjectIssueResponse(BaseModel):
             "updated_at": obj.get("updated_at"),
             "created_by": obj.get("created_by"),
             "run_user_comment_id": obj.get("run_user_comment_id"),
-            "session_id": obj.get("session_id")
+            "session_id": obj.get("session_id"),
+            "runner_id": obj.get("runner_id"),
+            "preferred_harness": obj.get("preferred_harness")
         })
         return _obj
 

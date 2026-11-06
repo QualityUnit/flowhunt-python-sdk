@@ -6,7 +6,9 @@ Request to validate an entire V3 flow.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**nodes** | [**List[FlowNode]**](FlowNode.md) | List of nodes to validate | 
+**nodes** | [**List[FlowNode]**](FlowNode.md) | List of nodes to validate (max 1000) | 
+**workspace_id** | **str** | Authorized workspace used to resolve nested Flow as Tool references | [optional] 
+**branch** | **str** | Branch used when resolving nested flow references | [optional] [default to 'D']
 
 ## Example
 

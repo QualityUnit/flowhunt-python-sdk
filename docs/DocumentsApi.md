@@ -1066,7 +1066,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **import_faq**
-> FaqImportResponse import_faq(workspace_id, file)
+> FaqImportResponse import_faq(workspace_id, file, cat_id=cat_id)
 
 Import Faq
 
@@ -1109,10 +1109,11 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.DocumentsApi(api_client)
     workspace_id = 'workspace_id_example' # str | 
     file = 'file_example' # str | 
+    cat_id = 'cat_id_example' # str |  (optional)
 
     try:
         # Import Faq
-        api_response = api_instance.import_faq(workspace_id, file)
+        api_response = api_instance.import_faq(workspace_id, file, cat_id=cat_id)
         print("The response of DocumentsApi->import_faq:\n")
         pprint(api_response)
     except Exception as e:
@@ -1128,6 +1129,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**|  | 
  **file** | **str**|  | 
+ **cat_id** | **str**|  | [optional] 
 
 ### Return type
 

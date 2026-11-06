@@ -17,9 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.session_improvement_annotation import SessionImprovementAnnotation
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,10 +31,11 @@ class FlowSessionViewResponse(BaseModel):
     chatbot_id: Optional[StrictStr] = Field(default=None, description="Chatbot ID")
     flow_id: StrictStr = Field(description="Agent ID")
     workspace_id: StrictStr = Field(description="Workspace ID")
-    created_at: datetime = Field(description="Created at")
-    last_msg_at: Optional[datetime] = Field(default=None, description="Last message at")
+    created_at: StrictStr = Field(description="Created at")
+    last_msg_at: Optional[StrictStr] = Field(default=None, description="Last message at")
     msg_count: Optional[StrictInt] = Field(default=None, description="Message count")
     credits: Optional[StrictInt] = Field(default=None, description="Credits")
+    llm_credits: Optional[StrictInt] = Field(default=None, description="Part of credits consumed by LLM calls; the rest is tool and step charges")
     chatbot_name: Optional[StrictStr] = Field(default=None, description="Chatbot name")
     flow_name: Optional[StrictStr] = Field(default=None, description="Agent name")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags")
@@ -45,7 +46,24 @@ class FlowSessionViewResponse(BaseModel):
     negative_feedback_count: Optional[StrictInt] = Field(default=None, description="Negative feedback count")
     error_message_count: Optional[StrictInt] = Field(default=None, description="Error message  count")
     chat_session_title: Optional[StrictStr] = Field(default=None, description="Auto-generated chat session title")
-    __properties: ClassVar[List[str]] = ["session_id", "chatbot_id", "flow_id", "workspace_id", "created_at", "last_msg_at", "msg_count", "credits", "chatbot_name", "flow_name", "tags", "duration", "ipaddress", "url", "positive_feedback_count", "negative_feedback_count", "error_message_count", "chat_session_title"]
+    initial_input_message: Optional[StrictStr] = Field(default=None, description="First end-user message of the session, captured for display only. Not indexed in Elasticsearch.")
+    variables: Optional[Dict[str, StrictStr]] = Field(default=None, description="Pre-chat / session variables supplied by the caller at session creation (e.g. visitor name, email, phone). Only present when non-empty values were submitted.")
+    executed_on: Optional[StrictStr] = Field(default=None, description="Whether this session ran on the FlowHunt cloud or on a self-hosted local runner. Legacy rows persisted before this attribution existed return null and are treated as cloud.")
+    runner_id: Optional[StrictStr] = Field(default=None, description="ID of the local runner that executed the session — set only when ``executed_on == \"runner\"``.")
+    runner_name: Optional[StrictStr] = Field(default=None, description="Human-readable label of the local runner — set only when ``executed_on == \"runner\"``.")
+    improvement_annotations: Optional[List[SessionImprovementAnnotation]] = Field(default=None, description="'The agent should have done X instead' notes left on this session when a user asked to improve the responsible agent's prompt from it. Oldest first; null when nobody has flagged it.")
+    escalated: Optional[StrictBool] = Field(default=False, description="Whether the conversation was handed off to a human — true once any human_assist step ran in the session. Sessions that never escalated, including rows persisted before this existed, return false.")
+    __properties: ClassVar[List[str]] = ["session_id", "chatbot_id", "flow_id", "workspace_id", "created_at", "last_msg_at", "msg_count", "credits", "llm_credits", "chatbot_name", "flow_name", "tags", "duration", "ipaddress", "url", "positive_feedback_count", "negative_feedback_count", "error_message_count", "chat_session_title", "initial_input_message", "variables", "executed_on", "runner_id", "runner_name", "improvement_annotations", "escalated"]
+
+    @field_validator('executed_on')
+    def executed_on_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['cloud', 'runner']):
+            raise ValueError("must be one of enum values ('cloud', 'runner')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +104,13 @@ class FlowSessionViewResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in improvement_annotations (list)
+        _items = []
+        if self.improvement_annotations:
+            for _item_improvement_annotations in self.improvement_annotations:
+                if _item_improvement_annotations:
+                    _items.append(_item_improvement_annotations.to_dict())
+            _dict['improvement_annotations'] = _items
         return _dict
 
     @classmethod
@@ -106,6 +131,7 @@ class FlowSessionViewResponse(BaseModel):
             "last_msg_at": obj.get("last_msg_at"),
             "msg_count": obj.get("msg_count"),
             "credits": obj.get("credits"),
+            "llm_credits": obj.get("llm_credits"),
             "chatbot_name": obj.get("chatbot_name"),
             "flow_name": obj.get("flow_name"),
             "tags": obj.get("tags"),
@@ -115,7 +141,14 @@ class FlowSessionViewResponse(BaseModel):
             "positive_feedback_count": obj.get("positive_feedback_count"),
             "negative_feedback_count": obj.get("negative_feedback_count"),
             "error_message_count": obj.get("error_message_count"),
-            "chat_session_title": obj.get("chat_session_title")
+            "chat_session_title": obj.get("chat_session_title"),
+            "initial_input_message": obj.get("initial_input_message"),
+            "variables": obj.get("variables"),
+            "executed_on": obj.get("executed_on"),
+            "runner_id": obj.get("runner_id"),
+            "runner_name": obj.get("runner_name"),
+            "improvement_annotations": [SessionImprovementAnnotation.from_dict(_item) for _item in obj["improvement_annotations"]] if obj.get("improvement_annotations") is not None else None,
+            "escalated": obj.get("escalated") if obj.get("escalated") is not None else False
         })
         return _obj
 

@@ -48,7 +48,9 @@ class TestLogsSearchRequest(unittest.TestCase):
                 page = 1.0,
                 page_size = 1.0,
                 sort_by = 'created_at',
-                sort_direction = 'asc'
+                sort_direction = 'asc',
+                cursor_created_at = '',
+                cursor_log_id = ''
             )
         else:
             return LogsSearchRequest(

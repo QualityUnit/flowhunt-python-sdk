@@ -38,7 +38,9 @@ class LogsSearchRequest(BaseModel):
     page_size: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=50, description="Number of results per page")
     sort_by: Optional[StrictStr] = Field(default='created_at', description="Field to sort results by")
     sort_direction: Optional[SortDirection] = Field(default=None, description="Sort direction (asc or desc)")
-    __properties: ClassVar[List[str]] = ["log_types", "log_levels", "category_id", "from_date", "to_date", "search_text", "page", "page_size", "sort_by", "sort_direction"]
+    cursor_created_at: Optional[StrictStr] = Field(default=None, description="created_at value from the previous page's last log")
+    cursor_log_id: Optional[StrictStr] = Field(default=None, description="log_id from the previous page's last log")
+    __properties: ClassVar[List[str]] = ["log_types", "log_levels", "category_id", "from_date", "to_date", "search_text", "page", "page_size", "sort_by", "sort_direction", "cursor_created_at", "cursor_log_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,7 +102,9 @@ class LogsSearchRequest(BaseModel):
             "page": obj.get("page") if obj.get("page") is not None else 1,
             "page_size": obj.get("page_size") if obj.get("page_size") is not None else 50,
             "sort_by": obj.get("sort_by") if obj.get("sort_by") is not None else 'created_at',
-            "sort_direction": obj.get("sort_direction")
+            "sort_direction": obj.get("sort_direction"),
+            "cursor_created_at": obj.get("cursor_created_at"),
+            "cursor_log_id": obj.get("cursor_log_id")
         })
         return _obj
 

@@ -37,7 +37,10 @@ class TestFlowSessionResumeHookRequest(unittest.TestCase):
             return FlowSessionResumeHookRequest(
                 hook_id = '0',
                 message = '',
-                form_data = { }
+                form_data = { },
+                interactive_auth_enabled = True,
+                interactive_auth_return_route = '',
+                operation_id = ''
             )
         else:
             return FlowSessionResumeHookRequest(

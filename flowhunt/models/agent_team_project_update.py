@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from flowhunt.models.runner_priority_entry import RunnerPriorityEntry
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,12 +37,13 @@ class AgentTeamProjectUpdate(BaseModel):
     channel_spec: Optional[Dict[str, Any]] = Field(default=None, description="Channel specification (e.g. Slack config)")
     agents_spec: Optional[Dict[str, Any]] = Field(default=None, description="Agents configuration (nodes and connections)")
     max_task_concurrency: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Maximum number of issues that can be processed concurrently. Defaults to 1. Capped by your subscription plan.")
-    hitl_mode: Optional[StrictStr] = Field(default='disabled', description="Tool approval mode: 'disabled', 'side_effects_only', or 'all_third_party'")
+    hitl_mode: Optional[StrictStr] = Field(default=None, description="Tool approval mode: 'disabled', 'side_effects_only', or 'all_third_party'. Omit the field (or send null) to leave it unchanged.")
     hitl_approved_tools: Optional[List[StrictStr]] = Field(default=None, description="List of tool names permanently approved for this project")
     sandbox_enabled: Optional[StrictBool] = Field(default=None, description="Whether agents run inside an isolated sandbox container. Requires a paid plan (Trial, Pro, Premium, or Enterprise).")
     sandbox_clone_url: Optional[StrictStr] = Field(default=None, description="Optional git repository URL cloned into /sandbox at session start.")
     sandbox_clone_ref: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional branch or ref checked out after cloning the repo.")
-    __properties: ClassVar[List[str]] = ["name", "description", "specification", "color", "icon", "image_url", "channel_spec", "agents_spec", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref"]
+    runner_priority: Optional[List[RunnerPriorityEntry]] = Field(default=None, description="Ordered list of (runner_id, harness) pairs. Same runner can appear more than once with different harnesses. Pass an empty list to clear the project default; omit the field (or send null) to leave it unchanged.")
+    __properties: ClassVar[List[str]] = ["name", "description", "specification", "color", "icon", "image_url", "channel_spec", "agents_spec", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref", "runner_priority"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +84,13 @@ class AgentTeamProjectUpdate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in runner_priority (list)
+        _items = []
+        if self.runner_priority:
+            for _item_runner_priority in self.runner_priority:
+                if _item_runner_priority:
+                    _items.append(_item_runner_priority.to_dict())
+            _dict['runner_priority'] = _items
         return _dict
 
     @classmethod
@@ -103,11 +112,12 @@ class AgentTeamProjectUpdate(BaseModel):
             "channel_spec": obj.get("channel_spec"),
             "agents_spec": obj.get("agents_spec"),
             "max_task_concurrency": obj.get("max_task_concurrency"),
-            "hitl_mode": obj.get("hitl_mode") if obj.get("hitl_mode") is not None else 'disabled',
+            "hitl_mode": obj.get("hitl_mode"),
             "hitl_approved_tools": obj.get("hitl_approved_tools"),
             "sandbox_enabled": obj.get("sandbox_enabled"),
             "sandbox_clone_url": obj.get("sandbox_clone_url"),
-            "sandbox_clone_ref": obj.get("sandbox_clone_ref")
+            "sandbox_clone_ref": obj.get("sandbox_clone_ref"),
+            "runner_priority": [RunnerPriorityEntry.from_dict(_item) for _item in obj["runner_priority"]] if obj.get("runner_priority") is not None else None
         })
         return _obj
 

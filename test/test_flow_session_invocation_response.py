@@ -46,6 +46,8 @@ class TestFlowSessionInvocationResponse(unittest.TestCase):
                         created_at_timestamp = '', 
                         action_type = loading, 
                         credits = 10, 
+                        sequence = 7, 
+                        llm_credits = 6, 
                         metadata = null, 
                         component_name = '', 
                         run_id = '', )

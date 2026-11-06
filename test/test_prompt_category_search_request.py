@@ -38,7 +38,8 @@ class TestPromptCategorySearchRequest(unittest.TestCase):
                 cat_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 cat_name = 'search text',
                 description = 'search text',
-                limit = 100
+                limit = 100,
+                offset = 0
             )
         else:
             return PromptCategorySearchRequest(

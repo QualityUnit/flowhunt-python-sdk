@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.log_entry_level import LogEntryLevel
@@ -34,7 +33,7 @@ class LogResponse(BaseModel):
     category_id: Optional[StrictStr] = Field(default=None, description="Optional category identifier for the log")
     log_level: LogEntryLevel = Field(description="Log level (e.g., 'info', 'warning', 'error', 'debug')")
     message: StrictStr = Field(description="Log message content")
-    created_at: datetime = Field(description="Timestamp when the log was created")
+    created_at: StrictStr = Field(description="Timestamp when the log was created")
     metadata: Optional[Dict[str, Any]] = Field(default=None, description="Additional metadata associated with the log entry")
     __properties: ClassVar[List[str]] = ["log_id", "log_type", "category_id", "log_level", "message", "created_at", "metadata"]
 

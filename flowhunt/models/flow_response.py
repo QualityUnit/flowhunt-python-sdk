@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.flow_type import FlowType
@@ -31,15 +30,14 @@ class FlowResponse(BaseModel):
     id: StrictStr = Field(description="Agent ID")
     name: StrictStr = Field(description="Agent name")
     description: StrictStr = Field(description="Agent description")
-    flow_type: FlowType = Field(description="Agent type")
-    component_count: StrictInt = Field(description="Component count")
-    executed_at: Optional[datetime] = Field(default=None, description="Executed at")
+    flow_type: FlowType = Field(description="Agent type. `p` is a public agent from the FlowHunt library; `v` is a private agent that belongs to a workspace.")
+    component_count: StrictInt = Field(description="Number of components (nodes) on the published version. Edits made in the draft are not counted until the agent is published.")
+    executed_at: Optional[StrictStr] = Field(default=None, description="Executed at")
     category_id: Optional[StrictStr] = Field(default=None, description="The category ID")
     enable_cache: StrictBool = Field(description="Enable cache")
-    last_modified: Optional[datetime] = Field(default=None, description="Last modified")
+    last_modified: Optional[StrictStr] = Field(default=None, description="Last modified")
     engine_version: Optional[StrictStr] = Field(default=None, description="Flow engine version")
-    integration_slugs: Optional[List[StrictStr]] = Field(default=None, description="Integration slugs")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "flow_type", "component_count", "executed_at", "category_id", "enable_cache", "last_modified", "engine_version", "integration_slugs"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "flow_type", "component_count", "executed_at", "category_id", "enable_cache", "last_modified", "engine_version"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,8 +99,7 @@ class FlowResponse(BaseModel):
             "category_id": obj.get("category_id"),
             "enable_cache": obj.get("enable_cache"),
             "last_modified": obj.get("last_modified"),
-            "engine_version": obj.get("engine_version"),
-            "integration_slugs": obj.get("integration_slugs")
+            "engine_version": obj.get("engine_version")
         })
         return _obj
 

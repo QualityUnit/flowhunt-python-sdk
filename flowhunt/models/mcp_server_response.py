@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.mcp_sub_server_binding import MCPSubServerBinding
@@ -33,8 +32,8 @@ class MCPServerResponse(BaseModel):
     name: StrictStr = Field(description="Name of the MCP server")
     server_configuration: List[MCPSubServerBinding] = Field(description="List of subserver bindings for the MCP server configuration")
     is_active: StrictBool = Field(description="Whether the MCP server is active")
-    created_at: datetime = Field(description="Creation timestamp")
-    updated_at: datetime = Field(description="Last update timestamp")
+    created_at: StrictStr = Field(description="Creation timestamp")
+    updated_at: StrictStr = Field(description="Last update timestamp")
     remote_mcp_url: Optional[StrictStr] = Field(default=None, description="Remote MCP URL (workspace-scoped, no API key in path). Authenticate with the mcp_api_key value via `Authorization: Bearer <mcp_api_key>`.")
     mcp_api_key: Optional[StrictStr] = Field(default=None, description="API key for the MCP server. Send as `Authorization: Bearer <mcp_api_key>` when connecting to remote_mcp_url. Treat this as a secret.")
     __properties: ClassVar[List[str]] = ["workspace_id", "mcp_server_id", "name", "server_configuration", "is_active", "created_at", "updated_at", "remote_mcp_url", "mcp_api_key"]

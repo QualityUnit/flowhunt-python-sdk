@@ -41,7 +41,9 @@ class TestFlowValidateRequest(unittest.TestCase):
                         data = flowhunt.models.flow_node_data.FlowNodeData(
                             type = '', 
                             node = { }, ), )
-                    ]
+                    ],
+                workspace_id = '',
+                branch = 'D'
             )
         else:
             return FlowValidateRequest(

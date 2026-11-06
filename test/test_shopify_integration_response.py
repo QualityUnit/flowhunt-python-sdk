@@ -36,7 +36,8 @@ class TestShopifyIntegrationResponse(unittest.TestCase):
         if include_optional:
             return ShopifyIntegrationResponse(
                 shop_url = 'https://shop.com',
-                shopify_client_id = 'secret-key'
+                shopify_client_id = 'secret-key',
+                is_custom_app = True
             )
         else:
             return ShopifyIntegrationResponse(

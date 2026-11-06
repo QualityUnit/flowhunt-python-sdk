@@ -40,6 +40,13 @@ class TestZendeskApi(unittest.TestCase):
         """
         pass
 
+    def test_list_zendesk_kb_locales(self) -> None:
+        """Test case for list_zendesk_kb_locales
+
+        List Zendesk Kb Locales
+        """
+        pass
+
     def test_list_zendesk_kb_sections(self) -> None:
         """Test case for list_zendesk_kb_sections
 

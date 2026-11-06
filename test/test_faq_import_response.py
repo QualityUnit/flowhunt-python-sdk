@@ -44,8 +44,8 @@ class TestFaqImportResponse(unittest.TestCase):
                         answer = 'LiveAgent is multichannel help desk software.', 
                         parent_faq_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384', 
                         status = N, 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        indexed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        updated_at = '', 
+                        indexed_at = '', )
                     ],
                 failed = [
                     flowhunt.models.failed_faq_item.FailedFaqItem(
@@ -53,9 +53,20 @@ class TestFaqImportResponse(unittest.TestCase):
                         answer = '', 
                         reason = '', )
                     ],
+                sanitized = [
+                    flowhunt.models.sanitized_faq_item.SanitizedFaqItem(
+                        question = '', 
+                        fields = [answer], )
+                    ],
                 total_attempted = 56,
                 total_successful = 56,
-                total_failed = 56
+                total_failed = 56,
+                total_sanitized = 56,
+                created_categories = [
+                    flowhunt.models.imported_category_item.ImportedCategoryItem(
+                        cat_id = '', 
+                        cat_name = '', )
+                    ]
             )
         else:
             return FaqImportResponse(
@@ -68,8 +79,8 @@ class TestFaqImportResponse(unittest.TestCase):
                         answer = 'LiveAgent is multichannel help desk software.', 
                         parent_faq_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384', 
                         status = N, 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        indexed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        updated_at = '', 
+                        indexed_at = '', )
                     ],
                 failed = [
                     flowhunt.models.failed_faq_item.FailedFaqItem(

@@ -1,5 +1,6 @@
 # InferenceFileType
 
+Storage prefix a Photo AI file lives under.
 
 ## Enum
 

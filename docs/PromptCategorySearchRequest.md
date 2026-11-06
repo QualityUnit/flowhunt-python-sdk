@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **cat_name** | **str** | Category name | [optional] 
 **description** | **str** | Category description | [optional] 
 **limit** | **int** | Limit | [optional] [default to 100]
+**offset** | **int** | Offset | [optional] 
 
 ## Example
 

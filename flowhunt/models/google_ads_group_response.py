@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.google_ads_action_type import GoogleAdsActionType
@@ -35,7 +34,7 @@ class GoogleAdsGroupResponse(BaseModel):
     group_id: StrictStr = Field(description="Google Ads Group")
     group_name: StrictStr = Field(description="Google Ads Group Name")
     group_status: GoogleAdsGroupStatus = Field(description="Group Status")
-    last_update: Optional[datetime] = Field(default=None, description="Last Update")
+    last_update: Optional[StrictStr] = Field(default=None, description="Last Update")
     action_type: GoogleAdsActionType = Field(description="Action Type")
     language_code: Optional[StrictStr] = Field(default=None, description="Language Code")
     country: Optional[StrictStr] = Field(default=None, description="Country Code")

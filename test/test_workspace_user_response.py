@@ -39,7 +39,8 @@ class TestWorkspaceUserResponse(unittest.TestCase):
                 email = 'test@test.com',
                 name = 'John Doe',
                 avatar_url = 'https://example.com/avatar.jpg',
-                role = A
+                role = A,
+                activated = True
             )
         else:
             return WorkspaceUserResponse(

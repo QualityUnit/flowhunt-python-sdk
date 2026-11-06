@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **category_id** | **str** | Optional category identifier for the log | [optional] 
 **log_level** | [**LogEntryLevel**](LogEntryLevel.md) | Log level (e.g., &#39;info&#39;, &#39;warning&#39;, &#39;error&#39;, &#39;debug&#39;) | 
 **message** | **str** | Log message content | 
-**created_at** | **datetime** | Timestamp when the log was created | 
+**created_at** | **str** | Timestamp when the log was created | 
 **metadata** | **Dict[str, object]** | Additional metadata associated with the log entry | [optional] 
 
 ## Example

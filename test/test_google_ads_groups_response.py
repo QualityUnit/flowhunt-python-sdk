@@ -43,7 +43,7 @@ class TestGoogleAdsGroupsResponse(unittest.TestCase):
                         group_id = '', 
                         group_name = '', 
                         group_status = 0, 
-                        last_update = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_update = '', 
                         action_type = 'I', 
                         language_code = '', 
                         country = '', )
@@ -59,7 +59,7 @@ class TestGoogleAdsGroupsResponse(unittest.TestCase):
                         group_id = '', 
                         group_name = '', 
                         group_status = 0, 
-                        last_update = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_update = '', 
                         action_type = 'I', 
                         language_code = '', 
                         country = '', )

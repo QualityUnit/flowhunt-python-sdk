@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **status** | [**FlowCronStatus**](FlowCronStatus.md) |  | [optional] 
 **input_text** | **str** |  | [optional] 
 **variables** | **Dict[str, object]** |  | [optional] 
-**interval_settings** | **str** |  | [optional] 
+**interval_settings** | **str** | Cron expression, optionally led by CRON_TZ&#x3D;&lt;IANA zone&gt;. Evaluated in UTC without the prefix. | [optional] 
 **cron_name** | **str** |  | [optional] 
 
 ## Example

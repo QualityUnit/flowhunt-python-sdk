@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -30,7 +30,10 @@ class FlowSessionResumeHookRequest(BaseModel):
     hook_id: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="The hook ID to resume")
     message: Annotated[str, Field(strict=True, max_length=65536)] = Field(description="The user input message")
     form_data: Optional[Dict[str, Any]] = Field(default=None, description="Form field data from form submissions")
-    __properties: ClassVar[List[str]] = ["hook_id", "message", "form_data"]
+    interactive_auth_enabled: Optional[StrictBool] = Field(default=False, description="Allow signed-in MCP OAuth for a run a Back Keyword starts")
+    interactive_auth_return_route: Optional[StrictStr] = Field(default=None, description="Same-origin AI Studio route to restore after OAuth")
+    operation_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="Client id of this request. A Back it causes is applied once: a retry with the same id succeeds without going back again")
+    __properties: ClassVar[List[str]] = ["hook_id", "message", "form_data", "interactive_auth_enabled", "interactive_auth_return_route", "operation_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +88,10 @@ class FlowSessionResumeHookRequest(BaseModel):
         _obj = cls.model_validate({
             "hook_id": obj.get("hook_id"),
             "message": obj.get("message"),
-            "form_data": obj.get("form_data")
+            "form_data": obj.get("form_data"),
+            "interactive_auth_enabled": obj.get("interactive_auth_enabled") if obj.get("interactive_auth_enabled") is not None else False,
+            "interactive_auth_return_route": obj.get("interactive_auth_return_route"),
+            "operation_id": obj.get("operation_id")
         })
         return _obj
 

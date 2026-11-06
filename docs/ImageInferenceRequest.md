@@ -7,14 +7,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **base_model** | [**BaseFoundationModel**](BaseFoundationModel.md) | The base model to use for inference | 
 **prompt** | **str** | The prompt to use for inference | 
-**image_fts** | **List[str]** | The list of image FTs to use for inference | 
 **number_of_outputs** | **int** | The number of outputs to generate | [optional] [default to 1]
 **aspect_ratio** | [**AspecRatio**](AspecRatio.md) | The aspect ratio of the output images | [optional] 
 **steps** | **int** | The number of steps to take in the inference process | [optional] 
 **guidance_scale** | **float** | The guidance scale to use in the inference process | [optional] 
 **styles** | **List[str]** | The list of styles to use in the inference process | [optional] 
 **effects** | **List[str]** | The list of effects to use in the inference process | [optional] 
-**use_ai_agent** | **bool** | Whether to use the AI agent in the inference process | [optional] 
+**use_ai_agent** | **bool** | Whether to use the AI agent in the inference process | [optional] [default to False]
 **reference_images** | **List[str]** | URLs of reference images for models that support them (GPT-IMAGE-1, NANO_BANANA, GEMINI_2_5_FLASH) | [optional] 
 **reference_videos** | **List[str]** | URLs of reference videos for models that support them. | [optional] 
 **duration** | **int** | Duration in seconds for video models | [optional] 

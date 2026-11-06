@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **semantic_search_enabled** | **bool** | Whether semantic search is enabled | 
 **created_at** | **datetime** | Creation timestamp | 
 **updated_at** | **datetime** | Last update timestamp | 
+**row_count** | **int** | Live row count in the grid&#39;s index. Populated on the single-grid detail response; &#x60;&#x60;None&#x60;&#x60; on list responses where the extra ES count-per-grid would be too expensive. | [optional] 
+**free_row_allowance** | **int** | Rows included with the grid at no cost. Every row above this incurs the monthly per-row overage rate. | [optional] 
+**projected_monthly_overage_credits** | **int** | Credits the current row count would cost in a full billing month at the current per-row overage rate. Zero for grids at or below the free allowance. | [optional] 
 
 ## Example
 

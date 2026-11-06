@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **tag_id** | **str** | Tag ID | [optional] 
 **tag_name** | **str** | Tag name | [optional] 
 **limit** | **int** | Limit | [optional] [default to 100]
+**offset** | **int** | Offset | [optional] 
 
 ## Example
 

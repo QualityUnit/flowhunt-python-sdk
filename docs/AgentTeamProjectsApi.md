@@ -635,9 +635,12 @@ Hitl Respond
 
 Respond to an HITL tool approval request from the dashboard UI.
 
-Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream
-so the stream step resumes and the router can re-spawn the agent.
-This is durable and works across process restarts / multiple nodes.
+Resumes the run's approval hook so the suspended supervisor step
+re-executes with the answer. This is durable and works across process
+restarts / multiple nodes.
+
+The caller needs UPDATE permission in the workspace, and the pending request
+must belong to this workspace and project (#9426); otherwise it is a 404.
 
 ### Example
 
@@ -769,7 +772,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AgentTeamProjectsApi(api_client)
     project_id = 'project_id_example' # str | 
     session_id = 'session_id_example' # str | 
-    from_timestamp = 'from_timestamp_example' # str | 
+    from_timestamp = 56 # int | 
     workspace_id = 'workspace_id_example' # str | 
 
     try:
@@ -790,7 +793,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **str**|  | 
  **session_id** | **str**|  | 
- **from_timestamp** | **str**|  | 
+ **from_timestamp** | **int**|  | 
  **workspace_id** | **str**|  | 
 
 ### Return type
@@ -858,7 +861,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.AgentTeamProjectsApi(api_client)
     session_id = 'session_id_example' # str | 
-    from_timestamp = 'from_timestamp_example' # str | 
+    from_timestamp = 56 # int | 
     workspace_id = 'workspace_id_example' # str | 
 
     try:
@@ -878,7 +881,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
- **from_timestamp** | **str**|  | 
+ **from_timestamp** | **int**|  | 
  **workspace_id** | **str**|  | 
 
 ### Return type

@@ -47,9 +47,9 @@ class TestAgentTeamProjectResponse(unittest.TestCase):
                 icon = '',
                 image_url = '',
                 channel_spec = { },
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_visited = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
+                last_visited = '',
                 max_task_concurrency = 56,
                 hitl_mode = 'disabled',
                 hitl_approved_tools = [
@@ -60,15 +60,25 @@ class TestAgentTeamProjectResponse(unittest.TestCase):
                         ''
                         ]
                     },
+                reasoning_effort_options = {
+                    'key' : [
+                        ''
+                        ]
+                    },
                 sandbox_enabled = True,
                 sandbox_clone_url = '',
-                sandbox_clone_ref = ''
+                sandbox_clone_ref = '',
+                runner_priority = [
+                    flowhunt.models.runner_priority_entry_response.RunnerPriorityEntryResponse(
+                        runner_id = '', 
+                        harness = '', )
+                    ]
             )
         else:
             return AgentTeamProjectResponse(
                 id = '',
                 name = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

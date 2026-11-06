@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **grouped_options** | **Dict[str, List[str]]** |  | 
 **custom_model_labels** | **Dict[str, str]** |  | 
 **custom_model_families** | [**Dict[str, CustomModelFamily]**](CustomModelFamily.md) |  | 
+**workspace_default_model** | **str** |  | [optional] 
+**workspace_model_primary** | **Dict[str, str]** |  | [optional] 
+**flowhunt_auto_models** | **Dict[str, List[str]]** |  | [optional] 
 
 ## Example
 

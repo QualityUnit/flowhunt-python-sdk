@@ -43,7 +43,7 @@ class TestGoogleAdsKeywordRecommendation(unittest.TestCase):
                 group_name = '',
                 keyword_id = '',
                 keyword = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 recommendations = [
                     flowhunt.models.google_ads_recommendation.GoogleAdsRecommendation(
                         recommendation_type = 'A', 

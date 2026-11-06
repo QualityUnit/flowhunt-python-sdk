@@ -8,14 +8,13 @@ Name | Type | Description | Notes
 **id** | **str** | Agent ID | 
 **name** | **str** | Agent name | 
 **description** | **str** | Agent description | 
-**flow_type** | [**FlowType**](FlowType.md) | Agent type | 
-**component_count** | **int** | Component count | 
-**executed_at** | **datetime** | Executed at | [optional] 
+**flow_type** | [**FlowType**](FlowType.md) | Agent type. &#x60;p&#x60; is a public agent from the FlowHunt library; &#x60;v&#x60; is a private agent that belongs to a workspace. | 
+**component_count** | **int** | Number of components (nodes) on the published version. Edits made in the draft are not counted until the agent is published. | 
+**executed_at** | **str** | Executed at | [optional] 
 **category_id** | **str** | The category ID | [optional] 
 **enable_cache** | **bool** | Enable cache | 
-**last_modified** | **datetime** | Last modified | [optional] 
+**last_modified** | **str** | Last modified | [optional] 
 **engine_version** | **str** | Flow engine version | [optional] 
-**integration_slugs** | **List[str]** | Integration slugs | [optional] 
 
 ## Example
 

@@ -40,18 +40,12 @@ class TestCustomerDataRequestPayload(unittest.TestCase):
                 orders_requested = [
                     56
                     ],
-                customer = { },
-                data_request = { }
+                customer = { }
             )
         else:
             return CustomerDataRequestPayload(
                 shop_id = 56,
                 shop_domain = '',
-                orders_requested = [
-                    56
-                    ],
-                customer = { },
-                data_request = { },
         )
         """
 

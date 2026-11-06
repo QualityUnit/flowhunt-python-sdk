@@ -15,16 +15,18 @@ Name | Type | Description | Notes
 **icon** | **str** | Project icon name | [optional] 
 **image_url** | **str** | Project avatar image URL | [optional] 
 **channel_spec** | **Dict[str, object]** | Channel specification | [optional] 
-**created_at** | **datetime** | Created at | 
-**updated_at** | **datetime** | Updated at | [optional] 
-**last_visited** | **datetime** | Last visited timestamp | [optional] 
-**max_task_concurrency** | **int** | Maximum concurrent issue processing. None means default (1). | [optional] 
+**created_at** | **str** | Created at | 
+**updated_at** | **str** | Updated at | [optional] 
+**last_visited** | **str** | Last visited timestamp | [optional] 
+**max_task_concurrency** | **int** | Maximum number of issues processed concurrently for this project. Defaults to 1 and is clamped to the subscription plan&#39;s cap when saved. | [optional] 
 **hitl_mode** | **str** | Tool approval mode: &#39;disabled&#39;, &#39;side_effects_only&#39;, or &#39;all_third_party&#39; | [optional] [default to 'disabled']
 **hitl_approved_tools** | **List[str]** | List of tool names permanently approved for this project | [optional] 
 **model_options** | **Dict[str, List[str]]** | Available AI models grouped by provider | [optional] 
+**reasoning_effort_options** | **Dict[str, List[str]]** | Reasoning effort levels each model accepts, keyed by model id | [optional] 
 **sandbox_enabled** | **bool** | Whether agents run inside an isolated sandbox container. | [optional] [default to False]
 **sandbox_clone_url** | **str** | Optional git repository URL cloned into /sandbox at session start. | [optional] 
 **sandbox_clone_ref** | **str** | Optional branch or ref checked out after cloning the repo. | [optional] 
+**runner_priority** | [**List[RunnerPriorityEntryResponse]**](RunnerPriorityEntryResponse.md) | Ordered list of (runner_id, harness) pairs used as the project-wide fallback when an issue is created without an explicit runner. | [optional] 
 
 ## Example
 

@@ -34,7 +34,9 @@ class ProjectIssueUpdate(BaseModel):
     frequency: Optional[StrictStr] = Field(default=None, description="Frequency for periodic issues")
     next_run: Optional[datetime] = Field(default=None, description="Reschedule this issue to run at a specific UTC time. Must be in the future.")
     tag_ids: Optional[List[StrictStr]] = Field(default=None, description="Tag IDs")
-    __properties: ClassVar[List[str]] = ["title", "description", "status", "issue_type", "frequency", "next_run", "tag_ids"]
+    runner_id: Optional[StrictStr] = Field(default=None, description="Switch the issue's pin. Set to a runner_id to bias future runs toward that local runner; explicit null clears the pin so the dispatcher resolves via project priority instead. Omitting the field leaves the current pin untouched.")
+    preferred_harness: Optional[StrictStr] = Field(default=None, description="Switch the per-issue harness override. Same RunnerKind/detected_agents validation as on create. Explicit null clears the override so the dispatcher uses the resolved runner's priority-entry harness, falling back to its `kind`.")
+    __properties: ClassVar[List[str]] = ["title", "description", "status", "issue_type", "frequency", "next_run", "tag_ids", "runner_id", "preferred_harness"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +95,9 @@ class ProjectIssueUpdate(BaseModel):
             "issue_type": obj.get("issue_type"),
             "frequency": obj.get("frequency"),
             "next_run": obj.get("next_run"),
-            "tag_ids": obj.get("tag_ids")
+            "tag_ids": obj.get("tag_ids"),
+            "runner_id": obj.get("runner_id"),
+            "preferred_harness": obj.get("preferred_harness")
         })
         return _obj
 

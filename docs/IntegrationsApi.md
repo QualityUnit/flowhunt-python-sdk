@@ -4,14 +4,12 @@ All URIs are relative to *https://api.flowhunt.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**admin_ui**](IntegrationsApi.md#admin_ui) | **POST** /v2/integrations/zendesk_channel/admin_ui | Admin Ui
-[**channelback**](IntegrationsApi.md#channelback) | **POST** /v2/integrations/zendesk_channel/channelback | Channelback
+[**content_updated**](IntegrationsApi.md#content_updated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated
 [**create_integration**](IntegrationsApi.md#create_integration) | **POST** /v2/integrations/{slug}/integrate | Create Integration
 [**customer_data_request**](IntegrationsApi.md#customer_data_request) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request
 [**customer_redact**](IntegrationsApi.md#customer_redact) | **POST** /v2/integrations/shopify/webhooks/customers/redact | Customer Redact
 [**delete_integration**](IntegrationsApi.md#delete_integration) | **DELETE** /v2/integrations/{slug}/{integration_id} | Delete Integration
 [**delete_jira_webhook**](IntegrationsApi.md#delete_jira_webhook) | **DELETE** /v2/integrations/atlassian/jira/webhooks/{webhook_id} | Delete Jira Webhook
-[**events_callback**](IntegrationsApi.md#events_callback) | **POST** /v2/integrations/zendesk_channel/events | Events Callback
 [**get_actors**](IntegrationsApi.md#get_actors) | **GET** /v2/integrations/hubspot/actors/ | Get Actors
 [**get_airtable_bases**](IntegrationsApi.md#get_airtable_bases) | **GET** /v2/integrations/airtable/ | Get Airtable Bases
 [**get_airtable_tables**](IntegrationsApi.md#get_airtable_tables) | **GET** /v2/integrations/airtable/bases/{base_id}/tables | Get Airtable Tables
@@ -49,38 +47,38 @@ Method | HTTP request | Description
 [**get_wordpress_sites**](IntegrationsApi.md#get_wordpress_sites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites
 [**integration_callback**](IntegrationsApi.md#integration_callback) | **GET** /v2/integrations/{slug}/callback | Integration Callback
 [**list_jira_webhooks**](IntegrationsApi.md#list_jira_webhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks
+[**list_product_fruits_kb_categories**](IntegrationsApi.md#list_product_fruits_kb_categories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories
+[**list_product_fruits_kb_languages**](IntegrationsApi.md#list_product_fruits_kb_languages) | **GET** /v2/integrations/product-fruits/kb/languages | List Product Fruits Kb Languages
 [**list_zendesk_kb_categories**](IntegrationsApi.md#list_zendesk_kb_categories) | **GET** /v2/integrations/zendesk/kb/categories | List Zendesk Kb Categories
 [**list_zendesk_kb_labels**](IntegrationsApi.md#list_zendesk_kb_labels) | **GET** /v2/integrations/zendesk/kb/labels | List Zendesk Kb Labels
+[**list_zendesk_kb_locales**](IntegrationsApi.md#list_zendesk_kb_locales) | **GET** /v2/integrations/zendesk/kb/locales | List Zendesk Kb Locales
 [**list_zendesk_kb_sections**](IntegrationsApi.md#list_zendesk_kb_sections) | **GET** /v2/integrations/zendesk/kb/sections | List Zendesk Kb Sections
-[**manifest**](IntegrationsApi.md#manifest) | **GET** /v2/integrations/zendesk_channel/manifest.json | Manifest
 [**messaging_webhook**](IntegrationsApi.md#messaging_webhook) | **POST** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook
 [**messaging_webhook_head**](IntegrationsApi.md#messaging_webhook_head) | **HEAD** /v2/integrations/zendesk_channel/messaging_webhook | Messaging Webhook Head
 [**resolve_integration_gateway_token**](IntegrationsApi.md#resolve_integration_gateway_token) | **GET** /v2/integrations/integrate/gateway/{token} | Resolve an integration gateway token
 [**search_integrations**](IntegrationsApi.md#search_integrations) | **POST** /v2/integrations/{slug} | Search Integrations
 [**shop_redact**](IntegrationsApi.md#shop_redact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact
-[**subscription_cancel**](IntegrationsApi.md#subscription_cancel) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_cancel | Subscription Cancel
-[**subscription_update**](IntegrationsApi.md#subscription_update) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_update | Subscription Update
 [**update_admin_consent**](IntegrationsApi.md#update_admin_consent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent
 [**update_allowed_directories**](IntegrationsApi.md#update_allowed_directories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories
 
 
-# **admin_ui**
-> str admin_ui()
+# **content_updated**
+> object content_updated(content_update_payload, x_shopify_topic=x_shopify_topic, x_shopify_shop_domain=x_shopify_shop_domain, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
-Admin Ui
+Content Updated
 
-Zendesk Channel Framework admin UI callback.
+Queue a re-apply for a product, collection, page or article that changed.
 
-Zendesk sends a URL-encoded form POST with account information.  We
-persist the push credentials on the matching integration record and
-return a small HTML page that auto-submits back to Zendesk's
-``return_url``.
+An unknown topic is acknowledged and dropped rather than refused, so a
+subscription added on the Shopify side ahead of a deploy does not pile up
+retries.
 
 ### Example
 
 
 ```python
 import flowhunt
+from flowhunt.models.content_update_payload import ContentUpdatePayload
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -95,88 +93,31 @@ configuration = flowhunt.Configuration(
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.IntegrationsApi(api_client)
+    content_update_payload = flowhunt.ContentUpdatePayload() # ContentUpdatePayload | 
+    x_shopify_topic = '' # str |  (optional) (default to '')
+    x_shopify_shop_domain = '' # str |  (optional) (default to '')
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
-        # Admin Ui
-        api_response = api_instance.admin_ui()
-        print("The response of IntegrationsApi->admin_ui:\n")
+        # Content Updated
+        api_response = api_instance.content_updated(content_update_payload, x_shopify_topic=x_shopify_topic, x_shopify_shop_domain=x_shopify_shop_domain, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
+        print("The response of IntegrationsApi->content_updated:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling IntegrationsApi->admin_ui: %s\n" % e)
+        print("Exception when calling IntegrationsApi->content_updated: %s\n" % e)
 ```
 
 
 
 ### Parameters
 
-This endpoint does not need any parameter.
 
-### Return type
-
-**str**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: text/html
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **channelback**
-> object channelback()
-
-Channelback
-
-Zendesk Channel Framework channelback endpoint.
-
-Called by Zendesk when an agent replies to a ticket that was created
-via the Channel Framework push API.  The agent's message is routed
-back to the originating chat session.
-
-### Example
-
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.IntegrationsApi(api_client)
-
-    try:
-        # Channelback
-        api_response = api_instance.channelback()
-        print("The response of IntegrationsApi->channelback:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IntegrationsApi->channelback: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **content_update_payload** | [**ContentUpdatePayload**](ContentUpdatePayload.md)|  | 
+ **x_shopify_topic** | **str**|  | [optional] [default to &#39;&#39;]
+ **x_shopify_shop_domain** | **str**|  | [optional] [default to &#39;&#39;]
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -188,7 +129,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -196,6 +137,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -282,24 +224,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customer_data_request**
-> object customer_data_request(customer_data_request_payload)
+> object customer_data_request(customer_data_request_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
 Customer Data Request
 
-Handle customer data request webhooks from Shopify.
+Handle a ``customers/data_request`` webhook from Shopify.
 
-This endpoint is called when a customer requests their data from a Shopify store.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+Called when a shopper asks the store owner for the data an app holds on them.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
 
 ```python
 import flowhunt
@@ -313,25 +247,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.IntegrationsApi(api_client)
     customer_data_request_payload = flowhunt.CustomerDataRequestPayload() # CustomerDataRequestPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Customer Data Request
-        api_response = api_instance.customer_data_request(customer_data_request_payload)
+        api_response = api_instance.customer_data_request(customer_data_request_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of IntegrationsApi->customer_data_request:\n")
         pprint(api_response)
     except Exception as e:
@@ -346,6 +272,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **customer_data_request_payload** | [**CustomerDataRequestPayload**](CustomerDataRequestPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -353,7 +280,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -370,24 +297,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customer_redact**
-> object customer_redact(customer_redact_payload)
+> object customer_redact(customer_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
 Customer Redact
 
-Handle customer redact webhooks from Shopify.
+Handle a ``customers/redact`` webhook from Shopify.
 
-This endpoint is called when a customer requests their data to be deleted from a Shopify store.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+Called when a shopper asks for their data to be erased.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
 
 ```python
 import flowhunt
@@ -401,25 +320,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.IntegrationsApi(api_client)
     customer_redact_payload = flowhunt.CustomerRedactPayload() # CustomerRedactPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Customer Redact
-        api_response = api_instance.customer_redact(customer_redact_payload)
+        api_response = api_instance.customer_redact(customer_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of IntegrationsApi->customer_redact:\n")
         pprint(api_response)
     except Exception as e:
@@ -434,6 +345,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **customer_redact_payload** | [**CustomerRedactPayload**](CustomerRedactPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -441,7 +353,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -614,72 +526,6 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
 **422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **events_callback**
-> object events_callback()
-
-Events Callback
-
-Zendesk Channel Framework event callback.
-
-Receives event notifications from Zendesk (e.g. resource lifecycle
-events).  Logged for debugging and acknowledged with 200 OK.
-
-### Example
-
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.IntegrationsApi(api_client)
-
-    try:
-        # Events Callback
-        api_response = api_instance.events_callback()
-        print("The response of IntegrationsApi->events_callback:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IntegrationsApi->events_callback: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3589,10 +3435,184 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_product_fruits_kb_categories**
+> List[ProductFruitsKBCategoryResponse] list_product_fruits_kb_categories(workspace_id)
+
+List Product Fruits Kb Categories
+
+List the workspace's Product Fruits knowledge base categories.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.product_fruits_kb_category_response import ProductFruitsKBCategoryResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.IntegrationsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+
+    try:
+        # List Product Fruits Kb Categories
+        api_response = api_instance.list_product_fruits_kb_categories(workspace_id)
+        print("The response of IntegrationsApi->list_product_fruits_kb_categories:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->list_product_fruits_kb_categories: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+
+### Return type
+
+[**List[ProductFruitsKBCategoryResponse]**](ProductFruitsKBCategoryResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_product_fruits_kb_languages**
+> ProductFruitsKBLanguagesResponse list_product_fruits_kb_languages(workspace_id)
+
+List Product Fruits Kb Languages
+
+List the language codes the workspace's knowledge base publishes in.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.product_fruits_kb_languages_response import ProductFruitsKBLanguagesResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.IntegrationsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+
+    try:
+        # List Product Fruits Kb Languages
+        api_response = api_instance.list_product_fruits_kb_languages(workspace_id)
+        print("The response of IntegrationsApi->list_product_fruits_kb_languages:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->list_product_fruits_kb_languages: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+
+### Return type
+
+[**ProductFruitsKBLanguagesResponse**](ProductFruitsKBLanguagesResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_zendesk_kb_categories**
 > List[ZendeskKBCategoryResponse] list_zendesk_kb_categories(workspace_id, locale=locale)
 
 List Zendesk Kb Categories
+
+List the workspace's Zendesk knowledge base categories.
 
 ### Example
 
@@ -3680,6 +3700,8 @@ Name | Type | Description  | Notes
 
 List Zendesk Kb Labels
 
+List the labels the workspace's Zendesk knowledge base articles use.
+
 ### Example
 
 * Api Key Authentication (APIKeyHeader):
@@ -3759,10 +3781,98 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_zendesk_kb_locales**
+> ZendeskKBLocalesResponse list_zendesk_kb_locales(workspace_id)
+
+List Zendesk Kb Locales
+
+List the locales the workspace's Zendesk knowledge base publishes in.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.zendesk_kb_locales_response import ZendeskKBLocalesResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.IntegrationsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+
+    try:
+        # List Zendesk Kb Locales
+        api_response = api_instance.list_zendesk_kb_locales(workspace_id)
+        print("The response of IntegrationsApi->list_zendesk_kb_locales:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->list_zendesk_kb_locales: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+
+### Return type
+
+[**ZendeskKBLocalesResponse**](ZendeskKBLocalesResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_zendesk_kb_sections**
 > List[ZendeskKBSectionResponse] list_zendesk_kb_sections(workspace_id, category_id=category_id)
 
 List Zendesk Kb Sections
+
+List the workspace's Zendesk knowledge base sections.
 
 ### Example
 
@@ -3842,69 +3952,6 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **manifest**
-> object manifest()
-
-Manifest
-
-Return the Zendesk Channel Framework manifest.
-
-### Example
-
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.IntegrationsApi(api_client)
-
-    try:
-        # Manifest
-        api_response = api_instance.manifest()
-        print("The response of IntegrationsApi->manifest:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IntegrationsApi->manifest: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4195,24 +4242,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **shop_redact**
-> object shop_redact(shop_redact_payload)
+> object shop_redact(shop_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
 Shop Redact
 
-Handle shop redact webhooks from Shopify.
+Handle a ``shop/redact`` webhook from Shopify.
 
-This endpoint is called 48 hours after a store owner uninstalls the app.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+Sent 48 hours after a store owner uninstalls the app.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
 
 ```python
 import flowhunt
@@ -4226,25 +4265,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.IntegrationsApi(api_client)
     shop_redact_payload = flowhunt.ShopRedactPayload() # ShopRedactPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Shop Redact
-        api_response = api_instance.shop_redact(shop_redact_payload)
+        api_response = api_instance.shop_redact(shop_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of IntegrationsApi->shop_redact:\n")
         pprint(api_response)
     except Exception as e:
@@ -4259,6 +4290,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **shop_redact_payload** | [**ShopRedactPayload**](ShopRedactPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -4266,173 +4298,11 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscription_cancel**
-> object subscription_cancel(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-
-Subscription Cancel
-
-Handle subscription cancellation webhooks from Shopify.
-
-### Example
-
-* Bearer Authentication (HTTPBearer):
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.IntegrationsApi(api_client)
-    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
-    x_shopify_topic = 'x_shopify_topic_example' # str |  (optional)
-
-    try:
-        # Subscription Cancel
-        api_response = api_instance.subscription_cancel(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-        print("The response of IntegrationsApi->subscription_cancel:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IntegrationsApi->subscription_cancel: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **x_shopify_hmac_sha256** | **str**|  | [optional] 
- **x_shopify_topic** | **str**|  | [optional] 
-
-### Return type
-
-**object**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscription_update**
-> object subscription_update(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-
-Subscription Update
-
-Handle subscription update webhooks from Shopify.
-
-This is called when a subscription is created, updated, or activated.
-
-### Example
-
-* Bearer Authentication (HTTPBearer):
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.IntegrationsApi(api_client)
-    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
-    x_shopify_topic = 'x_shopify_topic_example' # str |  (optional)
-
-    try:
-        # Subscription Update
-        api_response = api_instance.subscription_update(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-        print("The response of IntegrationsApi->subscription_update:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IntegrationsApi->subscription_update: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **x_shopify_hmac_sha256** | **str**|  | [optional] 
- **x_shopify_topic** | **str**|  | [optional] 
-
-### Return type
-
-**object**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
  - **Accept**: application/json
 
 ### HTTP response details

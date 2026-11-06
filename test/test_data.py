@@ -39,7 +39,7 @@ class TestData(unittest.TestCase):
                 domain_id = '',
                 url_id = '',
                 url = 'https://www.example.com/doc.pdf',
-                last_text_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_text_timestamp = '',
                 page_screenshot = flowhunt.models.url_screenshot_response.UrlScreenshotResponse(
                     original_image = '', 
                     thumbnail_image = '', 
@@ -50,7 +50,7 @@ class TestData(unittest.TestCase):
                 url_og_image = '',
                 is_original_url = True,
                 dest_url_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 url_text = [
                     {
                         'key' : ''
@@ -64,7 +64,7 @@ class TestData(unittest.TestCase):
                 parent_faq_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 status = 'N',
                 updated_at = '2021-01-01T00:00:00',
-                indexed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                indexed_at = '',
                 doc_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 doc_name = 'Document name',
                 doc_type = 'PDF',
@@ -76,7 +76,7 @@ class TestData(unittest.TestCase):
                 domain_id = '',
                 url_id = '',
                 url = 'https://www.example.com/doc.pdf',
-                last_text_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_text_timestamp = '',
                 page_screenshot = flowhunt.models.url_screenshot_response.UrlScreenshotResponse(
                     original_image = '', 
                     thumbnail_image = '', 
@@ -87,7 +87,7 @@ class TestData(unittest.TestCase):
                 url_og_image = '',
                 is_original_url = True,
                 dest_url_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 url_text = [
                     {
                         'key' : ''

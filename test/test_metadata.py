@@ -82,6 +82,15 @@ class TestMetadata(unittest.TestCase):
                 hook_id = '',
                 hook_name = '',
                 prompt_message = '',
+                can_go_back = True,
+                back_keywords = [
+                    ''
+                    ],
+                went_back = True,
+                asks_again = True,
+                replay_message_ids = [
+                    ''
+                    ],
                 script = '',
                 timeout_ms = 56,
                 request_id = '',
@@ -109,7 +118,13 @@ class TestMetadata(unittest.TestCase):
                 document_type = '',
                 slug = '',
                 integration_url = '',
-                document_id = ''
+                document_id = '',
+                auth_request_id = '',
+                connector_id = '',
+                connector_name = '',
+                provider_label = '',
+                authorization_url = '',
+                expires_at = ''
             )
         else:
             return Metadata(
@@ -151,6 +166,7 @@ class TestMetadata(unittest.TestCase):
                 hook_id = '',
                 hook_name = '',
                 prompt_message = '',
+                can_go_back = True,
                 script = '',
                 request_id = '',
                 tool_args = { },
@@ -167,6 +183,10 @@ class TestMetadata(unittest.TestCase):
                 slug = '',
                 integration_url = '',
                 document_id = '',
+                auth_request_id = '',
+                connector_id = '',
+                connector_name = '',
+                expires_at = '',
         )
         """
 

@@ -47,14 +47,14 @@ class TestFlowDetailResponse(unittest.TestCase):
                         null
                         ], ),
                 flow_type = p,
-                executed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                executed_at = '',
                 category_id = '',
                 branch = 'P',
                 enable_cache = True,
                 draft_version_nr = 56,
                 prod_version_nr = 56,
                 engine_version = 'v3',
-                last_modified = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_modified = '',
                 integration_slugs = [
                     ''
                     ],

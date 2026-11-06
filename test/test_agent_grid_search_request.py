@@ -38,7 +38,9 @@ class TestAgentGridSearchRequest(unittest.TestCase):
                 query = 'John',
                 filters = {name={fuzzy=true, op=match, value=john}, price={gte=10, lte=100, op=range}, status={op=terms, values=[open, closed]}},
                 limit = 50,
-                offset = 0
+                pagination = flowhunt.models.pagination.Pagination(
+                    sorting_key_value = '', 
+                    scroll_id = 'scroll_id_12345', )
             )
         else:
             return AgentGridSearchRequest(

@@ -19,6 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.ai_studio_onboarding_integration import AIStudioOnboardingIntegration
+from flowhunt.models.am_i_cited_onboarding_integration import AmICitedOnboardingIntegration
 from flowhunt.models.onboarding_primary_goal import OnboardingPrimaryGoal
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +32,10 @@ class OnboardingStateResponse(BaseModel):
     completed: StrictBool = Field(description="Whether the user finished the welcome screen.")
     primary_goal: Optional[OnboardingPrimaryGoal] = Field(default=None, description="The product the user selected, if any.")
     completed_at: Optional[StrictStr] = Field(default=None, description="ISO-8601 timestamp of completion, if completed.")
-    __properties: ClassVar[List[str]] = ["completed", "primary_goal", "completed_at"]
+    amicited_integrations: Optional[List[AmICitedOnboardingIntegration]] = Field(default=None, description="Integrations the user asked for in the AmICited wizard.")
+    aistudio_integrations: Optional[List[AIStudioOnboardingIntegration]] = Field(default=None, description="Systems the user asked their chatbot to reach in the AI Studio wizard.")
+    aistudio_completed: Optional[StrictBool] = Field(default=False, description="Whether the user finished the AI Studio chatbot wizard.")
+    __properties: ClassVar[List[str]] = ["completed", "primary_goal", "completed_at", "amicited_integrations", "aistudio_integrations", "aistudio_completed"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +90,10 @@ class OnboardingStateResponse(BaseModel):
         _obj = cls.model_validate({
             "completed": obj.get("completed"),
             "primary_goal": obj.get("primary_goal"),
-            "completed_at": obj.get("completed_at")
+            "completed_at": obj.get("completed_at"),
+            "amicited_integrations": obj.get("amicited_integrations"),
+            "aistudio_integrations": obj.get("aistudio_integrations"),
+            "aistudio_completed": obj.get("aistudio_completed") if obj.get("aistudio_completed") is not None else False
         })
         return _obj
 

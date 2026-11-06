@@ -18,20 +18,19 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
 class CustomerDataRequestPayload(BaseModel):
     """
-    CustomerDataRequestPayload
+    Body of Shopify's ``customers/data_request`` compliance webhook.
     """ # noqa: E501
     shop_id: StrictInt
     shop_domain: StrictStr
-    orders_requested: List[StrictInt]
-    customer: Dict[str, Any]
-    data_request: Dict[str, Any]
-    __properties: ClassVar[List[str]] = ["shop_id", "shop_domain", "orders_requested", "customer", "data_request"]
+    orders_requested: Optional[List[StrictInt]] = None
+    customer: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["shop_id", "shop_domain", "orders_requested", "customer"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,8 +86,7 @@ class CustomerDataRequestPayload(BaseModel):
             "shop_id": obj.get("shop_id"),
             "shop_domain": obj.get("shop_domain"),
             "orders_requested": obj.get("orders_requested"),
-            "customer": obj.get("customer"),
-            "data_request": obj.get("data_request")
+            "customer": obj.get("customer")
         })
         return _obj
 

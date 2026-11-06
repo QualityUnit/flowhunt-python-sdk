@@ -55,15 +55,6 @@ class TestFlowUpdate(unittest.TestCase):
             )
         else:
             return FlowUpdate(
-                name = '',
-                description = '',
-                config = flowhunt.models.flow_config.FlowConfig(
-                    nodes = [
-                        null
-                        ], 
-                    edges = [
-                        null
-                        ], ),
         )
         """
 

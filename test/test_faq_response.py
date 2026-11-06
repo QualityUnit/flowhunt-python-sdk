@@ -42,8 +42,8 @@ class TestFaqResponse(unittest.TestCase):
                 answer = 'LiveAgent is multichannel help desk software.',
                 parent_faq_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 status = N,
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                indexed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                updated_at = '',
+                indexed_at = ''
             )
         else:
             return FaqResponse(
@@ -52,7 +52,7 @@ class TestFaqResponse(unittest.TestCase):
                 cat_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 question = 'What is LiveAgent?',
                 status = N,
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = '',
         )
         """
 

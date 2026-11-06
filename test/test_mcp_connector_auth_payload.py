@@ -44,7 +44,8 @@ class TestMCPConnectorAuthPayload(unittest.TestCase):
                 client_id = '',
                 client_secret = '',
                 scope = '',
-                grant_type = ''
+                grant_type = '',
+                provider_label = ''
             )
         else:
             return MCPConnectorAuthPayload(

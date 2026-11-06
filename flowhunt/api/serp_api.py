@@ -3655,6 +3655,7 @@ class SERPApi:
     @validate_call
     def serp_volumes_pingback(
         self,
+        token: StrictStr,
         id: StrictStr,
         tag: StrictStr,
         _request_timeout: Union[
@@ -3673,6 +3674,8 @@ class SERPApi:
         """Serp Volumes Pingback
 
 
+        :param token: (required)
+        :type token: str
         :param id: (required)
         :type id: str
         :param tag: (required)
@@ -3700,6 +3703,7 @@ class SERPApi:
         """ # noqa: E501
 
         _param = self._serp_volumes_pingback_serialize(
+            token=token,
             id=id,
             tag=tag,
             _request_auth=_request_auth,
@@ -3726,6 +3730,7 @@ class SERPApi:
     @validate_call
     def serp_volumes_pingback_with_http_info(
         self,
+        token: StrictStr,
         id: StrictStr,
         tag: StrictStr,
         _request_timeout: Union[
@@ -3744,6 +3749,8 @@ class SERPApi:
         """Serp Volumes Pingback
 
 
+        :param token: (required)
+        :type token: str
         :param id: (required)
         :type id: str
         :param tag: (required)
@@ -3771,6 +3778,7 @@ class SERPApi:
         """ # noqa: E501
 
         _param = self._serp_volumes_pingback_serialize(
+            token=token,
             id=id,
             tag=tag,
             _request_auth=_request_auth,
@@ -3797,6 +3805,7 @@ class SERPApi:
     @validate_call
     def serp_volumes_pingback_without_preload_content(
         self,
+        token: StrictStr,
         id: StrictStr,
         tag: StrictStr,
         _request_timeout: Union[
@@ -3815,6 +3824,8 @@ class SERPApi:
         """Serp Volumes Pingback
 
 
+        :param token: (required)
+        :type token: str
         :param id: (required)
         :type id: str
         :param tag: (required)
@@ -3842,6 +3853,7 @@ class SERPApi:
         """ # noqa: E501
 
         _param = self._serp_volumes_pingback_serialize(
+            token=token,
             id=id,
             tag=tag,
             _request_auth=_request_auth,
@@ -3863,6 +3875,7 @@ class SERPApi:
 
     def _serp_volumes_pingback_serialize(
         self,
+        token,
         id,
         tag,
         _request_auth,
@@ -3886,6 +3899,8 @@ class SERPApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
+        if token is not None:
+            _path_params['token'] = token
         if id is not None:
             _path_params['id'] = id
         if tag is not None:
@@ -3911,7 +3926,7 @@ class SERPApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/v2/serp/serp/volumes/pingback/{id}/{tag}',
+            resource_path='/v2/serp/serp/volumes/pingback/{token}/{id}/{tag}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

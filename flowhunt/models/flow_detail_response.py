@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.flow_config import FlowConfig
@@ -35,14 +34,14 @@ class FlowDetailResponse(BaseModel):
     detailed_description: Optional[StrictStr] = Field(default=None, description="Agent detailed description")
     config: FlowConfig = Field(description="Agent configuration")
     flow_type: FlowType = Field(description="Agent type")
-    executed_at: Optional[datetime] = Field(default=None, description="Executed at")
+    executed_at: Optional[StrictStr] = Field(default=None, description="Executed at")
     category_id: Optional[StrictStr] = Field(default=None, description="The category ID")
     branch: StrictStr = Field(description="Agent branch")
     enable_cache: StrictBool = Field(description="Enable cache")
     draft_version_nr: Optional[StrictInt] = Field(default=None, description="Draft version number")
     prod_version_nr: Optional[StrictInt] = Field(default=None, description="Production version number")
     engine_version: Optional[StrictStr] = Field(default=None, description="Flow engine version")
-    last_modified: Optional[datetime] = Field(default=None, description="Last modified")
+    last_modified: Optional[StrictStr] = Field(default=None, description="Last modified")
     integration_slugs: Optional[List[StrictStr]] = Field(default=None, description="Integration slugs")
     webhook_base_url: Optional[StrictStr] = Field(default=None, description="Base URL for webhook triggers")
     try_flow_input_placeholder: Optional[StrictStr] = Field(default=None, description="Custom placeholder text for the try_flow chat input")

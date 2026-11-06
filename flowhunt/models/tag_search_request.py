@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,7 +30,8 @@ class TagSearchRequest(BaseModel):
     tag_id: Optional[StrictStr] = Field(default=None, description="Tag ID")
     tag_name: Optional[StrictStr] = Field(default=None, description="Tag name")
     limit: Optional[StrictInt] = Field(default=100, description="Limit")
-    __properties: ClassVar[List[str]] = ["tag_id", "tag_name", "limit"]
+    offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Offset")
+    __properties: ClassVar[List[str]] = ["tag_id", "tag_name", "limit", "offset"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,7 +86,8 @@ class TagSearchRequest(BaseModel):
         _obj = cls.model_validate({
             "tag_id": obj.get("tag_id"),
             "tag_name": obj.get("tag_name"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100
+            "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "offset": obj.get("offset")
         })
         return _obj
 

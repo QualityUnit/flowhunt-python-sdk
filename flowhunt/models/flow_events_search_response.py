@@ -32,10 +32,10 @@ class FlowEventsSearchResponse(BaseModel):
     event_id: StrictStr = Field(description="Event ID")
     event_type: MessageType = Field(description="Event type")
     action_type: FlowEventActionType = Field(description="Action type")
-    var_date: Optional[StrictStr] = Field(default=None, description="Created at (format: YYYY-MM-DD HH:MM )", alias="date")
+    var_date: Optional[StrictStr] = Field(default=None, description="Created at (ISO-8601 UTC with Z)", alias="date")
     message_id: Optional[StrictStr] = Field(default=None, description="Message ID")
     message: Optional[StrictStr] = Field(default=None, description="Message content")
-    created_at_timestamp: Optional[StrictStr] = Field(default=None, description="The created at timestamp")
+    created_at_timestamp: Optional[StrictStr] = Field(default=None, description="Created at (ISO-8601 UTC with Z)")
     __properties: ClassVar[List[str]] = ["session_id", "event_id", "event_type", "action_type", "date", "message_id", "message", "created_at_timestamp"]
 
     model_config = ConfigDict(

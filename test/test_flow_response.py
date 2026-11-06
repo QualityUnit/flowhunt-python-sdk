@@ -40,14 +40,11 @@ class TestFlowResponse(unittest.TestCase):
                 description = 'Agent 1 description',
                 flow_type = p,
                 component_count = 3,
-                executed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                executed_at = '',
                 category_id = '',
                 enable_cache = True,
-                last_modified = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                engine_version = 'v3',
-                integration_slugs = [
-                    ''
-                    ]
+                last_modified = '',
+                engine_version = 'v3'
             )
         else:
             return FlowResponse(

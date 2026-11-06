@@ -171,6 +171,68 @@
 
 * `FTS_T` (value: `'FTS_T'`)
 
+* `AIS_SP` (value: `'AIS_SP'`)
+
+* `AMC_R` (value: `'AMC_R'`)
+
+* `AMC_PS` (value: `'AMC_PS'`)
+
+* `AMC_BB` (value: `'AMC_BB'`)
+
+* `AMC_BE` (value: `'AMC_BE'`)
+
+* `AMC_FTA` (value: `'AMC_FTA'`)
+
+* `AMC_FTF` (value: `'AMC_FTF'`)
+
+* `AMC_FTL` (value: `'AMC_FTL'`)
+
+* `AMC_FTH` (value: `'AMC_FTH'`)
+
+* `AMC_FWR` (value: `'AMC_FWR'`)
+
+* `AMC_FWT` (value: `'AMC_FWT'`)
+
+* `AMC_SME` (value: `'AMC_SME'`)
+
+* `AMC_SMB` (value: `'AMC_SMB'`)
+
+* `AMC_SML` (value: `'AMC_SML'`)
+
+* `AMC_KWV` (value: `'AMC_KWV'`)
+
+* `AMC_RKW` (value: `'AMC_RKW'`)
+
+* `AMC_LR` (value: `'AMC_LR'`)
+
+* `AMC_A11_Y` (value: `'AMC_A11Y'`)
+
+* `AMC_SMR` (value: `'AMC_SMR'`)
+
+* `AMC_SAU` (value: `'AMC_SAU'`)
+
+* `AMC_CSC` (value: `'AMC_CSC'`)
+
+* `AMC_UM` (value: `'AMC_UM'`)
+
+* `AMC_BLC` (value: `'AMC_BLC'`)
+
+* `AMC_BLB` (value: `'AMC_BLB'`)
+
+* `AMC_WS` (value: `'AMC_WS'`)
+
+* `AMC_WQ` (value: `'AMC_WQ'`)
+
+* `AMC_MMM` (value: `'AMC_MMM'`)
+
+* `AMC_MMT` (value: `'AMC_MMT'`)
+
+* `AMC_MMR` (value: `'AMC_MMR'`)
+
+* `AMC_MCP` (value: `'AMC_MCP'`)
+
+* `AGS` (value: `'AGS'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

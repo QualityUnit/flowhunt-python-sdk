@@ -18,9 +18,11 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.failed_faq_item import FailedFaqItem
 from flowhunt.models.faq_response import FaqResponse
+from flowhunt.models.imported_category_item import ImportedCategoryItem
+from flowhunt.models.sanitized_faq_item import SanitizedFaqItem
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,10 +32,13 @@ class FaqImportResponse(BaseModel):
     """ # noqa: E501
     successful: List[FaqResponse] = Field(description="List of successfully imported FAQs")
     failed: List[FailedFaqItem] = Field(description="List of FAQs that failed to import")
+    sanitized: Optional[List[SanitizedFaqItem]] = Field(default=None, description="FAQs that imported successfully but had HTML/links stripped")
     total_attempted: StrictInt = Field(description="Total number of FAQs attempted")
     total_successful: StrictInt = Field(description="Number of successfully imported FAQs")
     total_failed: StrictInt = Field(description="Number of failed FAQs")
-    __properties: ClassVar[List[str]] = ["successful", "failed", "total_attempted", "total_successful", "total_failed"]
+    total_sanitized: Optional[StrictInt] = Field(default=0, description="Number of imported FAQs that had HTML/links stripped")
+    created_categories: Optional[List[ImportedCategoryItem]] = Field(default=None, description="Categories the import created from the CSV's category column")
+    __properties: ClassVar[List[str]] = ["successful", "failed", "sanitized", "total_attempted", "total_successful", "total_failed", "total_sanitized", "created_categories"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +93,20 @@ class FaqImportResponse(BaseModel):
                 if _item_failed:
                     _items.append(_item_failed.to_dict())
             _dict['failed'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in sanitized (list)
+        _items = []
+        if self.sanitized:
+            for _item_sanitized in self.sanitized:
+                if _item_sanitized:
+                    _items.append(_item_sanitized.to_dict())
+            _dict['sanitized'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in created_categories (list)
+        _items = []
+        if self.created_categories:
+            for _item_created_categories in self.created_categories:
+                if _item_created_categories:
+                    _items.append(_item_created_categories.to_dict())
+            _dict['created_categories'] = _items
         return _dict
 
     @classmethod
@@ -102,9 +121,12 @@ class FaqImportResponse(BaseModel):
         _obj = cls.model_validate({
             "successful": [FaqResponse.from_dict(_item) for _item in obj["successful"]] if obj.get("successful") is not None else None,
             "failed": [FailedFaqItem.from_dict(_item) for _item in obj["failed"]] if obj.get("failed") is not None else None,
+            "sanitized": [SanitizedFaqItem.from_dict(_item) for _item in obj["sanitized"]] if obj.get("sanitized") is not None else None,
             "total_attempted": obj.get("total_attempted"),
             "total_successful": obj.get("total_successful"),
-            "total_failed": obj.get("total_failed")
+            "total_failed": obj.get("total_failed"),
+            "total_sanitized": obj.get("total_sanitized") if obj.get("total_sanitized") is not None else 0,
+            "created_categories": [ImportedCategoryItem.from_dict(_item) for _item in obj["created_categories"]] if obj.get("created_categories") is not None else None
         })
         return _obj
 

@@ -42,11 +42,12 @@ class TestMCPConnectorResponse(unittest.TestCase):
                 transport = '',
                 auth_type = '',
                 has_credentials = True,
+                provider_label = '',
                 headers = {
                     'key' : ''
                     },
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return MCPConnectorResponse(
@@ -57,7 +58,7 @@ class TestMCPConnectorResponse(unittest.TestCase):
                 transport = '',
                 auth_type = '',
                 has_credentials = True,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

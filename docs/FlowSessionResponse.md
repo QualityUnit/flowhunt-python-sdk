@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **session_id** | **str** | Session ID | 
-**created_at** | **datetime** | Session created at | 
+**created_at** | **str** | Session created at | 
 
 ## Example
 

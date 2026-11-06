@@ -40,10 +40,24 @@ class TestFlowAssistantV3Api(unittest.TestCase):
         """
         pass
 
+    def test_poll_ui_element_assistant(self) -> None:
+        """Test case for poll_ui_element_assistant
+
+        Poll Ui Element Assistant
+        """
+        pass
+
     def test_poll_v3_flow_assistant_response(self) -> None:
         """Test case for poll_v3_flow_assistant_response
 
         Poll V3 Flow Assistant Response
+        """
+        pass
+
+    def test_start_ui_element_assistant(self) -> None:
+        """Test case for start_ui_element_assistant
+
+        Start Ui Element Assistant
         """
         pass
 

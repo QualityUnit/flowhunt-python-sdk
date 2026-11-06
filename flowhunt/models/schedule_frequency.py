@@ -29,6 +29,7 @@ class ScheduleFrequency(str, Enum):
     D = 'D'
     W = 'W'
     M = 'M'
+    Q = 'Q'
     Y = 'Y'
 
     @classmethod

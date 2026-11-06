@@ -124,17 +124,17 @@ class TestFlowBatchApi(unittest.TestCase):
         """
         pass
 
-    def test_export_csv(self) -> None:
-        """Test case for export_csv
+    def test_export_xlsx(self) -> None:
+        """Test case for export_xlsx
 
-        Export Csv
+        Export Xlsx
         """
         pass
 
-    def test_export_csv_0(self) -> None:
-        """Test case for export_csv_0
+    def test_export_xlsx_0(self) -> None:
+        """Test case for export_xlsx_0
 
-        Export Csv
+        Export Xlsx
         """
         pass
 
@@ -149,6 +149,20 @@ class TestFlowBatchApi(unittest.TestCase):
         """Test case for get_batch_run_0
 
         Get Batch Run
+        """
+        pass
+
+    def test_get_export_csv_status(self) -> None:
+        """Test case for get_export_csv_status
+
+        Get Export Csv Status
+        """
+        pass
+
+    def test_get_export_csv_status_0(self) -> None:
+        """Test case for get_export_csv_status_0
+
+        Get Export Csv Status
         """
         pass
 
@@ -205,6 +219,20 @@ class TestFlowBatchApi(unittest.TestCase):
         """Test case for search_batch_run_0
 
         Search Batch Run
+        """
+        pass
+
+    def test_start_export_csv(self) -> None:
+        """Test case for start_export_csv
+
+        Start Export Csv
+        """
+        pass
+
+    def test_start_export_csv_0(self) -> None:
+        """Test case for start_export_csv_0
+
+        Start Export Csv
         """
         pass
 

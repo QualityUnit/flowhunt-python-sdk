@@ -29,6 +29,7 @@ class FlowHuntProductSlug(str, Enum):
     S = 'S'
     P = 'P'
     A = 'A'
+    M = 'M'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

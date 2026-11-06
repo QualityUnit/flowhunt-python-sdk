@@ -9,14 +9,14 @@ Name | Type | Description | Notes
 **domain_id** | **str** |  | 
 **url_id** | **str** |  | 
 **url** | **str** |  | 
-**last_text_timestamp** | **datetime** |  | 
+**last_text_timestamp** | **str** |  | 
 **page_screenshot** | [**UrlScreenshotResponse**](UrlScreenshotResponse.md) |  | 
 **url_title** | **str** |  | 
 **url_meta_description** | **str** |  | 
 **url_og_image** | **str** |  | 
 **is_original_url** | **bool** |  | 
 **dest_url_id** | **str** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Name of the workspace | [optional] 
 **workspace_id** | **str** | ID of the workspace | [optional] 
+**role** | [**Role**](Role.md) | Filter to workspaces where the current user has this role | [optional] 
 **pagination** | [**Pagination**](Pagination.md) | Pagination parameters | [optional] 
 **limit** | **int** | Limit | [optional] [default to 100]
 

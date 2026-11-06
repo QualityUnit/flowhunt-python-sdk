@@ -37,9 +37,6 @@ class TestImageInferenceRequest(unittest.TestCase):
             return ImageInferenceRequest(
                 base_model = 'flux-dev',
                 prompt = '',
-                image_fts = [
-                    ''
-                    ],
                 number_of_outputs = 1.0,
                 aspect_ratio = '1:1',
                 steps = 1.0,
@@ -71,9 +68,6 @@ class TestImageInferenceRequest(unittest.TestCase):
             return ImageInferenceRequest(
                 base_model = 'flux-dev',
                 prompt = '',
-                image_fts = [
-                    ''
-                    ],
         )
         """
 

@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **ai_model** | **str** | The AI model used for the inference | 
 **status** | **str** | The status of the inference | 
 **error_msg** | **str** | The error message | [optional] 
+**created_by** | [**InferenceUserResponse**](InferenceUserResponse.md) | The user who created the inference. Null for legacy records that predate creator tracking, when the user has since been deleted, or when the inference was created by a flow (see created_by_flow). | [optional] 
+**created_by_flow** | [**InferenceFlowResponse**](InferenceFlowResponse.md) | The flow that created the inference, when generated from a flow run. Takes priority over created_by for display. Null for user-created or legacy records, or when the flow has since been deleted. | [optional] 
 
 ## Example
 

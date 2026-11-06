@@ -36,7 +36,10 @@ class TestFlowSessionInvokeRequest(unittest.TestCase):
         if include_optional:
             return FlowSessionInvokeRequest(
                 message = '',
-                post_back_url = ''
+                post_back_url = '',
+                interactive_auth_enabled = True,
+                interactive_auth_return_route = '',
+                operation_id = ''
             )
         else:
             return FlowSessionInvokeRequest(

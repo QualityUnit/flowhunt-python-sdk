@@ -37,7 +37,14 @@ class TestOnboardingStateResponse(unittest.TestCase):
             return OnboardingStateResponse(
                 completed = True,
                 primary_goal = 'aistudio',
-                completed_at = ''
+                completed_at = '',
+                amicited_integrations = [
+                    'gsc'
+                    ],
+                aistudio_integrations = [
+                    'liveagent'
+                    ],
+                aistudio_completed = True
             )
         else:
             return OnboardingStateResponse(

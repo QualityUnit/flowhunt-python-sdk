@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,7 +37,8 @@ class MCPConnectorAuthPayload(BaseModel):
     client_secret: Optional[StrictStr] = Field(default=None, description="OAuth client_secret")
     scope: Optional[StrictStr] = Field(default=None, description="OAuth scope")
     grant_type: Optional[StrictStr] = Field(default=None, description="OAuth grant_type (default client_credentials)")
-    __properties: ClassVar[List[str]] = ["token", "username", "password", "header_name", "header_value", "token_url", "client_id", "client_secret", "scope", "grant_type"]
+    provider_label: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="Optional non-secret provider display label")
+    __properties: ClassVar[List[str]] = ["token", "username", "password", "header_name", "header_value", "token_url", "client_id", "client_secret", "scope", "grant_type", "provider_label"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,7 +100,8 @@ class MCPConnectorAuthPayload(BaseModel):
             "client_id": obj.get("client_id"),
             "client_secret": obj.get("client_secret"),
             "scope": obj.get("scope"),
-            "grant_type": obj.get("grant_type")
+            "grant_type": obj.get("grant_type"),
+            "provider_label": obj.get("provider_label")
         })
         return _obj
 

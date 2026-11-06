@@ -45,6 +45,9 @@ class TestModelLimitsResponse(unittest.TestCase):
                 duration_options = [
                     56
                     ],
+                aspect_ratio_options = [
+                    ''
+                    ],
                 default_steps = 56,
                 min_steps = 56,
                 max_steps = 56,

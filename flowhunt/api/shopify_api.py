@@ -18,6 +18,7 @@ from typing_extensions import Annotated
 
 from pydantic import StrictStr
 from typing import Any, Optional
+from flowhunt.models.content_update_payload import ContentUpdatePayload
 from flowhunt.models.customer_data_request_payload import CustomerDataRequestPayload
 from flowhunt.models.customer_redact_payload import CustomerRedactPayload
 from flowhunt.models.shop_redact_payload import ShopRedactPayload
@@ -42,9 +43,331 @@ class ShopifyApi:
 
 
     @validate_call
+    def content_updated(
+        self,
+        content_update_payload: ContentUpdatePayload,
+        x_shopify_topic: Optional[StrictStr] = None,
+        x_shopify_shop_domain: Optional[StrictStr] = None,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> object:
+        """Content Updated
+
+        Queue a re-apply for a product, collection, page or article that changed.  An unknown topic is acknowledged and dropped rather than refused, so a subscription added on the Shopify side ahead of a deploy does not pile up retries.
+
+        :param content_update_payload: (required)
+        :type content_update_payload: ContentUpdatePayload
+        :param x_shopify_topic:
+        :type x_shopify_topic: str
+        :param x_shopify_shop_domain:
+        :type x_shopify_shop_domain: str
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._content_updated_serialize(
+            content_update_payload=content_update_payload,
+            x_shopify_topic=x_shopify_topic,
+            x_shopify_shop_domain=x_shopify_shop_domain,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "object",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def content_updated_with_http_info(
+        self,
+        content_update_payload: ContentUpdatePayload,
+        x_shopify_topic: Optional[StrictStr] = None,
+        x_shopify_shop_domain: Optional[StrictStr] = None,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[object]:
+        """Content Updated
+
+        Queue a re-apply for a product, collection, page or article that changed.  An unknown topic is acknowledged and dropped rather than refused, so a subscription added on the Shopify side ahead of a deploy does not pile up retries.
+
+        :param content_update_payload: (required)
+        :type content_update_payload: ContentUpdatePayload
+        :param x_shopify_topic:
+        :type x_shopify_topic: str
+        :param x_shopify_shop_domain:
+        :type x_shopify_shop_domain: str
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._content_updated_serialize(
+            content_update_payload=content_update_payload,
+            x_shopify_topic=x_shopify_topic,
+            x_shopify_shop_domain=x_shopify_shop_domain,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "object",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def content_updated_without_preload_content(
+        self,
+        content_update_payload: ContentUpdatePayload,
+        x_shopify_topic: Optional[StrictStr] = None,
+        x_shopify_shop_domain: Optional[StrictStr] = None,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Content Updated
+
+        Queue a re-apply for a product, collection, page or article that changed.  An unknown topic is acknowledged and dropped rather than refused, so a subscription added on the Shopify side ahead of a deploy does not pile up retries.
+
+        :param content_update_payload: (required)
+        :type content_update_payload: ContentUpdatePayload
+        :param x_shopify_topic:
+        :type x_shopify_topic: str
+        :param x_shopify_shop_domain:
+        :type x_shopify_shop_domain: str
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._content_updated_serialize(
+            content_update_payload=content_update_payload,
+            x_shopify_topic=x_shopify_topic,
+            x_shopify_shop_domain=x_shopify_shop_domain,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "object",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _content_updated_serialize(
+        self,
+        content_update_payload,
+        x_shopify_topic,
+        x_shopify_shop_domain,
+        x_shopify_hmac_sha256,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_shopify_topic is not None:
+            _header_params['x-shopify-topic'] = x_shopify_topic
+        if x_shopify_shop_domain is not None:
+            _header_params['x-shopify-shop-domain'] = x_shopify_shop_domain
+        if x_shopify_hmac_sha256 is not None:
+            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
+        # process the form parameters
+        # process the body parameter
+        if content_update_payload is not None:
+            _body_params = content_update_payload
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/integrations/shopify/webhooks/content',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def customer_data_request(
         self,
         customer_data_request_payload: CustomerDataRequestPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -60,10 +383,12 @@ class ShopifyApi:
     ) -> object:
         """Customer Data Request
 
-        Handle customer data request webhooks from Shopify.  This endpoint is called when a customer requests their data from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/data_request`` webhook from Shopify.  Called when a shopper asks the store owner for the data an app holds on them.
 
         :param customer_data_request_payload: (required)
         :type customer_data_request_payload: CustomerDataRequestPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -88,6 +413,7 @@ class ShopifyApi:
 
         _param = self._customer_data_request_serialize(
             customer_data_request_payload=customer_data_request_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -113,6 +439,7 @@ class ShopifyApi:
     def customer_data_request_with_http_info(
         self,
         customer_data_request_payload: CustomerDataRequestPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -128,10 +455,12 @@ class ShopifyApi:
     ) -> ApiResponse[object]:
         """Customer Data Request
 
-        Handle customer data request webhooks from Shopify.  This endpoint is called when a customer requests their data from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/data_request`` webhook from Shopify.  Called when a shopper asks the store owner for the data an app holds on them.
 
         :param customer_data_request_payload: (required)
         :type customer_data_request_payload: CustomerDataRequestPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -156,6 +485,7 @@ class ShopifyApi:
 
         _param = self._customer_data_request_serialize(
             customer_data_request_payload=customer_data_request_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -181,6 +511,7 @@ class ShopifyApi:
     def customer_data_request_without_preload_content(
         self,
         customer_data_request_payload: CustomerDataRequestPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,10 +527,12 @@ class ShopifyApi:
     ) -> RESTResponseType:
         """Customer Data Request
 
-        Handle customer data request webhooks from Shopify.  This endpoint is called when a customer requests their data from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/data_request`` webhook from Shopify.  Called when a shopper asks the store owner for the data an app holds on them.
 
         :param customer_data_request_payload: (required)
         :type customer_data_request_payload: CustomerDataRequestPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -224,6 +557,7 @@ class ShopifyApi:
 
         _param = self._customer_data_request_serialize(
             customer_data_request_payload=customer_data_request_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -244,6 +578,7 @@ class ShopifyApi:
     def _customer_data_request_serialize(
         self,
         customer_data_request_payload,
+        x_shopify_hmac_sha256,
         _request_auth,
         _content_type,
         _headers,
@@ -267,6 +602,8 @@ class ShopifyApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if x_shopify_hmac_sha256 is not None:
+            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
         # process the form parameters
         # process the body parameter
         if customer_data_request_payload is not None:
@@ -297,7 +634,6 @@ class ShopifyApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'HTTPBearer'
         ]
 
         return self.api_client.param_serialize(
@@ -322,6 +658,7 @@ class ShopifyApi:
     def customer_redact(
         self,
         customer_redact_payload: CustomerRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -337,10 +674,12 @@ class ShopifyApi:
     ) -> object:
         """Customer Redact
 
-        Handle customer redact webhooks from Shopify.  This endpoint is called when a customer requests their data to be deleted from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/redact`` webhook from Shopify.  Called when a shopper asks for their data to be erased.
 
         :param customer_redact_payload: (required)
         :type customer_redact_payload: CustomerRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -365,6 +704,7 @@ class ShopifyApi:
 
         _param = self._customer_redact_serialize(
             customer_redact_payload=customer_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -390,6 +730,7 @@ class ShopifyApi:
     def customer_redact_with_http_info(
         self,
         customer_redact_payload: CustomerRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -405,10 +746,12 @@ class ShopifyApi:
     ) -> ApiResponse[object]:
         """Customer Redact
 
-        Handle customer redact webhooks from Shopify.  This endpoint is called when a customer requests their data to be deleted from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/redact`` webhook from Shopify.  Called when a shopper asks for their data to be erased.
 
         :param customer_redact_payload: (required)
         :type customer_redact_payload: CustomerRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -433,6 +776,7 @@ class ShopifyApi:
 
         _param = self._customer_redact_serialize(
             customer_redact_payload=customer_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -458,6 +802,7 @@ class ShopifyApi:
     def customer_redact_without_preload_content(
         self,
         customer_redact_payload: CustomerRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -473,10 +818,12 @@ class ShopifyApi:
     ) -> RESTResponseType:
         """Customer Redact
 
-        Handle customer redact webhooks from Shopify.  This endpoint is called when a customer requests their data to be deleted from a Shopify store.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``customers/redact`` webhook from Shopify.  Called when a shopper asks for their data to be erased.
 
         :param customer_redact_payload: (required)
         :type customer_redact_payload: CustomerRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -501,6 +848,7 @@ class ShopifyApi:
 
         _param = self._customer_redact_serialize(
             customer_redact_payload=customer_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -521,6 +869,7 @@ class ShopifyApi:
     def _customer_redact_serialize(
         self,
         customer_redact_payload,
+        x_shopify_hmac_sha256,
         _request_auth,
         _content_type,
         _headers,
@@ -544,6 +893,8 @@ class ShopifyApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if x_shopify_hmac_sha256 is not None:
+            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
         # process the form parameters
         # process the body parameter
         if customer_redact_payload is not None:
@@ -574,7 +925,6 @@ class ShopifyApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'HTTPBearer'
         ]
 
         return self.api_client.param_serialize(
@@ -862,6 +1212,7 @@ class ShopifyApi:
     def shop_redact(
         self,
         shop_redact_payload: ShopRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -877,10 +1228,12 @@ class ShopifyApi:
     ) -> object:
         """Shop Redact
 
-        Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours after a store owner uninstalls the app.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``shop/redact`` webhook from Shopify.  Sent 48 hours after a store owner uninstalls the app.
 
         :param shop_redact_payload: (required)
         :type shop_redact_payload: ShopRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -905,6 +1258,7 @@ class ShopifyApi:
 
         _param = self._shop_redact_serialize(
             shop_redact_payload=shop_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -930,6 +1284,7 @@ class ShopifyApi:
     def shop_redact_with_http_info(
         self,
         shop_redact_payload: ShopRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -945,10 +1300,12 @@ class ShopifyApi:
     ) -> ApiResponse[object]:
         """Shop Redact
 
-        Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours after a store owner uninstalls the app.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``shop/redact`` webhook from Shopify.  Sent 48 hours after a store owner uninstalls the app.
 
         :param shop_redact_payload: (required)
         :type shop_redact_payload: ShopRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -973,6 +1330,7 @@ class ShopifyApi:
 
         _param = self._shop_redact_serialize(
             shop_redact_payload=shop_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -998,6 +1356,7 @@ class ShopifyApi:
     def shop_redact_without_preload_content(
         self,
         shop_redact_payload: ShopRedactPayload,
+        x_shopify_hmac_sha256: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1013,10 +1372,12 @@ class ShopifyApi:
     ) -> RESTResponseType:
         """Shop Redact
 
-        Handle shop redact webhooks from Shopify.  This endpoint is called 48 hours after a store owner uninstalls the app.  Args:     request: The FastAPI request object     payload: The webhook payload  Returns:     A 200 OK response if the webhook is valid and processed successfully
+        Handle a ``shop/redact`` webhook from Shopify.  Sent 48 hours after a store owner uninstalls the app.
 
         :param shop_redact_payload: (required)
         :type shop_redact_payload: ShopRedactPayload
+        :param x_shopify_hmac_sha256:
+        :type x_shopify_hmac_sha256: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1041,6 +1402,7 @@ class ShopifyApi:
 
         _param = self._shop_redact_serialize(
             shop_redact_payload=shop_redact_payload,
+            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1061,6 +1423,7 @@ class ShopifyApi:
     def _shop_redact_serialize(
         self,
         shop_redact_payload,
+        x_shopify_hmac_sha256,
         _request_auth,
         _content_type,
         _headers,
@@ -1084,6 +1447,8 @@ class ShopifyApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if x_shopify_hmac_sha256 is not None:
+            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
         # process the form parameters
         # process the body parameter
         if shop_redact_payload is not None:
@@ -1114,570 +1479,11 @@ class ShopifyApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'HTTPBearer'
         ]
 
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/integrations/shopify/webhooks/shop/redact',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def subscription_cancel(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
-        """Subscription Cancel
-
-        Handle subscription cancellation webhooks from Shopify.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_cancel_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def subscription_cancel_with_http_info(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
-        """Subscription Cancel
-
-        Handle subscription cancellation webhooks from Shopify.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_cancel_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def subscription_cancel_without_preload_content(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Subscription Cancel
-
-        Handle subscription cancellation webhooks from Shopify.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_cancel_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _subscription_cancel_serialize(
-        self,
-        x_shopify_hmac_sha256,
-        x_shopify_topic,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        if x_shopify_hmac_sha256 is not None:
-            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
-        if x_shopify_topic is not None:
-            _header_params['x-shopify-topic'] = x_shopify_topic
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'HTTPBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/v2/integrations/shopify/webhooks/billing/subscription_cancel',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def subscription_update(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
-        """Subscription Update
-
-        Handle subscription update webhooks from Shopify.  This is called when a subscription is created, updated, or activated.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_update_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def subscription_update_with_http_info(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
-        """Subscription Update
-
-        Handle subscription update webhooks from Shopify.  This is called when a subscription is created, updated, or activated.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_update_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def subscription_update_without_preload_content(
-        self,
-        x_shopify_hmac_sha256: Optional[StrictStr] = None,
-        x_shopify_topic: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Subscription Update
-
-        Handle subscription update webhooks from Shopify.  This is called when a subscription is created, updated, or activated.
-
-        :param x_shopify_hmac_sha256:
-        :type x_shopify_hmac_sha256: str
-        :param x_shopify_topic:
-        :type x_shopify_topic: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._subscription_update_serialize(
-            x_shopify_hmac_sha256=x_shopify_hmac_sha256,
-            x_shopify_topic=x_shopify_topic,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _subscription_update_serialize(
-        self,
-        x_shopify_hmac_sha256,
-        x_shopify_topic,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        if x_shopify_hmac_sha256 is not None:
-            _header_params['x-shopify-hmac-sha256'] = x_shopify_hmac_sha256
-        if x_shopify_topic is not None:
-            _header_params['x-shopify-topic'] = x_shopify_topic
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'HTTPBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/v2/integrations/shopify/webhooks/billing/subscription_update',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

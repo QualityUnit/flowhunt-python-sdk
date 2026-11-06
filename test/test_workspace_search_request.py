@@ -37,6 +37,7 @@ class TestWorkspaceSearchRequest(unittest.TestCase):
             return WorkspaceSearchRequest(
                 name = '',
                 workspace_id = '',
+                role = 'O',
                 pagination = flowhunt.models.pagination.Pagination(
                     sorting_key_value = '', 
                     scroll_id = 'scroll_id_12345', ),

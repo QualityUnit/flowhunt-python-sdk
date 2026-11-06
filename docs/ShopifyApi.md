@@ -4,33 +4,103 @@ All URIs are relative to *https://api.flowhunt.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**content_updated**](ShopifyApi.md#content_updated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated
 [**customer_data_request**](ShopifyApi.md#customer_data_request) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request
 [**customer_redact**](ShopifyApi.md#customer_redact) | **POST** /v2/integrations/shopify/webhooks/customers/redact | Customer Redact
 [**get_shopify**](ShopifyApi.md#get_shopify) | **GET** /v2/integrations/shopify/ | Get Shopify
 [**shop_redact**](ShopifyApi.md#shop_redact) | **POST** /v2/integrations/shopify/webhooks/shop/redact | Shop Redact
-[**subscription_cancel**](ShopifyApi.md#subscription_cancel) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_cancel | Subscription Cancel
-[**subscription_update**](ShopifyApi.md#subscription_update) | **POST** /v2/integrations/shopify/webhooks/billing/subscription_update | Subscription Update
 
 
-# **customer_data_request**
-> object customer_data_request(customer_data_request_payload)
+# **content_updated**
+> object content_updated(content_update_payload, x_shopify_topic=x_shopify_topic, x_shopify_shop_domain=x_shopify_shop_domain, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
-Customer Data Request
+Content Updated
 
-Handle customer data request webhooks from Shopify.
+Queue a re-apply for a product, collection, page or article that changed.
 
-This endpoint is called when a customer requests their data from a Shopify store.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+An unknown topic is acknowledged and dropped rather than refused, so a
+subscription added on the Shopify side ahead of a deploy does not pile up
+retries.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.content_update_payload import ContentUpdatePayload
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.ShopifyApi(api_client)
+    content_update_payload = flowhunt.ContentUpdatePayload() # ContentUpdatePayload | 
+    x_shopify_topic = '' # str |  (optional) (default to '')
+    x_shopify_shop_domain = '' # str |  (optional) (default to '')
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
+
+    try:
+        # Content Updated
+        api_response = api_instance.content_updated(content_update_payload, x_shopify_topic=x_shopify_topic, x_shopify_shop_domain=x_shopify_shop_domain, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
+        print("The response of ShopifyApi->content_updated:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ShopifyApi->content_updated: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **content_update_payload** | [**ContentUpdatePayload**](ContentUpdatePayload.md)|  | 
+ **x_shopify_topic** | **str**|  | [optional] [default to &#39;&#39;]
+ **x_shopify_shop_domain** | **str**|  | [optional] [default to &#39;&#39;]
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
+
+### Return type
+
+**object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **customer_data_request**
+> object customer_data_request(customer_data_request_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
+
+Customer Data Request
+
+Handle a ``customers/data_request`` webhook from Shopify.
+
+Called when a shopper asks the store owner for the data an app holds on them.
+
+### Example
+
 
 ```python
 import flowhunt
@@ -44,25 +114,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.ShopifyApi(api_client)
     customer_data_request_payload = flowhunt.CustomerDataRequestPayload() # CustomerDataRequestPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Customer Data Request
-        api_response = api_instance.customer_data_request(customer_data_request_payload)
+        api_response = api_instance.customer_data_request(customer_data_request_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of ShopifyApi->customer_data_request:\n")
         pprint(api_response)
     except Exception as e:
@@ -77,6 +139,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **customer_data_request_payload** | [**CustomerDataRequestPayload**](CustomerDataRequestPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -84,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -101,24 +164,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customer_redact**
-> object customer_redact(customer_redact_payload)
+> object customer_redact(customer_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
 Customer Redact
 
-Handle customer redact webhooks from Shopify.
+Handle a ``customers/redact`` webhook from Shopify.
 
-This endpoint is called when a customer requests their data to be deleted from a Shopify store.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+Called when a shopper asks for their data to be erased.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
 
 ```python
 import flowhunt
@@ -132,25 +187,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.ShopifyApi(api_client)
     customer_redact_payload = flowhunt.CustomerRedactPayload() # CustomerRedactPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Customer Redact
-        api_response = api_instance.customer_redact(customer_redact_payload)
+        api_response = api_instance.customer_redact(customer_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of ShopifyApi->customer_redact:\n")
         pprint(api_response)
     except Exception as e:
@@ -165,6 +212,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **customer_redact_payload** | [**CustomerRedactPayload**](CustomerRedactPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -172,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
@@ -266,24 +314,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **shop_redact**
-> object shop_redact(shop_redact_payload)
+> object shop_redact(shop_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
 
 Shop Redact
 
-Handle shop redact webhooks from Shopify.
+Handle a ``shop/redact`` webhook from Shopify.
 
-This endpoint is called 48 hours after a store owner uninstalls the app.
-
-Args:
-    request: The FastAPI request object
-    payload: The webhook payload
-
-Returns:
-    A 200 OK response if the webhook is valid and processed successfully
+Sent 48 hours after a store owner uninstalls the app.
 
 ### Example
 
-* Bearer Authentication (HTTPBearer):
 
 ```python
 import flowhunt
@@ -297,25 +337,17 @@ configuration = flowhunt.Configuration(
     host = "https://api.flowhunt.io"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
 
 # Enter a context with an instance of the API client
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.ShopifyApi(api_client)
     shop_redact_payload = flowhunt.ShopRedactPayload() # ShopRedactPayload | 
+    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
 
     try:
         # Shop Redact
-        api_response = api_instance.shop_redact(shop_redact_payload)
+        api_response = api_instance.shop_redact(shop_redact_payload, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
         print("The response of ShopifyApi->shop_redact:\n")
         pprint(api_response)
     except Exception as e:
@@ -330,6 +362,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **shop_redact_payload** | [**ShopRedactPayload**](ShopRedactPayload.md)|  | 
+ **x_shopify_hmac_sha256** | **str**|  | [optional] 
 
 ### Return type
 
@@ -337,173 +370,11 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[HTTPBearer](../README.md#HTTPBearer)
+No authorization required
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscription_cancel**
-> object subscription_cancel(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-
-Subscription Cancel
-
-Handle subscription cancellation webhooks from Shopify.
-
-### Example
-
-* Bearer Authentication (HTTPBearer):
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.ShopifyApi(api_client)
-    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
-    x_shopify_topic = 'x_shopify_topic_example' # str |  (optional)
-
-    try:
-        # Subscription Cancel
-        api_response = api_instance.subscription_cancel(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-        print("The response of ShopifyApi->subscription_cancel:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling ShopifyApi->subscription_cancel: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **x_shopify_hmac_sha256** | **str**|  | [optional] 
- **x_shopify_topic** | **str**|  | [optional] 
-
-### Return type
-
-**object**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **subscription_update**
-> object subscription_update(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-
-Subscription Update
-
-Handle subscription update webhooks from Shopify.
-
-This is called when a subscription is created, updated, or activated.
-
-### Example
-
-* Bearer Authentication (HTTPBearer):
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.ShopifyApi(api_client)
-    x_shopify_hmac_sha256 = 'x_shopify_hmac_sha256_example' # str |  (optional)
-    x_shopify_topic = 'x_shopify_topic_example' # str |  (optional)
-
-    try:
-        # Subscription Update
-        api_response = api_instance.subscription_update(x_shopify_hmac_sha256=x_shopify_hmac_sha256, x_shopify_topic=x_shopify_topic)
-        print("The response of ShopifyApi->subscription_update:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling ShopifyApi->subscription_update: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **x_shopify_hmac_sha256** | **str**|  | [optional] 
- **x_shopify_topic** | **str**|  | [optional] 
-
-### Return type
-
-**object**
-
-### Authorization
-
-[HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
  - **Accept**: application/json
 
 ### HTTP response details

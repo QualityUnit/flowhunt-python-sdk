@@ -39,19 +39,22 @@ class TestFlowSessionViewSearchRequest(unittest.TestCase):
                 flow_id = '123e4567-e89b-12d3-a456-426614174000',
                 tags = [tag1, tag2],
                 limit = 100,
-                created_at_filter = {gte=1632480000},
+                created_at_filter = {gte=2026-10-05T00:00:00Z, lte=2026-10-05T23:59:59Z},
                 last_message_at_filter = {gte=1632480000},
                 duration_filter = {gte=60},
-                msg_count_filter = 2,
+                msg_count_filter = 1,
                 credits_filter = {gte=10},
                 chatbot_name = 'Chatbot 1',
                 flow_name = 'My agent',
                 ipaddress_filter = {match=127.0.0.1},
-                pagination = {page=1, size=10},
+                pagination = {scroll_id=123e4567-e89b-12d3-a456-426614174000, sorting_key_value=2026-10-05T12:00:00Z},
+                stable_session_cursor = True,
                 positive_feedback = 1,
                 negative_feedback = 1,
                 error_message = 1,
-                status_filter = 'completed'
+                status_filter = 'completed',
+                escalated_filter = True,
+                exclude_tags = [tag1, tag2]
             )
         else:
             return FlowSessionViewSearchRequest(

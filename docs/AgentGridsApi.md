@@ -4,11 +4,12 @@ All URIs are relative to *https://api.flowhunt.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**bulk_delete_agent_grid_rows**](AgentGridsApi.md#bulk_delete_agent_grid_rows) | **POST** /v2/agent_grids/{agent_grid_id}/rows/bulk-delete | Bulk-delete rows
 [**create_agent_grid**](AgentGridsApi.md#create_agent_grid) | **POST** /v2/agent_grids/ | Create a Flow Table
 [**delete_agent_grid**](AgentGridsApi.md#delete_agent_grid) | **DELETE** /v2/agent_grids/{agent_grid_id} | Delete a Flow Table
 [**delete_agent_grid_row**](AgentGridsApi.md#delete_agent_grid_row) | **DELETE** /v2/agent_grids/{agent_grid_id}/rows/{row_id} | Delete a row
 [**get_agent_grid**](AgentGridsApi.md#get_agent_grid) | **GET** /v2/agent_grids/{agent_grid_id} | Get a Flow Table
-[**get_agent_grid_preview**](AgentGridsApi.md#get_agent_grid_preview) | **GET** /v2/agent_grids/{agent_grid_id}/preview | Get Flow Table preview
+[**get_agent_grid_csv_export_status**](AgentGridsApi.md#get_agent_grid_csv_export_status) | **GET** /v2/agent_grids/{agent_grid_id}/export-csv/{task_id} | Poll async CSV export status
 [**get_import_status**](AgentGridsApi.md#get_import_status) | **GET** /v2/agent_grids/{agent_grid_id}/import-status/{import_id} | Get import status
 [**import_agent_grid_csv**](AgentGridsApi.md#import_agent_grid_csv) | **POST** /v2/agent_grids/{agent_grid_id}/import-csv | Import CSV
 [**insert_row**](AgentGridsApi.md#insert_row) | **POST** /v2/agent_grids/{agent_grid_id}/rows | Insert a row
@@ -16,7 +17,101 @@ Method | HTTP request | Description
 [**list_agent_grids**](AgentGridsApi.md#list_agent_grids) | **GET** /v2/agent_grids/ | List all Flow Tables
 [**search_agent_grids**](AgentGridsApi.md#search_agent_grids) | **POST** /v2/agent_grids/search | Search Flow Tables
 [**search_rows**](AgentGridsApi.md#search_rows) | **POST** /v2/agent_grids/{agent_grid_id}/search | Search rows
+[**start_agent_grid_csv_export**](AgentGridsApi.md#start_agent_grid_csv_export) | **POST** /v2/agent_grids/{agent_grid_id}/export-csv | Start async CSV export
+[**update_agent_grid**](AgentGridsApi.md#update_agent_grid) | **PUT** /v2/agent_grids/{agent_grid_id} | Update a Flow Table
+[**update_agent_grid_row**](AgentGridsApi.md#update_agent_grid_row) | **PUT** /v2/agent_grids/{agent_grid_id}/rows/{row_id} | Update a row
 
+
+# **bulk_delete_agent_grid_rows**
+> AgentGridBulkDeleteResponse bulk_delete_agent_grid_rows(agent_grid_id, workspace_id, agent_grid_rows_bulk_delete_request)
+
+Bulk-delete rows
+
+Deletes multiple rows from the Flow Table. Accepts either an explicit ``row_ids`` list (max 1000) or a ``filters`` contract matching the search endpoint — exactly one of the two is required. A single call processes at most a fixed number of matched rows; if the filter matches more, the surplus rows remain in the table.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.agent_grid_bulk_delete_response import AgentGridBulkDeleteResponse
+from flowhunt.models.agent_grid_rows_bulk_delete_request import AgentGridRowsBulkDeleteRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AgentGridsApi(api_client)
+    agent_grid_id = 'agent_grid_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+    agent_grid_rows_bulk_delete_request = flowhunt.AgentGridRowsBulkDeleteRequest() # AgentGridRowsBulkDeleteRequest | 
+
+    try:
+        # Bulk-delete rows
+        api_response = api_instance.bulk_delete_agent_grid_rows(agent_grid_id, workspace_id, agent_grid_rows_bulk_delete_request)
+        print("The response of AgentGridsApi->bulk_delete_agent_grid_rows:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentGridsApi->bulk_delete_agent_grid_rows: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agent_grid_id** | **str**|  | 
+ **workspace_id** | **str**|  | 
+ **agent_grid_rows_bulk_delete_request** | [**AgentGridRowsBulkDeleteRequest**](AgentGridRowsBulkDeleteRequest.md)|  | 
+
+### Return type
+
+[**AgentGridBulkDeleteResponse**](AgentGridBulkDeleteResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_agent_grid**
 > AgentGridResponse create_agent_grid(workspace_id, agent_grid_create_request)
@@ -373,12 +468,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_agent_grid_preview**
-> AgentGridPreviewResponse get_agent_grid_preview(agent_grid_id, workspace_id, limit=limit)
+# **get_agent_grid_csv_export_status**
+> TaskResponse get_agent_grid_csv_export_status(agent_grid_id, task_id, workspace_id)
 
-Get Flow Table preview
+Poll async CSV export status
 
-Returns the first N rows of a Flow Table.
+Poll the status of an async CSV export task. On SUCCESS the ``result`` field carries a public URL to the generated CSV.
 
 ### Example
 
@@ -387,7 +482,7 @@ Returns the first N rows of a Flow Table.
 
 ```python
 import flowhunt
-from flowhunt.models.agent_grid_preview_response import AgentGridPreviewResponse
+from flowhunt.models.task_response import TaskResponse
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -418,16 +513,16 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.AgentGridsApi(api_client)
     agent_grid_id = 'agent_grid_id_example' # str | 
+    task_id = 'task_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    limit = 50 # int | Number of rows to return (optional) (default to 50)
 
     try:
-        # Get Flow Table preview
-        api_response = api_instance.get_agent_grid_preview(agent_grid_id, workspace_id, limit=limit)
-        print("The response of AgentGridsApi->get_agent_grid_preview:\n")
+        # Poll async CSV export status
+        api_response = api_instance.get_agent_grid_csv_export_status(agent_grid_id, task_id, workspace_id)
+        print("The response of AgentGridsApi->get_agent_grid_csv_export_status:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling AgentGridsApi->get_agent_grid_preview: %s\n" % e)
+        print("Exception when calling AgentGridsApi->get_agent_grid_csv_export_status: %s\n" % e)
 ```
 
 
@@ -438,12 +533,12 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **agent_grid_id** | **str**|  | 
+ **task_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **limit** | **int**| Number of rows to return | [optional] [default to 50]
 
 ### Return type
 
-[**AgentGridPreviewResponse**](AgentGridPreviewResponse.md)
+[**TaskResponse**](TaskResponse.md)
 
 ### Authorization
 
@@ -1072,6 +1167,280 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AgentGridSearchResponse**](AgentGridSearchResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **start_agent_grid_csv_export**
+> TaskResponse start_agent_grid_csv_export(agent_grid_id, workspace_id, agent_grid_export_csv_request)
+
+Start async CSV export
+
+Kick off an async CSV export of the Flow Table's rows honoring the active filter contract. Returns a task ID; poll ``GET /export-csv/{task_id}`` for the presigned download URL. Column order follows the grid's schema_definition so the export round-trips through Import CSV. Capped at 100,000 rows.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.agent_grid_export_csv_request import AgentGridExportCsvRequest
+from flowhunt.models.task_response import TaskResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AgentGridsApi(api_client)
+    agent_grid_id = 'agent_grid_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+    agent_grid_export_csv_request = flowhunt.AgentGridExportCsvRequest() # AgentGridExportCsvRequest | 
+
+    try:
+        # Start async CSV export
+        api_response = api_instance.start_agent_grid_csv_export(agent_grid_id, workspace_id, agent_grid_export_csv_request)
+        print("The response of AgentGridsApi->start_agent_grid_csv_export:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentGridsApi->start_agent_grid_csv_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agent_grid_id** | **str**|  | 
+ **workspace_id** | **str**|  | 
+ **agent_grid_export_csv_request** | [**AgentGridExportCsvRequest**](AgentGridExportCsvRequest.md)|  | 
+
+### Return type
+
+[**TaskResponse**](TaskResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_agent_grid**
+> AgentGridResponse update_agent_grid(agent_grid_id, workspace_id, agent_grid_update_request)
+
+Update a Flow Table
+
+Updates a Flow Table's name and/or description. Both body fields are optional; only the provided fields are applied. The schema itself is immutable after creation.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.agent_grid_response import AgentGridResponse
+from flowhunt.models.agent_grid_update_request import AgentGridUpdateRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AgentGridsApi(api_client)
+    agent_grid_id = 'agent_grid_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+    agent_grid_update_request = flowhunt.AgentGridUpdateRequest() # AgentGridUpdateRequest | 
+
+    try:
+        # Update a Flow Table
+        api_response = api_instance.update_agent_grid(agent_grid_id, workspace_id, agent_grid_update_request)
+        print("The response of AgentGridsApi->update_agent_grid:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentGridsApi->update_agent_grid: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agent_grid_id** | **str**|  | 
+ **workspace_id** | **str**|  | 
+ **agent_grid_update_request** | [**AgentGridUpdateRequest**](AgentGridUpdateRequest.md)|  | 
+
+### Return type
+
+[**AgentGridResponse**](AgentGridResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_agent_grid_row**
+> Dict[str, object] update_agent_grid_row(agent_grid_id, row_id, workspace_id, agent_grid_row_update_request)
+
+Update a row
+
+Partial-update a row's cells (inline edit). Only fields present in the ``data`` body are written; the rest of the row stays untouched. Unique-key fields cannot be edited in place — delete and re-insert the row instead.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.agent_grid_row_update_request import AgentGridRowUpdateRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AgentGridsApi(api_client)
+    agent_grid_id = 'agent_grid_id_example' # str | 
+    row_id = 'row_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+    agent_grid_row_update_request = flowhunt.AgentGridRowUpdateRequest() # AgentGridRowUpdateRequest | 
+
+    try:
+        # Update a row
+        api_response = api_instance.update_agent_grid_row(agent_grid_id, row_id, workspace_id, agent_grid_row_update_request)
+        print("The response of AgentGridsApi->update_agent_grid_row:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentGridsApi->update_agent_grid_row: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agent_grid_id** | **str**|  | 
+ **row_id** | **str**|  | 
+ **workspace_id** | **str**|  | 
+ **agent_grid_row_update_request** | [**AgentGridRowUpdateRequest**](AgentGridRowUpdateRequest.md)|  | 
+
+### Return type
+
+**Dict[str, object]**
 
 ### Authorization
 

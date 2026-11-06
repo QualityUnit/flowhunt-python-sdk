@@ -42,7 +42,8 @@ class TestCreditTransactionResponse(unittest.TestCase):
                 transaction_type = A,
                 context_id = '123456',
                 context_desc = 'e.g. Chatbot name',
-                amount = 100
+                amount = 100,
+                flow_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384'
             )
         else:
             return CreditTransactionResponse(

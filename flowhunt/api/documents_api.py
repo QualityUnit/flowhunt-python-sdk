@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import StrictStr
-from typing import Any, List
+from typing import Any, List, Optional
 from flowhunt.models.app_url_input import AppUrlInput
 from flowhunt.models.completed import Completed
 from flowhunt.models.document_bulk_delete_request import DocumentBulkDeleteRequest
@@ -3501,6 +3501,7 @@ class DocumentsApi:
         self,
         workspace_id: StrictStr,
         file: StrictStr,
+        cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3521,6 +3522,8 @@ class DocumentsApi:
         :type workspace_id: str
         :param file: (required)
         :type file: str
+        :param cat_id:
+        :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3546,6 +3549,7 @@ class DocumentsApi:
         _param = self._import_faq_serialize(
             workspace_id=workspace_id,
             file=file,
+            cat_id=cat_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3572,6 +3576,7 @@ class DocumentsApi:
         self,
         workspace_id: StrictStr,
         file: StrictStr,
+        cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3592,6 +3597,8 @@ class DocumentsApi:
         :type workspace_id: str
         :param file: (required)
         :type file: str
+        :param cat_id:
+        :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3617,6 +3624,7 @@ class DocumentsApi:
         _param = self._import_faq_serialize(
             workspace_id=workspace_id,
             file=file,
+            cat_id=cat_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3643,6 +3651,7 @@ class DocumentsApi:
         self,
         workspace_id: StrictStr,
         file: StrictStr,
+        cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3663,6 +3672,8 @@ class DocumentsApi:
         :type workspace_id: str
         :param file: (required)
         :type file: str
+        :param cat_id:
+        :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3688,6 +3699,7 @@ class DocumentsApi:
         _param = self._import_faq_serialize(
             workspace_id=workspace_id,
             file=file,
+            cat_id=cat_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3709,6 +3721,7 @@ class DocumentsApi:
         self,
         workspace_id,
         file,
+        cat_id,
         _request_auth,
         _content_type,
         _headers,
@@ -3734,6 +3747,10 @@ class DocumentsApi:
         if workspace_id is not None:
             
             _query_params.append(('workspace_id', workspace_id))
+            
+        if cat_id is not None:
+            
+            _query_params.append(('cat_id', cat_id))
             
         # process the header parameters
         # process the form parameters

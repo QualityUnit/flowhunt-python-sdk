@@ -29,7 +29,7 @@ class ScheduleUpdateRequest(BaseModel):
     """
     ScheduleUpdateRequest
     """ # noqa: E501
-    frequency: Optional[ScheduleFrequency] = Field(default=None, description="Frequency of the schedule (D - Daily, W - Weekly, M - Monthly, Y - Yearly)")
+    frequency: Optional[ScheduleFrequency] = Field(default=None, description="Frequency of the schedule (D - Daily, W - Weekly, M - Monthly, Q - Quarterly, Y - Yearly)")
     status: Optional[ScheduleStatus] = Field(default=None, description="Status of the schedule (N - New, F - Finished, P - Pending, E - Error, C - Cancelled")
     with_screenshot: Optional[BoolChar] = Field(default=None, description="Flag to take screenshot of all scheduled urls. Some domains doesn't support screenshots!")
     with_browser: Optional[BoolChar] = Field(default=None, description="Flag to use instance of real browser for crawling")

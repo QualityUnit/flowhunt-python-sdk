@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.flow_type import FlowType
@@ -34,12 +33,12 @@ class FlowVersionHistoryResponse(BaseModel):
     description: StrictStr = Field(description="Agent description")
     version_nr: Optional[StrictInt] = Field(default=None, description="version number")
     flow_type: FlowType = Field(description="Agent type")
-    executed_at: Optional[datetime] = Field(default=None, description="Executed at")
+    executed_at: Optional[StrictStr] = Field(default=None, description="Executed at")
     category_id: Optional[StrictStr] = Field(default=None, description="The category ID")
     enable_cache: StrictBool = Field(description="Enable cache")
     user: Optional[UserResponse] = Field(default=None, description="User details")
     branch: StrictStr = Field(description="Agent branch")
-    created_at: Optional[datetime] = Field(default=None, description="Created at")
+    created_at: Optional[StrictStr] = Field(default=None, description="Created at")
     commit_title: Optional[StrictStr] = Field(default=None, description="Commit title")
     __properties: ClassVar[List[str]] = ["id", "name", "description", "version_nr", "flow_type", "executed_at", "category_id", "enable_cache", "user", "branch", "created_at", "commit_title"]
 

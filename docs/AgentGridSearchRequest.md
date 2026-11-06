@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **query** | **str** | Full-text search query | [optional] 
 **filters** | [**Dict[str, FiltersValue]**](FiltersValue.md) | Per-column filters keyed by field name. The body is a discriminated union on &#x60;&#x60;op&#x60;&#x60; (&#x60;&#x60;term&#x60;&#x60; | &#x60;&#x60;terms&#x60;&#x60; | &#x60;&#x60;match&#x60;&#x60; | &#x60;&#x60;range&#x60;&#x60;). | [optional] 
 **limit** | **int** | Maximum number of rows to return | [optional] [default to 50]
-**offset** | **int** | Number of rows to skip | [optional] [default to 0]
+**pagination** | [**Pagination**](Pagination.md) | Keyset-pagination cursor. Pass &#x60;&#x60;sorting_key_value&#x60;&#x60; (&#x60;&#x60;_created_at&#x60;&#x60; of the last row from the previous page) and &#x60;&#x60;scroll_id&#x60;&#x60; (its &#x60;&#x60;_row_id&#x60;&#x60;) to fetch the next window. Omit on the first request. | [optional] 
 
 ## Example
 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.mcp_connector_test_tool import MCPConnectorTestTool
 from typing import Optional, Set
@@ -30,7 +30,8 @@ class MCPConnectorTestResponse(BaseModel):
     success: StrictBool
     error: Optional[StrictStr] = None
     tools: Optional[List[MCPConnectorTestTool]] = None
-    __properties: ClassVar[List[str]] = ["success", "error", "tools"]
+    oauth_ready: Optional[StrictBool] = Field(default=False, description="True when a per-user OAuth connector is configured and ready for user authorization.")
+    __properties: ClassVar[List[str]] = ["success", "error", "tools", "oauth_ready"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +93,8 @@ class MCPConnectorTestResponse(BaseModel):
         _obj = cls.model_validate({
             "success": obj.get("success"),
             "error": obj.get("error"),
-            "tools": [MCPConnectorTestTool.from_dict(_item) for _item in obj["tools"]] if obj.get("tools") is not None else None
+            "tools": [MCPConnectorTestTool.from_dict(_item) for _item in obj["tools"]] if obj.get("tools") is not None else None,
+            "oauth_ready": obj.get("oauth_ready") if obj.get("oauth_ready") is not None else False
         })
         return _obj
 

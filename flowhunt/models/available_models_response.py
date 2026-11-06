@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.custom_model_family import CustomModelFamily
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,10 @@ class AvailableModelsResponse(BaseModel):
     grouped_options: Dict[str, List[StrictStr]]
     custom_model_labels: Dict[str, StrictStr]
     custom_model_families: Dict[str, CustomModelFamily]
-    __properties: ClassVar[List[str]] = ["grouped_options", "custom_model_labels", "custom_model_families"]
+    workspace_default_model: Optional[StrictStr] = None
+    workspace_model_primary: Optional[Dict[str, StrictStr]] = None
+    flowhunt_auto_models: Optional[Dict[str, List[StrictStr]]] = None
+    __properties: ClassVar[List[str]] = ["grouped_options", "custom_model_labels", "custom_model_families", "workspace_default_model", "workspace_model_primary", "flowhunt_auto_models"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +88,10 @@ class AvailableModelsResponse(BaseModel):
         _obj = cls.model_validate({
             "grouped_options": obj.get("grouped_options"),
             "custom_model_labels": obj.get("custom_model_labels"),
-            "custom_model_families": dict((_k, _v) for _k, _v in obj.get("custom_model_families").items()) if obj.get("custom_model_families") is not None else None
+            "custom_model_families": dict((_k, _v) for _k, _v in obj.get("custom_model_families").items()) if obj.get("custom_model_families") is not None else None,
+            "workspace_default_model": obj.get("workspace_default_model"),
+            "workspace_model_primary": obj.get("workspace_model_primary"),
+            "flowhunt_auto_models": obj.get("flowhunt_auto_models")
         })
         return _obj
 

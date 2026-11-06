@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import StrictInt, StrictStr
 from typing import List
 from flowhunt.models.agent_team_project_chat_request import AgentTeamProjectChatRequest
 from flowhunt.models.agent_team_project_create import AgentTeamProjectCreate
@@ -2070,7 +2070,7 @@ class AgentTeamProjectsApi:
     ) -> Completed:
         """Hitl Respond
 
-        Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+        Respond to an HITL tool approval request from the dashboard UI.  Resumes the run's approval hook so the suspended supervisor step re-executes with the answer. This is durable and works across process restarts / multiple nodes.  The caller needs UPDATE permission in the workspace, and the pending request must belong to this workspace and project (#9426); otherwise it is a 404.
 
         :param project_id: (required)
         :type project_id: str
@@ -2150,7 +2150,7 @@ class AgentTeamProjectsApi:
     ) -> ApiResponse[Completed]:
         """Hitl Respond
 
-        Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+        Respond to an HITL tool approval request from the dashboard UI.  Resumes the run's approval hook so the suspended supervisor step re-executes with the answer. This is durable and works across process restarts / multiple nodes.  The caller needs UPDATE permission in the workspace, and the pending request must belong to this workspace and project (#9426); otherwise it is a 404.
 
         :param project_id: (required)
         :type project_id: str
@@ -2230,7 +2230,7 @@ class AgentTeamProjectsApi:
     ) -> RESTResponseType:
         """Hitl Respond
 
-        Respond to an HITL tool approval request from the dashboard UI.  Emits a ``task.hitl_resolved`` signal on the ``agent_team_comms`` stream so the stream step resumes and the router can re-spawn the agent. This is durable and works across process restarts / multiple nodes.
+        Respond to an HITL tool approval request from the dashboard UI.  Resumes the run's approval hook so the suspended supervisor step re-executes with the answer. This is durable and works across process restarts / multiple nodes.  The caller needs UPDATE permission in the workspace, and the pending request must belong to this workspace and project (#9426); otherwise it is a 404.
 
         :param project_id: (required)
         :type project_id: str
@@ -2378,7 +2378,7 @@ class AgentTeamProjectsApi:
         self,
         project_id: StrictStr,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2401,7 +2401,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2457,7 +2457,7 @@ class AgentTeamProjectsApi:
         self,
         project_id: StrictStr,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2480,7 +2480,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2536,7 +2536,7 @@ class AgentTeamProjectsApi:
         self,
         project_id: StrictStr,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2559,7 +2559,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2686,7 +2686,7 @@ class AgentTeamProjectsApi:
     def poll_generate_agent_config(
         self,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2707,7 +2707,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2761,7 +2761,7 @@ class AgentTeamProjectsApi:
     def poll_generate_agent_config_with_http_info(
         self,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2782,7 +2782,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2836,7 +2836,7 @@ class AgentTeamProjectsApi:
     def poll_generate_agent_config_without_preload_content(
         self,
         session_id: StrictStr,
-        from_timestamp: StrictStr,
+        from_timestamp: StrictInt,
         workspace_id: StrictStr,
         _request_timeout: Union[
             None,
@@ -2857,7 +2857,7 @@ class AgentTeamProjectsApi:
         :param session_id: (required)
         :type session_id: str
         :param from_timestamp: (required)
-        :type from_timestamp: str
+        :type from_timestamp: int
         :param workspace_id: (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one

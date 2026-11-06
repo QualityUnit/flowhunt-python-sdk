@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.transaction_type import TransactionType
@@ -28,7 +27,7 @@ class CreditDailyTransactionResponse(BaseModel):
     """
     CreditDailyTransactionResponse
     """ # noqa: E501
-    created_at: datetime = Field(description="Transactions from date")
+    created_at: StrictStr = Field(description="Transactions from date")
     workspace_id: StrictStr = Field(description="Workspace ID")
     transaction_type: TransactionType = Field(description="Transaction type")
     amount: StrictInt = Field(description="Amount of credits")

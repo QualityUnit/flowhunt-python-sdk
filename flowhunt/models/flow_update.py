@@ -29,16 +29,16 @@ class FlowUpdate(BaseModel):
     """
     FlowUpdate
     """ # noqa: E501
-    name: StrictStr = Field(description="The agent name")
-    description: StrictStr = Field(description="The agent description")
+    name: Optional[StrictStr] = Field(default=None, description="The agent name")
+    description: Optional[StrictStr] = Field(default=None, description="The agent description")
     detailed_description: Optional[StrictStr] = Field(default=None, description="The agent detailed description")
-    config: FlowConfig = Field(description="The agent configuration")
+    config: Optional[FlowConfig] = Field(default=None, description="The agent configuration")
     category_id: Optional[StrictStr] = Field(default=None, description="The category ID")
     engine_version: Optional[FlowEngineVersion] = Field(default=None, description="The flow engine version (v2 or v3)")
     try_flow_input_placeholder: Optional[StrictStr] = Field(default=None, description="Custom placeholder text for the try_flow chat input")
-    disable_text_input: Optional[StrictBool] = Field(default=False, description="Disable the text input area in the chatbot for this flow")
+    disable_text_input: Optional[StrictBool] = Field(default=None, description="Disable the text input area in the chatbot for this flow")
     branch: Optional[FlowBranch] = Field(default=None, description="The agent branch")
-    enable_cache: Optional[StrictBool] = Field(default=False, description="Enable cache for the agent")
+    enable_cache: Optional[StrictBool] = Field(default=None, description="Enable cache for the agent")
     version_nr: Optional[StrictInt] = Field(default=None, description="The agent version number")
     __properties: ClassVar[List[str]] = ["name", "description", "detailed_description", "config", "category_id", "engine_version", "try_flow_input_placeholder", "disable_text_input", "branch", "enable_cache", "version_nr"]
 
@@ -103,9 +103,9 @@ class FlowUpdate(BaseModel):
             "category_id": obj.get("category_id"),
             "engine_version": obj.get("engine_version"),
             "try_flow_input_placeholder": obj.get("try_flow_input_placeholder"),
-            "disable_text_input": obj.get("disable_text_input") if obj.get("disable_text_input") is not None else False,
+            "disable_text_input": obj.get("disable_text_input"),
             "branch": obj.get("branch"),
-            "enable_cache": obj.get("enable_cache") if obj.get("enable_cache") is not None else False,
+            "enable_cache": obj.get("enable_cache"),
             "version_nr": obj.get("version_nr")
         })
         return _obj

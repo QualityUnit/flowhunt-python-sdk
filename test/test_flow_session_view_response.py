@@ -39,10 +39,11 @@ class TestFlowSessionViewResponse(unittest.TestCase):
                 chatbot_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
                 flow_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
                 workspace_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_msg_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                last_msg_at = '',
                 msg_count = 10,
                 credits = 10,
+                llm_credits = 6,
                 chatbot_name = 'Chatbot 1',
                 flow_name = 'My agent',
                 tags = [tag1, tag2],
@@ -52,14 +53,28 @@ class TestFlowSessionViewResponse(unittest.TestCase):
                 positive_feedback_count = 1,
                 negative_feedback_count = 1,
                 error_message_count = 1,
-                chat_session_title = ''
+                chat_session_title = '',
+                initial_input_message = '',
+                variables = {
+                    'key' : ''
+                    },
+                executed_on = 'cloud',
+                runner_id = '',
+                runner_name = '',
+                improvement_annotations = [
+                    flowhunt.models.session_improvement_annotation.SessionImprovementAnnotation(
+                        annotation = '', 
+                        user_id = '', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                    ],
+                escalated = True
             )
         else:
             return FlowSessionViewResponse(
                 session_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
                 flow_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
                 workspace_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **completed** | **bool** | Whether the user finished the welcome screen. | 
 **primary_goal** | [**OnboardingPrimaryGoal**](OnboardingPrimaryGoal.md) | The product the user selected, if any. | [optional] 
 **completed_at** | **str** | ISO-8601 timestamp of completion, if completed. | [optional] 
+**amicited_integrations** | [**List[AmICitedOnboardingIntegration]**](AmICitedOnboardingIntegration.md) | Integrations the user asked for in the AmICited wizard. | [optional] 
+**aistudio_integrations** | [**List[AIStudioOnboardingIntegration]**](AIStudioOnboardingIntegration.md) | Systems the user asked their chatbot to reach in the AI Studio wizard. | [optional] 
+**aistudio_completed** | **bool** | Whether the user finished the AI Studio chatbot wizard. | [optional] [default to False]
 
 ## Example
 

@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **url** | **str** | URL to be scheduled | 
 **frequency** | [**ScheduleFrequency**](ScheduleFrequency.md) | Frequency of the schedule D - Daily, W - Weekly, M - Monthly, Y - Yearly | 
 **schedule_type** | [**ScheduleType**](ScheduleType.md) | Type of the schedule (U - URL, D - Domain, S - Sitemap) | 
-**start_time** | **datetime** | Start time of the schedule | [optional] 
-**end_time** | **datetime** | End time of the schedule | [optional] 
+**start_time** | **str** | Start time of the schedule | [optional] 
+**end_time** | **str** | End time of the schedule | [optional] 
 **status** | [**ScheduleStatus**](ScheduleStatus.md) | Status of the schedule (N - New, F - Finished, P - Pending, E - Error, C - Cancelled | 
 **status_message** | **str** | Status message | [optional] 
 **cnt_scheduled** | **int** | Number of URLs scheduled | 

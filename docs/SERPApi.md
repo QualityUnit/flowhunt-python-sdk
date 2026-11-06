@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**serp_cluster_split_to_sub_clusters**](SERPApi.md#serp_cluster_split_to_sub_clusters) | **POST** /v2/serp/clusters/split_sub_clusters | Serp Cluster Split To Sub Clusters
 [**serp_search**](SERPApi.md#serp_search) | **POST** /v2/serp/serp/search | Serp Search
 [**serp_volumes**](SERPApi.md#serp_volumes) | **POST** /v2/serp/serp/volumes | Serp Volumes
-[**serp_volumes_pingback**](SERPApi.md#serp_volumes_pingback) | **GET** /v2/serp/serp/volumes/pingback/{id}/{tag} | Serp Volumes Pingback
+[**serp_volumes_pingback**](SERPApi.md#serp_volumes_pingback) | **GET** /v2/serp/serp/volumes/pingback/{token}/{id}/{tag} | Serp Volumes Pingback
 
 
 # **search_cluster_query**
@@ -1079,7 +1079,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **serp_volumes_pingback**
-> TaskResponse serp_volumes_pingback(id, tag)
+> TaskResponse serp_volumes_pingback(token, id, tag)
 
 Serp Volumes Pingback
 
@@ -1103,12 +1103,13 @@ configuration = flowhunt.Configuration(
 with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.SERPApi(api_client)
+    token = 'token_example' # str | 
     id = 'id_example' # str | 
     tag = 'tag_example' # str | 
 
     try:
         # Serp Volumes Pingback
-        api_response = api_instance.serp_volumes_pingback(id, tag)
+        api_response = api_instance.serp_volumes_pingback(token, id, tag)
         print("The response of SERPApi->serp_volumes_pingback:\n")
         pprint(api_response)
     except Exception as e:
@@ -1122,6 +1123,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **token** | **str**|  | 
  **id** | **str**|  | 
  **tag** | **str**|  | 
 

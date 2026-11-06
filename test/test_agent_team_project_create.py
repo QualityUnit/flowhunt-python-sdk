@@ -51,6 +51,11 @@ class TestAgentTeamProjectCreate(unittest.TestCase):
                 sandbox_enabled = True,
                 sandbox_clone_url = '',
                 sandbox_clone_ref = '',
+                runner_priority = [
+                    flowhunt.models.runner_priority_entry.RunnerPriorityEntry(
+                        runner_id = '', 
+                        harness = '', )
+                    ],
                 template_id = ''
             )
         else:

@@ -7,7 +7,6 @@ Method | HTTP request | Description
 [**bulk_delete_custom_models**](CustomModelsApi.md#bulk_delete_custom_models) | **POST** /v2/custom-models/delete | Bulk Delete Custom Models
 [**create_custom_model**](CustomModelsApi.md#create_custom_model) | **POST** /v2/custom-models/create | Create Custom Model
 [**delete_custom_model**](CustomModelsApi.md#delete_custom_model) | **DELETE** /v2/custom-models/{custom_model_id} | Delete Custom Model
-[**get_available_models**](CustomModelsApi.md#get_available_models) | **GET** /v2/custom-models/available | Get Available Models
 [**list_ollama_models**](CustomModelsApi.md#list_ollama_models) | **POST** /v2/custom-models/list-ollama-models | List Ollama Models
 [**search_custom_models**](CustomModelsApi.md#search_custom_models) | **POST** /v2/custom-models/search | Search Custom Models
 [**update_custom_model**](CustomModelsApi.md#update_custom_model) | **PUT** /v2/custom-models/{custom_model_id} | Update Custom Model
@@ -254,90 +253,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Completed**](Completed.md)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **get_available_models**
-> AvailableModelsResponse get_available_models(workspace_id)
-
-Get Available Models
-
-### Example
-
-* Api Key Authentication (APIKeyHeader):
-* Bearer Authentication (HTTPBearer):
-
-```python
-import flowhunt
-from flowhunt.models.available_models_response import AvailableModelsResponse
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: APIKeyHeader
-configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
-
-# Configure Bearer authorization: HTTPBearer
-configuration = flowhunt.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.CustomModelsApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
-
-    try:
-        # Get Available Models
-        api_response = api_instance.get_available_models(workspace_id)
-        print("The response of CustomModelsApi->get_available_models:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling CustomModelsApi->get_available_models: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
-
-### Return type
-
-[**AvailableModelsResponse**](AvailableModelsResponse.md)
 
 ### Authorization
 

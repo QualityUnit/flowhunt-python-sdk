@@ -26,6 +26,13 @@ class TestAgentGridsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_bulk_delete_agent_grid_rows(self) -> None:
+        """Test case for bulk_delete_agent_grid_rows
+
+        Bulk-delete rows
+        """
+        pass
+
     def test_create_agent_grid(self) -> None:
         """Test case for create_agent_grid
 
@@ -54,10 +61,10 @@ class TestAgentGridsApi(unittest.TestCase):
         """
         pass
 
-    def test_get_agent_grid_preview(self) -> None:
-        """Test case for get_agent_grid_preview
+    def test_get_agent_grid_csv_export_status(self) -> None:
+        """Test case for get_agent_grid_csv_export_status
 
-        Get Flow Table preview
+        Poll async CSV export status
         """
         pass
 
@@ -107,6 +114,27 @@ class TestAgentGridsApi(unittest.TestCase):
         """Test case for search_rows
 
         Search rows
+        """
+        pass
+
+    def test_start_agent_grid_csv_export(self) -> None:
+        """Test case for start_agent_grid_csv_export
+
+        Start async CSV export
+        """
+        pass
+
+    def test_update_agent_grid(self) -> None:
+        """Test case for update_agent_grid
+
+        Update a Flow Table
+        """
+        pass
+
+    def test_update_agent_grid_row(self) -> None:
+        """Test case for update_agent_grid_row
+
+        Update a row
         """
         pass
 

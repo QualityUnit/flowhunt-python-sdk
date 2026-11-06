@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class ShopRedactPayload(BaseModel):
     """
-    ShopRedactPayload
+    Body of Shopify's ``shop/redact`` compliance webhook.
     """ # noqa: E501
     shop_id: StrictInt
     shop_domain: StrictStr

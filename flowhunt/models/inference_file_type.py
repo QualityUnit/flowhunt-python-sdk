@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class InferenceFileType(str, Enum):
     """
-    InferenceFileType
+    Storage prefix a Photo AI file lives under.
     """
 
     """

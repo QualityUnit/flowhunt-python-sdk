@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **cat_id** | **str** | Category ID | [optional] 
 **cat_name** | **str** | Category name | [optional] 
 **limit** | **int** | Limit | [optional] [default to 100]
+**offset** | **int** | Offset | [optional] 
 **cat_type** | [**CategoryType**](CategoryType.md) | Category type | [optional] 
 
 ## Example

@@ -47,10 +47,24 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_cancel_flow_session_v3(self) -> None:
+        """Test case for cancel_flow_session_v3
+
+        Cancel Flow Session V3
+        """
+        pass
+
     def test_create_chatbot_session(self) -> None:
         """Test case for create_chatbot_session
 
         Create Chatbot Session
+        """
+        pass
+
+    def test_create_chatbot_session_v3(self) -> None:
+        """Test case for create_chatbot_session_v3
+
+        Create Chatbot Session V3
         """
         pass
 
@@ -82,6 +96,13 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_create_flow_session_v3(self) -> None:
+        """Test case for create_flow_session_v3
+
+        Create Flow Session V3
+        """
+        pass
+
     def test_create_message_feedback(self) -> None:
         """Test case for create_message_feedback
 
@@ -89,10 +110,24 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_create_message_feedback_v3(self) -> None:
+        """Test case for create_message_feedback_v3
+
+        Create Message Feedback V3
+        """
+        pass
+
     def test_delete_attachment(self) -> None:
         """Test case for delete_attachment
 
         Delete Attachment
+        """
+        pass
+
+    def test_delete_attachment_v3(self) -> None:
+        """Test case for delete_attachment_v3
+
+        Delete Attachment V3
         """
         pass
 
@@ -138,6 +173,13 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_fire_chat_hook_v3(self) -> None:
+        """Test case for fire_chat_hook_v3
+
+        Fire Chat Hook V3
+        """
+        pass
+
     def test_generate_commit_message(self) -> None:
         """Test case for generate_commit_message
 
@@ -166,10 +208,24 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_artefact_content_v3(self) -> None:
+        """Test case for get_artefact_content_v3
+
+        Get artefact content
+        """
+        pass
+
     def test_get_attachments(self) -> None:
         """Test case for get_attachments
 
         Get Attachments
+        """
+        pass
+
+    def test_get_attachments_v3(self) -> None:
+        """Test case for get_attachments_v3
+
+        Get Attachments V3
         """
         pass
 
@@ -201,6 +257,20 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_go_back(self) -> None:
+        """Test case for go_back
+
+        Go Back
+        """
+        pass
+
+    def test_go_back_v3(self) -> None:
+        """Test case for go_back_v3
+
+        Go Back V3
+        """
+        pass
+
     def test_invoke_flow(self) -> None:
         """Test case for invoke_flow
 
@@ -215,6 +285,13 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_invoke_flow_response_v3(self) -> None:
+        """Test case for invoke_flow_response_v3
+
+        Invoke Flow Response V3
+        """
+        pass
+
     def test_invoke_flow_singleton(self) -> None:
         """Test case for invoke_flow_singleton
 
@@ -222,10 +299,24 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_invoke_search_v3(self) -> None:
+        """Test case for invoke_search_v3
+
+        Invoke Search V3
+        """
+        pass
+
     def test_poll_flow_response(self) -> None:
         """Test case for poll_flow_response
 
         Poll Flow Response
+        """
+        pass
+
+    def test_poll_flow_response_v3(self) -> None:
+        """Test case for poll_flow_response_v3
+
+        Poll Flow Response V3
         """
         pass
 
@@ -247,6 +338,13 @@ class TestFlowsApi(unittest.TestCase):
         """Test case for resume_hook
 
         Resume Hook
+        """
+        pass
+
+    def test_resume_hook_v3(self) -> None:
+        """Test case for resume_hook_v3
+
+        Resume Hook V3
         """
         pass
 
@@ -306,10 +404,24 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_update_session_variables_v3(self) -> None:
+        """Test case for update_session_variables_v3
+
+        Update Session Variables V3
+        """
+        pass
+
     def test_upload_attachments(self) -> None:
         """Test case for upload_attachments
 
         Upload Attachments
+        """
+        pass
+
+    def test_upload_attachments_v3(self) -> None:
+        """Test case for upload_attachments_v3
+
+        Upload Attachments V3
         """
         pass
 

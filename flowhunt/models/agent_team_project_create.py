@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from flowhunt.models.runner_priority_entry import RunnerPriorityEntry
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,8 +42,9 @@ class AgentTeamProjectCreate(BaseModel):
     sandbox_enabled: Optional[StrictBool] = Field(default=None, description="Whether agents run inside an isolated sandbox container. Requires a paid plan (Trial, Pro, Premium, or Enterprise).")
     sandbox_clone_url: Optional[StrictStr] = Field(default=None, description="Optional git repository URL cloned into /sandbox at session start.")
     sandbox_clone_ref: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional branch or ref checked out after cloning the repo.")
+    runner_priority: Optional[List[RunnerPriorityEntry]] = Field(default=None, description="Ordered list of (runner_id, harness) pairs used as the project-wide fallback when an issue is created without an explicit runner. Same runner can appear more than once with different harnesses. Cloud (no runner) is implicitly last.")
     template_id: Optional[StrictStr] = Field(default=None, description="Slug of an AI Projects Library template to seed the project from. When set, the server hydrates agents_spec, specification, hitl config, color/icon, custom tags, and initial issues from the catalog. Client-provided values for these fields override the template only when explicitly set.")
-    __properties: ClassVar[List[str]] = ["name", "description", "specification", "color", "icon", "image_url", "channel_spec", "agents_spec", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref", "template_id"]
+    __properties: ClassVar[List[str]] = ["name", "description", "specification", "color", "icon", "image_url", "channel_spec", "agents_spec", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref", "runner_priority", "template_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +85,13 @@ class AgentTeamProjectCreate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in runner_priority (list)
+        _items = []
+        if self.runner_priority:
+            for _item_runner_priority in self.runner_priority:
+                if _item_runner_priority:
+                    _items.append(_item_runner_priority.to_dict())
+            _dict['runner_priority'] = _items
         return _dict
 
     @classmethod
@@ -109,6 +118,7 @@ class AgentTeamProjectCreate(BaseModel):
             "sandbox_enabled": obj.get("sandbox_enabled"),
             "sandbox_clone_url": obj.get("sandbox_clone_url"),
             "sandbox_clone_ref": obj.get("sandbox_clone_ref"),
+            "runner_priority": [RunnerPriorityEntry.from_dict(_item) for _item in obj["runner_priority"]] if obj.get("runner_priority") is not None else None,
             "template_id": obj.get("template_id")
         })
         return _obj

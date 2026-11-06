@@ -1,5 +1,6 @@
 # CustomerRedactPayload
 
+Body of Shopify's ``customers/redact`` compliance webhook.
 
 ## Properties
 
@@ -7,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shop_id** | **int** |  | 
 **shop_domain** | **str** |  | 
-**customer** | **Dict[str, object]** |  | 
-**orders_to_redact** | **List[int]** |  | 
+**customer** | **Dict[str, object]** |  | [optional] 
+**orders_to_redact** | **List[int]** |  | [optional] [default to []]
 
 ## Example
 

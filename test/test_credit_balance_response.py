@@ -36,7 +36,8 @@ class TestCreditBalanceResponse(unittest.TestCase):
         if include_optional:
             return CreditBalanceResponse(
                 user_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
-                credits = 100
+                credits = 100,
+                credit_allowance = 4000000
             )
         else:
             return CreditBalanceResponse(

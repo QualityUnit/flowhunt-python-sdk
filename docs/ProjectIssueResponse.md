@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **created_by** | **str** | Created by user ID | 
 **run_user_comment_id** | **str** | ID of the user comment that should focus the next task run. Set when the user reopens an issue with a comment; cleared after the task dispatcher consumes it. | [optional] 
 **session_id** | **str** | ID of the flow session that ran (or is running) this issue. Used to deep-link from the issue drawer to the run detail view. | [optional] 
+**runner_id** | **str** | If set, this task is dispatched to a local runner identified by this ID instead of the cloud agent_team_workflow. Picker UI renders the runner&#39;s friendly name from &#x60;/v2/runners&#x60;. | [optional] 
+**preferred_harness** | **str** | Coding-agent harness the runner should pick at /claim time for this issue (claude_code, cursor, codex, other). Null ⇒ the dispatcher couldn&#39;t infer one and the daemon may pick any installed adapter. | [optional] 
 
 ## Example
 

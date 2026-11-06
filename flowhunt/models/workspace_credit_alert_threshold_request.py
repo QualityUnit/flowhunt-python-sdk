@@ -27,7 +27,7 @@ class WorkspaceCreditAlertThresholdRequest(BaseModel):
     """
     WorkspaceCreditAlertThresholdRequest
     """ # noqa: E501
-    credit_alert_threshold: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Credit alert threshold for this workspace. When the credit balance drops to or below this amount, an email and in-app notification will be sent. Set to null to use the system default (10% of monthly plan value). Available to all plan tiers.")
+    credit_alert_threshold: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Workspace-budget credit alert threshold, used when the workspace has a credit limit. When the remaining workspace budget drops to or below this amount, the low-credit email is sent, and the dashboard shows a banner when the threshold is above zero. Set to null to turn the budget alert off, so the owner's own account alert applies. The account-balance alert is set with PUT /v2/credits/alert.")
     __properties: ClassVar[List[str]] = ["credit_alert_threshold"]
 
     model_config = ConfigDict(

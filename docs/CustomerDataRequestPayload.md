@@ -1,5 +1,6 @@
 # CustomerDataRequestPayload
 
+Body of Shopify's ``customers/data_request`` compliance webhook.
 
 ## Properties
 
@@ -7,9 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shop_id** | **int** |  | 
 **shop_domain** | **str** |  | 
-**orders_requested** | **List[int]** |  | 
-**customer** | **Dict[str, object]** |  | 
-**data_request** | **Dict[str, object]** |  | 
+**orders_requested** | **List[int]** |  | [optional] [default to []]
+**customer** | **Dict[str, object]** |  | [optional] 
 
 ## Example
 

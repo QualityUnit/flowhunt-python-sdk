@@ -17,9 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.runner_priority_entry_response import RunnerPriorityEntryResponse
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -37,17 +37,19 @@ class AgentTeamProjectResponse(BaseModel):
     icon: Optional[StrictStr] = Field(default=None, description="Project icon name")
     image_url: Optional[StrictStr] = Field(default=None, description="Project avatar image URL")
     channel_spec: Optional[Dict[str, Any]] = Field(default=None, description="Channel specification")
-    created_at: datetime = Field(description="Created at")
-    updated_at: Optional[datetime] = Field(default=None, description="Updated at")
-    last_visited: Optional[datetime] = Field(default=None, description="Last visited timestamp")
-    max_task_concurrency: Optional[StrictInt] = Field(default=None, description="Maximum concurrent issue processing. None means default (1).")
+    created_at: StrictStr = Field(description="Created at")
+    updated_at: Optional[StrictStr] = Field(default=None, description="Updated at")
+    last_visited: Optional[StrictStr] = Field(default=None, description="Last visited timestamp")
+    max_task_concurrency: Optional[StrictInt] = Field(default=None, description="Maximum number of issues processed concurrently for this project. Defaults to 1 and is clamped to the subscription plan's cap when saved.")
     hitl_mode: Optional[StrictStr] = Field(default='disabled', description="Tool approval mode: 'disabled', 'side_effects_only', or 'all_third_party'")
     hitl_approved_tools: Optional[List[StrictStr]] = Field(default=None, description="List of tool names permanently approved for this project")
     model_options: Optional[Dict[str, List[StrictStr]]] = Field(default=None, description="Available AI models grouped by provider")
+    reasoning_effort_options: Optional[Dict[str, List[StrictStr]]] = Field(default=None, description="Reasoning effort levels each model accepts, keyed by model id")
     sandbox_enabled: Optional[StrictBool] = Field(default=False, description="Whether agents run inside an isolated sandbox container.")
     sandbox_clone_url: Optional[StrictStr] = Field(default=None, description="Optional git repository URL cloned into /sandbox at session start.")
     sandbox_clone_ref: Optional[StrictStr] = Field(default=None, description="Optional branch or ref checked out after cloning the repo.")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "specification", "agents_spec", "suggestions", "color", "icon", "image_url", "channel_spec", "created_at", "updated_at", "last_visited", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "model_options", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref"]
+    runner_priority: Optional[List[RunnerPriorityEntryResponse]] = Field(default=None, description="Ordered list of (runner_id, harness) pairs used as the project-wide fallback when an issue is created without an explicit runner.")
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "specification", "agents_spec", "suggestions", "color", "icon", "image_url", "channel_spec", "created_at", "updated_at", "last_visited", "max_task_concurrency", "hitl_mode", "hitl_approved_tools", "model_options", "reasoning_effort_options", "sandbox_enabled", "sandbox_clone_url", "sandbox_clone_ref", "runner_priority"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +90,13 @@ class AgentTeamProjectResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in runner_priority (list)
+        _items = []
+        if self.runner_priority:
+            for _item_runner_priority in self.runner_priority:
+                if _item_runner_priority:
+                    _items.append(_item_runner_priority.to_dict())
+            _dict['runner_priority'] = _items
         return _dict
 
     @classmethod
@@ -117,9 +126,11 @@ class AgentTeamProjectResponse(BaseModel):
             "hitl_mode": obj.get("hitl_mode") if obj.get("hitl_mode") is not None else 'disabled',
             "hitl_approved_tools": obj.get("hitl_approved_tools"),
             "model_options": obj.get("model_options"),
+            "reasoning_effort_options": obj.get("reasoning_effort_options"),
             "sandbox_enabled": obj.get("sandbox_enabled") if obj.get("sandbox_enabled") is not None else False,
             "sandbox_clone_url": obj.get("sandbox_clone_url"),
-            "sandbox_clone_ref": obj.get("sandbox_clone_ref")
+            "sandbox_clone_ref": obj.get("sandbox_clone_ref"),
+            "runner_priority": [RunnerPriorityEntryResponse.from_dict(_item) for _item in obj["runner_priority"]] if obj.get("runner_priority") is not None else None
         })
         return _obj
 

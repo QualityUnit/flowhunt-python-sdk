@@ -39,6 +39,11 @@ Name | Type | Description | Notes
 **hook_id** | **str** | Hook ID for resuming the hook | 
 **hook_name** | **str** | Internal pyworkflow hook name | 
 **prompt_message** | **str** | Message to show the user | 
+**can_go_back** | **bool** | Whether the visitor can go back to the previous anchor | 
+**back_keywords** | **List[str]** | The current anchor&#39;s Back Keywords, empty when it does not allow Back. The chat disables buttons that send one of them while &#x60;&#x60;can_go_back&#x60;&#x60; is false | [optional] 
+**went_back** | **bool** | True when a step back emitted the event. The chat ends the turn here unless &#x60;&#x60;asks_again&#x60;&#x60; is set | [optional] [default to False]
+**asks_again** | **bool** | True when a run follows the step back to ask the previous anchor&#39;s question again, so the chat keeps waiting for it | [optional] [default to False]
+**replay_message_ids** | **List[str]** | On a step back that does not ask again, the &#x60;&#x60;message_id&#x60;&#x60; of each message the bot sent right after the previous anchor, in order. The chat shows those messages again; no copies are sent | [optional] 
 **script** | **str** | JS expression to evaluate in the visitor&#39;s browser | 
 **timeout_ms** | **int** | Maximum time the widget should wait before returning a timeout error | [optional] [default to 5000]
 **request_id** | **str** | Correlates the request with the response posted back from the widget | 
@@ -67,6 +72,12 @@ Name | Type | Description | Notes
 **slug** | **str** | Integration slug that is missing | 
 **integration_url** | **str** | URL for the user to set up the integration | 
 **document_id** | **str** | ID of the document requiring access | 
+**auth_request_id** | **str** |  | 
+**connector_id** | **str** |  | 
+**connector_name** | **str** |  | 
+**provider_label** | **str** |  | [optional] 
+**authorization_url** | **str** |  | [optional] [default to '']
+**expires_at** | **str** |  | 
 
 ## Example
 

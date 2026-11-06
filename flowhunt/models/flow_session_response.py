@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -28,7 +27,7 @@ class FlowSessionResponse(BaseModel):
     FlowSessionResponse
     """ # noqa: E501
     session_id: StrictStr = Field(description="Session ID")
-    created_at: datetime = Field(description="Session created at")
+    created_at: StrictStr = Field(description="Session created at")
     __properties: ClassVar[List[str]] = ["session_id", "created_at"]
 
     model_config = ConfigDict(

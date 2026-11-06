@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class FlowCronStatus(str, Enum):
     """
-    FlowCronStatus
+    Lifecycle status of a flow cron.  ENABLED crons are picked up by the scheduler, PAUSED crons were switched off by the user, and DEACTIVATED crons were switched off by the system (e.g. the workspace ran out of credits) and require the user to re-enable them.
     """
 
     """
@@ -28,6 +28,7 @@ class FlowCronStatus(str, Enum):
     """
     E = 'E'
     P = 'P'
+    D = 'D'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

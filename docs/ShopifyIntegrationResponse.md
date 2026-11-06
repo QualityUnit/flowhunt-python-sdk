@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shop_url** | **str** | The shop url of the Shopify integration. | [optional] 
 **shopify_client_id** | **str** | The shopify client id | [optional] 
+**is_custom_app** | **bool** | True when the store was connected with the merchant&#39;s own Shopify app (Client ID and secret) rather than the FlowHunt app. | [optional] [default to False]
 
 ## Example
 

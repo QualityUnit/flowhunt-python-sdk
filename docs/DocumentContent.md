@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **url** | **str** | URL of the document | [optional] 
 **img_url** | **str** | Image URL or Thumbnail URL | [optional] 
 **status_code** | **int** | HTTP Status Code | [optional] 
-**created_at** | **float** | Creation date of the document (timestamp) | [optional] [default to 1.779546789349446E9]
+**created_at** | **float** | Creation date of the document (timestamp) | [optional] [default to 1.793947468570699E9]
 **published_at** | **float** | Publication date of the document (timestamp) | [optional] 
 **title** | **str** | Title of the document | [optional] 
 **doc_name** | **str** | Original file name of the document | [optional] 
@@ -30,8 +30,13 @@ Name | Type | Description | Notes
 **keywords** | **List[str]** | Keywords of the document | [optional] 
 **doc_type** | [**DocumentType**](DocumentType.md) | Document Type | [optional] 
 **credits** | **int** | Credits used for processing the document | [optional] 
+**llm_credits** | **int** | LLM (OCR) share of credits | [optional] 
+**llm_credits_multiplier** | **str** | Plan multiplier the LLM credits were priced at | [optional] 
 **url_content** | **Dict[str, object]** | URL content if applicable | [optional] 
 **merchant_metadata** | [**MerchantMetadata**](MerchantMetadata.md) | Metadata associated with the document | [optional] 
+**etag** | **str** | ETag validator from the origin | [optional] 
+**http_last_modified** | **str** | Last-Modified validator from the origin | [optional] 
+**variant_key** | **str** | Request-variant key the validators were captured under | [optional] 
 
 ## Example
 

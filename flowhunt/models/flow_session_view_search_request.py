@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.pagination import Pagination
@@ -32,20 +32,23 @@ class FlowSessionViewSearchRequest(BaseModel):
     flow_id: Optional[StrictStr] = Field(default=None, description="Agent ID")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags to filter by")
     limit: Optional[StrictInt] = Field(default=100, description="Limit")
-    created_at_filter: Optional[Dict[str, Any]] = Field(default=None, description="Filter for created at")
+    created_at_filter: Optional[Dict[str, Any]] = Field(default=None, description="Range on the session's creation time. Combine 'gte' (from, inclusive) with 'lte' (to, inclusive) for a time window, or send either one alone. Use ISO 8601 datetimes with a timezone offset.")
     last_message_at_filter: Optional[Dict[str, Any]] = Field(default=None, description="Filter for last message at")
     duration_filter: Optional[Dict[str, Any]] = Field(default=None, description="Filter for duration")
-    msg_count_filter: Optional[Annotated[int, Field(le=100000, strict=True)]] = Field(default=2, description="Minimum message count per session (must be > 0).")
+    msg_count_filter: Optional[Annotated[int, Field(le=100000, strict=True)]] = Field(default=1, description="Minimum customer (HUMAN) message count per session (must be > 0). Defaults to 1 so only sessions with no customer reply are hidden.")
     credits_filter: Optional[Dict[str, Any]] = Field(default=None, description="Filter for credits")
     chatbot_name: Optional[StrictStr] = Field(default=None, description="Chatbot name to match")
     flow_name: Optional[StrictStr] = Field(default=None, description="Agent name to match")
     ipaddress_filter: Optional[Dict[str, Any]] = Field(default=None, description="Filter for IP address")
-    pagination: Optional[Pagination] = Field(default=None, description="Pagination parameters")
+    pagination: Optional[Pagination] = Field(default=None, description="Cursor for the next page; 'limit' is the page size. Omit it for the first page. For the next page send the last returned session's 'created_at' as 'sorting_key_value' and its 'chatbot_id' as 'scroll_id' ('flow_id' when 'flow_id' is set).")
+    stable_session_cursor: Optional[StrictBool] = Field(default=False, description="Use session_id as the unique cursor tie-breaker. When enabled, pagination.scroll_id must be the last returned session_id.")
     positive_feedback: Optional[StrictInt] = Field(default=None, description="Positive feedback count")
     negative_feedback: Optional[StrictInt] = Field(default=None, description="Negative feedback count")
     error_message: Optional[StrictInt] = Field(default=None, description="Error message count")
     status_filter: Optional[StrictStr] = Field(default=None, description="Filter by derived status: 'running', 'completed', or 'failed'")
-    __properties: ClassVar[List[str]] = ["chatbot_id", "flow_id", "tags", "limit", "created_at_filter", "last_message_at_filter", "duration_filter", "msg_count_filter", "credits_filter", "chatbot_name", "flow_name", "ipaddress_filter", "pagination", "positive_feedback", "negative_feedback", "error_message", "status_filter"]
+    escalated_filter: Optional[StrictBool] = Field(default=None, description="Filter by human handoff: true keeps only sessions a human_assist step escalated, false only those it did not. Omit for both.")
+    exclude_tags: Optional[List[StrictStr]] = Field(default=None, description="Sessions carrying any of these tags are left out")
+    __properties: ClassVar[List[str]] = ["chatbot_id", "flow_id", "tags", "limit", "created_at_filter", "last_message_at_filter", "duration_filter", "msg_count_filter", "credits_filter", "chatbot_name", "flow_name", "ipaddress_filter", "pagination", "stable_session_cursor", "positive_feedback", "negative_feedback", "error_message", "status_filter", "escalated_filter", "exclude_tags"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,16 +111,19 @@ class FlowSessionViewSearchRequest(BaseModel):
             "created_at_filter": obj.get("created_at_filter"),
             "last_message_at_filter": obj.get("last_message_at_filter"),
             "duration_filter": obj.get("duration_filter"),
-            "msg_count_filter": obj.get("msg_count_filter") if obj.get("msg_count_filter") is not None else 2,
+            "msg_count_filter": obj.get("msg_count_filter") if obj.get("msg_count_filter") is not None else 1,
             "credits_filter": obj.get("credits_filter"),
             "chatbot_name": obj.get("chatbot_name"),
             "flow_name": obj.get("flow_name"),
             "ipaddress_filter": obj.get("ipaddress_filter"),
             "pagination": Pagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None,
+            "stable_session_cursor": obj.get("stable_session_cursor") if obj.get("stable_session_cursor") is not None else False,
             "positive_feedback": obj.get("positive_feedback"),
             "negative_feedback": obj.get("negative_feedback"),
             "error_message": obj.get("error_message"),
-            "status_filter": obj.get("status_filter")
+            "status_filter": obj.get("status_filter"),
+            "escalated_filter": obj.get("escalated_filter"),
+            "exclude_tags": obj.get("exclude_tags")
         })
         return _obj
 

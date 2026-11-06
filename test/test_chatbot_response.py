@@ -64,6 +64,18 @@ class TestChatbotResponse(unittest.TestCase):
                 assistant_avatar_image_url = '',
                 remove_branding = True,
                 chatbot_style = 'embedded',
+                search_button_text = 'Ask AI',
+                search_input_placeholder = 'Search products',
+                search_button_inside_input = True,
+                search_input_border_color = '#d1d5db',
+                search_input_background_color = '#ffffff',
+                search_input_text_color = '#111827',
+                search_input_border_radius = 10,
+                search_button_background_color = '#2563eb',
+                search_button_text_color = '#ffffff',
+                search_sample_queries = [
+                    ''
+                    ],
                 session_message_history = False,
                 show_embed_close_button = True,
                 chatbot_bubble_size = 50,
@@ -80,7 +92,6 @@ class TestChatbotResponse(unittest.TestCase):
                 workspace_id = '',
                 chatbot_id = '',
                 title = 'Tenant 1',
-                flow_id = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
                 status = A,
         )
         """

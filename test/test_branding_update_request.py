@@ -42,6 +42,7 @@ class TestBrandingUpdateRequest(unittest.TestCase):
                 show_ads_ai = True,
                 show_photomatic_ai = True,
                 show_ai_factory = True,
+                show_amicited = True,
                 custom_my_agents_label = '',
                 custom_my_assistants_label = '',
                 custom_active_services_label = '',

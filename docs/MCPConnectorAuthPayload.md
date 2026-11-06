@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **client_secret** | **str** | OAuth client_secret | [optional] 
 **scope** | **str** | OAuth scope | [optional] 
 **grant_type** | **str** | OAuth grant_type (default client_credentials) | [optional] 
+**provider_label** | **str** | Optional non-secret provider display label | [optional] 
 
 ## Example
 

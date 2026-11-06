@@ -5,13 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**supports_loras** | **bool** |  | [optional] [default to False]
 **supports_guidance** | **bool** |  | [optional] [default to False]
 **supports_cfg** | **bool** |  | [optional] [default to False]
 **supports_steps** | **bool** |  | [optional] [default to False]
 **supports_multiple_outputs** | **bool** |  | [optional] [default to False]
 **supports_aspect_ratio** | **bool** |  | [optional] [default to True]
-**supports_characters** | **bool** |  | [optional] [default to False]
 **supports_resolution** | **bool** |  | [optional] [default to False]
 **supports_duration** | **bool** |  | [optional] [default to False]
 **supports_audio** | **bool** |  | [optional] [default to False]

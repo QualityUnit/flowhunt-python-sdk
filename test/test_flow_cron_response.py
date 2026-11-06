@@ -37,8 +37,8 @@ class TestFlowCronResponse(unittest.TestCase):
             return FlowCronResponse(
                 flow_id = '',
                 cron_id = '',
-                last_run = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                next_run = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_run = '',
+                next_run = '',
                 status = 'E',
                 input_text = '',
                 interval_settings = '',

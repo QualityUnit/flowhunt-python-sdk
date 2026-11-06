@@ -33,6 +33,8 @@ class ScheduleType(str, Enum):
     L = 'L'
     X = 'X'
     Z = 'Z'
+    P = 'P'
+    C = 'C'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +34,10 @@ class ProjectIssueCreate(BaseModel):
     frequency: Optional[StrictStr] = Field(default=None, description="Frequency for periodic issues (e.g. daily, weekly)")
     next_run: Optional[datetime] = Field(default=None, description="Schedule this issue to run at a specific UTC time. Leave empty to run on the next dispatcher tick.")
     tag_ids: Optional[List[StrictStr]] = Field(default=None, description="Tag IDs")
-    __properties: ClassVar[List[str]] = ["title", "description", "status", "issue_type", "frequency", "next_run", "tag_ids"]
+    runner_id: Optional[StrictStr] = Field(default=None, description="Pin this issue to a specific local runner. Null ⇒ resolve the target at dispatch time by walking the project's `runner_priority`; cloud is the terminal fallback when nothing is online. A pin is a 'try this first' hint — if the pinned runner is offline at dispatch the dispatcher falls back to the priority list, not the cloud.")
+    preferred_harness: Optional[StrictStr] = Field(default=None, description="Caller override for the coding-agent harness, applied at dispatch. Must be a value of `RunnerKind` (claude_code, cursor, codex, other). When set together with `runner_id`, the harness must be in that runner's `detected_agents` list — otherwise the request is rejected at create time. Null ⇒ the dispatcher uses the resolved runner's priority-entry harness, falling back to the runner's first declared adapter (`detected_agents[0]`).")
+    defer_dispatch: Optional[StrictBool] = Field(default=False, description="Suppress the immediate dispatch kick on create. Set this when the client will upload attachments right after creation: the issue is dispatched only once the client calls the dispatch endpoint, so the agent's prompt includes the attachments rather than racing them. The 60s beat still dispatches as a safety net if the trigger call never arrives.")
+    __properties: ClassVar[List[str]] = ["title", "description", "status", "issue_type", "frequency", "next_run", "tag_ids", "runner_id", "preferred_harness", "defer_dispatch"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +96,10 @@ class ProjectIssueCreate(BaseModel):
             "issue_type": obj.get("issue_type") if obj.get("issue_type") is not None else 'normal',
             "frequency": obj.get("frequency"),
             "next_run": obj.get("next_run"),
-            "tag_ids": obj.get("tag_ids")
+            "tag_ids": obj.get("tag_ids"),
+            "runner_id": obj.get("runner_id"),
+            "preferred_harness": obj.get("preferred_harness"),
+            "defer_dispatch": obj.get("defer_dispatch") if obj.get("defer_dispatch") is not None else False
         })
         return _obj
 

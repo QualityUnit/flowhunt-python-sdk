@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,10 +33,11 @@ class MCPConnectorResponse(BaseModel):
     transport: StrictStr
     auth_type: StrictStr
     has_credentials: StrictBool = Field(description="True if encrypted credentials are stored on this connector")
+    provider_label: Optional[StrictStr] = Field(default=None, description="Non-secret display label for a per-user OAuth provider. Echoed back so the edit form can prefill it; every other auth field is a secret and is never returned.")
     headers: Optional[Dict[str, StrictStr]] = Field(default=None, description="Non-secret custom headers")
-    created_at: datetime
-    updated_at: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["workspace_id", "connector_id", "name", "url", "transport", "auth_type", "has_credentials", "headers", "created_at", "updated_at"]
+    created_at: StrictStr
+    updated_at: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["workspace_id", "connector_id", "name", "url", "transport", "auth_type", "has_credentials", "provider_label", "headers", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +97,7 @@ class MCPConnectorResponse(BaseModel):
             "transport": obj.get("transport"),
             "auth_type": obj.get("auth_type"),
             "has_credentials": obj.get("has_credentials"),
+            "provider_label": obj.get("provider_label"),
             "headers": obj.get("headers"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")

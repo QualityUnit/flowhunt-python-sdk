@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,8 @@ class ShopifyIntegrationResponse(BaseModel):
     """ # noqa: E501
     shop_url: Optional[StrictStr] = Field(default=None, description="The shop url of the Shopify integration.")
     shopify_client_id: Optional[StrictStr] = Field(default=None, description="The shopify client id")
-    __properties: ClassVar[List[str]] = ["shop_url", "shopify_client_id"]
+    is_custom_app: Optional[StrictBool] = Field(default=False, description="True when the store was connected with the merchant's own Shopify app (Client ID and secret) rather than the FlowHunt app.")
+    __properties: ClassVar[List[str]] = ["shop_url", "shopify_client_id", "is_custom_app"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,7 +83,8 @@ class ShopifyIntegrationResponse(BaseModel):
 
         _obj = cls.model_validate({
             "shop_url": obj.get("shop_url"),
-            "shopify_client_id": obj.get("shopify_client_id")
+            "shopify_client_id": obj.get("shopify_client_id"),
+            "is_custom_app": obj.get("is_custom_app") if obj.get("is_custom_app") is not None else False
         })
         return _obj
 

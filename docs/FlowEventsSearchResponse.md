@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **event_id** | **str** | Event ID | 
 **event_type** | [**MessageType**](MessageType.md) | Event type | 
 **action_type** | [**FlowEventActionType**](FlowEventActionType.md) | Action type | 
-**var_date** | **str** | Created at (format: YYYY-MM-DD HH:MM ) | [optional] 
+**var_date** | **str** | Created at (ISO-8601 UTC with Z) | [optional] 
 **message_id** | **str** | Message ID | [optional] 
 **message** | **str** | Message content | [optional] 
-**created_at_timestamp** | **str** | The created at timestamp | [optional] 
+**created_at_timestamp** | **str** | Created at (ISO-8601 UTC with Z) | [optional] 
 
 ## Example
 

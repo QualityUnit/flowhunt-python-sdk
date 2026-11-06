@@ -35,13 +35,11 @@ class TestModelCapabilitiesResponse(unittest.TestCase):
         model = ModelCapabilitiesResponse()
         if include_optional:
             return ModelCapabilitiesResponse(
-                supports_loras = True,
                 supports_guidance = True,
                 supports_cfg = True,
                 supports_steps = True,
                 supports_multiple_outputs = True,
                 supports_aspect_ratio = True,
-                supports_characters = True,
                 supports_resolution = True,
                 supports_duration = True,
                 supports_audio = True,

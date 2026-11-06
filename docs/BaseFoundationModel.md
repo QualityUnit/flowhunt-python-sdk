@@ -79,6 +79,10 @@
 
 * `NANO_MINUS_BANANA_MINUS_PRO` (value: `'nano-banana-pro'`)
 
+* `NANO_MINUS_BANANA_MINUS_2` (value: `'nano-banana-2'`)
+
+* `NANO_MINUS_BANANA_MINUS_2_MINUS_LITE` (value: `'nano-banana-2-lite'`)
+
 * `GEMINI_MINUS_2_DOT_5_MINUS_FLASH` (value: `'gemini-2.5-flash'`)
 
 * `QWEN_MINUS_IMAGE_MINUS_EDIT_MINUS_PLUS` (value: `'qwen-image-edit-plus'`)
@@ -159,6 +163,8 @@
 
 * `SEEDANCE_MINUS_1_MINUS_PRO_MINUS_FAST` (value: `'seedance-1-pro-fast'`)
 
+* `SEEDANCE_MINUS_2_DOT_0` (value: `'seedance-2.0'`)
+
 * `WAN_MINUS_2_DOT_2_MINUS_ANIMATE_MINUS_REPLACE` (value: `'wan-2.2-animate-replace'`)
 
 * `WAN_MINUS_2_DOT_5_MINUS_T2V_MINUS_FAST` (value: `'wan-2.5-t2v-fast'`)
@@ -168,6 +174,8 @@
 * `WAN_MINUS_2_DOT_5_MINUS_I2V_MINUS_FAST` (value: `'wan-2.5-i2v-fast'`)
 
 * `WAN_MINUS_2_DOT_5_MINUS_I2V` (value: `'wan-2.5-i2v'`)
+
+* `HAPPYHORSE_MINUS_1_DOT_0` (value: `'happyhorse-1.0'`)
 
 * `VEO_MINUS_3_DOT_1` (value: `'veo-3.1'`)
 

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **doc_type** | **str** | Document type | 
 **user_status** | **str** | User status | 
 **status** | **str** | Document status | 
-**updated_at** | **datetime** | Document updated at | 
+**updated_at** | **str** | Document updated at | 
 
 ## Example
 

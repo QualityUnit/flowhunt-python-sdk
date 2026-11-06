@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.role import Role
 from typing import Optional, Set
@@ -32,7 +32,8 @@ class WorkspaceUserResponse(BaseModel):
     name: StrictStr = Field(description="Name of the user")
     avatar_url: Optional[StrictStr] = Field(default=None, description="Avatar URL of the user")
     role: Role = Field(description="Role of the user (A - Admin, E - Editor, M - member, G - Guest)")
-    __properties: ClassVar[List[str]] = ["user_id", "email", "name", "avatar_url", "role"]
+    activated: Optional[StrictBool] = Field(default=False, description="Whether the user has activated their FlowHunt account. Unactivated members can be stored as e.g. AmICited uptime alert recipients but do not receive notifications until they activate.")
+    __properties: ClassVar[List[str]] = ["user_id", "email", "name", "avatar_url", "role", "activated"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +90,8 @@ class WorkspaceUserResponse(BaseModel):
             "email": obj.get("email"),
             "name": obj.get("name"),
             "avatar_url": obj.get("avatar_url"),
-            "role": obj.get("role")
+            "role": obj.get("role"),
+            "activated": obj.get("activated") if obj.get("activated") is not None else False
         })
         return _obj
 

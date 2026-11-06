@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **created_at_timestamp** | **str** | Created at | 
 **action_type** | [**FlowEventActionType**](FlowEventActionType.md) | Action type | 
 **credits** | **float** | Credits | 
+**sequence** | **int** | Stable per-session event order, assigned once when the event is appended; None for events written before it existed | [optional] 
+**llm_credits** | **int** | Part of credits consumed by LLM calls; the rest is tool and step charges | [optional] 
 **metadata** | [**Metadata**](Metadata.md) |  | [optional] 
 **component_name** | **str** | Component name | [optional] 
 **run_id** | **str** | Pyworkflow run id that produced this event. Set on events emitted from inside a worker workflow so callers (e.g. check_async_task) can filter the session log to a single async task. | [optional] 

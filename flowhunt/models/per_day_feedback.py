@@ -24,16 +24,15 @@ from typing_extensions import Self
 
 class PerDayFeedback(BaseModel):
     """
-    PerDayFeedback
+    Per-day feedback event breakdown for the sessions chart.  Each signal segment sums the day's deduplicated per-message counts into an event total — a message toggled down→up→down contributes once, in its final state — so several signals on one session each add to their own segment. ``session_count`` is the day's session total and is rendered as its own chart segment. ``escalated`` counts sessions rather than events — a session that reached a human is one escalation however many assist steps ran.
     """ # noqa: E501
     var_date: StrictStr = Field(description="Date in YYYY-MM-DD format", alias="date")
-    positive: Optional[StrictInt] = Field(default=0, description="Count of positive feedback")
-    negative: Optional[StrictInt] = Field(default=0, description="Count of negative feedback")
-    session_count: Optional[StrictInt] = Field(default=0, description="Count of unique sessions (visitor count)")
-    human_message_count: Optional[StrictInt] = Field(default=0, description="Count of human messages")
-    tool_calling_count: Optional[StrictInt] = Field(default=None, description="Count of tool calls")
-    error_message_count: Optional[StrictInt] = Field(default=0, description="Count of error messages")
-    __properties: ClassVar[List[str]] = ["date", "positive", "negative", "session_count", "human_message_count", "tool_calling_count", "error_message_count"]
+    positive: Optional[StrictInt] = Field(default=0, description="Count of positive feedback events")
+    negative: Optional[StrictInt] = Field(default=0, description="Count of negative feedback events")
+    error: Optional[StrictInt] = Field(default=0, description="Count of error messages")
+    session_count: Optional[StrictInt] = Field(default=0, description="Total sessions created that day")
+    escalated: Optional[StrictInt] = Field(default=0, description="Count of sessions escalated to a human")
+    __properties: ClassVar[List[str]] = ["date", "positive", "negative", "error", "session_count", "escalated"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,10 +88,9 @@ class PerDayFeedback(BaseModel):
             "date": obj.get("date"),
             "positive": obj.get("positive") if obj.get("positive") is not None else 0,
             "negative": obj.get("negative") if obj.get("negative") is not None else 0,
+            "error": obj.get("error") if obj.get("error") is not None else 0,
             "session_count": obj.get("session_count") if obj.get("session_count") is not None else 0,
-            "human_message_count": obj.get("human_message_count") if obj.get("human_message_count") is not None else 0,
-            "tool_calling_count": obj.get("tool_calling_count"),
-            "error_message_count": obj.get("error_message_count") if obj.get("error_message_count") is not None else 0
+            "escalated": obj.get("escalated") if obj.get("escalated") is not None else 0
         })
         return _obj
 

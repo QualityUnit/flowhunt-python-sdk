@@ -26,24 +26,10 @@ class TestFineTuningsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_create_image_ft(self) -> None:
-        """Test case for create_image_ft
-
-        Create Image Ft
-        """
-        pass
-
     def test_delete_file_ft(self) -> None:
         """Test case for delete_file_ft
 
         Delete File Ft
-        """
-        pass
-
-    def test_delete_image_ft(self) -> None:
-        """Test case for delete_image_ft
-
-        Delete Image Ft
         """
         pass
 
@@ -75,17 +61,10 @@ class TestFineTuningsApi(unittest.TestCase):
         """
         pass
 
-    def test_handle_replicate_webhook(self) -> None:
-        """Test case for handle_replicate_webhook
+    def test_handle_replicate_inference_webhook(self) -> None:
+        """Test case for handle_replicate_inference_webhook
 
-        Handle Replicate Webhook
-        """
-        pass
-
-    def test_search_image_fts(self) -> None:
-        """Test case for search_image_fts
-
-        Search Image Fts
+        Handle Replicate Inference Webhook
         """
         pass
 
@@ -96,10 +75,10 @@ class TestFineTuningsApi(unittest.TestCase):
         """
         pass
 
-    def test_update_image_ft(self) -> None:
-        """Test case for update_image_ft
+    def test_upload_generated_video_to_vimeo(self) -> None:
+        """Test case for upload_generated_video_to_vimeo
 
-        Update Image Ft
+        Upload Generated Video To Vimeo
         """
         pass
 

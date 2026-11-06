@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.url_screenshot_response import UrlScreenshotResponse
@@ -32,14 +31,14 @@ class ScheduleUrlDetailResponse(BaseModel):
     domain_id: StrictStr
     url_id: StrictStr
     url: StrictStr
-    last_text_timestamp: datetime
+    last_text_timestamp: StrictStr
     page_screenshot: UrlScreenshotResponse
     url_title: StrictStr
     url_meta_description: StrictStr
     url_og_image: StrictStr
     is_original_url: StrictBool
     dest_url_id: StrictStr
-    created_at: datetime
+    created_at: StrictStr
     url_text: List[Dict[str, StrictStr]]
     __properties: ClassVar[List[str]] = ["schedule_id", "domain_id", "url_id", "url", "last_text_timestamp", "page_screenshot", "url_title", "url_meta_description", "url_og_image", "is_original_url", "dest_url_id", "created_at", "url_text"]
 

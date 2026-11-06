@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **prompt_text** | **str** | Prompt text | [optional] 
 **prompt_url** | **str** | Prompt URL | [optional] 
 **limit** | **int** | Limit | [optional] [default to 100]
+**offset** | **int** | Offset | [optional] 
 
 ## Example
 

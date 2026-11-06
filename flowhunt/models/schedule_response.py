@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.bool_char import BoolChar
@@ -36,8 +35,8 @@ class ScheduleResponse(BaseModel):
     url: StrictStr = Field(description="URL to be scheduled")
     frequency: ScheduleFrequency = Field(description="Frequency of the schedule D - Daily, W - Weekly, M - Monthly, Y - Yearly")
     schedule_type: ScheduleType = Field(description="Type of the schedule (U - URL, D - Domain, S - Sitemap)")
-    start_time: Optional[datetime] = Field(default=None, description="Start time of the schedule")
-    end_time: Optional[datetime] = Field(default=None, description="End time of the schedule")
+    start_time: Optional[StrictStr] = Field(default=None, description="Start time of the schedule")
+    end_time: Optional[StrictStr] = Field(default=None, description="End time of the schedule")
     status: ScheduleStatus = Field(description="Status of the schedule (N - New, F - Finished, P - Pending, E - Error, C - Cancelled")
     status_message: Optional[StrictStr] = Field(default=None, description="Status message")
     cnt_scheduled: StrictInt = Field(description="Number of URLs scheduled")

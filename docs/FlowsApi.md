@@ -7,35 +7,49 @@ Method | HTTP request | Description
 [**bulk_delete_flows**](FlowsApi.md#bulk_delete_flows) | **POST** /v2/flows/delete | Bulk Delete Flows
 [**bulk_update_flows**](FlowsApi.md#bulk_update_flows) | **POST** /v2/flows/update | Bulk Update Flows
 [**cancel_flow_session**](FlowsApi.md#cancel_flow_session) | **POST** /v2/flows/sessions/{session_id}/cancel | Cancel Flow Session
+[**cancel_flow_session_v3**](FlowsApi.md#cancel_flow_session_v3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3
 [**create_chatbot_session**](FlowsApi.md#create_chatbot_session) | **POST** /v2/flows/sessions/create | Create Chatbot Session
+[**create_chatbot_session_v3**](FlowsApi.md#create_chatbot_session_v3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3
 [**create_flow**](FlowsApi.md#create_flow) | **POST** /v2/flows/create | Create Flow
 [**create_flow_category**](FlowsApi.md#create_flow_category) | **POST** /v2/flows/categories/create | Create Flow Category
 [**create_flow_cron**](FlowsApi.md#create_flow_cron) | **POST** /v2/flows/crons/create | Create Flow Cron
 [**create_flow_session**](FlowsApi.md#create_flow_session) | **POST** /v2/flows/sessions/from_flow/create | Create Flow Session
+[**create_flow_session_v3**](FlowsApi.md#create_flow_session_v3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3
 [**create_message_feedback**](FlowsApi.md#create_message_feedback) | **POST** /v2/flows/sessions/{session_id}/feedback | Create Message Feedback
+[**create_message_feedback_v3**](FlowsApi.md#create_message_feedback_v3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3
 [**delete_attachment**](FlowsApi.md#delete_attachment) | **DELETE** /v2/flows/sessions/{session_id}/attachments/{file_id} | Delete Attachment
+[**delete_attachment_v3**](FlowsApi.md#delete_attachment_v3) | **DELETE** /v3/flows/sessions/attachments/{file_id} | Delete Attachment V3
 [**delete_flow**](FlowsApi.md#delete_flow) | **DELETE** /v2/flows/{flow_id} | Delete Flow
 [**delete_flow_category**](FlowsApi.md#delete_flow_category) | **DELETE** /v2/flows/categories/{cat_id} | Delete Flow Category
 [**delete_flow_cron**](FlowsApi.md#delete_flow_cron) | **DELETE** /v2/flows/crons/{flow_id}/{cron_id} | Delete Flow Cron
 [**download_attachment**](FlowsApi.md#download_attachment) | **GET** /v2/flows/sessions/{session_id}/attachments/{file_id} | Download attachment
 [**execute_flow_cron**](FlowsApi.md#execute_flow_cron) | **POST** /v2/flows/crons/{flow_id}/{cron_id}/execute | Execute Flow Cron
 [**fire_chat_hook**](FlowsApi.md#fire_chat_hook) | **POST** /v2/flows/sessions/{session_id}/hook | Fire Chat Hook
+[**fire_chat_hook_v3**](FlowsApi.md#fire_chat_hook_v3) | **POST** /v3/flows/sessions/hook | Fire Chat Hook V3
 [**generate_commit_message**](FlowsApi.md#generate_commit_message) | **POST** /v2/flows/{flow_id}/generate-commit-msg | Generate Commit Message
 [**get**](FlowsApi.md#get) | **GET** /v2/flows/{flow_id} | Get
 [**get_all_components**](FlowsApi.md#get_all_components) | **GET** /v2/flows/components/all | Get All Components
 [**get_artefact_content**](FlowsApi.md#get_artefact_content) | **GET** /v2/flows/sessions/{session_id}/artefacts/{artefact_id} | Get artefact content
+[**get_artefact_content_v3**](FlowsApi.md#get_artefact_content_v3) | **GET** /v3/flows/sessions/artefacts/{artefact_id} | Get artefact content
 [**get_attachments**](FlowsApi.md#get_attachments) | **GET** /v2/flows/sessions/{session_id}/attachments | Get Attachments
+[**get_attachments_v3**](FlowsApi.md#get_attachments_v3) | **GET** /v3/flows/sessions/attachments | Get Attachments V3
 [**get_flow_versions**](FlowsApi.md#get_flow_versions) | **GET** /v2/flows/{flow_id}/version_history | Get Flow Versions
 [**get_invoked_flow_results**](FlowsApi.md#get_invoked_flow_results) | **GET** /v2/flows/{flow_id}/{task_id} | Get Invoked Flow Results
 [**get_public_flow**](FlowsApi.md#get_public_flow) | **GET** /v2/flows/public/{flow_id} | Get Public Flow
 [**get_trigger_types**](FlowsApi.md#get_trigger_types) | **POST** /v2/flows/{flow_id}/triggers | Get Trigger Types
+[**go_back**](FlowsApi.md#go_back) | **POST** /v2/flows/sessions/{session_id}/back | Go Back
+[**go_back_v3**](FlowsApi.md#go_back_v3) | **POST** /v3/flows/sessions/back | Go Back V3
 [**invoke_flow**](FlowsApi.md#invoke_flow) | **POST** /v2/flows/{flow_id}/invoke | Invoke Flow
 [**invoke_flow_response**](FlowsApi.md#invoke_flow_response) | **POST** /v2/flows/sessions/{session_id}/invoke | Invoke Flow Response
+[**invoke_flow_response_v3**](FlowsApi.md#invoke_flow_response_v3) | **POST** /v3/flows/sessions/invoke | Invoke Flow Response V3
 [**invoke_flow_singleton**](FlowsApi.md#invoke_flow_singleton) | **POST** /v2/flows/{flow_id}/invoke_singleton | Invoke Flow Singleton
+[**invoke_search_v3**](FlowsApi.md#invoke_search_v3) | **POST** /v3/flows/sessions/search | Invoke Search V3
 [**poll_flow_response**](FlowsApi.md#poll_flow_response) | **POST** /v2/flows/sessions/{session_id}/invocation_response/{from_timestamp} | Poll Flow Response
+[**poll_flow_response_v3**](FlowsApi.md#poll_flow_response_v3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3
 [**publish_flow**](FlowsApi.md#publish_flow) | **POST** /v2/flows/{flow_id}/publish | Publish Flow
 [**restore_flow_version**](FlowsApi.md#restore_flow_version) | **POST** /v2/flows/{flow_id}/version_history/{branch}/restore | Restore Flow Version
 [**resume_hook**](FlowsApi.md#resume_hook) | **POST** /v2/flows/sessions/{session_id}/resume-hook | Resume Hook
+[**resume_hook_v3**](FlowsApi.md#resume_hook_v3) | **POST** /v3/flows/sessions/resume-hook | Resume Hook V3
 [**search**](FlowsApi.md#search) | **POST** /v2/flows/ | Search
 [**search_all**](FlowsApi.md#search_all) | **POST** /v2/flows/all | Search All
 [**search_flow_categories**](FlowsApi.md#search_flow_categories) | **POST** /v2/flows/categories/search | Search Flow Categories
@@ -44,7 +58,9 @@ Method | HTTP request | Description
 [**update_flow_category**](FlowsApi.md#update_flow_category) | **PUT** /v2/flows/categories/{cat_id} | Update Flow Category
 [**update_flow_cron**](FlowsApi.md#update_flow_cron) | **PUT** /v2/flows/crons/{flow_id}/{cron_id} | Update Flow Cron
 [**update_session_variables**](FlowsApi.md#update_session_variables) | **PATCH** /v2/flows/sessions/{session_id}/variables | Update Session Variables
+[**update_session_variables_v3**](FlowsApi.md#update_session_variables_v3) | **PATCH** /v3/flows/sessions/variables | Update Session Variables V3
 [**upload_attachments**](FlowsApi.md#upload_attachments) | **POST** /v2/flows/sessions/{session_id}/attachments | Upload Attachments
+[**upload_attachments_v3**](FlowsApi.md#upload_attachments_v3) | **POST** /v3/flows/sessions/attachments | Upload Attachments V3
 
 
 # **bulk_delete_flows**
@@ -226,6 +242,8 @@ Name | Type | Description  | Notes
 
 Cancel Flow Session
 
+**Deprecated — use `POST /v3/flows/sessions/cancel` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
 ### Example
 
 
@@ -288,10 +306,81 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **cancel_flow_session_v3**
+> Completed cancel_flow_session_v3(x_fh_session_id)
+
+Cancel Flow Session V3
+
+Cancel the in-flight flow session resolved from the session-id header.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.completed import Completed
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+
+    try:
+        # Cancel Flow Session V3
+        api_response = api_instance.cancel_flow_session_v3(x_fh_session_id)
+        print("The response of FlowsApi->cancel_flow_session_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->cancel_flow_session_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
+
+### Return type
+
+[**Completed**](Completed.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **create_chatbot_session**
 > FlowSessionResponse create_chatbot_session(workspace_id, flow_session_create_request)
 
 Create Chatbot Session
+
+**Deprecated — use `POST /v3/flows/sessions/create` instead.** It returns the `session_id` that later v3 calls send in the `X-FH-Session-Id` header. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -324,6 +413,78 @@ with flowhunt.ApiClient(configuration) as api_client:
         pprint(api_response)
     except Exception as e:
         print("Exception when calling FlowsApi->create_chatbot_session: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+ **flow_session_create_request** | [**FlowSessionCreateRequest**](FlowSessionCreateRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionResponse**](FlowSessionResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_chatbot_session_v3**
+> FlowSessionResponse create_chatbot_session_v3(workspace_id, flow_session_create_request)
+
+Create Chatbot Session V3
+
+Create an anonymous chatbot session.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_create_request import FlowSessionCreateRequest
+from flowhunt.models.flow_session_response import FlowSessionResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+    flow_session_create_request = flowhunt.FlowSessionCreateRequest() # FlowSessionCreateRequest | 
+
+    try:
+        # Create Chatbot Session V3
+        api_response = api_instance.create_chatbot_session_v3(workspace_id, flow_session_create_request)
+        print("The response of FlowsApi->create_chatbot_session_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->create_chatbot_session_v3: %s\n" % e)
 ```
 
 
@@ -624,6 +785,8 @@ Name | Type | Description  | Notes
 
 Create Flow Session
 
+**Deprecated — use `POST /v3/flows/sessions/from_flow/create` instead.** It returns the `session_id` that later v3 calls send in the `X-FH-Session-Id` header. v2 remains fully operational during the migration window.
+
 ### Example
 
 * Api Key Authentication (APIKeyHeader):
@@ -706,10 +869,101 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_flow_session_v3**
+> FlowSessionResponse create_flow_session_v3(workspace_id, flow_session_create_from_flow_request)
+
+Create Flow Session V3
+
+Create an authenticated flow session, scoped to the caller's workspace.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_create_from_flow_request import FlowSessionCreateFromFlowRequest
+from flowhunt.models.flow_session_response import FlowSessionResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+    flow_session_create_from_flow_request = flowhunt.FlowSessionCreateFromFlowRequest() # FlowSessionCreateFromFlowRequest | 
+
+    try:
+        # Create Flow Session V3
+        api_response = api_instance.create_flow_session_v3(workspace_id, flow_session_create_from_flow_request)
+        print("The response of FlowsApi->create_flow_session_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->create_flow_session_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+ **flow_session_create_from_flow_request** | [**FlowSessionCreateFromFlowRequest**](FlowSessionCreateFromFlowRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionResponse**](FlowSessionResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **create_message_feedback**
 > FlowMessageFeedbackResponse create_message_feedback(session_id, flow_message_feedback_request)
 
 Create Message Feedback
+
+**Deprecated — use `POST /v3/flows/sessions/feedback` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -776,10 +1030,84 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_message_feedback_v3**
+> FlowMessageFeedbackResponse create_message_feedback_v3(x_fh_session_id, flow_message_feedback_request)
+
+Create Message Feedback V3
+
+Record thumbs-up/down feedback for a session message.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_message_feedback_request import FlowMessageFeedbackRequest
+from flowhunt.models.flow_message_feedback_response import FlowMessageFeedbackResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_message_feedback_request = flowhunt.FlowMessageFeedbackRequest() # FlowMessageFeedbackRequest | 
+
+    try:
+        # Create Message Feedback V3
+        api_response = api_instance.create_message_feedback_v3(x_fh_session_id, flow_message_feedback_request)
+        print("The response of FlowsApi->create_message_feedback_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->create_message_feedback_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
+ **flow_message_feedback_request** | [**FlowMessageFeedbackRequest**](FlowMessageFeedbackRequest.md)|  | 
+
+### Return type
+
+[**FlowMessageFeedbackResponse**](FlowMessageFeedbackResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **delete_attachment**
 > Completed delete_attachment(session_id, file_id)
 
 Delete Attachment
+
+**Deprecated — use `DELETE /v3/flows/sessions/attachments/{file_id}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -822,6 +1150,77 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
  **file_id** | **str**|  | 
+
+### Return type
+
+[**Completed**](Completed.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_attachment_v3**
+> Completed delete_attachment_v3(file_id, x_fh_session_id)
+
+Delete Attachment V3
+
+Delete an attachment from the session.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.completed import Completed
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    file_id = 'file_id_example' # str | 
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+
+    try:
+        # Delete Attachment V3
+        api_response = api_instance.delete_attachment_v3(file_id, x_fh_session_id)
+        print("The response of FlowsApi->delete_attachment_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->delete_attachment_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **file_id** | **str**|  | 
+ **x_fh_session_id** | **str**|  | 
 
 ### Return type
 
@@ -1285,6 +1684,8 @@ Name | Type | Description  | Notes
 
 Fire Chat Hook
 
+**Deprecated — use `POST /v3/flows/sessions/hook` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
 ### Example
 
 
@@ -1326,6 +1727,78 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
+ **flow_session_hook_request** | [**FlowSessionHookRequest**](FlowSessionHookRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionInvocationResponse**](FlowSessionInvocationResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fire_chat_hook_v3**
+> FlowSessionInvocationResponse fire_chat_hook_v3(x_fh_session_id, flow_session_hook_request)
+
+Fire Chat Hook V3
+
+Fire a chat hook for the session (rate-limited per session).
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_hook_request import FlowSessionHookRequest
+from flowhunt.models.flow_session_invocation_response import FlowSessionInvocationResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_hook_request = flowhunt.FlowSessionHookRequest() # FlowSessionHookRequest | 
+
+    try:
+        # Fire Chat Hook V3
+        api_response = api_instance.fire_chat_hook_v3(x_fh_session_id, flow_session_hook_request)
+        print("The response of FlowsApi->fire_chat_hook_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->fire_chat_hook_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
  **flow_session_hook_request** | [**FlowSessionHookRequest**](FlowSessionHookRequest.md)|  | 
 
 ### Return type
@@ -1607,7 +2080,7 @@ This endpoint does not need any parameter.
 
 Get artefact content
 
-Retrieve the content of a specific artefact file created by Deep Agent
+Retrieve the content of a specific artefact file created by Deep Agent. **Deprecated — use `GET /v3/flows/sessions/artefacts/{artefact_id}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -1673,10 +2146,83 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_artefact_content_v3**
+> FlowSessionArtefactContentResponse get_artefact_content_v3(artefact_id, x_fh_session_id)
+
+Get artefact content
+
+Retrieve the content of a specific artefact file created by Deep Agent
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_artefact_content_response import FlowSessionArtefactContentResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    artefact_id = 'artefact_id_example' # str | 
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+
+    try:
+        # Get artefact content
+        api_response = api_instance.get_artefact_content_v3(artefact_id, x_fh_session_id)
+        print("The response of FlowsApi->get_artefact_content_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->get_artefact_content_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **artefact_id** | **str**|  | 
+ **x_fh_session_id** | **str**|  | 
+
+### Return type
+
+[**FlowSessionArtefactContentResponse**](FlowSessionArtefactContentResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_attachments**
 > List[InhouseAttachment] get_attachments(session_id)
 
 Get Attachments
+
+**Deprecated — use `GET /v3/flows/sessions/attachments` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -1717,6 +2263,75 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
+
+### Return type
+
+[**List[InhouseAttachment]**](InhouseAttachment.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_attachments_v3**
+> List[InhouseAttachment] get_attachments_v3(x_fh_session_id)
+
+Get Attachments V3
+
+List attachments uploaded to the session.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.inhouse_attachment import InhouseAttachment
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+
+    try:
+        # Get Attachments V3
+        api_response = api_instance.get_attachments_v3(x_fh_session_id)
+        print("The response of FlowsApi->get_attachments_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->get_attachments_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
 
 ### Return type
 
@@ -2084,6 +2699,150 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **go_back**
+> Completed go_back(session_id, flow_session_back_request=flow_session_back_request)
+
+Go Back
+
+**Deprecated — use `POST /v3/flows/sessions/back` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.completed import Completed
+from flowhunt.models.flow_session_back_request import FlowSessionBackRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    session_id = 'session_id_example' # str | 
+    flow_session_back_request = flowhunt.FlowSessionBackRequest() # FlowSessionBackRequest |  (optional)
+
+    try:
+        # Go Back
+        api_response = api_instance.go_back(session_id, flow_session_back_request=flow_session_back_request)
+        print("The response of FlowsApi->go_back:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->go_back: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **session_id** | **str**|  | 
+ **flow_session_back_request** | [**FlowSessionBackRequest**](FlowSessionBackRequest.md)|  | [optional] 
+
+### Return type
+
+[**Completed**](Completed.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **go_back_v3**
+> Completed go_back_v3(x_fh_session_id, flow_session_back_request=flow_session_back_request)
+
+Go Back V3
+
+Return the chat to the Conversation Anchor before the current one.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.completed import Completed
+from flowhunt.models.flow_session_back_request import FlowSessionBackRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_back_request = flowhunt.FlowSessionBackRequest() # FlowSessionBackRequest |  (optional)
+
+    try:
+        # Go Back V3
+        api_response = api_instance.go_back_v3(x_fh_session_id, flow_session_back_request=flow_session_back_request)
+        print("The response of FlowsApi->go_back_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->go_back_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
+ **flow_session_back_request** | [**FlowSessionBackRequest**](FlowSessionBackRequest.md)|  | [optional] 
+
+### Return type
+
+[**Completed**](Completed.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **invoke_flow**
 > TaskResponse invoke_flow(flow_id, workspace_id, flow_invoke_request)
 
@@ -2178,6 +2937,8 @@ Name | Type | Description  | Notes
 
 Invoke Flow Response
 
+**Deprecated — use `POST /v3/flows/sessions/invoke` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
 ### Example
 
 
@@ -2219,6 +2980,78 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
+ **flow_session_invoke_request** | [**FlowSessionInvokeRequest**](FlowSessionInvokeRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionInvocationResponse**](FlowSessionInvocationResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **invoke_flow_response_v3**
+> FlowSessionInvocationResponse invoke_flow_response_v3(x_fh_session_id, flow_session_invoke_request)
+
+Invoke Flow Response V3
+
+Invoke the flow with a new user message and return the invocation task.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_invocation_response import FlowSessionInvocationResponse
+from flowhunt.models.flow_session_invoke_request import FlowSessionInvokeRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_invoke_request = flowhunt.FlowSessionInvokeRequest() # FlowSessionInvokeRequest | 
+
+    try:
+        # Invoke Flow Response V3
+        api_response = api_instance.invoke_flow_response_v3(x_fh_session_id, flow_session_invoke_request)
+        print("The response of FlowsApi->invoke_flow_response_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->invoke_flow_response_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
  **flow_session_invoke_request** | [**FlowSessionInvokeRequest**](FlowSessionInvokeRequest.md)|  | 
 
 ### Return type
@@ -2332,10 +3165,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **invoke_search_v3**
+> FlowSessionInvocationResponse invoke_search_v3(x_fh_session_id, flow_session_search_request)
+
+Invoke Search V3
+
+Run the flow from its Search On Type trigger with the typed phrase.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_invocation_response import FlowSessionInvocationResponse
+from flowhunt.models.flow_session_search_request import FlowSessionSearchRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_search_request = flowhunt.FlowSessionSearchRequest() # FlowSessionSearchRequest | 
+
+    try:
+        # Invoke Search V3
+        api_response = api_instance.invoke_search_v3(x_fh_session_id, flow_session_search_request)
+        print("The response of FlowsApi->invoke_search_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->invoke_search_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
+ **flow_session_search_request** | [**FlowSessionSearchRequest**](FlowSessionSearchRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionInvocationResponse**](FlowSessionInvocationResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **poll_flow_response**
 > List[FlowSessionEvent] poll_flow_response(session_id, from_timestamp)
 
 Poll Flow Response
+
+**Deprecated — use `POST /v3/flows/sessions/invocation_response/{from_timestamp}` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -2358,7 +3265,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.FlowsApi(api_client)
     session_id = 'session_id_example' # str | 
-    from_timestamp = 'from_timestamp_example' # str | 
+    from_timestamp = 56 # int | 
 
     try:
         # Poll Flow Response
@@ -2377,7 +3284,78 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
- **from_timestamp** | **str**|  | 
+ **from_timestamp** | **int**|  | 
+
+### Return type
+
+[**List[FlowSessionEvent]**](FlowSessionEvent.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **poll_flow_response_v3**
+> List[FlowSessionEvent] poll_flow_response_v3(from_timestamp, x_fh_session_id)
+
+Poll Flow Response V3
+
+Poll for flow invocation events produced since ``from_timestamp``.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_event import FlowSessionEvent
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    from_timestamp = 56 # int | 
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+
+    try:
+        # Poll Flow Response V3
+        api_response = api_instance.poll_flow_response_v3(from_timestamp, x_fh_session_id)
+        print("The response of FlowsApi->poll_flow_response_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->poll_flow_response_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from_timestamp** | **int**|  | 
+ **x_fh_session_id** | **str**|  | 
 
 ### Return type
 
@@ -2583,6 +3561,8 @@ Name | Type | Description  | Notes
 
 Resume Hook
 
+**Deprecated — use `POST /v3/flows/sessions/resume-hook` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
 ### Example
 
 
@@ -2624,6 +3604,78 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
+ **flow_session_resume_hook_request** | [**FlowSessionResumeHookRequest**](FlowSessionResumeHookRequest.md)|  | 
+
+### Return type
+
+[**Completed**](Completed.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resume_hook_v3**
+> Completed resume_hook_v3(x_fh_session_id, flow_session_resume_hook_request)
+
+Resume Hook V3
+
+Resume a paused flow session from a human-in-the-loop hook.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.completed import Completed
+from flowhunt.models.flow_session_resume_hook_request import FlowSessionResumeHookRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_resume_hook_request = flowhunt.FlowSessionResumeHookRequest() # FlowSessionResumeHookRequest | 
+
+    try:
+        # Resume Hook V3
+        api_response = api_instance.resume_hook_v3(x_fh_session_id, flow_session_resume_hook_request)
+        print("The response of FlowsApi->resume_hook_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->resume_hook_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
  **flow_session_resume_hook_request** | [**FlowSessionResumeHookRequest**](FlowSessionResumeHookRequest.md)|  | 
 
 ### Return type
@@ -3270,6 +4322,8 @@ Name | Type | Description  | Notes
 
 Update Session Variables
 
+**Deprecated — use `PATCH /v3/flows/sessions/variables` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
+
 ### Example
 
 
@@ -3335,10 +4389,84 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **update_session_variables_v3**
+> FlowSessionVariablesResponse update_session_variables_v3(x_fh_session_id, flow_session_variables_request)
+
+Update Session Variables V3
+
+Update the session's flow variables.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.flow_session_variables_request import FlowSessionVariablesRequest
+from flowhunt.models.flow_session_variables_response import FlowSessionVariablesResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    flow_session_variables_request = flowhunt.FlowSessionVariablesRequest() # FlowSessionVariablesRequest | 
+
+    try:
+        # Update Session Variables V3
+        api_response = api_instance.update_session_variables_v3(x_fh_session_id, flow_session_variables_request)
+        print("The response of FlowsApi->update_session_variables_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->update_session_variables_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
+ **flow_session_variables_request** | [**FlowSessionVariablesRequest**](FlowSessionVariablesRequest.md)|  | 
+
+### Return type
+
+[**FlowSessionVariablesResponse**](FlowSessionVariablesResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **upload_attachments**
 > InhouseAttachment upload_attachments(session_id, file)
 
 Upload Attachments
+
+**Deprecated — use `POST /v3/flows/sessions/attachments` instead.** The v3 operation takes the session id in the `X-FH-Session-Id` header instead of the URL path, keeping the credential out of access logs, proxy logs, browser history and `Referer` headers. v2 remains fully operational during the migration window.
 
 ### Example
 
@@ -3380,6 +4508,77 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **session_id** | **str**|  | 
+ **file** | **str**|  | 
+
+### Return type
+
+[**InhouseAttachment**](InhouseAttachment.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **upload_attachments_v3**
+> InhouseAttachment upload_attachments_v3(x_fh_session_id, file)
+
+Upload Attachments V3
+
+Upload an attachment to the session.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.inhouse_attachment import InhouseAttachment
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.FlowsApi(api_client)
+    x_fh_session_id = 'x_fh_session_id_example' # str | 
+    file = 'file_example' # str | 
+
+    try:
+        # Upload Attachments V3
+        api_response = api_instance.upload_attachments_v3(x_fh_session_id, file)
+        print("The response of FlowsApi->upload_attachments_v3:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FlowsApi->upload_attachments_v3: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_fh_session_id** | **str**|  | 
  **file** | **str**|  | 
 
 ### Return type

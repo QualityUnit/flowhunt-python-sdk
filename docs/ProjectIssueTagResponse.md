@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **name** | **str** | Tag name | 
 **description** | **str** | Tag description | [optional] 
 **color** | **str** | Tag color hex code | 
-**created_at** | **datetime** | Created at | 
-**updated_at** | **datetime** | Updated at | [optional] 
+**created_at** | **str** | Created at | 
+**updated_at** | **str** | Updated at | [optional] 
 
 ## Example
 

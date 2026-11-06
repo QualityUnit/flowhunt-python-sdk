@@ -39,7 +39,7 @@ class TestFlowEventsSearchResponse(unittest.TestCase):
                 event_id = '',
                 event_type = system,
                 action_type = message,
-                var_date = '2025-11-14 15:30',
+                var_date = '2025-11-14T15:30:00.000000Z',
                 message_id = '',
                 message = '',
                 created_at_timestamp = ''

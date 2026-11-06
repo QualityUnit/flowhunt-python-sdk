@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from flowhunt.models.flow_node import FlowNode
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,8 +28,20 @@ class FlowValidateRequest(BaseModel):
     """
     Request to validate an entire V3 flow.
     """ # noqa: E501
-    nodes: List[FlowNode] = Field(description="List of nodes to validate")
-    __properties: ClassVar[List[str]] = ["nodes"]
+    nodes: Annotated[List[FlowNode], Field(max_length=1000)] = Field(description="List of nodes to validate (max 1000)")
+    workspace_id: Optional[StrictStr] = Field(default=None, description="Authorized workspace used to resolve nested Flow as Tool references")
+    branch: Optional[Annotated[str, Field(strict=True)]] = Field(default='D', description="Branch used when resolving nested flow references")
+    __properties: ClassVar[List[str]] = ["nodes", "workspace_id", "branch"]
+
+    @field_validator('branch')
+    def branch_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[PD]$", value):
+            raise ValueError(r"must validate the regular expression /^[PD]$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,7 +101,9 @@ class FlowValidateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "nodes": [FlowNode.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None
+            "nodes": [FlowNode.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None,
+            "workspace_id": obj.get("workspace_id"),
+            "branch": obj.get("branch") if obj.get("branch") is not None else 'D'
         })
         return _obj
 

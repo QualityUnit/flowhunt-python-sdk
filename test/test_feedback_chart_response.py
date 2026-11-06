@@ -40,18 +40,18 @@ class TestFeedbackChartResponse(unittest.TestCase):
                         date = '', 
                         positive = 56, 
                         negative = 56, 
+                        error = 56, 
                         session_count = 56, 
-                        human_message_count = 56, 
-                        tool_calling_count = 56, 
-                        error_message_count = 56, )
+                        escalated = 56, )
                     ],
                 totals = flowhunt.models.total_feedback.TotalFeedback(
                     positive = 56, 
                     negative = 56, 
+                    error = 56, 
                     session_count = 56, 
-                    human_message_count = 1.337, 
-                    tool_calling_count = 1.337, 
-                    avg_error_message = 1.337, )
+                    avg_messages_per_session = 1.337, 
+                    avg_cost_per_session = 1.337, 
+                    escalated = 56, )
             )
         else:
             return FeedbackChartResponse(

@@ -38,7 +38,7 @@ class TestDocumentContent(unittest.TestCase):
                 url = '',
                 img_url = '',
                 status_code = 200,
-                created_at = 1.779546789349451E9,
+                created_at = 1.793947468570706E9,
                 published_at = 1.337,
                 title = '',
                 doc_name = '',
@@ -70,8 +70,13 @@ class TestDocumentContent(unittest.TestCase):
                     ],
                 doc_type = 'PDF',
                 credits = 56,
+                llm_credits = 56,
+                llm_credits_multiplier = '',
                 url_content = { },
-                merchant_metadata = { }
+                merchant_metadata = { },
+                etag = '',
+                http_last_modified = '',
+                variant_key = ''
             )
         else:
             return DocumentContent(

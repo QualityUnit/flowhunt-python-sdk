@@ -29,6 +29,7 @@ class OnboardingPrimaryGoal(str, Enum):
     AISTUDIO = 'aistudio'
     AI_PROJECTS = 'ai_projects'
     PHOTOAI = 'photoai'
+    AMICITED = 'amicited'
     EXPLORE = 'explore'
 
     @classmethod

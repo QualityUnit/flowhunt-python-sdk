@@ -355,7 +355,7 @@ class MCPServersApi:
     ) -> MCPServerResponse:
         """Create Mcp Server
 
-        Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
+        Create a new MCP server.  Args:     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -427,7 +427,7 @@ class MCPServersApi:
     ) -> ApiResponse[MCPServerResponse]:
         """Create Mcp Server
 
-        Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
+        Create a new MCP server.  Args:     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -499,7 +499,7 @@ class MCPServersApi:
     ) -> RESTResponseType:
         """Create Mcp Server
 
-        Create a new MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
+        Create a new MCP server.  Args:     workspace_id: The workspace ID.     request: The MCP server creation request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerCreateResponse: The created MCP server with the raw API key.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -650,7 +650,7 @@ class MCPServersApi:
     ) -> Completed:
         """Delete Mcp Server
 
-        Delete an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
+        Delete an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str
@@ -722,7 +722,7 @@ class MCPServersApi:
     ) -> ApiResponse[Completed]:
         """Delete Mcp Server
 
-        Delete an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
+        Delete an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str
@@ -794,7 +794,7 @@ class MCPServersApi:
     ) -> RESTResponseType:
         """Delete Mcp Server
 
-        Delete an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
+        Delete an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     user: The authenticated user.     controller: The MCP server controller.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str
@@ -1757,7 +1757,7 @@ class MCPServersApi:
     ) -> MCPServerResponse:
         """Update Mcp Server
 
-        Update an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
+        Update an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str
@@ -1833,7 +1833,7 @@ class MCPServersApi:
     ) -> ApiResponse[MCPServerResponse]:
         """Update Mcp Server
 
-        Update an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
+        Update an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str
@@ -1909,7 +1909,7 @@ class MCPServersApi:
     ) -> RESTResponseType:
         """Update Mcp Server
 
-        Update an MCP server.  Args:     main_request: The main request object for rate limiting.     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
+        Update an MCP server.  Args:     workspace_id: The workspace ID.     mcp_server_id: The MCP server ID.     request: The update request.     user: The authenticated user.     controller: The MCP server controller.  Returns:     MCPServerResponse: The updated MCP server.
 
         :param mcp_server_id: (required)
         :type mcp_server_id: str

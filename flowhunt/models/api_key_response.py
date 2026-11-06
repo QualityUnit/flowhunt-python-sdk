@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -31,8 +30,8 @@ class ApiKeyResponse(BaseModel):
     api_key_id: StrictStr = Field(description="API Key ID")
     display_name: StrictStr = Field(description="Name of the API key")
     mask: StrictStr = Field(description="Masked API Key")
-    last_used: Optional[datetime] = Field(default=None, description="Last used timestamp")
-    valid_to: Optional[datetime] = Field(default=None, description="Expiration date of the API key")
+    last_used: Optional[StrictStr] = Field(default=None, description="Last used timestamp")
+    valid_to: Optional[StrictStr] = Field(default=None, description="Expiration date of the API key")
     __properties: ClassVar[List[str]] = ["workspace_id", "api_key_id", "display_name", "mask", "last_used", "valid_to"]
 
     model_config = ConfigDict(

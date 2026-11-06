@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **beta** | **bool** | Whether this tool is in beta | [optional] [default to False]
 **available_plans** | **List[str]** | List of subscription plans this tool is available on | [optional] [default to [T, S, P, A, E]]
 **is_hitl** | **bool** | Whether this tool requires human-in-the-loop approval | [optional] [default to False]
+**returns_example** | **Dict[str, object]** | Example of the JSON the tool returns to the agent | [optional] 
 **parameters** | [**List[V3ToolParameterResponse]**](V3ToolParameterResponse.md) | Tool parameters | [optional] 
 **exclusive_groups** | [**Dict[str, V3ExclusiveGroupResponse]**](V3ExclusiveGroupResponse.md) | Exclusive group definitions for this tool | [optional] 
 

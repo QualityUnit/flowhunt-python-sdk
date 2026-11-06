@@ -31,7 +31,7 @@ class MCPConnectorCreateRequest(BaseModel):
     name: Annotated[str, Field(strict=True, max_length=64)] = Field(description="Slug-shaped label: must be lowercase ascii — letters, digits, and single underscores between words only (e.g. 'betmana_mcp', 'my_mcp_server')")
     url: Annotated[str, Field(strict=True, max_length=500)] = Field(description="MCP server URL")
     transport: StrictStr = Field(description="Transport: 'streamable_http' or 'sse'")
-    auth_type: Optional[StrictStr] = Field(default='none', description="Auth type: 'none' | 'bearer' | 'basic' | 'custom_header' | 'oauth'")
+    auth_type: Optional[StrictStr] = Field(default='none', description="Auth type: 'none' | 'bearer' | 'basic' | 'custom_header' | 'oauth' | 'oauth_authorization_code'")
     auth_payload: Optional[MCPConnectorAuthPayload] = Field(default=None, description="Auth credentials (encrypted at rest)")
     headers: Optional[Dict[str, StrictStr]] = Field(default=None, description="Custom non-secret request headers")
     __properties: ClassVar[List[str]] = ["name", "url", "transport", "auth_type", "auth_payload", "headers"]

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.faq_status import FaqStatus
@@ -35,8 +34,8 @@ class FaqResponse(BaseModel):
     answer: Optional[StrictStr] = Field(default=None, description="Answer formatted as markdown")
     parent_faq_id: Optional[StrictStr] = Field(default=None, description="Parent FAQ ID if current question points to other answer")
     status: FaqStatus = Field(description="FAQ status")
-    updated_at: datetime = Field(description="FAQ updated at")
-    indexed_at: Optional[datetime] = Field(default=None, description="FAQ indexed at")
+    updated_at: StrictStr = Field(description="FAQ updated at")
+    indexed_at: Optional[StrictStr] = Field(default=None, description="FAQ indexed at")
     __properties: ClassVar[List[str]] = ["faq_id", "workspace_id", "cat_id", "question", "answer", "parent_faq_id", "status", "updated_at", "indexed_at"]
 
     model_config = ConfigDict(

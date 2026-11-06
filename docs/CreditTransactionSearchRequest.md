@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **transaction_type** | [**TransactionType**](TransactionType.md) | Transaction type | [optional] 
 **context_id** | **str** | Context ID | [optional] 
 **context_desc** | **str** | Context description | [optional] 
+**flow_id** | **str** | Filter transactions to a single flow | [optional] 
 **limit** | **int** | Limit returned number of rows | [optional] [default to 100]
 **pagination** | [**Pagination**](Pagination.md) | Pagination parameters | [optional] 
 

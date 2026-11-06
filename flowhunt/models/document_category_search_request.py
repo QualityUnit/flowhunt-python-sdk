@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from flowhunt.models.category_type import CategoryType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,8 +31,9 @@ class DocumentCategorySearchRequest(BaseModel):
     cat_id: Optional[StrictStr] = Field(default=None, description="Category ID")
     cat_name: Optional[StrictStr] = Field(default=None, description="Category name")
     limit: Optional[StrictInt] = Field(default=100, description="Limit")
+    offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Offset")
     cat_type: Optional[CategoryType] = Field(default=None, description="Category type")
-    __properties: ClassVar[List[str]] = ["cat_id", "cat_name", "limit", "cat_type"]
+    __properties: ClassVar[List[str]] = ["cat_id", "cat_name", "limit", "offset", "cat_type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +89,7 @@ class DocumentCategorySearchRequest(BaseModel):
             "cat_id": obj.get("cat_id"),
             "cat_name": obj.get("cat_name"),
             "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "offset": obj.get("offset"),
             "cat_type": obj.get("cat_type")
         })
         return _obj

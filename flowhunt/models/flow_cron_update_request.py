@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from flowhunt.models.flow_cron_status import FlowCronStatus
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +31,7 @@ class FlowCronUpdateRequest(BaseModel):
     status: Optional[FlowCronStatus] = None
     input_text: Optional[StrictStr] = None
     variables: Optional[Dict[str, Any]] = None
-    interval_settings: Optional[StrictStr] = None
+    interval_settings: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Cron expression, optionally led by CRON_TZ=<IANA zone>. Evaluated in UTC without the prefix.")
     cron_name: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["status", "input_text", "variables", "interval_settings", "cron_name"]
 

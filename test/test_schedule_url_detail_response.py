@@ -39,7 +39,7 @@ class TestScheduleUrlDetailResponse(unittest.TestCase):
                 domain_id = '',
                 url_id = '',
                 url = '',
-                last_text_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_text_timestamp = '',
                 page_screenshot = flowhunt.models.url_screenshot_response.UrlScreenshotResponse(
                     original_image = '', 
                     thumbnail_image = '', 
@@ -50,7 +50,7 @@ class TestScheduleUrlDetailResponse(unittest.TestCase):
                 url_og_image = '',
                 is_original_url = True,
                 dest_url_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 url_text = [
                     {
                         'key' : ''
@@ -63,7 +63,7 @@ class TestScheduleUrlDetailResponse(unittest.TestCase):
                 domain_id = '',
                 url_id = '',
                 url = '',
-                last_text_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_text_timestamp = '',
                 page_screenshot = flowhunt.models.url_screenshot_response.UrlScreenshotResponse(
                     original_image = '', 
                     thumbnail_image = '', 
@@ -74,7 +74,7 @@ class TestScheduleUrlDetailResponse(unittest.TestCase):
                 url_og_image = '',
                 is_original_url = True,
                 dest_url_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 url_text = [
                     {
                         'key' : ''

@@ -38,10 +38,9 @@ class TestPerDayFeedback(unittest.TestCase):
                 var_date = '',
                 positive = 56,
                 negative = 56,
+                error = 56,
                 session_count = 56,
-                human_message_count = 56,
-                tool_calling_count = 56,
-                error_message_count = 56
+                escalated = 56
             )
         else:
             return PerDayFeedback(

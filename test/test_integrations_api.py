@@ -26,17 +26,10 @@ class TestIntegrationsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_admin_ui(self) -> None:
-        """Test case for admin_ui
+    def test_content_updated(self) -> None:
+        """Test case for content_updated
 
-        Admin Ui
-        """
-        pass
-
-    def test_channelback(self) -> None:
-        """Test case for channelback
-
-        Channelback
+        Content Updated
         """
         pass
 
@@ -72,13 +65,6 @@ class TestIntegrationsApi(unittest.TestCase):
         """Test case for delete_jira_webhook
 
         Delete Jira Webhook
-        """
-        pass
-
-    def test_events_callback(self) -> None:
-        """Test case for events_callback
-
-        Events Callback
         """
         pass
 
@@ -341,6 +327,20 @@ class TestIntegrationsApi(unittest.TestCase):
         """
         pass
 
+    def test_list_product_fruits_kb_categories(self) -> None:
+        """Test case for list_product_fruits_kb_categories
+
+        List Product Fruits Kb Categories
+        """
+        pass
+
+    def test_list_product_fruits_kb_languages(self) -> None:
+        """Test case for list_product_fruits_kb_languages
+
+        List Product Fruits Kb Languages
+        """
+        pass
+
     def test_list_zendesk_kb_categories(self) -> None:
         """Test case for list_zendesk_kb_categories
 
@@ -355,17 +355,17 @@ class TestIntegrationsApi(unittest.TestCase):
         """
         pass
 
+    def test_list_zendesk_kb_locales(self) -> None:
+        """Test case for list_zendesk_kb_locales
+
+        List Zendesk Kb Locales
+        """
+        pass
+
     def test_list_zendesk_kb_sections(self) -> None:
         """Test case for list_zendesk_kb_sections
 
         List Zendesk Kb Sections
-        """
-        pass
-
-    def test_manifest(self) -> None:
-        """Test case for manifest
-
-        Manifest
         """
         pass
 
@@ -401,20 +401,6 @@ class TestIntegrationsApi(unittest.TestCase):
         """Test case for shop_redact
 
         Shop Redact
-        """
-        pass
-
-    def test_subscription_cancel(self) -> None:
-        """Test case for subscription_cancel
-
-        Subscription Cancel
-        """
-        pass
-
-    def test_subscription_update(self) -> None:
-        """Test case for subscription_update
-
-        Subscription Update
         """
         pass
 

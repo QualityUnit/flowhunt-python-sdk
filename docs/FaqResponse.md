@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **answer** | **str** | Answer formatted as markdown | [optional] 
 **parent_faq_id** | **str** | Parent FAQ ID if current question points to other answer | [optional] 
 **status** | [**FaqStatus**](FaqStatus.md) | FAQ status | 
-**updated_at** | **datetime** | FAQ updated at | 
-**indexed_at** | **datetime** | FAQ indexed at | [optional] 
+**updated_at** | **str** | FAQ updated at | 
+**indexed_at** | **str** | FAQ indexed at | [optional] 
 
 ## Example
 

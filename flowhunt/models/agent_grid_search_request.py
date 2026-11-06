@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.filters_value import FiltersValue
+from flowhunt.models.pagination import Pagination
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,8 +32,8 @@ class AgentGridSearchRequest(BaseModel):
     query: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="Full-text search query")
     filters: Optional[Dict[str, FiltersValue]] = Field(default=None, description="Per-column filters keyed by field name. The body is a discriminated union on ``op`` (``term`` | ``terms`` | ``match`` | ``range``).")
     limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=50, description="Maximum number of rows to return")
-    offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Number of rows to skip")
-    __properties: ClassVar[List[str]] = ["query", "filters", "limit", "offset"]
+    pagination: Optional[Pagination] = Field(default=None, description="Keyset-pagination cursor. Pass ``sorting_key_value`` (``_created_at`` of the last row from the previous page) and ``scroll_id`` (its ``_row_id``) to fetch the next window. Omit on the first request.")
+    __properties: ClassVar[List[str]] = ["query", "filters", "limit", "pagination"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +81,9 @@ class AgentGridSearchRequest(BaseModel):
                 if self.filters[_key_filters]:
                     _field_dict[_key_filters] = self.filters[_key_filters].to_dict()
             _dict['filters'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of pagination
+        if self.pagination:
+            _dict['pagination'] = self.pagination.to_dict()
         return _dict
 
     @classmethod
@@ -100,7 +104,7 @@ class AgentGridSearchRequest(BaseModel):
             if obj.get("filters") is not None
             else None,
             "limit": obj.get("limit") if obj.get("limit") is not None else 50,
-            "offset": obj.get("offset") if obj.get("offset") is not None else 0
+            "pagination": Pagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None
         })
         return _obj
 

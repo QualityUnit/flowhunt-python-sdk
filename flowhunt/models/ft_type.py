@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class FTType(str, Enum):
     """
-    FTType
+    Upload kind on ``POST /photo_ai/files/{ft_type}/upload``.  Kept after the fine-tuning removal (issue #8489) because the generation UI uploads its reference images (``I``) and videos (``V``) through that route.
     """
 
     """

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **group_id** | **str** | Google Ads Group | 
 **group_name** | **str** | Google Ads Group Name | 
 **group_status** | [**GoogleAdsGroupStatus**](GoogleAdsGroupStatus.md) | Group Status | 
-**last_update** | **datetime** | Last Update | [optional] 
+**last_update** | **str** | Last Update | [optional] 
 **action_type** | [**GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type | 
 **language_code** | **str** | Language Code | [optional] 
 **country** | **str** | Country Code | [optional] 

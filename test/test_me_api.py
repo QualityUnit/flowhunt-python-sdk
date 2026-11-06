@@ -40,6 +40,27 @@ class TestMeApi(unittest.TestCase):
         """
         pass
 
+    def test_record_affiliate_referral(self) -> None:
+        """Test case for record_affiliate_referral
+
+        Record Affiliate Referral
+        """
+        pass
+
+    def test_save_aistudio_onboarding_setup(self) -> None:
+        """Test case for save_aistudio_onboarding_setup
+
+        Save Aistudio Onboarding Setup
+        """
+        pass
+
+    def test_save_amicited_onboarding_integrations(self) -> None:
+        """Test case for save_amicited_onboarding_integrations
+
+        Save Amicited Onboarding Integrations
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

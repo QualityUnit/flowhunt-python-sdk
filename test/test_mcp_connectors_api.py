@@ -47,10 +47,24 @@ class TestMCPConnectorsApi(unittest.TestCase):
         """
         pass
 
+    def test_mcp_connector_oauth_authorization_url(self) -> None:
+        """Test case for mcp_connector_oauth_authorization_url
+
+        Mcp Connector Oauth Authorization Url
+        """
+        pass
+
     def test_search_mcp_connectors(self) -> None:
         """Test case for search_mcp_connectors
 
         Search Mcp Connectors
+        """
+        pass
+
+    def test_start_mcp_connector_oauth(self) -> None:
+        """Test case for start_mcp_connector_oauth
+
+        Start Mcp Connector Oauth
         """
         pass
 

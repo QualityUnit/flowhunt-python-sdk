@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **success** | **bool** |  | 
 **error** | **str** |  | [optional] 
 **tools** | [**List[MCPConnectorTestTool]**](MCPConnectorTestTool.md) |  | [optional] 
+**oauth_ready** | **bool** | True when a per-user OAuth connector is configured and ready for user authorization. | [optional] [default to False]
 
 ## Example
 

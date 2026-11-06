@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **step_options** | **List[int]** |  | [optional] 
 **guidance_options** | **List[int]** |  | [optional] 
 **duration_options** | **List[int]** |  | [optional] 
+**aspect_ratio_options** | **List[str]** |  | [optional] 
 **default_steps** | **int** |  | [optional] 
 **min_steps** | **int** |  | [optional] 
 **max_steps** | **int** |  | [optional] 

@@ -37,7 +37,8 @@ class TestTagSearchRequest(unittest.TestCase):
             return TagSearchRequest(
                 tag_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 tag_name = 'search text',
-                limit = 100
+                limit = 100,
+                offset = 0
             )
         else:
             return TagSearchRequest(

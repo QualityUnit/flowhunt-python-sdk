@@ -17,21 +17,26 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
-from typing import List, Optional
+from typing import Any, Dict, List
 from typing_extensions import Annotated
+from flowhunt.models.agent_grid_bulk_delete_response import AgentGridBulkDeleteResponse
 from flowhunt.models.agent_grid_bulk_insert_response import AgentGridBulkInsertResponse
 from flowhunt.models.agent_grid_create_request import AgentGridCreateRequest
+from flowhunt.models.agent_grid_export_csv_request import AgentGridExportCsvRequest
 from flowhunt.models.agent_grid_import_start_response import AgentGridImportStartResponse
 from flowhunt.models.agent_grid_import_status_response import AgentGridImportStatusResponse
-from flowhunt.models.agent_grid_preview_response import AgentGridPreviewResponse
 from flowhunt.models.agent_grid_response import AgentGridResponse
 from flowhunt.models.agent_grid_row_insert_request import AgentGridRowInsertRequest
 from flowhunt.models.agent_grid_row_insert_response import AgentGridRowInsertResponse
+from flowhunt.models.agent_grid_row_update_request import AgentGridRowUpdateRequest
+from flowhunt.models.agent_grid_rows_bulk_delete_request import AgentGridRowsBulkDeleteRequest
 from flowhunt.models.agent_grid_rows_bulk_insert_request import AgentGridRowsBulkInsertRequest
 from flowhunt.models.agent_grid_search_list_request import AgentGridSearchListRequest
 from flowhunt.models.agent_grid_search_request import AgentGridSearchRequest
 from flowhunt.models.agent_grid_search_response import AgentGridSearchResponse
+from flowhunt.models.agent_grid_update_request import AgentGridUpdateRequest
 from flowhunt.models.completed import Completed
+from flowhunt.models.task_response import TaskResponse
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -49,6 +54,316 @@ class AgentGridsApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def bulk_delete_agent_grid_rows(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AgentGridBulkDeleteResponse:
+        """Bulk-delete rows
+
+        Deletes multiple rows from the Flow Table. Accepts either an explicit ``row_ids`` list (max 1000) or a ``filters`` contract matching the search endpoint — exactly one of the two is required. A single call processes at most a fixed number of matched rows; if the filter matches more, the surplus rows remain in the table.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_rows_bulk_delete_request: (required)
+        :type agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_delete_agent_grid_rows_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_rows_bulk_delete_request=agent_grid_rows_bulk_delete_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridBulkDeleteResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def bulk_delete_agent_grid_rows_with_http_info(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AgentGridBulkDeleteResponse]:
+        """Bulk-delete rows
+
+        Deletes multiple rows from the Flow Table. Accepts either an explicit ``row_ids`` list (max 1000) or a ``filters`` contract matching the search endpoint — exactly one of the two is required. A single call processes at most a fixed number of matched rows; if the filter matches more, the surplus rows remain in the table.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_rows_bulk_delete_request: (required)
+        :type agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_delete_agent_grid_rows_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_rows_bulk_delete_request=agent_grid_rows_bulk_delete_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridBulkDeleteResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def bulk_delete_agent_grid_rows_without_preload_content(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Bulk-delete rows
+
+        Deletes multiple rows from the Flow Table. Accepts either an explicit ``row_ids`` list (max 1000) or a ``filters`` contract matching the search endpoint — exactly one of the two is required. A single call processes at most a fixed number of matched rows; if the filter matches more, the surplus rows remain in the table.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_rows_bulk_delete_request: (required)
+        :type agent_grid_rows_bulk_delete_request: AgentGridRowsBulkDeleteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_delete_agent_grid_rows_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_rows_bulk_delete_request=agent_grid_rows_bulk_delete_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridBulkDeleteResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _bulk_delete_agent_grid_rows_serialize(
+        self,
+        agent_grid_id,
+        workspace_id,
+        agent_grid_rows_bulk_delete_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if agent_grid_id is not None:
+            _path_params['agent_grid_id'] = agent_grid_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if agent_grid_rows_bulk_delete_request is not None:
+            _body_params = agent_grid_rows_bulk_delete_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/agent_grids/{agent_grid_id}/rows/bulk-delete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -1208,11 +1523,11 @@ class AgentGridsApi:
 
 
     @validate_call
-    def get_agent_grid_preview(
+    def get_agent_grid_csv_export_status(
         self,
         agent_grid_id: StrictStr,
+        task_id: StrictStr,
         workspace_id: StrictStr,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of rows to return")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1225,17 +1540,17 @@ class AgentGridsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> AgentGridPreviewResponse:
-        """Get Flow Table preview
+    ) -> TaskResponse:
+        """Poll async CSV export status
 
-        Returns the first N rows of a Flow Table.
+        Poll the status of an async CSV export task. On SUCCESS the ``result`` field carries a public URL to the generated CSV.
 
         :param agent_grid_id: (required)
         :type agent_grid_id: str
+        :param task_id: (required)
+        :type task_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param limit: Number of rows to return
-        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1258,10 +1573,10 @@ class AgentGridsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_agent_grid_preview_serialize(
+        _param = self._get_agent_grid_csv_export_status_serialize(
             agent_grid_id=agent_grid_id,
+            task_id=task_id,
             workspace_id=workspace_id,
-            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1269,7 +1584,7 @@ class AgentGridsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AgentGridPreviewResponse",
+            '200': "TaskResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1284,11 +1599,11 @@ class AgentGridsApi:
 
 
     @validate_call
-    def get_agent_grid_preview_with_http_info(
+    def get_agent_grid_csv_export_status_with_http_info(
         self,
         agent_grid_id: StrictStr,
+        task_id: StrictStr,
         workspace_id: StrictStr,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of rows to return")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1301,17 +1616,17 @@ class AgentGridsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[AgentGridPreviewResponse]:
-        """Get Flow Table preview
+    ) -> ApiResponse[TaskResponse]:
+        """Poll async CSV export status
 
-        Returns the first N rows of a Flow Table.
+        Poll the status of an async CSV export task. On SUCCESS the ``result`` field carries a public URL to the generated CSV.
 
         :param agent_grid_id: (required)
         :type agent_grid_id: str
+        :param task_id: (required)
+        :type task_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param limit: Number of rows to return
-        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1334,10 +1649,10 @@ class AgentGridsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_agent_grid_preview_serialize(
+        _param = self._get_agent_grid_csv_export_status_serialize(
             agent_grid_id=agent_grid_id,
+            task_id=task_id,
             workspace_id=workspace_id,
-            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1345,7 +1660,7 @@ class AgentGridsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AgentGridPreviewResponse",
+            '200': "TaskResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1360,11 +1675,11 @@ class AgentGridsApi:
 
 
     @validate_call
-    def get_agent_grid_preview_without_preload_content(
+    def get_agent_grid_csv_export_status_without_preload_content(
         self,
         agent_grid_id: StrictStr,
+        task_id: StrictStr,
         workspace_id: StrictStr,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of rows to return")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1378,16 +1693,16 @@ class AgentGridsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get Flow Table preview
+        """Poll async CSV export status
 
-        Returns the first N rows of a Flow Table.
+        Poll the status of an async CSV export task. On SUCCESS the ``result`` field carries a public URL to the generated CSV.
 
         :param agent_grid_id: (required)
         :type agent_grid_id: str
+        :param task_id: (required)
+        :type task_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param limit: Number of rows to return
-        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1410,10 +1725,10 @@ class AgentGridsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_agent_grid_preview_serialize(
+        _param = self._get_agent_grid_csv_export_status_serialize(
             agent_grid_id=agent_grid_id,
+            task_id=task_id,
             workspace_id=workspace_id,
-            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1421,7 +1736,7 @@ class AgentGridsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AgentGridPreviewResponse",
+            '200': "TaskResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1431,11 +1746,11 @@ class AgentGridsApi:
         return response_data.response
 
 
-    def _get_agent_grid_preview_serialize(
+    def _get_agent_grid_csv_export_status_serialize(
         self,
         agent_grid_id,
+        task_id,
         workspace_id,
-        limit,
         _request_auth,
         _content_type,
         _headers,
@@ -1459,14 +1774,12 @@ class AgentGridsApi:
         # process the path parameters
         if agent_grid_id is not None:
             _path_params['agent_grid_id'] = agent_grid_id
+        if task_id is not None:
+            _path_params['task_id'] = task_id
         # process the query parameters
         if workspace_id is not None:
             
             _query_params.append(('workspace_id', workspace_id))
-            
-        if limit is not None:
-            
-            _query_params.append(('limit', limit))
             
         # process the header parameters
         # process the form parameters
@@ -1490,7 +1803,7 @@ class AgentGridsApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/v2/agent_grids/{agent_grid_id}/preview',
+            resource_path='/v2/agent_grids/{agent_grid_id}/export-csv/{task_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3590,6 +3903,951 @@ class AgentGridsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/agent_grids/{agent_grid_id}/search',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def start_agent_grid_csv_export(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_export_csv_request: AgentGridExportCsvRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Start async CSV export
+
+        Kick off an async CSV export of the Flow Table's rows honoring the active filter contract. Returns a task ID; poll ``GET /export-csv/{task_id}`` for the presigned download URL. Column order follows the grid's schema_definition so the export round-trips through Import CSV. Capped at 100,000 rows.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_export_csv_request: (required)
+        :type agent_grid_export_csv_request: AgentGridExportCsvRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_agent_grid_csv_export_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_export_csv_request=agent_grid_export_csv_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def start_agent_grid_csv_export_with_http_info(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_export_csv_request: AgentGridExportCsvRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Start async CSV export
+
+        Kick off an async CSV export of the Flow Table's rows honoring the active filter contract. Returns a task ID; poll ``GET /export-csv/{task_id}`` for the presigned download URL. Column order follows the grid's schema_definition so the export round-trips through Import CSV. Capped at 100,000 rows.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_export_csv_request: (required)
+        :type agent_grid_export_csv_request: AgentGridExportCsvRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_agent_grid_csv_export_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_export_csv_request=agent_grid_export_csv_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def start_agent_grid_csv_export_without_preload_content(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_export_csv_request: AgentGridExportCsvRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Start async CSV export
+
+        Kick off an async CSV export of the Flow Table's rows honoring the active filter contract. Returns a task ID; poll ``GET /export-csv/{task_id}`` for the presigned download URL. Column order follows the grid's schema_definition so the export round-trips through Import CSV. Capped at 100,000 rows.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_export_csv_request: (required)
+        :type agent_grid_export_csv_request: AgentGridExportCsvRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_agent_grid_csv_export_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_export_csv_request=agent_grid_export_csv_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _start_agent_grid_csv_export_serialize(
+        self,
+        agent_grid_id,
+        workspace_id,
+        agent_grid_export_csv_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if agent_grid_id is not None:
+            _path_params['agent_grid_id'] = agent_grid_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if agent_grid_export_csv_request is not None:
+            _body_params = agent_grid_export_csv_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/agent_grids/{agent_grid_id}/export-csv',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_agent_grid(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_update_request: AgentGridUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AgentGridResponse:
+        """Update a Flow Table
+
+        Updates a Flow Table's name and/or description. Both body fields are optional; only the provided fields are applied. The schema itself is immutable after creation.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_update_request: (required)
+        :type agent_grid_update_request: AgentGridUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_update_request=agent_grid_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_agent_grid_with_http_info(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_update_request: AgentGridUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AgentGridResponse]:
+        """Update a Flow Table
+
+        Updates a Flow Table's name and/or description. Both body fields are optional; only the provided fields are applied. The schema itself is immutable after creation.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_update_request: (required)
+        :type agent_grid_update_request: AgentGridUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_update_request=agent_grid_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_agent_grid_without_preload_content(
+        self,
+        agent_grid_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_update_request: AgentGridUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update a Flow Table
+
+        Updates a Flow Table's name and/or description. Both body fields are optional; only the provided fields are applied. The schema itself is immutable after creation.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_update_request: (required)
+        :type agent_grid_update_request: AgentGridUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_serialize(
+            agent_grid_id=agent_grid_id,
+            workspace_id=workspace_id,
+            agent_grid_update_request=agent_grid_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AgentGridResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_agent_grid_serialize(
+        self,
+        agent_grid_id,
+        workspace_id,
+        agent_grid_update_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if agent_grid_id is not None:
+            _path_params['agent_grid_id'] = agent_grid_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if agent_grid_update_request is not None:
+            _body_params = agent_grid_update_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/v2/agent_grids/{agent_grid_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_agent_grid_row(
+        self,
+        agent_grid_id: StrictStr,
+        row_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_row_update_request: AgentGridRowUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Dict[str, object]:
+        """Update a row
+
+        Partial-update a row's cells (inline edit). Only fields present in the ``data`` body are written; the rest of the row stays untouched. Unique-key fields cannot be edited in place — delete and re-insert the row instead.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param row_id: (required)
+        :type row_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_row_update_request: (required)
+        :type agent_grid_row_update_request: AgentGridRowUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_row_serialize(
+            agent_grid_id=agent_grid_id,
+            row_id=row_id,
+            workspace_id=workspace_id,
+            agent_grid_row_update_request=agent_grid_row_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Dict[str, object]",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_agent_grid_row_with_http_info(
+        self,
+        agent_grid_id: StrictStr,
+        row_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_row_update_request: AgentGridRowUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Dict[str, object]]:
+        """Update a row
+
+        Partial-update a row's cells (inline edit). Only fields present in the ``data`` body are written; the rest of the row stays untouched. Unique-key fields cannot be edited in place — delete and re-insert the row instead.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param row_id: (required)
+        :type row_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_row_update_request: (required)
+        :type agent_grid_row_update_request: AgentGridRowUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_row_serialize(
+            agent_grid_id=agent_grid_id,
+            row_id=row_id,
+            workspace_id=workspace_id,
+            agent_grid_row_update_request=agent_grid_row_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Dict[str, object]",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_agent_grid_row_without_preload_content(
+        self,
+        agent_grid_id: StrictStr,
+        row_id: StrictStr,
+        workspace_id: StrictStr,
+        agent_grid_row_update_request: AgentGridRowUpdateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update a row
+
+        Partial-update a row's cells (inline edit). Only fields present in the ``data`` body are written; the rest of the row stays untouched. Unique-key fields cannot be edited in place — delete and re-insert the row instead.
+
+        :param agent_grid_id: (required)
+        :type agent_grid_id: str
+        :param row_id: (required)
+        :type row_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param agent_grid_row_update_request: (required)
+        :type agent_grid_row_update_request: AgentGridRowUpdateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_agent_grid_row_serialize(
+            agent_grid_id=agent_grid_id,
+            row_id=row_id,
+            workspace_id=workspace_id,
+            agent_grid_row_update_request=agent_grid_row_update_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Dict[str, object]",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_agent_grid_row_serialize(
+        self,
+        agent_grid_id,
+        row_id,
+        workspace_id,
+        agent_grid_row_update_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if agent_grid_id is not None:
+            _path_params['agent_grid_id'] = agent_grid_id
+        if row_id is not None:
+            _path_params['row_id'] = row_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if agent_grid_row_update_request is not None:
+            _body_params = agent_grid_row_update_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/v2/agent_grids/{agent_grid_id}/rows/{row_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

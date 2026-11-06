@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** | The message | 
 **post_back_url** | **str** | The postback URL | [optional] 
+**interactive_auth_enabled** | **bool** | Allow signed-in MCP OAuth for this invocation | [optional] [default to False]
+**interactive_auth_return_route** | **str** | Same-origin AI Studio route to restore after OAuth | [optional] 
+**operation_id** | **str** | Client id of this request. A Back it causes is applied once: a retry with the same id succeeds without going back again | [optional] 
 
 ## Example
 

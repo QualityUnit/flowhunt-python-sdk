@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cat_name** | **str** | The agent category name | [optional] 
 **limit** | **int** | The limit of the search | [optional] 
+**offset** | **int** | The search offset | [optional] 
 
 ## Example
 

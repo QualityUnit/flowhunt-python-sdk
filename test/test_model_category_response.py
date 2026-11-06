@@ -46,13 +46,11 @@ class TestModelCategoryResponse(unittest.TestCase):
                         icon_hint = '', 
                         available_in_flow_v3 = True, 
                         capabilities = flowhunt.models.model_capabilities_response.ModelCapabilitiesResponse(
-                            supports_loras = True, 
                             supports_guidance = True, 
                             supports_cfg = True, 
                             supports_steps = True, 
                             supports_multiple_outputs = True, 
                             supports_aspect_ratio = True, 
-                            supports_characters = True, 
                             supports_resolution = True, 
                             supports_duration = True, 
                             supports_audio = True, 
@@ -74,6 +72,9 @@ class TestModelCategoryResponse(unittest.TestCase):
                                 ], 
                             duration_options = [
                                 56
+                                ], 
+                            aspect_ratio_options = [
+                                ''
                                 ], 
                             default_steps = 56, 
                             min_steps = 56, 
@@ -95,13 +96,11 @@ class TestModelCategoryResponse(unittest.TestCase):
                         icon_hint = '', 
                         available_in_flow_v3 = True, 
                         capabilities = flowhunt.models.model_capabilities_response.ModelCapabilitiesResponse(
-                            supports_loras = True, 
                             supports_guidance = True, 
                             supports_cfg = True, 
                             supports_steps = True, 
                             supports_multiple_outputs = True, 
                             supports_aspect_ratio = True, 
-                            supports_characters = True, 
                             supports_resolution = True, 
                             supports_duration = True, 
                             supports_audio = True, 
@@ -123,6 +122,9 @@ class TestModelCategoryResponse(unittest.TestCase):
                                 ], 
                             duration_options = [
                                 56
+                                ], 
+                            aspect_ratio_options = [
+                                ''
                                 ], 
                             default_steps = 56, 
                             min_steps = 56, 

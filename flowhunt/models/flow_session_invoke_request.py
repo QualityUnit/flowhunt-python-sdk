@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,9 +27,12 @@ class FlowSessionInvokeRequest(BaseModel):
     """
     FlowSessionInvokeRequest
     """ # noqa: E501
-    message: StrictStr = Field(description="The message")
+    message: Annotated[str, Field(strict=True, max_length=16384)] = Field(description="The message")
     post_back_url: Optional[StrictStr] = Field(default=None, description="The postback URL")
-    __properties: ClassVar[List[str]] = ["message", "post_back_url"]
+    interactive_auth_enabled: Optional[StrictBool] = Field(default=False, description="Allow signed-in MCP OAuth for this invocation")
+    interactive_auth_return_route: Optional[StrictStr] = Field(default=None, description="Same-origin AI Studio route to restore after OAuth")
+    operation_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="Client id of this request. A Back it causes is applied once: a retry with the same id succeeds without going back again")
+    __properties: ClassVar[List[str]] = ["message", "post_back_url", "interactive_auth_enabled", "interactive_auth_return_route", "operation_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,7 +86,10 @@ class FlowSessionInvokeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "message": obj.get("message"),
-            "post_back_url": obj.get("post_back_url")
+            "post_back_url": obj.get("post_back_url"),
+            "interactive_auth_enabled": obj.get("interactive_auth_enabled") if obj.get("interactive_auth_enabled") is not None else False,
+            "interactive_auth_return_route": obj.get("interactive_auth_return_route"),
+            "operation_id": obj.get("operation_id")
         })
         return _obj
 

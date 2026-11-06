@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.flow_cron_status import FlowCronStatus
@@ -30,8 +29,8 @@ class FlowCronResponse(BaseModel):
     """ # noqa: E501
     flow_id: StrictStr
     cron_id: StrictStr
-    last_run: Optional[datetime] = None
-    next_run: Optional[datetime] = None
+    last_run: Optional[StrictStr] = None
+    next_run: Optional[StrictStr] = None
     status: FlowCronStatus
     input_text: Optional[StrictStr] = None
     interval_settings: StrictStr

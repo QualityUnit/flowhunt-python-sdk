@@ -1,0 +1,33 @@
+# LinkRunListResponse
+
+One page of a domain's apply/removal/generate runs, newest first.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**runs** | [**List[LinkRunSchema]**](LinkRunSchema.md) |  | [optional] 
+**total** | **int** |  | [optional] [default to 0]
+**page** | **int** |  | [optional] [default to 1]
+**page_size** | **int** |  | [optional] [default to 50]
+
+## Example
+
+```python
+from flowhunt.models.link_run_list_response import LinkRunListResponse
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of LinkRunListResponse from a JSON string
+link_run_list_response_instance = LinkRunListResponse.from_json(json)
+# print the JSON string representation of the object
+print(LinkRunListResponse.to_json())
+
+# convert the object into a dict
+link_run_list_response_dict = link_run_list_response_instance.to_dict()
+# create an instance of LinkRunListResponse from a dict
+link_run_list_response_from_dict = LinkRunListResponse.from_dict(link_run_list_response_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

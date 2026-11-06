@@ -33,7 +33,11 @@
 
 * `EVALUATE_CLIENT_JS` (value: `'evaluate_client_js'`)
 
+* `CONVERSATION_ANCHOR` (value: `'conversation_anchor'`)
+
 * `SESSION_CLOSED` (value: `'session_closed'`)
+
+* `SESSION_ESCALATED` (value: `'session_escalated'`)
 
 * `AGENT_INITIALIZED` (value: `'agent_initialized'`)
 
@@ -44,6 +48,8 @@
 * `INTEGRATION_MISSING` (value: `'integration_missing'`)
 
 * `FILE_ACCESS_REQUIRED` (value: `'file_access_required'`)
+
+* `MCP_AUTH_REQUIRED` (value: `'mcp_auth_required'`)
 
 * `ADD_COMPONENT` (value: `'add_component'`)
 

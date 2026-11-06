@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -32,8 +31,8 @@ class ProjectIssueTagResponse(BaseModel):
     name: StrictStr = Field(description="Tag name")
     description: Optional[StrictStr] = Field(default=None, description="Tag description")
     color: StrictStr = Field(description="Tag color hex code")
-    created_at: datetime = Field(description="Created at")
-    updated_at: Optional[datetime] = Field(default=None, description="Updated at")
+    created_at: StrictStr = Field(description="Created at")
+    updated_at: Optional[StrictStr] = Field(default=None, description="Updated at")
     __properties: ClassVar[List[str]] = ["id", "project_id", "name", "description", "color", "created_at", "updated_at"]
 
     model_config = ConfigDict(

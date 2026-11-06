@@ -42,7 +42,8 @@ class TestMCPConnectorTestResponse(unittest.TestCase):
                         name = '', 
                         description = '', 
                         input_schema = { }, )
-                    ]
+                    ],
+                oauth_ready = True
             )
         else:
             return MCPConnectorTestResponse(

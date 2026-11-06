@@ -20,6 +20,8 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.inference_flow_response import InferenceFlowResponse
+from flowhunt.models.inference_user_response import InferenceUserResponse
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -37,7 +39,9 @@ class ImageInferenceResponse(BaseModel):
     ai_model: StrictStr = Field(description="The AI model used for the inference")
     status: StrictStr = Field(description="The status of the inference")
     error_msg: Optional[StrictStr] = Field(default=None, description="The error message")
-    __properties: ClassVar[List[str]] = ["inference_id", "image_url_outputs", "date_created", "prompt", "styles", "effects", "aspect_ratio", "ai_model", "status", "error_msg"]
+    created_by: Optional[InferenceUserResponse] = Field(default=None, description="The user who created the inference. Null for legacy records that predate creator tracking, when the user has since been deleted, or when the inference was created by a flow (see created_by_flow).")
+    created_by_flow: Optional[InferenceFlowResponse] = Field(default=None, description="The flow that created the inference, when generated from a flow run. Takes priority over created_by for display. Null for user-created or legacy records, or when the flow has since been deleted.")
+    __properties: ClassVar[List[str]] = ["inference_id", "image_url_outputs", "date_created", "prompt", "styles", "effects", "aspect_ratio", "ai_model", "status", "error_msg", "created_by", "created_by_flow"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -78,6 +82,12 @@ class ImageInferenceResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of created_by
+        if self.created_by:
+            _dict['created_by'] = self.created_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of created_by_flow
+        if self.created_by_flow:
+            _dict['created_by_flow'] = self.created_by_flow.to_dict()
         return _dict
 
     @classmethod
@@ -99,7 +109,9 @@ class ImageInferenceResponse(BaseModel):
             "aspect_ratio": obj.get("aspect_ratio"),
             "ai_model": obj.get("ai_model"),
             "status": obj.get("status"),
-            "error_msg": obj.get("error_msg")
+            "error_msg": obj.get("error_msg"),
+            "created_by": InferenceUserResponse.from_dict(obj["created_by"]) if obj.get("created_by") is not None else None,
+            "created_by_flow": InferenceFlowResponse.from_dict(obj["created_by_flow"]) if obj.get("created_by_flow") is not None else None
         })
         return _obj
 

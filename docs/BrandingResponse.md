@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **show_ads_ai** | **bool** |  | [optional] [default to True]
 **show_photomatic_ai** | **bool** |  | [optional] [default to True]
 **show_ai_factory** | **bool** |  | [optional] [default to True]
+**show_amicited** | **bool** |  | [optional] [default to True]
 **custom_my_agents_label** | **str** |  | [optional] 
 **custom_my_assistants_label** | **str** |  | [optional] 
 **custom_active_services_label** | **str** |  | [optional] 

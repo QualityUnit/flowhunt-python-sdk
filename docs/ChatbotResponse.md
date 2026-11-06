@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **chatbot_id** | **str** | Chatbot id | 
 **title** | **str** | Tenant name | 
 **description** | **str** | Tenant description | [optional] 
-**flow_id** | **str** | Agent ID | 
+**flow_id** | **str** | Agent ID. Null for a caller without workspace READ access — see controllers/chatbot.py::_chatbot_to_public_response. | [optional] 
 **status** | [**ChatbotStatus**](ChatbotStatus.md) | Status | 
 **url_suffix** | **str** | URL suffix | [optional] 
 **theme** | **str** | Theme | [optional] 
@@ -34,6 +34,16 @@ Name | Type | Description | Notes
 **assistant_avatar_image_url** | **str** | URL for the assistant avatar image | [optional] 
 **remove_branding** | **bool** | Whether to remove FlowHunt branding from the chatbot | [optional] 
 **chatbot_style** | **str** | Chatbot style (embedded or not) | [optional] 
+**search_button_text** | **str** | Label of the commerceSearch Ask AI button (null &#x3D; &#39;Ask AI&#39;) | [optional] 
+**search_input_placeholder** | **str** | Placeholder of the commerceSearch input (null &#x3D; &#39;Search products&#39;) | [optional] 
+**search_button_inside_input** | **bool** | Render the commerceSearch Ask AI button inside the search field | [optional] 
+**search_input_border_color** | **str** | commerceSearch input border color | [optional] 
+**search_input_background_color** | **str** | commerceSearch input background color | [optional] 
+**search_input_text_color** | **str** | commerceSearch input text color | [optional] 
+**search_input_border_radius** | **int** | commerceSearch input and button corner radius in pixels | [optional] 
+**search_button_background_color** | **str** | commerceSearch Ask AI button background color (null &#x3D; brand gradient) | [optional] 
+**search_button_text_color** | **str** | commerceSearch Ask AI button text color | [optional] 
+**search_sample_queries** | **List[str]** | Prompts the commerceSearch AI Mode offers | [optional] 
 **session_message_history** | **bool** | Whether to show session message history | [optional] 
 **show_embed_close_button** | **bool** | Whether to show a close button in the embedded chatbot header | [optional] 
 **chatbot_bubble_size** | **int** | Chatbot bubble size  | [optional] 

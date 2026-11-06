@@ -47,13 +47,6 @@ class TestCustomModelsApi(unittest.TestCase):
         """
         pass
 
-    def test_get_available_models(self) -> None:
-        """Test case for get_available_models
-
-        Get Available Models
-        """
-        pass
-
     def test_list_ollama_models(self) -> None:
         """Test case for list_ollama_models
 

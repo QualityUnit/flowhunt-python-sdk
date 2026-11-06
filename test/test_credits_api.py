@@ -33,10 +33,24 @@ class TestCreditsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_credit_settings(self) -> None:
+        """Test case for get_credit_settings
+
+        Get Credit Settings
+        """
+        pass
+
     def test_get_daily_chart_data(self) -> None:
         """Test case for get_daily_chart_data
 
         Get Daily Chart Data
+        """
+        pass
+
+    def test_get_daily_flow_chart_data(self) -> None:
+        """Test case for get_daily_flow_chart_data
+
+        Get Daily Flow Chart Data
         """
         pass
 
@@ -58,6 +72,20 @@ class TestCreditsApi(unittest.TestCase):
         """Test case for search_daily_credit_transactions
 
         Search Daily Credit Transactions
+        """
+        pass
+
+    def test_update_auto_recharge(self) -> None:
+        """Test case for update_auto_recharge
+
+        Update Auto Recharge
+        """
+        pass
+
+    def test_update_credit_alert(self) -> None:
+        """Test case for update_credit_alert
+
+        Update Credit Alert
         """
         pass
 

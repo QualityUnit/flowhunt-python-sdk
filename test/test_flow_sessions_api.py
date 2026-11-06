@@ -26,6 +26,13 @@ class TestFlowSessionsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_apply_improved_prompt(self) -> None:
+        """Test case for apply_improved_prompt
+
+        Apply Improved Prompt
+        """
+        pass
+
     def test_delete_chatbot_session_view(self) -> None:
         """Test case for delete_chatbot_session_view
 
@@ -54,10 +61,31 @@ class TestFlowSessionsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_chatbot_sessions_csv_export_status(self) -> None:
+        """Test case for get_chatbot_sessions_csv_export_status
+
+        Get Chatbot Sessions Csv Export Status
+        """
+        pass
+
     def test_get_tool_calls_chart_feedback(self) -> None:
         """Test case for get_tool_calls_chart_feedback
 
         Get Tool Calls Chart Feedback
+        """
+        pass
+
+    def test_improve_prompt_from_history(self) -> None:
+        """Test case for improve_prompt_from_history
+
+        Improve Prompt From History
+        """
+        pass
+
+    def test_poll_improved_prompt(self) -> None:
+        """Test case for poll_improved_prompt
+
+        Poll Improved Prompt
         """
         pass
 
@@ -72,6 +100,13 @@ class TestFlowSessionsApi(unittest.TestCase):
         """Test case for search_flow_event
 
         Search Flow Event
+        """
+        pass
+
+    def test_start_chatbot_sessions_csv_export(self) -> None:
+        """Test case for start_chatbot_sessions_csv_export
+
+        Start Chatbot Sessions Csv Export
         """
         pass
 

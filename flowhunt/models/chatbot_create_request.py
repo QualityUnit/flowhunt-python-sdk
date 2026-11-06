@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.chatbot_status import ChatbotStatus
@@ -47,7 +47,7 @@ class ChatbotCreateRequest(BaseModel):
     text_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="Text color for global theme in hexadecimal")
     chat_bubble_img_url: Optional[StrictStr] = Field(default=None, description="URL to load the chat bubble image")
     chatbot_theme: Optional[Annotated[str, Field(strict=True, max_length=1)]] = Field(default=None, description="Chatbot theme (light or dark)")
-    chatbot_position: Optional[Annotated[str, Field(strict=True, max_length=2)]] = Field(default='BR', description="Chatbot position (BR, BL, TR, TL)")
+    chatbot_position: Optional[Annotated[str, Field(strict=True)]] = Field(default='BR', description="Chatbot position (BR, BL, TR, TL)")
     text_direction: Optional[Annotated[str, Field(strict=True, max_length=1)]] = Field(default='A', description="Text direction (A=Auto, L=LTR, R=RTL)")
     message_placeholder: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Placeholder text for message input")
     chatbot_header_text: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Text displayed in chatbot header")
@@ -55,7 +55,17 @@ class ChatbotCreateRequest(BaseModel):
     assistant_avatar_image_url: Optional[StrictStr] = Field(default=None, description="URL for the assistant avatar image")
     remove_branding: Optional[StrictBool] = Field(default=False, description="Whether to remove FlowHunt branding from the chatbot")
     chatbot_style: Optional[Annotated[str, Field(strict=True, max_length=30)]] = Field(default=None, description="Chatbot style (default or custom)")
-    session_message_history: Optional[StrictBool] = Field(default=False, description="Session message history")
+    search_button_text: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Label of the commerceSearch Ask AI button (null = 'Ask AI')")
+    search_input_placeholder: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Placeholder of the commerceSearch input (null = 'Search products')")
+    search_button_inside_input: Optional[StrictBool] = Field(default=None, description="Render the commerceSearch Ask AI button inside the search field")
+    search_input_border_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="commerceSearch input border color")
+    search_input_background_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="commerceSearch input background color")
+    search_input_text_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="commerceSearch input text color")
+    search_input_border_radius: Optional[Annotated[int, Field(le=50, strict=True, ge=0)]] = Field(default=None, description="commerceSearch input and button corner radius in pixels")
+    search_button_background_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="commerceSearch Ask AI button background color (null = brand gradient)")
+    search_button_text_color: Optional[Annotated[str, Field(strict=True, max_length=7)]] = Field(default=None, description="commerceSearch Ask AI button text color")
+    search_sample_queries: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=120)]], Field(max_length=4)]] = Field(default=None, description="Prompts the commerceSearch AI Mode offers (null = defaults)")
+    session_message_history: Optional[StrictBool] = Field(default=None, description="Session message history")
     show_embed_close_button: Optional[StrictBool] = Field(default=False, description="Whether to show a close button in the embedded chatbot header")
     chatbot_bubble_size: Optional[StrictInt] = Field(default=None, description="Chatbot bubble size")
     message_header_logo_url: Optional[StrictStr] = Field(default=None, description="URL for the message header logo")
@@ -63,7 +73,17 @@ class ChatbotCreateRequest(BaseModel):
     popup_messages_delay: Optional[StrictInt] = Field(default=None, description="Delay in seconds before showing popup messages")
     language: Optional[Annotated[str, Field(strict=True, max_length=10)]] = Field(default='en', description="Language code for chatbot UI and loading indicators (ISO 639-1)")
     max_input_characters: Optional[StrictInt] = Field(default=None, description="Maximum number of characters allowed in a single chat message input (null = unlimited)")
-    __properties: ClassVar[List[str]] = ["title", "description", "flow_id", "status", "url_suffix", "theme", "max_window_size", "max_window_height", "msg_rpm", "msg_ip_rpm", "ratelimit_msg", "chatbot_description", "show_chatbot_header", "chat_bubble_bg_color", "chat_bubble_icon_color", "primary_color", "text_color", "chat_bubble_img_url", "chatbot_theme", "chatbot_position", "text_direction", "message_placeholder", "chatbot_header_text", "chatbot_header_logo_url", "assistant_avatar_image_url", "remove_branding", "chatbot_style", "session_message_history", "show_embed_close_button", "chatbot_bubble_size", "message_header_logo_url", "popup_messages", "popup_messages_delay", "language", "max_input_characters"]
+    __properties: ClassVar[List[str]] = ["title", "description", "flow_id", "status", "url_suffix", "theme", "max_window_size", "max_window_height", "msg_rpm", "msg_ip_rpm", "ratelimit_msg", "chatbot_description", "show_chatbot_header", "chat_bubble_bg_color", "chat_bubble_icon_color", "primary_color", "text_color", "chat_bubble_img_url", "chatbot_theme", "chatbot_position", "text_direction", "message_placeholder", "chatbot_header_text", "chatbot_header_logo_url", "assistant_avatar_image_url", "remove_branding", "chatbot_style", "search_button_text", "search_input_placeholder", "search_button_inside_input", "search_input_border_color", "search_input_background_color", "search_input_text_color", "search_input_border_radius", "search_button_background_color", "search_button_text_color", "search_sample_queries", "session_message_history", "show_embed_close_button", "chatbot_bubble_size", "message_header_logo_url", "popup_messages", "popup_messages_delay", "language", "max_input_characters"]
+
+    @field_validator('chatbot_position')
+    def chatbot_position_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(BR|BL|TR|TL)$", value):
+            raise ValueError(r"must validate the regular expression /^(BR|BL|TR|TL)$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -143,7 +163,17 @@ class ChatbotCreateRequest(BaseModel):
             "assistant_avatar_image_url": obj.get("assistant_avatar_image_url"),
             "remove_branding": obj.get("remove_branding") if obj.get("remove_branding") is not None else False,
             "chatbot_style": obj.get("chatbot_style"),
-            "session_message_history": obj.get("session_message_history") if obj.get("session_message_history") is not None else False,
+            "search_button_text": obj.get("search_button_text"),
+            "search_input_placeholder": obj.get("search_input_placeholder"),
+            "search_button_inside_input": obj.get("search_button_inside_input"),
+            "search_input_border_color": obj.get("search_input_border_color"),
+            "search_input_background_color": obj.get("search_input_background_color"),
+            "search_input_text_color": obj.get("search_input_text_color"),
+            "search_input_border_radius": obj.get("search_input_border_radius"),
+            "search_button_background_color": obj.get("search_button_background_color"),
+            "search_button_text_color": obj.get("search_button_text_color"),
+            "search_sample_queries": obj.get("search_sample_queries"),
+            "session_message_history": obj.get("session_message_history"),
             "show_embed_close_button": obj.get("show_embed_close_button") if obj.get("show_embed_close_button") is not None else False,
             "chatbot_bubble_size": obj.get("chatbot_bubble_size"),
             "message_header_logo_url": obj.get("message_header_logo_url"),

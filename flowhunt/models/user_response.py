@@ -37,9 +37,13 @@ class UserResponse(BaseModel):
     api_key_workspace_id: Optional[StrictStr] = Field(default=None, description="Workspace ID of the API Key")
     product_plans: Optional[Dict[str, SubscriptionPlan]] = Field(default=None, description="Product plans of the user")
     billing_provider: Optional[BillingProvider] = Field(default=None, description="Billing provider for the user (S for Stripe, H for Shopify)")
+    billing_business_id: Optional[StrictStr] = Field(default=None, description="Optional OIN / Business ID printed on the user's Stripe invoices. Part of the user object; edited via PUT /v2/users/me/settings (issue #7173).")
+    billing_tax_id: Optional[StrictStr] = Field(default=None, description="Optional non-VAT Tax ID printed on the user's Stripe invoices. Part of the user object; edited via PUT /v2/users/me/settings (issue #7173).")
     sudoer: Optional[StrictBool] = Field(default=False, description="Whether the user has superuser privileges")
     onboarding: Optional[OnboardingStateResponse] = Field(default=None, description="Current onboarding state from user settings; frontend redirects to /welcome when completed is false.")
-    __properties: ClassVar[List[str]] = ["user_id", "email", "username", "is_active", "avatar_url", "api_key_workspace_id", "product_plans", "billing_provider", "sudoer", "onboarding"]
+    account_just_created: Optional[StrictBool] = Field(default=False, description="True on the FIRST /v2/auth/me response after account creation, false thereafter. The frontend uses this one-shot flag to fire the Trial_sign_up GTM dataLayer event exactly once per account across concurrent tabs, reloads and devices (issue #6983). Always false for internal email domains configured via TRIAL_SIGN_UP_INTERNAL_EMAIL_DOMAINS.")
+    affiliate_referral_eligible: Optional[StrictBool] = Field(default=False, description="Short-lived hint that signup referral attribution may still be submitted. The referral endpoint independently enforces the window.")
+    __properties: ClassVar[List[str]] = ["user_id", "email", "username", "is_active", "avatar_url", "api_key_workspace_id", "product_plans", "billing_provider", "billing_business_id", "billing_tax_id", "sudoer", "onboarding", "account_just_created", "affiliate_referral_eligible"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,8 +107,12 @@ class UserResponse(BaseModel):
             "api_key_workspace_id": obj.get("api_key_workspace_id"),
             "product_plans": dict((_k, _v) for _k, _v in obj.get("product_plans").items()) if obj.get("product_plans") is not None else None,
             "billing_provider": obj.get("billing_provider"),
+            "billing_business_id": obj.get("billing_business_id"),
+            "billing_tax_id": obj.get("billing_tax_id"),
             "sudoer": obj.get("sudoer") if obj.get("sudoer") is not None else False,
-            "onboarding": OnboardingStateResponse.from_dict(obj["onboarding"]) if obj.get("onboarding") is not None else None
+            "onboarding": OnboardingStateResponse.from_dict(obj["onboarding"]) if obj.get("onboarding") is not None else None,
+            "account_just_created": obj.get("account_just_created") if obj.get("account_just_created") is not None else False,
+            "affiliate_referral_eligible": obj.get("affiliate_referral_eligible") if obj.get("affiliate_referral_eligible") is not None else False
         })
         return _obj
 

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +31,8 @@ class PromptCategorySearchRequest(BaseModel):
     cat_name: Optional[StrictStr] = Field(default=None, description="Category name")
     description: Optional[StrictStr] = Field(default=None, description="Category description")
     limit: Optional[StrictInt] = Field(default=100, description="Limit")
-    __properties: ClassVar[List[str]] = ["cat_id", "cat_name", "description", "limit"]
+    offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Offset")
+    __properties: ClassVar[List[str]] = ["cat_id", "cat_name", "description", "limit", "offset"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,7 +88,8 @@ class PromptCategorySearchRequest(BaseModel):
             "cat_id": obj.get("cat_id"),
             "cat_name": obj.get("cat_name"),
             "description": obj.get("description"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100
+            "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "offset": obj.get("offset")
         })
         return _obj
 

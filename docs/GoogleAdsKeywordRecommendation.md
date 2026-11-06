@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **group_name** | **str** | Group Name | 
 **keyword_id** | **str** | Keyword ID | 
 **keyword** | **str** | Keyword | 
-**created_at** | **datetime** | Created At | [optional] 
+**created_at** | **str** | Created At | [optional] 
 **recommendations** | [**List[GoogleAdsRecommendation]**](GoogleAdsRecommendation.md) | Recommendet actions | [optional] [default to []]
 
 ## Example

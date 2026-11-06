@@ -36,10 +36,12 @@ class FlowSessionEvent(BaseModel):
     created_at_timestamp: StrictStr = Field(description="Created at")
     action_type: FlowEventActionType = Field(description="Action type")
     credits: Union[StrictFloat, StrictInt] = Field(description="Credits")
+    sequence: Optional[StrictInt] = Field(default=None, description="Stable per-session event order, assigned once when the event is appended; None for events written before it existed")
+    llm_credits: Optional[StrictInt] = Field(default=None, description="Part of credits consumed by LLM calls; the rest is tool and step charges")
     metadata: Optional[Metadata] = None
     component_name: Optional[StrictStr] = Field(default=None, description="Component name")
     run_id: Optional[StrictStr] = Field(default=None, description="Pyworkflow run id that produced this event. Set on events emitted from inside a worker workflow so callers (e.g. check_async_task) can filter the session log to a single async task.")
-    __properties: ClassVar[List[str]] = ["workspace_id", "session_id", "event_id", "event_type", "created_at_timestamp", "action_type", "credits", "metadata", "component_name", "run_id"]
+    __properties: ClassVar[List[str]] = ["workspace_id", "session_id", "event_id", "event_type", "created_at_timestamp", "action_type", "credits", "sequence", "llm_credits", "metadata", "component_name", "run_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +104,8 @@ class FlowSessionEvent(BaseModel):
             "created_at_timestamp": obj.get("created_at_timestamp"),
             "action_type": obj.get("action_type"),
             "credits": obj.get("credits"),
+            "sequence": obj.get("sequence"),
+            "llm_credits": obj.get("llm_credits"),
             "metadata": Metadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
             "component_name": obj.get("component_name"),
             "run_id": obj.get("run_id")

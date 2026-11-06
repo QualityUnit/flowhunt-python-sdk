@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class IntegrationSlug(str, Enum):
     """
-    IntegrationSlug
+    A workspace integration's wire identifier.  ``str(slug)`` and ``f\"{slug}\"`` yield the value, not ``\"IntegrationSlug.NAME\"``. Python 3.11 changed ``Enum.__str__`` for mixin enums, which silently turned every f-string of a member into a Python repr — that is how ~20 integration handlers ended up putting ``?integration=IntegrationSlug.SHOPIFY_INTEGRATION`` in their redirect URLs, and how #5637 broke the post-OAuth modal. Restoring ``str`` semantics here fixes those sites and any added later, instead of asking every caller to remember ``.value``.
     """
 
     """
@@ -46,6 +46,10 @@ class IntegrationSlug(str, Enum):
     ATLASSIAN_TOKEN_INTEGRATION = 'atlassian_token_integration'
     ATLASSIAN_OAUTH_INTEGRATION = 'atlassian_oauth_integration'
     BIZNISWEB_INTEGRATION = 'biznisweb_integration'
+    WOOCOMMERCE_INTEGRATION = 'woocommerce_integration'
+    STRIPE_INTEGRATION = 'stripe_integration'
+    PRESTASHOP_INTEGRATION = 'prestashop_integration'
+    SHOPTET_INTEGRATION = 'shoptet_integration'
     BITRIX24_INTEGRATION = 'bitrix24_integration'
     API_SPORTS_INTEGRATION = 'api_sports_integration'
     GITHUB_INTEGRATION = 'github_integration'
@@ -70,8 +74,15 @@ class IntegrationSlug(str, Enum):
     ASANA_INTEGRATION = 'asana_integration'
     SALESFORCE_INTEGRATION = 'salesforce_integration'
     FINSTAT_INTEGRATION = 'finstat_integration'
+    VIMEO_INTEGRATION = 'vimeo_integration'
+    PRODUCT_FRUITS_INTEGRATION = 'product_fruits_integration'
+    FACEBOOK_ADS_INTEGRATION = 'facebook_ads_integration'
     KLAVIYO_INTEGRATION = 'klaviyo_integration'
     SMTP_MAIL_INTEGRATION = 'smtp_mail_integration'
+    S3_INTEGRATION = 's3_integration'
+    OPENAI_ADS_INTEGRATION = 'openai_ads_integration'
+    BING_WEBMASTERS_INTEGRATION = 'bing_webmasters_integration'
+    BING_ADS_INTEGRATION = 'bing_ads_integration'
     GOOGLE_CALENDAR_INTEGRATION = 'google_calendar_integration'
     GOOGLE_ADS_INTEGRATION = 'google_ads_integration'
     GOOGLE_DOCS_INTEGRATION = 'google_docs_integration'

@@ -41,6 +41,7 @@ class TestCreditTransactionSearchRequest(unittest.TestCase):
                 transaction_type = T,
                 context_id = '123435',
                 context_desc = 'search text',
+                flow_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384',
                 limit = 1000,
                 pagination = flowhunt.models.pagination.Pagination(
                     sorting_key_value = '', 

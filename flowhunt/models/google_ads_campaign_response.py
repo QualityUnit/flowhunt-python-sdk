@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.google_ads_action_type import GoogleAdsActionType
@@ -36,7 +35,7 @@ class GoogleAdsCampaignResponse(BaseModel):
     campaign_status: GoogleAdsCampaignStatus = Field(description="Campaign Status")
     language_code: Optional[StrictStr] = Field(default=None, description="Language Code")
     country: Optional[StrictStr] = Field(default=None, description="Country Code")
-    last_update: Optional[datetime] = Field(default=None, description="Last Update")
+    last_update: Optional[StrictStr] = Field(default=None, description="Last Update")
     action_type: GoogleAdsActionType = Field(description="Action Type")
     __properties: ClassVar[List[str]] = ["workspace_id", "customer_id", "campaign_id", "campaign_name", "campaign_status", "language_code", "country", "last_update", "action_type"]
 

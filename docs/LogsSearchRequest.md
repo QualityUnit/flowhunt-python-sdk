@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **page_size** | **int** | Number of results per page | [optional] [default to 50]
 **sort_by** | **str** | Field to sort results by | [optional] [default to 'created_at']
 **sort_direction** | [**SortDirection**](SortDirection.md) | Sort direction (asc or desc) | [optional] 
+**cursor_created_at** | **str** | created_at value from the previous page&#39;s last log | [optional] 
+**cursor_log_id** | **str** | log_id from the previous page&#39;s last log | [optional] 
 
 ## Example
 

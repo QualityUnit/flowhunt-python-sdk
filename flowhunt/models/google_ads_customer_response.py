@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.bool_char import BoolChar
@@ -39,8 +38,8 @@ class GoogleAdsCustomerResponse(BaseModel):
     min_impressions: StrictInt = Field(description="Minimum Impressions")
     min_clicks: StrictInt = Field(description="Minimum Clicks")
     process_negative_keywords: Optional[BoolChar] = Field(default=None, description="Process Negative Keywords")
-    last_update: Optional[datetime] = Field(default=None, description="Last Update")
-    next_update: Optional[datetime] = Field(default=None, description="Next Update")
+    last_update: Optional[StrictStr] = Field(default=None, description="Last Update")
+    next_update: Optional[StrictStr] = Field(default=None, description="Next Update")
     cron_settings: Optional[StrictStr] = Field(default=None, description="Cron Settings")
     action_type: GoogleAdsActionType = Field(description="Action Type")
     ga_measurement_id: Optional[StrictStr] = Field(default=None, description="Google Analytics Measurement ID")

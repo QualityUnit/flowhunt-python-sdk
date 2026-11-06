@@ -46,6 +46,7 @@ class TestV3ToolResponse(unittest.TestCase):
                     ''
                     ],
                 is_hitl = True,
+                returns_example = { },
                 parameters = [
                     flowhunt.models.v3_tool_parameter_response.V3ToolParameterResponse(
                         name = '', 

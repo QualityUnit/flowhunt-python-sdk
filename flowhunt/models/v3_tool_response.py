@@ -37,9 +37,10 @@ class V3ToolResponse(BaseModel):
     beta: Optional[StrictBool] = Field(default=False, description="Whether this tool is in beta")
     available_plans: Optional[List[StrictStr]] = Field(default=None, description="List of subscription plans this tool is available on")
     is_hitl: Optional[StrictBool] = Field(default=False, description="Whether this tool requires human-in-the-loop approval")
+    returns_example: Optional[Dict[str, Any]] = Field(default=None, description="Example of the JSON the tool returns to the agent")
     parameters: Optional[List[V3ToolParameterResponse]] = Field(default=None, description="Tool parameters")
     exclusive_groups: Optional[Dict[str, V3ExclusiveGroupResponse]] = Field(default=None, description="Exclusive group definitions for this tool")
-    __properties: ClassVar[List[str]] = ["step_name", "tool_name", "tool_description", "display_name", "category", "icon", "beta", "available_plans", "is_hitl", "parameters", "exclusive_groups"]
+    __properties: ClassVar[List[str]] = ["step_name", "tool_name", "tool_description", "display_name", "category", "icon", "beta", "available_plans", "is_hitl", "returns_example", "parameters", "exclusive_groups"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -115,6 +116,7 @@ class V3ToolResponse(BaseModel):
             "beta": obj.get("beta") if obj.get("beta") is not None else False,
             "available_plans": obj.get("available_plans"),
             "is_hitl": obj.get("is_hitl") if obj.get("is_hitl") is not None else False,
+            "returns_example": obj.get("returns_example"),
             "parameters": [V3ToolParameterResponse.from_dict(_item) for _item in obj["parameters"]] if obj.get("parameters") is not None else None,
             "exclusive_groups": dict(
                 (_k, V3ExclusiveGroupResponse.from_dict(_v))

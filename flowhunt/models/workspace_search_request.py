@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.pagination import Pagination
+from flowhunt.models.role import Role
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,9 +30,10 @@ class WorkspaceSearchRequest(BaseModel):
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="Name of the workspace")
     workspace_id: Optional[StrictStr] = Field(default=None, description="ID of the workspace")
+    role: Optional[Role] = Field(default=None, description="Filter to workspaces where the current user has this role")
     pagination: Optional[Pagination] = Field(default=None, description="Pagination parameters")
     limit: Optional[StrictInt] = Field(default=100, description="Limit")
-    __properties: ClassVar[List[str]] = ["name", "workspace_id", "pagination", "limit"]
+    __properties: ClassVar[List[str]] = ["name", "workspace_id", "role", "pagination", "limit"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +91,7 @@ class WorkspaceSearchRequest(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "workspace_id": obj.get("workspace_id"),
+            "role": obj.get("role"),
             "pagination": Pagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None,
             "limit": obj.get("limit") if obj.get("limit") is not None else 100
         })

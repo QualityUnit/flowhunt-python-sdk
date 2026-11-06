@@ -30,12 +30,13 @@ class ModelLimitsResponse(BaseModel):
     step_options: Optional[List[StrictInt]] = None
     guidance_options: Optional[List[StrictInt]] = None
     duration_options: Optional[List[StrictInt]] = None
+    aspect_ratio_options: Optional[List[StrictStr]] = None
     default_steps: Optional[StrictInt] = None
     min_steps: Optional[StrictInt] = None
     max_steps: Optional[StrictInt] = None
     max_reference_images: Optional[StrictInt] = 10
     resolution_type: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["max_outputs", "step_options", "guidance_options", "duration_options", "default_steps", "min_steps", "max_steps", "max_reference_images", "resolution_type"]
+    __properties: ClassVar[List[str]] = ["max_outputs", "step_options", "guidance_options", "duration_options", "aspect_ratio_options", "default_steps", "min_steps", "max_steps", "max_reference_images", "resolution_type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +93,7 @@ class ModelLimitsResponse(BaseModel):
             "step_options": obj.get("step_options"),
             "guidance_options": obj.get("guidance_options"),
             "duration_options": obj.get("duration_options"),
+            "aspect_ratio_options": obj.get("aspect_ratio_options"),
             "default_steps": obj.get("default_steps"),
             "min_steps": obj.get("min_steps"),
             "max_steps": obj.get("max_steps"),

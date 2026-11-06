@@ -16,9 +16,13 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictBool, StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr
 from typing import Any, List, Optional
+from typing_extensions import Annotated
 from flowhunt.models.completed import Completed
+from flowhunt.models.flow_batch_csv_export_request import FlowBatchCsvExportRequest
+from flowhunt.models.flow_batch_execute_request import FlowBatchExecuteRequest
+from flowhunt.models.flow_batch_export_request import FlowBatchExportRequest
 from flowhunt.models.flow_batch_filtered_execute_request import FlowBatchFilteredExecuteRequest
 from flowhunt.models.flow_batch_row_response import FlowBatchRowResponse
 from flowhunt.models.flow_batch_row_status import FlowBatchRowStatus
@@ -29,6 +33,7 @@ from flowhunt.models.flow_batch_run_detail_response import FlowBatchRunDetailRes
 from flowhunt.models.flow_batch_run_response import FlowBatchRunResponse
 from flowhunt.models.flow_batch_run_update_request import FlowBatchRunUpdateRequest
 from flowhunt.models.flow_batch_search_request import FlowBatchSearchRequest
+from flowhunt.models.flow_batch_stop_all_response import FlowBatchStopAllResponse
 from flowhunt.models.task_response import TaskResponse
 
 from flowhunt.api_client import ApiClient, RequestSerialized
@@ -2543,7 +2548,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2559,7 +2564,7 @@ class FlowBatchApi:
     ) -> FlowBatchRunResponse:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -2567,8 +2572,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2595,7 +2600,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2623,7 +2628,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2639,7 +2644,7 @@ class FlowBatchApi:
     ) -> ApiResponse[FlowBatchRunResponse]:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -2647,8 +2652,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2675,7 +2680,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2703,7 +2708,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2719,7 +2724,7 @@ class FlowBatchApi:
     ) -> RESTResponseType:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -2727,8 +2732,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2755,7 +2760,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2778,7 +2783,7 @@ class FlowBatchApi:
         flow_id,
         batch_run_id,
         workspace_id,
-        rerun_all,
+        flow_batch_execute_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2809,13 +2814,11 @@ class FlowBatchApi:
             
             _query_params.append(('workspace_id', workspace_id))
             
-        if rerun_all is not None:
-            
-            _query_params.append(('rerun_all', rerun_all))
-            
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if flow_batch_execute_request is not None:
+            _body_params = flow_batch_execute_request
 
 
         # set the HTTP header `Accept`
@@ -2826,6 +2829,19 @@ class FlowBatchApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2857,7 +2873,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2873,7 +2889,7 @@ class FlowBatchApi:
     ) -> FlowBatchRunResponse:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -2881,8 +2897,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2909,7 +2925,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2937,7 +2953,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2953,7 +2969,7 @@ class FlowBatchApi:
     ) -> ApiResponse[FlowBatchRunResponse]:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -2961,8 +2977,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2989,7 +3005,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3017,7 +3033,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        rerun_all: Optional[StrictBool] = None,
+        flow_batch_execute_request: FlowBatchExecuteRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3033,7 +3049,7 @@ class FlowBatchApi:
     ) -> RESTResponseType:
         """Execute Batch
 
-        Execute pending rows (or all non-running rows when rerun_all=true) in the batch run.
+        Execute rows in the batch run.  Body fields all default, so ``{}`` runs only pending rows: - default — run only **pending** rows. - ``rerun_all=true`` — re-run all non-running rows (pending/completed/failed). - ``rerun_statuses`` — re-run only rows in those statuses (e.g.   ``{\"rerun_statuses\": [\"failed\"]}``); takes precedence over ``rerun_all``.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -3041,8 +3057,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
-        :param rerun_all:
-        :type rerun_all: bool
+        :param flow_batch_execute_request: (required)
+        :type flow_batch_execute_request: FlowBatchExecuteRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3069,7 +3085,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
-            rerun_all=rerun_all,
+            flow_batch_execute_request=flow_batch_execute_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3092,7 +3108,7 @@ class FlowBatchApi:
         flow_id,
         batch_run_id,
         workspace_id,
-        rerun_all,
+        flow_batch_execute_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3123,13 +3139,11 @@ class FlowBatchApi:
             
             _query_params.append(('workspace_id', workspace_id))
             
-        if rerun_all is not None:
-            
-            _query_params.append(('rerun_all', rerun_all))
-            
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if flow_batch_execute_request is not None:
+            _body_params = flow_batch_execute_request
 
 
         # set the HTTP header `Accept`
@@ -3140,6 +3154,19 @@ class FlowBatchApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4440,11 +4467,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv(
+    def export_xlsx(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4458,9 +4486,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> object:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4468,6 +4496,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4490,10 +4520,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_serialize(
+        _param = self._export_xlsx_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4516,11 +4547,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv_with_http_info(
+    def export_xlsx_with_http_info(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4534,9 +4566,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[object]:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4544,6 +4576,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4566,10 +4600,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_serialize(
+        _param = self._export_xlsx_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4592,11 +4627,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv_without_preload_content(
+    def export_xlsx_without_preload_content(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4610,9 +4646,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4620,6 +4656,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4642,10 +4680,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_serialize(
+        _param = self._export_xlsx_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4663,11 +4702,12 @@ class FlowBatchApi:
         return response_data.response
 
 
-    def _export_csv_serialize(
+    def _export_xlsx_serialize(
         self,
         flow_id,
         batch_run_id,
         workspace_id,
+        exclude_columns,
         _request_auth,
         _content_type,
         _headers,
@@ -4677,6 +4717,7 @@ class FlowBatchApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'exclude_columns': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -4697,6 +4738,10 @@ class FlowBatchApi:
         if workspace_id is not None:
             
             _query_params.append(('workspace_id', workspace_id))
+            
+        if exclude_columns is not None:
+            
+            _query_params.append(('exclude_columns', exclude_columns))
             
         # process the header parameters
         # process the form parameters
@@ -4720,7 +4765,7 @@ class FlowBatchApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4737,11 +4782,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv_0(
+    def export_xlsx_0(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4755,9 +4801,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> object:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4765,6 +4811,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4787,10 +4835,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_0_serialize(
+        _param = self._export_xlsx_0_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4813,11 +4862,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv_0_with_http_info(
+    def export_xlsx_0_with_http_info(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4831,9 +4881,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[object]:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4841,6 +4891,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4863,10 +4915,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_0_serialize(
+        _param = self._export_xlsx_0_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4889,11 +4942,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def export_csv_0_without_preload_content(
+    def export_xlsx_0_without_preload_content(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        exclude_columns: Annotated[Optional[List[StrictStr]], Field(description="Fieldnames to omit; omit the param to export all columns")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4907,9 +4961,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Export Csv
+        """Export Xlsx
 
-        Export batch results as CSV.
+        Export batch results as an XLSX spreadsheet.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -4917,6 +4971,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param exclude_columns: Fieldnames to omit; omit the param to export all columns
+        :type exclude_columns: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4939,10 +4995,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._export_csv_0_serialize(
+        _param = self._export_xlsx_0_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            exclude_columns=exclude_columns,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4960,11 +5017,12 @@ class FlowBatchApi:
         return response_data.response
 
 
-    def _export_csv_0_serialize(
+    def _export_xlsx_0_serialize(
         self,
         flow_id,
         batch_run_id,
         workspace_id,
+        exclude_columns,
         _request_auth,
         _content_type,
         _headers,
@@ -4974,6 +5032,7 @@ class FlowBatchApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'exclude_columns': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -4994,6 +5053,10 @@ class FlowBatchApi:
         if workspace_id is not None:
             
             _query_params.append(('workspace_id', workspace_id))
+            
+        if exclude_columns is not None:
+            
+            _query_params.append(('exclude_columns', exclude_columns))
             
         # process the header parameters
         # process the form parameters
@@ -5017,7 +5080,7 @@ class FlowBatchApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-xlsx',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5714,6 +5777,630 @@ class FlowBatchApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_export_csv_status(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_export_csv_status_with_http_info(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_export_csv_status_without_preload_content(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_export_csv_status_serialize(
+        self,
+        flow_id,
+        batch_run_id,
+        task_id,
+        workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if flow_id is not None:
+            _path_params['flow_id'] = flow_id
+        if batch_run_id is not None:
+            _path_params['batch_run_id'] = batch_run_id
+        if task_id is not None:
+            _path_params['task_id'] = task_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_export_csv_status_0(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_export_csv_status_0_with_http_info(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_export_csv_status_0_without_preload_content(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Export Csv Status
+
+        Poll the status of a batch CSV export task. Returns a presigned URL on success.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_export_csv_status_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_export_csv_status_0_serialize(
+        self,
+        flow_id,
+        batch_run_id,
+        task_id,
+        workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if flow_id is not None:
+            _path_params['flow_id'] = flow_id
+        if batch_run_id is not None:
+            _path_params['batch_run_id'] = batch_run_id
+        if task_id is not None:
+            _path_params['task_id'] = task_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv/{task_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -8286,11 +8973,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def start_export_zip(
+    def start_export_csv(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8304,9 +8992,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TaskResponse:
-        """Start Export Zip
+        """Start Export Csv
 
-        Start an async batch ZIP export. Returns a task ID for polling.
+        Start an async batch CSV export. Returns a task ID for polling.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -8314,6 +9002,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8336,10 +9026,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._start_export_zip_serialize(
+        _param = self._start_export_csv_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8362,11 +9053,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def start_export_zip_with_http_info(
+    def start_export_csv_with_http_info(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8380,9 +9072,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TaskResponse]:
-        """Start Export Zip
+        """Start Export Csv
 
-        Start an async batch ZIP export. Returns a task ID for polling.
+        Start an async batch CSV export. Returns a task ID for polling.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -8390,6 +9082,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8412,10 +9106,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._start_export_zip_serialize(
+        _param = self._start_export_csv_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8438,11 +9133,12 @@ class FlowBatchApi:
 
 
     @validate_call
-    def start_export_zip_without_preload_content(
+    def start_export_csv_without_preload_content(
         self,
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8456,9 +9152,9 @@ class FlowBatchApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Start Export Zip
+        """Start Export Csv
 
-        Start an async batch ZIP export. Returns a task ID for polling.
+        Start an async batch CSV export. Returns a task ID for polling.
 
         :param flow_id: (required)
         :type flow_id: str
@@ -8466,6 +9162,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8488,10 +9186,11 @@ class FlowBatchApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._start_export_zip_serialize(
+        _param = self._start_export_csv_serialize(
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8509,11 +9208,12 @@ class FlowBatchApi:
         return response_data.response
 
 
-    def _start_export_zip_serialize(
+    def _start_export_csv_serialize(
         self,
         flow_id,
         batch_run_id,
         workspace_id,
+        flow_batch_csv_export_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8547,6 +9247,8 @@ class FlowBatchApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if flow_batch_csv_export_request is not None:
+            _body_params = flow_batch_csv_export_request
 
 
         # set the HTTP header `Accept`
@@ -8557,6 +9259,669 @@ class FlowBatchApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def start_export_csv_0(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Start Export Csv
+
+        Start an async batch CSV export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_csv_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def start_export_csv_0_with_http_info(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Start Export Csv
+
+        Start an async batch CSV export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_csv_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def start_export_csv_0_without_preload_content(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_csv_export_request: Optional[FlowBatchCsvExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Start Export Csv
+
+        Start an async batch CSV export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_csv_export_request:
+        :type flow_batch_csv_export_request: FlowBatchCsvExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_csv_0_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_csv_export_request=flow_batch_csv_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _start_export_csv_0_serialize(
+        self,
+        flow_id,
+        batch_run_id,
+        workspace_id,
+        flow_batch_csv_export_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if flow_id is not None:
+            _path_params['flow_id'] = flow_id
+        if batch_run_id is not None:
+            _path_params['batch_run_id'] = batch_run_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if flow_batch_csv_export_request is not None:
+            _body_params = flow_batch_csv_export_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/flows/{flow_id}/batch/{batch_run_id}/export-csv',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def start_export_zip(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Start Export Zip
+
+        Start an async batch ZIP export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_zip_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def start_export_zip_with_http_info(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Start Export Zip
+
+        Start an async batch ZIP export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_zip_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def start_export_zip_without_preload_content(
+        self,
+        flow_id: StrictStr,
+        batch_run_id: StrictStr,
+        workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Start Export Zip
+
+        Start an async batch ZIP export. Returns a task ID for polling.
+
+        :param flow_id: (required)
+        :type flow_id: str
+        :param batch_run_id: (required)
+        :type batch_run_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_export_zip_serialize(
+            flow_id=flow_id,
+            batch_run_id=batch_run_id,
+            workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _start_export_zip_serialize(
+        self,
+        flow_id,
+        batch_run_id,
+        workspace_id,
+        flow_batch_export_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if flow_id is not None:
+            _path_params['flow_id'] = flow_id
+        if batch_run_id is not None:
+            _path_params['batch_run_id'] = batch_run_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if flow_batch_export_request is not None:
+            _body_params = flow_batch_export_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -8588,6 +9953,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8611,6 +9977,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8637,6 +10005,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8664,6 +10033,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8687,6 +10057,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8713,6 +10085,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8740,6 +10113,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
+        flow_batch_export_request: Optional[FlowBatchExportRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8763,6 +10137,8 @@ class FlowBatchApi:
         :type batch_run_id: str
         :param workspace_id: (required)
         :type workspace_id: str
+        :param flow_batch_export_request:
+        :type flow_batch_export_request: FlowBatchExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8789,6 +10165,7 @@ class FlowBatchApi:
             flow_id=flow_id,
             batch_run_id=batch_run_id,
             workspace_id=workspace_id,
+            flow_batch_export_request=flow_batch_export_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8811,6 +10188,7 @@ class FlowBatchApi:
         flow_id,
         batch_run_id,
         workspace_id,
+        flow_batch_export_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8844,6 +10222,8 @@ class FlowBatchApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if flow_batch_export_request is not None:
+            _body_params = flow_batch_export_request
 
 
         # set the HTTP header `Accept`
@@ -8854,6 +10234,19 @@ class FlowBatchApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -8897,7 +10290,7 @@ class FlowBatchApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Completed:
+    ) -> FlowBatchStopAllResponse:
         """Stop All Rows
 
         Stop all running rows in a batch run, resetting them to pending.
@@ -8941,7 +10334,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -8973,7 +10366,7 @@ class FlowBatchApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Completed]:
+    ) -> ApiResponse[FlowBatchStopAllResponse]:
         """Stop All Rows
 
         Stop all running rows in a batch run, resetting them to pending.
@@ -9017,7 +10410,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -9093,7 +10486,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -9194,7 +10587,7 @@ class FlowBatchApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Completed:
+    ) -> FlowBatchStopAllResponse:
         """Stop All Rows
 
         Stop all running rows in a batch run, resetting them to pending.
@@ -9238,7 +10631,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -9270,7 +10663,7 @@ class FlowBatchApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Completed]:
+    ) -> ApiResponse[FlowBatchStopAllResponse]:
         """Stop All Rows
 
         Stop all running rows in a batch run, resetting them to pending.
@@ -9314,7 +10707,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -9390,7 +10783,7 @@ class FlowBatchApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Completed",
+            '200': "FlowBatchStopAllResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

@@ -35,9 +35,10 @@ class CreditTransactionSearchRequest(BaseModel):
     transaction_type: Optional[TransactionType] = Field(default=None, description="Transaction type")
     context_id: Optional[StrictStr] = Field(default=None, description="Context ID")
     context_desc: Optional[StrictStr] = Field(default=None, description="Context description")
+    flow_id: Optional[StrictStr] = Field(default=None, description="Filter transactions to a single flow")
     limit: Optional[StrictInt] = Field(default=100, description="Limit returned number of rows")
     pagination: Optional[Pagination] = Field(default=None, description="Pagination parameters")
-    __properties: ClassVar[List[str]] = ["transaction_id", "created_at_from", "created_at_to", "transaction_type", "context_id", "context_desc", "limit", "pagination"]
+    __properties: ClassVar[List[str]] = ["transaction_id", "created_at_from", "created_at_to", "transaction_type", "context_id", "context_desc", "flow_id", "limit", "pagination"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +100,7 @@ class CreditTransactionSearchRequest(BaseModel):
             "transaction_type": obj.get("transaction_type"),
             "context_id": obj.get("context_id"),
             "context_desc": obj.get("context_desc"),
+            "flow_id": obj.get("flow_id"),
             "limit": obj.get("limit") if obj.get("limit") is not None else 100,
             "pagination": Pagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None
         })

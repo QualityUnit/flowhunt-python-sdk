@@ -1,5 +1,6 @@
 # ShopRedactPayload
 
+Body of Shopify's ``shop/redact`` compliance webhook.
 
 ## Properties
 

@@ -11,14 +11,14 @@ Name | Type | Description | Notes
 **detailed_description** | **str** | Agent detailed description | [optional] 
 **config** | [**FlowConfig**](FlowConfig.md) | Agent configuration | 
 **flow_type** | [**FlowType**](FlowType.md) | Agent type | 
-**executed_at** | **datetime** | Executed at | [optional] 
+**executed_at** | **str** | Executed at | [optional] 
 **category_id** | **str** | The category ID | [optional] 
 **branch** | **str** | Agent branch | 
 **enable_cache** | **bool** | Enable cache | 
 **draft_version_nr** | **int** | Draft version number | [optional] 
 **prod_version_nr** | **int** | Production version number | [optional] 
 **engine_version** | **str** | Flow engine version | [optional] 
-**last_modified** | **datetime** | Last modified | [optional] 
+**last_modified** | **str** | Last modified | [optional] 
 **integration_slugs** | **List[str]** | Integration slugs | [optional] 
 **webhook_base_url** | **str** | Base URL for webhook triggers | [optional] 
 **try_flow_input_placeholder** | **str** | Custom placeholder text for the try_flow chat input | [optional] 

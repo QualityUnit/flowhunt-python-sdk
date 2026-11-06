@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **min_impressions** | **int** | Minimum Impressions | 
 **min_clicks** | **int** | Minimum Clicks | 
 **process_negative_keywords** | [**BoolChar**](BoolChar.md) | Process Negative Keywords | [optional] 
-**last_update** | **datetime** | Last Update | [optional] 
-**next_update** | **datetime** | Next Update | [optional] 
+**last_update** | **str** | Last Update | [optional] 
+**next_update** | **str** | Next Update | [optional] 
 **cron_settings** | **str** | Cron Settings | [optional] 
 **action_type** | [**GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type | 
 **ga_measurement_id** | **str** | Google Analytics Measurement ID | [optional] 

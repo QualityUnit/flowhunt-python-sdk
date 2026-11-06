@@ -31,7 +31,7 @@ class YoutubeContent(BaseModel):
     url: Optional[StrictStr] = Field(default=None, description="URL of the document")
     img_url: Optional[StrictStr] = Field(default=None, description="Image URL or Thumbnail URL")
     status_code: Optional[StrictInt] = Field(default=None, description="HTTP Status Code")
-    created_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=1.779546789349446E9, description="Creation date of the document (timestamp)")
+    created_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=1.793947468570699E9, description="Creation date of the document (timestamp)")
     published_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Publication date of the document (timestamp)")
     title: Optional[StrictStr] = Field(default=None, description="Title of the document")
     doc_name: Optional[StrictStr] = Field(default=None, description="Original file name of the document")
@@ -53,9 +53,14 @@ class YoutubeContent(BaseModel):
     keywords: Optional[List[StrictStr]] = Field(default=None, description="Keywords of the document")
     doc_type: Optional[DocumentType] = Field(default=None, description="Document Type")
     credits: Optional[StrictInt] = Field(default=None, description="Credits used for processing the document")
+    llm_credits: Optional[StrictInt] = Field(default=None, description="LLM (OCR) share of credits")
+    llm_credits_multiplier: Optional[StrictStr] = Field(default=None, description="Plan multiplier the LLM credits were priced at")
     url_content: Optional[Dict[str, Any]] = Field(default=None, description="URL content if applicable")
     merchant_metadata: Optional[MerchantMetadata] = Field(default=None, description="Metadata associated with the document")
-    __properties: ClassVar[List[str]] = ["url", "img_url", "status_code", "created_at", "published_at", "title", "doc_name", "lang", "content_type", "encoding", "apparent_encoding", "description", "content", "page_numbers", "metadata", "alt_content", "content_hash", "author", "channel_id", "channel_url", "channel_title", "duration", "keywords", "doc_type", "credits", "url_content", "merchant_metadata"]
+    etag: Optional[StrictStr] = Field(default=None, description="ETag validator from the origin")
+    http_last_modified: Optional[StrictStr] = Field(default=None, description="Last-Modified validator from the origin")
+    variant_key: Optional[StrictStr] = Field(default=None, description="Request-variant key the validators were captured under")
+    __properties: ClassVar[List[str]] = ["url", "img_url", "status_code", "created_at", "published_at", "title", "doc_name", "lang", "content_type", "encoding", "apparent_encoding", "description", "content", "page_numbers", "metadata", "alt_content", "content_hash", "author", "channel_id", "channel_url", "channel_title", "duration", "keywords", "doc_type", "credits", "llm_credits", "llm_credits_multiplier", "url_content", "merchant_metadata", "etag", "http_last_modified", "variant_key"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,7 +119,7 @@ class YoutubeContent(BaseModel):
             "url": obj.get("url"),
             "img_url": obj.get("img_url"),
             "status_code": obj.get("status_code"),
-            "created_at": obj.get("created_at") if obj.get("created_at") is not None else 1.779546789349446E9,
+            "created_at": obj.get("created_at") if obj.get("created_at") is not None else 1.793947468570699E9,
             "published_at": obj.get("published_at"),
             "title": obj.get("title"),
             "doc_name": obj.get("doc_name"),
@@ -136,8 +141,13 @@ class YoutubeContent(BaseModel):
             "keywords": obj.get("keywords"),
             "doc_type": obj.get("doc_type"),
             "credits": obj.get("credits"),
+            "llm_credits": obj.get("llm_credits"),
+            "llm_credits_multiplier": obj.get("llm_credits_multiplier"),
             "url_content": obj.get("url_content"),
-            "merchant_metadata": MerchantMetadata.from_dict(obj["merchant_metadata"]) if obj.get("merchant_metadata") is not None else None
+            "merchant_metadata": MerchantMetadata.from_dict(obj["merchant_metadata"]) if obj.get("merchant_metadata") is not None else None,
+            "etag": obj.get("etag"),
+            "http_last_modified": obj.get("http_last_modified"),
+            "variant_key": obj.get("variant_key")
         })
         return _obj
 

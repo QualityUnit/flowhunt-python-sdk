@@ -36,7 +36,8 @@ class TestFlowCategorySearchRequest(unittest.TestCase):
         if include_optional:
             return FlowCategorySearchRequest(
                 cat_name = '',
-                limit = 56
+                limit = 56,
+                offset = 0.0
             )
         else:
             return FlowCategorySearchRequest(

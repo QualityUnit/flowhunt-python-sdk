@@ -44,13 +44,18 @@ class TestAgentTeamProjectUpdate(unittest.TestCase):
                 channel_spec = { },
                 agents_spec = { },
                 max_task_concurrency = 1.0,
-                hitl_mode = 'disabled',
+                hitl_mode = '',
                 hitl_approved_tools = [
                     ''
                     ],
                 sandbox_enabled = True,
                 sandbox_clone_url = '',
-                sandbox_clone_ref = ''
+                sandbox_clone_ref = '',
+                runner_priority = [
+                    flowhunt.models.runner_priority_entry.RunnerPriorityEntry(
+                        runner_id = '', 
+                        harness = '', )
+                    ]
             )
         else:
             return AgentTeamProjectUpdate(

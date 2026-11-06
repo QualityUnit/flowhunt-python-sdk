@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **flow_id** | **str** |  | 
 **cron_id** | **str** |  | 
-**last_run** | **datetime** |  | [optional] 
-**next_run** | **datetime** |  | [optional] 
+**last_run** | **str** |  | [optional] 
+**next_run** | **str** |  | [optional] 
 **status** | [**FlowCronStatus**](FlowCronStatus.md) |  | 
 **input_text** | **str** |  | [optional] 
 **interval_settings** | **str** |  | 

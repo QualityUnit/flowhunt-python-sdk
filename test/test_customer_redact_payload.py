@@ -46,10 +46,6 @@ class TestCustomerRedactPayload(unittest.TestCase):
             return CustomerRedactPayload(
                 shop_id = 56,
                 shop_domain = '',
-                customer = { },
-                orders_to_redact = [
-                    56
-                    ],
         )
         """
 

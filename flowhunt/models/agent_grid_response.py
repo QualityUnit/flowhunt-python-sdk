@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.agent_grid_field_response import AgentGridFieldResponse
 from typing import Optional, Set
@@ -36,7 +36,10 @@ class AgentGridResponse(BaseModel):
     semantic_search_enabled: StrictBool = Field(description="Whether semantic search is enabled")
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
-    __properties: ClassVar[List[str]] = ["agent_grid_id", "workspace_id", "name", "description", "schema_fields", "semantic_search_enabled", "created_at", "updated_at"]
+    row_count: Optional[StrictInt] = Field(default=None, description="Live row count in the grid's index. Populated on the single-grid detail response; ``None`` on list responses where the extra ES count-per-grid would be too expensive.")
+    free_row_allowance: Optional[StrictInt] = Field(default=None, description="Rows included with the grid at no cost. Every row above this incurs the monthly per-row overage rate.")
+    projected_monthly_overage_credits: Optional[StrictInt] = Field(default=None, description="Credits the current row count would cost in a full billing month at the current per-row overage rate. Zero for grids at or below the free allowance.")
+    __properties: ClassVar[List[str]] = ["agent_grid_id", "workspace_id", "name", "description", "schema_fields", "semantic_search_enabled", "created_at", "updated_at", "row_count", "free_row_allowance", "projected_monthly_overage_credits"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,7 +106,10 @@ class AgentGridResponse(BaseModel):
             "schema_fields": [AgentGridFieldResponse.from_dict(_item) for _item in obj["schema_fields"]] if obj.get("schema_fields") is not None else None,
             "semantic_search_enabled": obj.get("semantic_search_enabled"),
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "row_count": obj.get("row_count"),
+            "free_row_allowance": obj.get("free_row_allowance"),
+            "projected_monthly_overage_credits": obj.get("projected_monthly_overage_credits")
         })
         return _obj
 

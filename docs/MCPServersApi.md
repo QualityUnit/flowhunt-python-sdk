@@ -108,7 +108,6 @@ Create Mcp Server
 Create a new MCP server.
 
 Args:
-    main_request: The main request object for rate limiting.
     workspace_id: The workspace ID.
     request: The MCP server creation request.
     user: The authenticated user.
@@ -207,7 +206,6 @@ Delete Mcp Server
 Delete an MCP server.
 
 Args:
-    main_request: The main request object for rate limiting.
     workspace_id: The workspace ID.
     mcp_server_id: The MCP server ID.
     user: The authenticated user.
@@ -584,7 +582,6 @@ Update Mcp Server
 Update an MCP server.
 
 Args:
-    main_request: The main request object for rate limiting.
     workspace_id: The workspace ID.
     mcp_server_id: The MCP server ID.
     request: The update request.

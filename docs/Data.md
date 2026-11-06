@@ -10,14 +10,14 @@ Name | Type | Description | Notes
 **domain_id** | **str** |  | 
 **url_id** | **str** |  | 
 **url** | **str** | Document URL | 
-**last_text_timestamp** | **datetime** |  | 
+**last_text_timestamp** | **str** |  | 
 **page_screenshot** | [**UrlScreenshotResponse**](UrlScreenshotResponse.md) |  | 
 **url_title** | **str** |  | 
 **url_meta_description** | **str** |  | 
 **url_og_image** | **str** |  | 
 **is_original_url** | **bool** |  | 
 **dest_url_id** | **str** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 **url_text** | **List[Dict[str, str]]** |  | 
 **faq_id** | **str** | FAQ ID | 
 **workspace_id** | **str** | Workspace ID | 
@@ -26,8 +26,8 @@ Name | Type | Description | Notes
 **answer** | **str** | Answer formatted as markdown | [optional] 
 **parent_faq_id** | **str** | Parent FAQ ID if current question points to other answer | [optional] 
 **status** | **str** | Document status | 
-**updated_at** | **datetime** | Document updated at | 
-**indexed_at** | **datetime** | FAQ indexed at | [optional] 
+**updated_at** | **str** | Document updated at | 
+**indexed_at** | **str** | FAQ indexed at | [optional] 
 **doc_id** | **str** | Document ID | 
 **doc_name** | **str** | Document name | 
 **doc_type** | **str** | Document type | 

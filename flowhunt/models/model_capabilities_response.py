@@ -26,13 +26,11 @@ class ModelCapabilitiesResponse(BaseModel):
     """
     ModelCapabilitiesResponse
     """ # noqa: E501
-    supports_loras: Optional[StrictBool] = False
     supports_guidance: Optional[StrictBool] = False
     supports_cfg: Optional[StrictBool] = False
     supports_steps: Optional[StrictBool] = False
     supports_multiple_outputs: Optional[StrictBool] = False
     supports_aspect_ratio: Optional[StrictBool] = True
-    supports_characters: Optional[StrictBool] = False
     supports_resolution: Optional[StrictBool] = False
     supports_duration: Optional[StrictBool] = False
     supports_audio: Optional[StrictBool] = False
@@ -44,7 +42,7 @@ class ModelCapabilitiesResponse(BaseModel):
     supports_size: Optional[StrictBool] = False
     requires_reference_images: Optional[StrictBool] = False
     requires_reference_videos: Optional[StrictBool] = False
-    __properties: ClassVar[List[str]] = ["supports_loras", "supports_guidance", "supports_cfg", "supports_steps", "supports_multiple_outputs", "supports_aspect_ratio", "supports_characters", "supports_resolution", "supports_duration", "supports_audio", "supports_reference_images", "supports_reference_videos", "supports_start_image", "supports_last_image", "supports_prompt", "supports_size", "requires_reference_images", "requires_reference_videos"]
+    __properties: ClassVar[List[str]] = ["supports_guidance", "supports_cfg", "supports_steps", "supports_multiple_outputs", "supports_aspect_ratio", "supports_resolution", "supports_duration", "supports_audio", "supports_reference_images", "supports_reference_videos", "supports_start_image", "supports_last_image", "supports_prompt", "supports_size", "requires_reference_images", "requires_reference_videos"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,13 +95,11 @@ class ModelCapabilitiesResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "supports_loras": obj.get("supports_loras") if obj.get("supports_loras") is not None else False,
             "supports_guidance": obj.get("supports_guidance") if obj.get("supports_guidance") is not None else False,
             "supports_cfg": obj.get("supports_cfg") if obj.get("supports_cfg") is not None else False,
             "supports_steps": obj.get("supports_steps") if obj.get("supports_steps") is not None else False,
             "supports_multiple_outputs": obj.get("supports_multiple_outputs") if obj.get("supports_multiple_outputs") is not None else False,
             "supports_aspect_ratio": obj.get("supports_aspect_ratio") if obj.get("supports_aspect_ratio") is not None else True,
-            "supports_characters": obj.get("supports_characters") if obj.get("supports_characters") is not None else False,
             "supports_resolution": obj.get("supports_resolution") if obj.get("supports_resolution") is not None else False,
             "supports_duration": obj.get("supports_duration") if obj.get("supports_duration") is not None else False,
             "supports_audio": obj.get("supports_audio") if obj.get("supports_audio") is not None else False,

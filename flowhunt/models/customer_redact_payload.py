@@ -18,18 +18,18 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
 class CustomerRedactPayload(BaseModel):
     """
-    CustomerRedactPayload
+    Body of Shopify's ``customers/redact`` compliance webhook.
     """ # noqa: E501
     shop_id: StrictInt
     shop_domain: StrictStr
-    customer: Dict[str, Any]
-    orders_to_redact: List[StrictInt]
+    customer: Optional[Dict[str, Any]] = None
+    orders_to_redact: Optional[List[StrictInt]] = None
     __properties: ClassVar[List[str]] = ["shop_id", "shop_domain", "customer", "orders_to_redact"]
 
     model_config = ConfigDict(

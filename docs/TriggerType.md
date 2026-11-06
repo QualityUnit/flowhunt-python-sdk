@@ -17,8 +17,6 @@
 
 * `ON_GMAIL_MESSAGE` (value: `'on_gmail_message'`)
 
-* `ON_EMAIL_MESSAGE` (value: `'on_email_message'`)
-
 * `ON_OUTLOOK_MESSAGE` (value: `'on_outlook_message'`)
 
 * `ON_CALENDAR_EVENT_CREATED` (value: `'on_calendar_event_created'`)

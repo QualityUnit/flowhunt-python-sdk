@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -35,7 +34,7 @@ class DocumentResponse(BaseModel):
     doc_type: StrictStr = Field(description="Document type")
     user_status: StrictStr = Field(description="User status")
     status: StrictStr = Field(description="Document status")
-    updated_at: datetime = Field(description="Document updated at")
+    updated_at: StrictStr = Field(description="Document updated at")
     __properties: ClassVar[List[str]] = ["doc_id", "cat_id", "workspace_id", "doc_name", "url", "doc_type", "user_status", "status", "updated_at"]
 
     model_config = ConfigDict(

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +28,8 @@ class CreditBalanceResponse(BaseModel):
     """ # noqa: E501
     user_id: StrictStr = Field(description="Current User ID")
     credits: StrictInt = Field(description="Amount of remaining credits")
-    __properties: ClassVar[List[str]] = ["user_id", "credits"]
+    credit_allowance: Optional[StrictInt] = Field(default=None, description="Nominal credit entitlement in microcredits (the same units as credits; 4,000,000 means 4 credits) for progress display, when authoritative; wallet rollover and top-ups can make the balance exceed this reference")
+    __properties: ClassVar[List[str]] = ["user_id", "credits", "credit_allowance"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,7 +83,8 @@ class CreditBalanceResponse(BaseModel):
 
         _obj = cls.model_validate({
             "user_id": obj.get("user_id"),
-            "credits": obj.get("credits")
+            "credits": obj.get("credits"),
+            "credit_allowance": obj.get("credit_allowance")
         })
         return _obj
 

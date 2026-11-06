@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **datetime** | Transactions from date | 
+**created_at** | **str** | Transactions from date | 
 **workspace_id** | **str** | Workspace ID | 
 **transaction_type** | [**TransactionType**](TransactionType.md) | Transaction type | 
 **amount** | **int** | Amount of credits | 

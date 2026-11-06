@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.transaction_type import TransactionType
@@ -31,12 +30,13 @@ class CreditTransactionResponse(BaseModel):
     transaction_id: StrictStr = Field(description="Transaction ID")
     workspace_id: StrictStr = Field(description="Workspace ID")
     user_id: StrictStr = Field(description="User ID or user to whom is transaction assigned")
-    created_at: datetime = Field(description="Transaction creation date")
+    created_at: StrictStr = Field(description="Transaction creation date")
     transaction_type: TransactionType = Field(description="Transaction type")
     context_id: StrictStr = Field(description="Context ID - identification of transaction context - eg chatbot id")
     context_desc: Optional[StrictStr] = Field(default=None, description="Context description - description of transaction context")
     amount: StrictInt = Field(description="Amount of credits")
-    __properties: ClassVar[List[str]] = ["transaction_id", "workspace_id", "user_id", "created_at", "transaction_type", "context_id", "context_desc", "amount"]
+    flow_id: Optional[StrictStr] = Field(default=None, description="Flow that produced the charge, when applicable")
+    __properties: ClassVar[List[str]] = ["transaction_id", "workspace_id", "user_id", "created_at", "transaction_type", "context_id", "context_desc", "amount", "flow_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,7 +96,8 @@ class CreditTransactionResponse(BaseModel):
             "transaction_type": obj.get("transaction_type"),
             "context_id": obj.get("context_id"),
             "context_desc": obj.get("context_desc"),
-            "amount": obj.get("amount")
+            "amount": obj.get("amount"),
+            "flow_id": obj.get("flow_id")
         })
         return _obj
 

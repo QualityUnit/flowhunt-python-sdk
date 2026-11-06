@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **campaign_status** | [**GoogleAdsCampaignStatus**](GoogleAdsCampaignStatus.md) | Campaign Status | 
 **language_code** | **str** | Language Code | [optional] 
 **country** | **str** | Country Code | [optional] 
-**last_update** | **datetime** | Last Update | [optional] 
+**last_update** | **str** | Last Update | [optional] 
 **action_type** | [**GoogleAdsActionType**](GoogleAdsActionType.md) | Action Type | 
 
 ## Example

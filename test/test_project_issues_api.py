@@ -61,10 +61,31 @@ class TestProjectIssuesApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_issues_by_status(self) -> None:
+        """Test case for delete_issues_by_status
+
+        Delete Issues By Status
+        """
+        pass
+
+    def test_dispatch_issue(self) -> None:
+        """Test case for dispatch_issue
+
+        Dispatch Issue
+        """
+        pass
+
     def test_get_project_issue(self) -> None:
         """Test case for get_project_issue
 
         Get Project Issue
+        """
+        pass
+
+    def test_reopen_issues_by_status(self) -> None:
+        """Test case for reopen_issues_by_status
+
+        Reopen Issues By Status
         """
         pass
 
@@ -79,6 +100,13 @@ class TestProjectIssuesApi(unittest.TestCase):
         """Test case for update_project_issue
 
         Update Project Issue
+        """
+        pass
+
+    def test_upload_artefact(self) -> None:
+        """Test case for upload_artefact
+
+        Upload Artefact
         """
         pass
 

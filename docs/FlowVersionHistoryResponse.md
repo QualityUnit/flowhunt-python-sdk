@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 **description** | **str** | Agent description | 
 **version_nr** | **int** | version number | [optional] 
 **flow_type** | [**FlowType**](FlowType.md) | Agent type | 
-**executed_at** | **datetime** | Executed at | [optional] 
+**executed_at** | **str** | Executed at | [optional] 
 **category_id** | **str** | The category ID | [optional] 
 **enable_cache** | **bool** | Enable cache | 
 **user** | [**UserResponse**](UserResponse.md) | User details | [optional] 
 **branch** | **str** | Agent branch | 
-**created_at** | **datetime** | Created at | [optional] 
+**created_at** | **str** | Created at | [optional] 
 **commit_title** | **str** | Commit title | [optional] 
 
 ## Example

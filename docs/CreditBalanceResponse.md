@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **str** | Current User ID | 
 **credits** | **int** | Amount of remaining credits | 
+**credit_allowance** | **int** | Nominal credit entitlement in microcredits (the same units as credits; 4,000,000 means 4 credits) for progress display, when authoritative; wallet rollover and top-ups can make the balance exceed this reference | [optional] 
 
 ## Example
 

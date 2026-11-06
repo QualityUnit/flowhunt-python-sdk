@@ -40,7 +40,7 @@ class TestFlowVersionHistoryResponse(unittest.TestCase):
                 description = 'Agent 1 description',
                 version_nr = 56,
                 flow_type = p,
-                executed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                executed_at = '',
                 category_id = '',
                 enable_cache = True,
                 user = flowhunt.models.user_response.UserResponse(
@@ -52,13 +52,24 @@ class TestFlowVersionHistoryResponse(unittest.TestCase):
                     api_key_workspace_id = 'd719f5f5-5433-4cb4-9993-8053bda1a384', 
                     product_plans = {S=S}, 
                     billing_provider = S, 
+                    billing_business_id = '12345678', 
+                    billing_tax_id = '2023456789', 
                     sudoer = False, 
                     onboarding = flowhunt.models.onboarding_state_response.OnboardingStateResponse(
                         completed = True, 
                         primary_goal = 'aistudio', 
-                        completed_at = '', ), ),
+                        completed_at = '', 
+                        amicited_integrations = [
+                            'gsc'
+                            ], 
+                        aistudio_integrations = [
+                            'liveagent'
+                            ], 
+                        aistudio_completed = True, ), 
+                    account_just_created = True, 
+                    affiliate_referral_eligible = True, ),
                 branch = 'P',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 commit_title = 'Initial commit'
             )
         else:

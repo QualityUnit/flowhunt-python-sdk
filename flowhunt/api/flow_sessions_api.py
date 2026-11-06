@@ -18,15 +18,22 @@ from typing_extensions import Annotated
 
 from pydantic import StrictStr
 from typing import List
+from flowhunt.models.apply_improved_prompt_request import ApplyImprovedPromptRequest
 from flowhunt.models.chart_session_duration_response import ChartSessionDurationResponse
 from flowhunt.models.charts_feedback_request import ChartsFeedbackRequest
 from flowhunt.models.completed import Completed
 from flowhunt.models.feedback_chart_response import FeedbackChartResponse
 from flowhunt.models.flow_events_search_request import FlowEventsSearchRequest
 from flowhunt.models.flow_events_search_response import FlowEventsSearchResponse
+from flowhunt.models.flow_session_view_export_request import FlowSessionViewExportRequest
 from flowhunt.models.flow_session_view_response import FlowSessionViewResponse
 from flowhunt.models.flow_session_view_search_request import FlowSessionViewSearchRequest
 from flowhunt.models.flow_session_view_update_request import FlowSessionViewUpdateRequest
+from flowhunt.models.improve_prompt_from_history_request import ImprovePromptFromHistoryRequest
+from flowhunt.models.improved_prompt_from_history_response import ImprovedPromptFromHistoryResponse
+from flowhunt.models.poll_improved_prompt_request import PollImprovedPromptRequest
+from flowhunt.models.session_charts_request import SessionChartsRequest
+from flowhunt.models.task_response import TaskResponse
 from flowhunt.models.tool_call_feedback_response import ToolCallFeedbackResponse
 
 from flowhunt.api_client import ApiClient, RequestSerialized
@@ -45,6 +52,316 @@ class FlowSessionsApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def apply_improved_prompt(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        apply_improved_prompt_request: ApplyImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Completed:
+        """Apply Improved Prompt
+
+        Write a reviewed system prompt and publish the AI Studio flow.  For an AI Studio agent this updates the selected prompt in the saved draft, then publishes that whole draft before returning success. Agent-team projects have no draft/publish concept, so an AI Projects agent is refused (400) rather than written live.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param apply_improved_prompt_request: (required)
+        :type apply_improved_prompt_request: ApplyImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._apply_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            apply_improved_prompt_request=apply_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Completed",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def apply_improved_prompt_with_http_info(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        apply_improved_prompt_request: ApplyImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Completed]:
+        """Apply Improved Prompt
+
+        Write a reviewed system prompt and publish the AI Studio flow.  For an AI Studio agent this updates the selected prompt in the saved draft, then publishes that whole draft before returning success. Agent-team projects have no draft/publish concept, so an AI Projects agent is refused (400) rather than written live.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param apply_improved_prompt_request: (required)
+        :type apply_improved_prompt_request: ApplyImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._apply_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            apply_improved_prompt_request=apply_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Completed",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def apply_improved_prompt_without_preload_content(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        apply_improved_prompt_request: ApplyImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Apply Improved Prompt
+
+        Write a reviewed system prompt and publish the AI Studio flow.  For an AI Studio agent this updates the selected prompt in the saved draft, then publishes that whole draft before returning success. Agent-team projects have no draft/publish concept, so an AI Projects agent is refused (400) rather than written live.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param apply_improved_prompt_request: (required)
+        :type apply_improved_prompt_request: ApplyImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._apply_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            apply_improved_prompt_request=apply_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Completed",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _apply_improved_prompt_serialize(
+        self,
+        session_id,
+        workspace_id,
+        apply_improved_prompt_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if session_id is not None:
+            _path_params['session_id'] = session_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if apply_improved_prompt_request is not None:
+            _body_params = apply_improved_prompt_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/chatbots/sessions/{session_id}/improve_prompt/apply',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -330,7 +647,7 @@ class FlowSessionsApi:
     def get_chart_feedback(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -349,8 +666,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -375,7 +692,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_feedback_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -401,7 +718,7 @@ class FlowSessionsApi:
     def get_chart_feedback_with_http_info(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -420,8 +737,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -446,7 +763,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_feedback_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -472,7 +789,7 @@ class FlowSessionsApi:
     def get_chart_feedback_without_preload_content(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -491,8 +808,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -517,7 +834,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_feedback_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -538,7 +855,7 @@ class FlowSessionsApi:
     def _get_chart_feedback_serialize(
         self,
         workspace_id,
-        charts_feedback_request,
+        session_charts_request,
         _request_auth,
         _content_type,
         _headers,
@@ -568,8 +885,8 @@ class FlowSessionsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if charts_feedback_request is not None:
-            _body_params = charts_feedback_request
+        if session_charts_request is not None:
+            _body_params = session_charts_request
 
 
         # set the HTTP header `Accept`
@@ -622,7 +939,7 @@ class FlowSessionsApi:
     def get_chart_session_duration(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -641,8 +958,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -667,7 +984,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_session_duration_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -693,7 +1010,7 @@ class FlowSessionsApi:
     def get_chart_session_duration_with_http_info(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -712,8 +1029,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -738,7 +1055,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_session_duration_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -764,7 +1081,7 @@ class FlowSessionsApi:
     def get_chart_session_duration_without_preload_content(
         self,
         workspace_id: StrictStr,
-        charts_feedback_request: ChartsFeedbackRequest,
+        session_charts_request: SessionChartsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -783,8 +1100,8 @@ class FlowSessionsApi:
 
         :param workspace_id: (required)
         :type workspace_id: str
-        :param charts_feedback_request: (required)
-        :type charts_feedback_request: ChartsFeedbackRequest
+        :param session_charts_request: (required)
+        :type session_charts_request: SessionChartsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -809,7 +1126,7 @@ class FlowSessionsApi:
 
         _param = self._get_chart_session_duration_serialize(
             workspace_id=workspace_id,
-            charts_feedback_request=charts_feedback_request,
+            session_charts_request=session_charts_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -830,7 +1147,7 @@ class FlowSessionsApi:
     def _get_chart_session_duration_serialize(
         self,
         workspace_id,
-        charts_feedback_request,
+        session_charts_request,
         _request_auth,
         _content_type,
         _headers,
@@ -860,8 +1177,8 @@ class FlowSessionsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if charts_feedback_request is not None:
-            _body_params = charts_feedback_request
+        if session_charts_request is not None:
+            _body_params = session_charts_request
 
 
         # set the HTTP header `Accept`
@@ -1190,6 +1507,288 @@ class FlowSessionsApi:
 
 
     @validate_call
+    def get_chatbot_sessions_csv_export_status(
+        self,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Get Chatbot Sessions Csv Export Status
+
+        Poll an async chatbot-history CSV export.  On SUCCESS the ``result`` field carries a presigned URL to the CSV.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_chatbot_sessions_csv_export_status_serialize(
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_chatbot_sessions_csv_export_status_with_http_info(
+        self,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Get Chatbot Sessions Csv Export Status
+
+        Poll an async chatbot-history CSV export.  On SUCCESS the ``result`` field carries a presigned URL to the CSV.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_chatbot_sessions_csv_export_status_serialize(
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_chatbot_sessions_csv_export_status_without_preload_content(
+        self,
+        task_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Chatbot Sessions Csv Export Status
+
+        Poll an async chatbot-history CSV export.  On SUCCESS the ``result`` field carries a presigned URL to the CSV.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_chatbot_sessions_csv_export_status_serialize(
+            task_id=task_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_chatbot_sessions_csv_export_status_serialize(
+        self,
+        task_id,
+        workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if task_id is not None:
+            _path_params['task_id'] = task_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/chatbots/sessions/search/export-csv/{task_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_tool_calls_chart_feedback(
         self,
         workspace_id: StrictStr,
@@ -1466,6 +2065,626 @@ class FlowSessionsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/chatbots/sessions/chart_tool_calls',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def improve_prompt_from_history(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        improve_prompt_from_history_request: ImprovePromptFromHistoryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ImprovedPromptFromHistoryResponse:
+        """Improve Prompt From History
+
+        Suggest a system-prompt change for the agent that ran this session.  The transcript and the agent's current prompt are resolved server-side — the caller sends only its annotation.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param improve_prompt_from_history_request: (required)
+        :type improve_prompt_from_history_request: ImprovePromptFromHistoryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._improve_prompt_from_history_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            improve_prompt_from_history_request=improve_prompt_from_history_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def improve_prompt_from_history_with_http_info(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        improve_prompt_from_history_request: ImprovePromptFromHistoryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ImprovedPromptFromHistoryResponse]:
+        """Improve Prompt From History
+
+        Suggest a system-prompt change for the agent that ran this session.  The transcript and the agent's current prompt are resolved server-side — the caller sends only its annotation.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param improve_prompt_from_history_request: (required)
+        :type improve_prompt_from_history_request: ImprovePromptFromHistoryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._improve_prompt_from_history_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            improve_prompt_from_history_request=improve_prompt_from_history_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def improve_prompt_from_history_without_preload_content(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        improve_prompt_from_history_request: ImprovePromptFromHistoryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Improve Prompt From History
+
+        Suggest a system-prompt change for the agent that ran this session.  The transcript and the agent's current prompt are resolved server-side — the caller sends only its annotation.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param improve_prompt_from_history_request: (required)
+        :type improve_prompt_from_history_request: ImprovePromptFromHistoryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._improve_prompt_from_history_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            improve_prompt_from_history_request=improve_prompt_from_history_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _improve_prompt_from_history_serialize(
+        self,
+        session_id,
+        workspace_id,
+        improve_prompt_from_history_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if session_id is not None:
+            _path_params['session_id'] = session_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if improve_prompt_from_history_request is not None:
+            _body_params = improve_prompt_from_history_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/chatbots/sessions/{session_id}/improve_prompt',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def poll_improved_prompt(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        poll_improved_prompt_request: PollImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ImprovedPromptFromHistoryResponse:
+        """Poll Improved Prompt
+
+        Poll a rewrite started by ``improve_prompt``.  Returns PENDING while the suggester flow runs, then the parsed suggestion (SUCCESS) or no suggestion (FAILED). The suggester is never waited on inside a request — this is polled on a timer instead.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param poll_improved_prompt_request: (required)
+        :type poll_improved_prompt_request: PollImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._poll_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            poll_improved_prompt_request=poll_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def poll_improved_prompt_with_http_info(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        poll_improved_prompt_request: PollImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ImprovedPromptFromHistoryResponse]:
+        """Poll Improved Prompt
+
+        Poll a rewrite started by ``improve_prompt``.  Returns PENDING while the suggester flow runs, then the parsed suggestion (SUCCESS) or no suggestion (FAILED). The suggester is never waited on inside a request — this is polled on a timer instead.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param poll_improved_prompt_request: (required)
+        :type poll_improved_prompt_request: PollImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._poll_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            poll_improved_prompt_request=poll_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def poll_improved_prompt_without_preload_content(
+        self,
+        session_id: StrictStr,
+        workspace_id: StrictStr,
+        poll_improved_prompt_request: PollImprovedPromptRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Poll Improved Prompt
+
+        Poll a rewrite started by ``improve_prompt``.  Returns PENDING while the suggester flow runs, then the parsed suggestion (SUCCESS) or no suggestion (FAILED). The suggester is never waited on inside a request — this is polled on a timer instead.
+
+        :param session_id: (required)
+        :type session_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param poll_improved_prompt_request: (required)
+        :type poll_improved_prompt_request: PollImprovedPromptRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._poll_improved_prompt_serialize(
+            session_id=session_id,
+            workspace_id=workspace_id,
+            poll_improved_prompt_request=poll_improved_prompt_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImprovedPromptFromHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _poll_improved_prompt_serialize(
+        self,
+        session_id,
+        workspace_id,
+        poll_improved_prompt_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if session_id is not None:
+            _path_params['session_id'] = session_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if poll_improved_prompt_request is not None:
+            _body_params = poll_improved_prompt_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/chatbots/sessions/{session_id}/improve_prompt/status',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2050,6 +3269,301 @@ class FlowSessionsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/chatbots/sessions/search_event',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def start_chatbot_sessions_csv_export(
+        self,
+        workspace_id: StrictStr,
+        flow_session_view_export_request: FlowSessionViewExportRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TaskResponse:
+        """Start Chatbot Sessions Csv Export
+
+        Start an async CSV export of the current chatbot session view scope.  Returns a task id; poll ``GET /search/export-csv/{task_id}`` for the presigned download URL.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_session_view_export_request: (required)
+        :type flow_session_view_export_request: FlowSessionViewExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_chatbot_sessions_csv_export_serialize(
+            workspace_id=workspace_id,
+            flow_session_view_export_request=flow_session_view_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def start_chatbot_sessions_csv_export_with_http_info(
+        self,
+        workspace_id: StrictStr,
+        flow_session_view_export_request: FlowSessionViewExportRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TaskResponse]:
+        """Start Chatbot Sessions Csv Export
+
+        Start an async CSV export of the current chatbot session view scope.  Returns a task id; poll ``GET /search/export-csv/{task_id}`` for the presigned download URL.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_session_view_export_request: (required)
+        :type flow_session_view_export_request: FlowSessionViewExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_chatbot_sessions_csv_export_serialize(
+            workspace_id=workspace_id,
+            flow_session_view_export_request=flow_session_view_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def start_chatbot_sessions_csv_export_without_preload_content(
+        self,
+        workspace_id: StrictStr,
+        flow_session_view_export_request: FlowSessionViewExportRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Start Chatbot Sessions Csv Export
+
+        Start an async CSV export of the current chatbot session view scope.  Returns a task id; poll ``GET /search/export-csv/{task_id}`` for the presigned download URL.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param flow_session_view_export_request: (required)
+        :type flow_session_view_export_request: FlowSessionViewExportRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._start_chatbot_sessions_csv_export_serialize(
+            workspace_id=workspace_id,
+            flow_session_view_export_request=flow_session_view_export_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TaskResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _start_chatbot_sessions_csv_export_serialize(
+        self,
+        workspace_id,
+        flow_session_view_export_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if flow_session_view_export_request is not None:
+            _body_params = flow_session_view_export_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/chatbots/sessions/search/export-csv',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **api_key_id** | **str** | API Key ID | 
 **display_name** | **str** | Name of the API key | 
 **mask** | **str** | Masked API Key | 
-**last_used** | **datetime** | Last used timestamp | [optional] 
-**valid_to** | **datetime** | Expiration date of the API key | [optional] 
+**last_used** | **str** | Last used timestamp | [optional] 
+**valid_to** | **str** | Expiration date of the API key | [optional] 
 
 ## Example
 

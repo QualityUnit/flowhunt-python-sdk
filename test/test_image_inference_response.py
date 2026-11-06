@@ -50,7 +50,16 @@ class TestImageInferenceResponse(unittest.TestCase):
                 aspect_ratio = '',
                 ai_model = '',
                 status = '',
-                error_msg = ''
+                error_msg = '',
+                created_by = flowhunt.models.inference_user_response.InferenceUserResponse(
+                    user_id = '', 
+                    username = '', 
+                    email = '', 
+                    avatar_url = '', ),
+                created_by_flow = flowhunt.models.inference_flow_response.InferenceFlowResponse(
+                    flow_id = '', 
+                    flow_name = '', 
+                    session_id = '', )
             )
         else:
             return ImageInferenceResponse(

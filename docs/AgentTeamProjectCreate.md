@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **sandbox_enabled** | **bool** | Whether agents run inside an isolated sandbox container. Requires a paid plan (Trial, Pro, Premium, or Enterprise). | [optional] 
 **sandbox_clone_url** | **str** | Optional git repository URL cloned into /sandbox at session start. | [optional] 
 **sandbox_clone_ref** | **str** | Optional branch or ref checked out after cloning the repo. | [optional] 
+**runner_priority** | [**List[RunnerPriorityEntry]**](RunnerPriorityEntry.md) | Ordered list of (runner_id, harness) pairs used as the project-wide fallback when an issue is created without an explicit runner. Same runner can appear more than once with different harnesses. Cloud (no runner) is implicitly last. | [optional] 
 **template_id** | **str** | Slug of an AI Projects Library template to seed the project from. When set, the server hydrates agents_spec, specification, hitl config, color/icon, custom tags, and initial issues from the catalog. Client-provided values for these fields override the template only when explicitly set. | [optional] 
 
 ## Example

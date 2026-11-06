@@ -43,7 +43,9 @@ class TestProjectIssueUpdate(unittest.TestCase):
                 next_run = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 tag_ids = [
                     ''
-                    ]
+                    ],
+                runner_id = '',
+                preferred_harness = ''
             )
         else:
             return ProjectIssueUpdate(
