@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.inference_flow_response import InferenceFlowResponse
@@ -31,7 +30,7 @@ class ImageInferenceResponse(BaseModel):
     """ # noqa: E501
     inference_id: StrictStr = Field(description="The ID of the inference")
     image_url_outputs: List[StrictStr] = Field(description="The URL of the image")
-    date_created: datetime = Field(description="The date the image was created")
+    date_created: StrictStr = Field(description="The date the image was created")
     prompt: StrictStr = Field(description="The prompt used for the inference")
     styles: List[StrictStr] = Field(description="The styles used for the inference")
     effects: List[StrictStr] = Field(description="The effects used for the inference")

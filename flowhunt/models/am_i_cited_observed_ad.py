@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_response_ad import AmICitedResponseAd
@@ -32,7 +31,7 @@ class AmICitedObservedAd(BaseModel):
     prompt_id: Optional[StrictStr] = None
     prompt_content: Optional[StrictStr] = None
     provider: Optional[StrictStr] = None
-    seen_at: Optional[datetime] = None
+    seen_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["ad", "prompt_id", "prompt_content", "provider", "seen_at"]
 
     model_config = ConfigDict(

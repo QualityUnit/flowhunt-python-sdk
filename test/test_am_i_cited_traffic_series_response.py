@@ -140,6 +140,38 @@ class TestAmICitedTrafficSeriesResponse(unittest.TestCase):
                         directories = [
                             
                             ], )
+                    ],
+                scopes = [
+                    flowhunt.models.am_i_cited_traffic_scope_series.AmICitedTrafficScopeSeries(
+                        scope_value = '', 
+                        pages = [
+                            flowhunt.models.am_i_cited_traffic_series_point.AmICitedTrafficSeriesPoint(
+                                day = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                                value = 1.337, )
+                            ], 
+                        directories = [
+                            flowhunt.models.am_i_cited_traffic_series_point.AmICitedTrafficSeriesPoint(
+                                day = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                                value = 1.337, )
+                            ], 
+                        click_pages = [
+                            
+                            ], 
+                        clicks = [
+                            
+                            ], 
+                        impressions = [
+                            
+                            ], 
+                        paid_pages = [
+                            
+                            ], 
+                        paid_click_pages = [
+                            
+                            ], 
+                        paid_clicks = [
+                            
+                            ], )
                     ]
             )
         else:

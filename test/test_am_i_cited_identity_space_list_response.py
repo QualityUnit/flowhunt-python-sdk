@@ -42,12 +42,12 @@ class TestAmICitedIdentitySpaceListResponse(unittest.TestCase):
                         domain_ids = [
                             ''
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         generation = flowhunt.models.am_i_cited_identity_space_generation_response.AmICitedIdentitySpaceGenerationResponse(
                             generation_id = '', 
                             fingerprint = '', 
-                            published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), )
+                            published_at = '', ), )
                     ]
             )
         else:
@@ -59,12 +59,12 @@ class TestAmICitedIdentitySpaceListResponse(unittest.TestCase):
                         domain_ids = [
                             ''
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         generation = flowhunt.models.am_i_cited_identity_space_generation_response.AmICitedIdentitySpaceGenerationResponse(
                             generation_id = '', 
                             fingerprint = '', 
-                            published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), )
+                            published_at = '', ), )
                     ],
         )
         """

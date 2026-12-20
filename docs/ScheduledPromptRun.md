@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **scheduled_prompt_name** | **str** |  | 
 **domain_id** | **str** |  | 
 **trigger** | [**RunTrigger**](RunTrigger.md) |  | 
-**scheduled_for** | **datetime** |  | 
+**scheduled_for** | **str** |  | 
 **status** | [**RunStatus**](RunStatus.md) |  | 
 **outcome** | [**RunOutcome**](RunOutcome.md) |  | 
 **prompt_version** | **int** |  | 
@@ -25,9 +25,9 @@ Name | Type | Description | Notes
 **summary** | **str** |  | 
 **error** | **str** |  | 
 **triggered_by_user_id** | **str** |  | 
-**started_at** | **datetime** |  | 
-**finished_at** | **datetime** |  | 
-**created_at** | **datetime** |  | 
+**started_at** | **str** |  | 
+**finished_at** | **str** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

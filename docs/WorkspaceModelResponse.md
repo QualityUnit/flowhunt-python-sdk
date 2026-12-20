@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **config** | [**List[WorkspaceModelConfigEntry]**](WorkspaceModelConfigEntry.md) |  | [optional] 
 **is_default** | **bool** |  | [optional] [default to False]
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

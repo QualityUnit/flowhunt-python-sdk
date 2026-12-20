@@ -36,7 +36,7 @@ class TestAnnotationSparklineDailyPointResponse(unittest.TestCase):
         if include_optional:
             return AnnotationSparklineDailyPointResponse(
                 var_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                value = ERROR_TO_EXAMPLE_VALUE
+                value = ''
             )
         else:
             return AnnotationSparklineDailyPointResponse(

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **rank_group** | **int** |  | [optional] 
 **etv** | **float** |  | [optional] 
 **ranked_url** | **str** |  | [optional] 
+**search_intent** | **str** |  | [optional] 
 **monthly_searches** | [**List[AmICitedRankedKeywordMonthlySearchResponse]**](AmICitedRankedKeywordMonthlySearchResponse.md) |  | [optional] 
 
 ## Example

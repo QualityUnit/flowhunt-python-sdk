@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **file_name** | **str** | File name | 
 **file_type** | **str** | File type | [optional] 
 **document_type** | [**DocumentType**](DocumentType.md) | Document Type | [optional] 
+**private** | **bool** | Stored in the private bucket | [optional] [default to False]
 
 ## Example
 

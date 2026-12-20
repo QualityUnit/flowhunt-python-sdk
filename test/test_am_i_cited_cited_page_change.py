@@ -36,8 +36,8 @@ class TestAmICitedCitedPageChange(unittest.TestCase):
         if include_optional:
             return AmICitedCitedPageChange(
                 url = '',
-                previous_measured_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                measured_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                previous_measured_at = '',
+                measured_at = '',
                 signals = [
                     flowhunt.models.am_i_cited_cited_page_signal_change.AmICitedCitedPageSignalChange(
                         key = '', 
@@ -49,8 +49,8 @@ class TestAmICitedCitedPageChange(unittest.TestCase):
         else:
             return AmICitedCitedPageChange(
                 url = '',
-                previous_measured_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                measured_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                previous_measured_at = '',
+                measured_at = '',
                 signals = [
                     flowhunt.models.am_i_cited_cited_page_signal_change.AmICitedCitedPageSignalChange(
                         key = '', 

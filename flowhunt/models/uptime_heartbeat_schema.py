@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -31,17 +30,18 @@ class UptimeHeartbeatSchema(BaseModel):
     domain_id: StrictStr
     name: StrictStr
     ping_url: StrictStr
+    badge_url: Optional[StrictStr] = None
     expected_interval_seconds: StrictInt
     grace_seconds: StrictInt
     enabled: StrictBool
     alert_user_ids: Optional[List[StrictStr]] = None
     current_status: StrictStr
     current_incident_id: Optional[StrictStr] = None
-    last_ping_at: Optional[datetime] = None
-    next_due_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["heartbeat_id", "domain_id", "name", "ping_url", "expected_interval_seconds", "grace_seconds", "enabled", "alert_user_ids", "current_status", "current_incident_id", "last_ping_at", "next_due_at", "created_at", "updated_at"]
+    last_ping_at: Optional[StrictStr] = None
+    next_due_at: Optional[StrictStr] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["heartbeat_id", "domain_id", "name", "ping_url", "badge_url", "expected_interval_seconds", "grace_seconds", "enabled", "alert_user_ids", "current_status", "current_incident_id", "last_ping_at", "next_due_at", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,6 +98,7 @@ class UptimeHeartbeatSchema(BaseModel):
             "domain_id": obj.get("domain_id"),
             "name": obj.get("name"),
             "ping_url": obj.get("ping_url"),
+            "badge_url": obj.get("badge_url"),
             "expected_interval_seconds": obj.get("expected_interval_seconds"),
             "grace_seconds": obj.get("grace_seconds"),
             "enabled": obj.get("enabled"),

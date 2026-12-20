@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **int** |  | 
 **source_metrics** | [**BacklinkSourceMetricsSummarySchema**](BacklinkSourceMetricsSummarySchema.md) |  | [optional] 
 **source_metrics_state** | [**SourceMetricsState**](SourceMetricsState.md) |  | [optional] 
+**source_domain_rank** | **int** |  | [optional] 
 **render_with_browser** | **bool** |  | [optional] [default to False]
 **last_check_method** | **str** | How the latest check read the page: http or browser | [optional] 
 **enabled** | **bool** |  | 
@@ -27,14 +28,19 @@ Name | Type | Description | Notes
 **destination_final_url** | **str** |  | [optional] 
 **relevancy_score** | **float** |  | [optional] 
 **last_error** | **str** |  | [optional] 
-**link_created_at** | **datetime** |  | [optional] 
-**first_seen_at** | **datetime** |  | [optional] 
-**last_seen_at** | **datetime** |  | [optional] 
-**lost_at** | **datetime** |  | [optional] 
-**last_checked_at** | **datetime** |  | [optional] 
-**next_check_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**link_created_at** | **str** |  | [optional] 
+**partner_id** | **str** |  | [optional] 
+**owner_user_id** | **str** |  | [optional] 
+**cost_amount** | **float** |  | [optional] 
+**cost_currency** | **str** |  | [optional] 
+**first_seen_at** | **str** |  | [optional] 
+**last_seen_at** | **str** |  | [optional] 
+**lost_at** | **str** |  | [optional] 
+**last_checked_at** | **str** |  | [optional] 
+**last_status_change_at** | **str** |  | [optional] 
+**next_check_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

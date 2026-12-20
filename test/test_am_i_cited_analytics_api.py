@@ -145,6 +145,13 @@ class TestAmICitedAnalyticsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_source_groups(self) -> None:
+        """Test case for get_source_groups
+
+        Get Source Groups
+        """
+        pass
+
     def test_get_source_urls(self) -> None:
         """Test case for get_source_urls
 

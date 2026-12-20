@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Union
 from flowhunt.models.app_presentation_schemas_responses_amicited_eshop_product_trends_am_i_cited_eshop_product_trend import AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend
@@ -43,8 +42,8 @@ class AmICitedEshopProduct(BaseModel):
     list_price_micros: StrictInt
     regular_price_micros: StrictInt
     sale_price_micros: StrictInt
-    sale_starts_at: datetime
-    sale_ends_at: datetime
+    sale_starts_at: StrictStr
+    sale_ends_at: StrictStr
     markdown: Union[StrictFloat, StrictInt] = Field(description="Null unless both regular and sale prices were reported.")
     purchase_cost_micros: StrictInt
     stock_value_cost_micros: StrictInt

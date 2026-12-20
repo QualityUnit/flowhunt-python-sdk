@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from datetime import date
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_platform import AmICitedPlatform
 from flowhunt.models.am_i_cited_platform_sync_state import AmICitedPlatformSyncState
@@ -36,8 +36,8 @@ class AmICitedPlatformSyncStatusResponse(BaseModel):
     eligible_cutoff: Optional[date] = None
     expected_delay_days: Optional[StrictInt] = None
     published_through: Optional[date] = None
-    last_run_at: Optional[datetime] = None
-    last_success_at: Optional[datetime] = None
+    last_run_at: Optional[StrictStr] = None
+    last_success_at: Optional[StrictStr] = None
     rows_imported_last_run: StrictInt
     covered_from: Optional[date] = None
     covered_to: Optional[date] = None
@@ -45,8 +45,9 @@ class AmICitedPlatformSyncStatusResponse(BaseModel):
     pending_to: Optional[date] = None
     last_error: Optional[StrictStr] = None
     last_note: Optional[StrictStr] = None
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["workspace_id", "domain_id", "platform", "state", "eligible_cutoff", "expected_delay_days", "published_through", "last_run_at", "last_success_at", "rows_imported_last_run", "covered_from", "covered_to", "pending_from", "pending_to", "last_error", "last_note", "updated_at"]
+    resumes_after_reconnect: Optional[StrictBool] = False
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["workspace_id", "domain_id", "platform", "state", "eligible_cutoff", "expected_delay_days", "published_through", "last_run_at", "last_success_at", "rows_imported_last_run", "covered_from", "covered_to", "pending_from", "pending_to", "last_error", "last_note", "resumes_after_reconnect", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -115,6 +116,7 @@ class AmICitedPlatformSyncStatusResponse(BaseModel):
             "pending_to": obj.get("pending_to"),
             "last_error": obj.get("last_error"),
             "last_note": obj.get("last_note"),
+            "resumes_after_reconnect": obj.get("resumes_after_reconnect") if obj.get("resumes_after_reconnect") is not None else False,
             "updated_at": obj.get("updated_at")
         })
         return _obj

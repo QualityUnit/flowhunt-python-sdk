@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **resource_title** | **str** |  | [optional] 
 **links_written** | **int** |  | [optional] [default to 0]
 **rule_ids** | **List[str]** |  | [optional] 
-**last_applied_at** | **datetime** |  | [optional] 
-**last_removed_at** | **datetime** |  | [optional] 
+**last_applied_at** | **str** |  | [optional] 
+**last_removed_at** | **str** |  | [optional] 
 **last_error** | **str** |  | [optional] 
 
 ## Example

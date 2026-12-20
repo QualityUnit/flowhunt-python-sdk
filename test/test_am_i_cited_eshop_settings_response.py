@@ -41,7 +41,7 @@ class TestAmICitedEshopSettingsResponse(unittest.TestCase):
                 fx_rates = {
                     'key' : 1.337
                     },
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                updated_at = ''
             )
         else:
             return AmICitedEshopSettingsResponse(
@@ -49,7 +49,7 @@ class TestAmICitedEshopSettingsResponse(unittest.TestCase):
                 fx_rates = {
                     'key' : 1.337
                     },
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = '',
         )
         """
 

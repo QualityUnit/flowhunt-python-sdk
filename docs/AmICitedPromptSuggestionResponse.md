@@ -13,10 +13,10 @@ Name | Type | Description | Notes
 **title** | **str** |  | 
 **source_type** | **str** |  | 
 **occurrence_count** | **int** |  | 
-**first_seen** | **datetime** |  | 
-**last_seen** | **datetime** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**first_seen** | **str** |  | 
+**last_seen** | **str** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

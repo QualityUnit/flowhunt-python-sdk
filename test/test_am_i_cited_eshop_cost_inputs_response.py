@@ -43,8 +43,8 @@ class TestAmICitedEshopCostInputsResponse(unittest.TestCase):
                     'key' : 56
                     },
                 fixed_monthly_overhead_micros = 56,
-                payment_fee_pct = ERROR_TO_EXAMPLE_VALUE,
-                missing_cost_margin_pct = ERROR_TO_EXAMPLE_VALUE
+                payment_fee_pct = '',
+                missing_cost_margin_pct = ''
             )
         else:
             return AmICitedEshopCostInputsResponse(
@@ -56,8 +56,8 @@ class TestAmICitedEshopCostInputsResponse(unittest.TestCase):
                     'key' : 56
                     },
                 fixed_monthly_overhead_micros = 56,
-                payment_fee_pct = ERROR_TO_EXAMPLE_VALUE,
-                missing_cost_margin_pct = ERROR_TO_EXAMPLE_VALUE,
+                payment_fee_pct = '',
+                missing_cost_margin_pct = '',
         )
         """
 

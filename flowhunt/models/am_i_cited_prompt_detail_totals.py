@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,13 +32,14 @@ class AmICitedPromptDetailTotals(BaseModel):
     engines_cited: StrictInt
     engines_ran: StrictInt
     engines_missing: Optional[StrictInt] = 0
-    last_refreshed: Optional[datetime] = None
+    last_refreshed: Optional[StrictStr] = None
     ad_responses: Optional[StrictInt] = 0
+    ad_runs: Optional[StrictInt] = None
     ad_response_share: Optional[Union[StrictFloat, StrictInt]] = 0.0
     ads: Optional[StrictInt] = 0
     product_responses: Optional[StrictInt] = 0
     products: Optional[StrictInt] = 0
-    __properties: ClassVar[List[str]] = ["visibility", "avg_position", "citations", "engines_cited", "engines_ran", "engines_missing", "last_refreshed", "ad_responses", "ad_response_share", "ads", "product_responses", "products"]
+    __properties: ClassVar[List[str]] = ["visibility", "avg_position", "citations", "engines_cited", "engines_ran", "engines_missing", "last_refreshed", "ad_responses", "ad_runs", "ad_response_share", "ads", "product_responses", "products"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +100,7 @@ class AmICitedPromptDetailTotals(BaseModel):
             "engines_missing": obj.get("engines_missing") if obj.get("engines_missing") is not None else 0,
             "last_refreshed": obj.get("last_refreshed"),
             "ad_responses": obj.get("ad_responses") if obj.get("ad_responses") is not None else 0,
+            "ad_runs": obj.get("ad_runs"),
             "ad_response_share": obj.get("ad_response_share") if obj.get("ad_response_share") is not None else 0.0,
             "ads": obj.get("ads") if obj.get("ads") is not None else 0,
             "product_responses": obj.get("product_responses") if obj.get("product_responses") is not None else 0,

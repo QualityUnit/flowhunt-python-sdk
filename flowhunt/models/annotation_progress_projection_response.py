@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,10 +27,10 @@ class AnnotationProgressProjectionResponse(BaseModel):
     Traceable least-squares projection for one future checkpoint.
     """ # noqa: E501
     method: StrictStr
-    projected_delta_percent: Annotated[str, Field(strict=True)]
-    confidence_low: Annotated[str, Field(strict=True)]
-    confidence_high: Annotated[str, Field(strict=True)]
-    probability_meets_target: Annotated[str, Field(strict=True)]
+    projected_delta_percent: StrictStr
+    confidence_low: StrictStr
+    confidence_high: StrictStr
+    probability_meets_target: StrictStr
     sample_days: StrictInt
     __properties: ClassVar[List[str]] = ["method", "projected_delta_percent", "confidence_low", "confidence_high", "probability_meets_target", "sample_days"]
 
@@ -40,34 +39,6 @@ class AnnotationProgressProjectionResponse(BaseModel):
         """Validates the enum"""
         if value not in set(['linear_trend_v1']):
             raise ValueError("must be one of enum values ('linear_trend_v1')")
-        return value
-
-    @field_validator('projected_delta_percent')
-    def projected_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('confidence_low')
-    def confidence_low_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('confidence_high')
-    def confidence_high_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('probability_meets_target')
-    def probability_meets_target_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
     model_config = ConfigDict(

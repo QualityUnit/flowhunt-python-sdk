@@ -37,7 +37,7 @@ class TestRecentChecksResponse(unittest.TestCase):
             return RecentChecksResponse(
                 checks = [
                     flowhunt.models.recent_check_schema.RecentCheckSchema(
-                        checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        checked_at = '', 
                         status = '', 
                         status_code = 56, 
                         response_time_ms = 56, 

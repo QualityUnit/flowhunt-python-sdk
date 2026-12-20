@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -27,7 +26,7 @@ class TlsCertificateSchema(BaseModel):
     """
     TLS certificate details for the reviewed homepage.
     """ # noqa: E501
-    expires_at: Optional[datetime] = None
+    expires_at: Optional[StrictStr] = None
     days_remaining: Optional[StrictInt] = None
     issuer: Optional[StrictStr] = None
     error: Optional[StrictStr] = None

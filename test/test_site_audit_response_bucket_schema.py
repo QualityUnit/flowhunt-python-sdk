@@ -35,7 +35,7 @@ class TestSiteAuditResponseBucketSchema(unittest.TestCase):
         model = SiteAuditResponseBucketSchema()
         if include_optional:
             return SiteAuditResponseBucketSchema(
-                start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                start = '',
                 requests = 56,
                 failures = 56,
                 median_ms = 56,
@@ -44,7 +44,7 @@ class TestSiteAuditResponseBucketSchema(unittest.TestCase):
             )
         else:
             return SiteAuditResponseBucketSchema(
-                start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                start = '',
                 requests = 56,
                 failures = 56,
         )

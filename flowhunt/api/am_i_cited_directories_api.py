@@ -21,8 +21,8 @@ from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.am_i_cited_directory_tree_response import AmICitedDirectoryTreeResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.directory_tree_sort import DirectoryTreeSort
-from flowhunt.models.sort_order import SortOrder
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -55,7 +55,7 @@ class AmICitedDirectoriesApi:
         directory: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
         depth: Optional[Annotated[int, Field(le=12, strict=True, ge=1)]] = None,
         sort_by: Optional[DirectoryTreeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -96,7 +96,7 @@ class AmICitedDirectoriesApi:
         :param sort_by:
         :type sort_by: DirectoryTreeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -171,7 +171,7 @@ class AmICitedDirectoriesApi:
         directory: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
         depth: Optional[Annotated[int, Field(le=12, strict=True, ge=1)]] = None,
         sort_by: Optional[DirectoryTreeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -212,7 +212,7 @@ class AmICitedDirectoriesApi:
         :param sort_by:
         :type sort_by: DirectoryTreeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -287,7 +287,7 @@ class AmICitedDirectoriesApi:
         directory: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
         depth: Optional[Annotated[int, Field(le=12, strict=True, ge=1)]] = None,
         sort_by: Optional[DirectoryTreeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -328,7 +328,7 @@ class AmICitedDirectoriesApi:
         :param sort_by:
         :type sort_by: DirectoryTreeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

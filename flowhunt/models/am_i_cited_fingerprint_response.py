@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -35,12 +34,12 @@ class AmICitedFingerprintResponse(BaseModel):
     is_active: StrictBool
     success_count: StrictInt
     failure_count: StrictInt
-    last_used_at: Optional[datetime] = None
-    last_success_at: Optional[datetime] = None
-    last_failure_at: Optional[datetime] = None
-    last_challenge_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
+    last_used_at: Optional[StrictStr] = None
+    last_success_at: Optional[StrictStr] = None
+    last_failure_at: Optional[StrictStr] = None
+    last_challenge_at: Optional[StrictStr] = None
+    created_at: StrictStr
+    updated_at: StrictStr
     total_uses: StrictInt
     success_rate: Union[StrictFloat, StrictInt]
     health_score: Union[StrictFloat, StrictInt]

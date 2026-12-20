@@ -76,12 +76,12 @@ class TestUptimeMonitorSchema(unittest.TestCase):
                 current_status = '',
                 consecutive_failures = 56,
                 current_incident_id = '',
-                last_checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                next_check_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                sla_target_pct = ERROR_TO_EXAMPLE_VALUE,
+                last_checked_at = '',
+                next_check_at = '',
+                sla_target_pct = '',
                 badge_token = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return UptimeMonitorSchema(
@@ -96,8 +96,8 @@ class TestUptimeMonitorSchema(unittest.TestCase):
                 degraded_threshold_ms = 56,
                 current_status = '',
                 consecutive_failures = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

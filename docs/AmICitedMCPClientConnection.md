@@ -11,9 +11,12 @@ Name | Type | Description | Notes
 **client_name** | **str** |  | 
 **dynamically_registered** | **bool** |  | 
 **scope** | **str** |  | 
-**connected_at** | **datetime** |  | 
-**last_refreshed_at** | **datetime** |  | 
-**expires_at** | **datetime** |  | 
+**connected_at** | **str** |  | 
+**last_refreshed_at** | **str** |  | 
+**expires_at** | **str** |  | 
+**all_workspaces** | **bool** | An AmICited Desktop sign-in that covers every workspace of its user | [optional] [default to False]
+**user_email** | **str** | Whose sign-in it is; set only on all_workspaces rows | [optional] 
+**is_own** | **bool** | True when the grant belongs to the requesting user | [optional] [default to False]
 
 ## Example
 

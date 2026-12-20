@@ -21,10 +21,11 @@ Name | Type | Description | Notes
 **word_count** | **int** |  | [optional] 
 **tag_id** | **str** |  | [optional] 
 **generation_settings** | **Dict[str, object]** |  | [optional] 
+**post_type** | [**AmICitedArticlePostType**](AmICitedArticlePostType.md) |  | [optional] 
 **public_share_id** | **str** |  | [optional] 
-**public_share_consent_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**public_share_consent_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

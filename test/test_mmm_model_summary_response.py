@@ -59,9 +59,9 @@ class TestMmmModelSummaryResponse(unittest.TestCase):
                 history_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 history_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 channel_count = 0.0,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                last_trained_at = '',
+                updated_at = ''
             )
         else:
             return MmmModelSummaryResponse(
@@ -77,8 +77,8 @@ class TestMmmModelSummaryResponse(unittest.TestCase):
                 currency = '',
                 status = '',
                 current_version_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

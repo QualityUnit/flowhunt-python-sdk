@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **credit_billing_basis** | **str** |  | 
 **max_rows_per_run** | **int** |  | 
 **estimated_runs** | **int** |  | 
-**expires_at** | **datetime** |  | 
+**expires_at** | **str** |  | 
 
 ## Example
 

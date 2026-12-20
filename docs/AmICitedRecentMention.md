@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **domain_name** | **str** |  | 
 **title** | **str** |  | [optional] 
 **position** | **int** |  | [optional] 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

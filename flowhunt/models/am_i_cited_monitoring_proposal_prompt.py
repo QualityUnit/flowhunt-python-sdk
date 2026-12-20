@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class AmICitedMonitoringProposalPrompt(BaseModel):
     """
-    One proposed prompt whose creation is forecast without persisting it.
+    Proposed prompt.
     """ # noqa: E501
     content: Annotated[str, Field(min_length=1, strict=True, max_length=2000)]
     country: Optional[StrictStr] = 'US'

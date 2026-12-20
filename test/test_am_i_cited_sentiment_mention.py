@@ -44,7 +44,7 @@ class TestAmICitedSentimentMention(unittest.TestCase):
                 sentiment = 56,
                 band = 'negative',
                 excerpt = '',
-                observed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                observed_at = '',
                 response_id = ''
             )
         else:
@@ -55,7 +55,7 @@ class TestAmICitedSentimentMention(unittest.TestCase):
                 is_you = True,
                 sentiment = 56,
                 band = 'negative',
-                observed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                observed_at = '',
                 response_id = '',
         )
         """

@@ -40,24 +40,10 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_cancel_flow_session(self) -> None:
-        """Test case for cancel_flow_session
-
-        Cancel Flow Session
-        """
-        pass
-
     def test_cancel_flow_session_v3(self) -> None:
         """Test case for cancel_flow_session_v3
 
         Cancel Flow Session V3
-        """
-        pass
-
-    def test_create_chatbot_session(self) -> None:
-        """Test case for create_chatbot_session
-
-        Create Chatbot Session
         """
         pass
 
@@ -89,13 +75,6 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_create_flow_session(self) -> None:
-        """Test case for create_flow_session
-
-        Create Flow Session
-        """
-        pass
-
     def test_create_flow_session_v3(self) -> None:
         """Test case for create_flow_session_v3
 
@@ -103,24 +82,10 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_create_message_feedback(self) -> None:
-        """Test case for create_message_feedback
-
-        Create Message Feedback
-        """
-        pass
-
     def test_create_message_feedback_v3(self) -> None:
         """Test case for create_message_feedback_v3
 
         Create Message Feedback V3
-        """
-        pass
-
-    def test_delete_attachment(self) -> None:
-        """Test case for delete_attachment
-
-        Delete Attachment
         """
         pass
 
@@ -166,13 +131,6 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_fire_chat_hook(self) -> None:
-        """Test case for fire_chat_hook
-
-        Fire Chat Hook
-        """
-        pass
-
     def test_fire_chat_hook_v3(self) -> None:
         """Test case for fire_chat_hook_v3
 
@@ -194,20 +152,6 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_get_all_components(self) -> None:
-        """Test case for get_all_components
-
-        Get All Components
-        """
-        pass
-
-    def test_get_artefact_content(self) -> None:
-        """Test case for get_artefact_content
-
-        Get artefact content
-        """
-        pass
-
     def test_get_artefact_content_v3(self) -> None:
         """Test case for get_artefact_content_v3
 
@@ -215,17 +159,17 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_get_attachments(self) -> None:
-        """Test case for get_attachments
-
-        Get Attachments
-        """
-        pass
-
     def test_get_attachments_v3(self) -> None:
         """Test case for get_attachments_v3
 
         Get Attachments V3
+        """
+        pass
+
+    def test_get_flow_version_prompt_changes(self) -> None:
+        """Test case for get_flow_version_prompt_changes
+
+        Get Flow Version Prompt Changes
         """
         pass
 
@@ -257,13 +201,6 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_go_back(self) -> None:
-        """Test case for go_back
-
-        Go Back
-        """
-        pass
-
     def test_go_back_v3(self) -> None:
         """Test case for go_back_v3
 
@@ -275,13 +212,6 @@ class TestFlowsApi(unittest.TestCase):
         """Test case for invoke_flow
 
         Invoke Flow
-        """
-        pass
-
-    def test_invoke_flow_response(self) -> None:
-        """Test case for invoke_flow_response
-
-        Invoke Flow Response
         """
         pass
 
@@ -299,17 +229,17 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
+    def test_invoke_flow_sync(self) -> None:
+        """Test case for invoke_flow_sync
+
+        Invoke Flow Sync
+        """
+        pass
+
     def test_invoke_search_v3(self) -> None:
         """Test case for invoke_search_v3
 
         Invoke Search V3
-        """
-        pass
-
-    def test_poll_flow_response(self) -> None:
-        """Test case for poll_flow_response
-
-        Poll Flow Response
         """
         pass
 
@@ -331,13 +261,6 @@ class TestFlowsApi(unittest.TestCase):
         """Test case for restore_flow_version
 
         Restore Flow Version
-        """
-        pass
-
-    def test_resume_hook(self) -> None:
-        """Test case for resume_hook
-
-        Resume Hook
         """
         pass
 
@@ -397,24 +320,10 @@ class TestFlowsApi(unittest.TestCase):
         """
         pass
 
-    def test_update_session_variables(self) -> None:
-        """Test case for update_session_variables
-
-        Update Session Variables
-        """
-        pass
-
     def test_update_session_variables_v3(self) -> None:
         """Test case for update_session_variables_v3
 
         Update Session Variables V3
-        """
-        pass
-
-    def test_upload_attachments(self) -> None:
-        """Test case for upload_attachments
-
-        Upload Attachments
         """
         pass
 

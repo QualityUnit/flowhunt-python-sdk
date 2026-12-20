@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **prompt_id** | **str** |  | [optional] 
 **prompt_content** | **str** |  | [optional] 
 **provider** | **str** |  | [optional] 
-**seen_at** | **datetime** |  | [optional] 
+**seen_at** | **str** |  | [optional] 
 
 ## Example
 

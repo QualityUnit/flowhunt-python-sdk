@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **priority** | **bool** | Use DataForSEO&#39;s high-priority queue (results in ~5 min instead of ~45, billed double per result page). Newly created prompts on active domains are dispatched immediately; omit this for the standard provider queue. | [optional] [default to False]
 **country** | **str** | ISO alpha-2 tracking country | [optional] [default to 'US']
 **providers** | **List[str]** | Optional scraper-provider allow-list applied to every created prompt. Omit (or null) to run against every currently enabled provider; an empty list is invalid. | [optional] 
+**update_duplicates** | **bool** | Also apply schedule, providers, tag and semantic map to prompts that already exist with the same text and country. | [optional] [default to False]
 
 ## Example
 

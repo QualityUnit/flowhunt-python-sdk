@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **event_count** | **int** |  | [optional] [default to 0]
 **event_types** | **List[str]** |  | [optional] [default to []]
 **title** | **str** |  | [optional] 
-**sent_at** | **datetime** |  | 
+**sent_at** | **str** |  | 
 **event_payloads** | **List[Dict[str, object]]** |  | [optional] [default to []]
 
 ## Example

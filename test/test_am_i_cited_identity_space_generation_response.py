@@ -37,13 +37,13 @@ class TestAmICitedIdentitySpaceGenerationResponse(unittest.TestCase):
             return AmICitedIdentitySpaceGenerationResponse(
                 generation_id = '',
                 fingerprint = '',
-                published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                published_at = ''
             )
         else:
             return AmICitedIdentitySpaceGenerationResponse(
                 generation_id = '',
                 fingerprint = '',
-                published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                published_at = '',
         )
         """
 

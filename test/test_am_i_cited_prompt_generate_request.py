@@ -38,6 +38,7 @@ class TestAmICitedPromptGenerateRequest(unittest.TestCase):
                 url = '0',
                 brand_name = '',
                 max_suggestions = 1.0,
+                include_preview = True,
                 country = ''
             )
         else:

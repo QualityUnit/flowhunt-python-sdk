@@ -18,14 +18,19 @@ from typing_extensions import Annotated
 
 from datetime import date
 from pydantic import Field, StrictBool, StrictStr
-from typing import List, Optional
+from typing import Any, List, Optional, Union
 from typing_extensions import Annotated
+from flowhunt.models.backlink_bulk_action_request import BacklinkBulkActionRequest
+from flowhunt.models.backlink_bulk_action_response import BacklinkBulkActionResponse
 from flowhunt.models.backlink_bulk_create_request import BacklinkBulkCreateRequest
 from flowhunt.models.backlink_bulk_create_response import BacklinkBulkCreateResponse
+from flowhunt.models.backlink_change import BacklinkChange
 from flowhunt.models.backlink_checks_response import BacklinkChecksResponse
 from flowhunt.models.backlink_create_request import BacklinkCreateRequest
 from flowhunt.models.backlink_daily_status_response import BacklinkDailyStatusResponse
-from flowhunt.models.backlink_issue import BacklinkIssue
+from flowhunt.models.backlink_fetch_method import BacklinkFetchMethod
+from flowhunt.models.backlink_ids_response import BacklinkIdsResponse
+from flowhunt.models.backlink_link_type_filter import BacklinkLinkTypeFilter
 from flowhunt.models.backlink_list_response import BacklinkListResponse
 from flowhunt.models.backlink_organic_timeseries_response import BacklinkOrganicTimeseriesResponse
 from flowhunt.models.backlink_schema import BacklinkSchema
@@ -33,7 +38,9 @@ from flowhunt.models.backlink_sort import BacklinkSort
 from flowhunt.models.backlink_sort_order import BacklinkSortOrder
 from flowhunt.models.backlink_source_metrics_refresh_response import BacklinkSourceMetricsRefreshResponse
 from flowhunt.models.backlink_source_metrics_response import BacklinkSourceMetricsResponse
+from flowhunt.models.backlink_statistics_response import BacklinkStatisticsResponse
 from flowhunt.models.backlink_status import BacklinkStatus
+from flowhunt.models.backlink_status_history_response import BacklinkStatusHistoryResponse
 from flowhunt.models.backlink_traffic_response import BacklinkTrafficResponse
 from flowhunt.models.backlink_traffic_totals_response import BacklinkTrafficTotalsResponse
 from flowhunt.models.backlink_update_request import BacklinkUpdateRequest
@@ -55,6 +62,316 @@ class AmICitedBacklinksApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def bulk_backlink_action(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        backlink_bulk_action_request: BacklinkBulkActionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> BacklinkBulkActionResponse:
+        """Bulk Backlink Action
+
+        Check, pause, resume, re-schedule or delete the named backlinks.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param backlink_bulk_action_request: (required)
+        :type backlink_bulk_action_request: BacklinkBulkActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_backlink_action_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            backlink_bulk_action_request=backlink_bulk_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkBulkActionResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def bulk_backlink_action_with_http_info(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        backlink_bulk_action_request: BacklinkBulkActionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[BacklinkBulkActionResponse]:
+        """Bulk Backlink Action
+
+        Check, pause, resume, re-schedule or delete the named backlinks.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param backlink_bulk_action_request: (required)
+        :type backlink_bulk_action_request: BacklinkBulkActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_backlink_action_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            backlink_bulk_action_request=backlink_bulk_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkBulkActionResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def bulk_backlink_action_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        backlink_bulk_action_request: BacklinkBulkActionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Bulk Backlink Action
+
+        Check, pause, resume, re-schedule or delete the named backlinks.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param backlink_bulk_action_request: (required)
+        :type backlink_bulk_action_request: BacklinkBulkActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_backlink_action_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            backlink_bulk_action_request=backlink_bulk_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkBulkActionResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _bulk_backlink_action_serialize(
+        self,
+        domain_id,
+        workspace_id,
+        backlink_bulk_action_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if backlink_bulk_action_request is not None:
+            _body_params = backlink_bulk_action_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/amicited/domains/{domain_id}/backlinks/bulk-action',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -1278,6 +1595,24 @@ class AmICitedBacklinksApi:
         start_date: Annotated[date, Field(description="First day of the window")],
         end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1303,6 +1638,42 @@ class AmICitedBacklinksApi:
         :type end_date: date
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1330,6 +1701,24 @@ class AmICitedBacklinksApi:
             start_date=start_date,
             end_date=end_date,
             workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1358,6 +1747,24 @@ class AmICitedBacklinksApi:
         start_date: Annotated[date, Field(description="First day of the window")],
         end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1383,6 +1790,42 @@ class AmICitedBacklinksApi:
         :type end_date: date
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1410,6 +1853,24 @@ class AmICitedBacklinksApi:
             start_date=start_date,
             end_date=end_date,
             workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1438,6 +1899,24 @@ class AmICitedBacklinksApi:
         start_date: Annotated[date, Field(description="First day of the window")],
         end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1463,6 +1942,42 @@ class AmICitedBacklinksApi:
         :type end_date: date
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1490,6 +2005,24 @@ class AmICitedBacklinksApi:
             start_date=start_date,
             end_date=end_date,
             workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1513,6 +2046,24 @@ class AmICitedBacklinksApi:
         start_date,
         end_date,
         workspace_id,
+        status,
+        issue,
+        enabled,
+        search,
+        added_from,
+        added_to,
+        change,
+        changed_from,
+        changed_to,
+        relevancy_min,
+        relevancy_max,
+        domain_rank_min,
+        domain_rank_max,
+        last_checked_from,
+        last_checked_to,
+        link_type,
+        fetch_method,
+        check_interval_seconds,
         _request_auth,
         _content_type,
         _headers,
@@ -1562,6 +2113,132 @@ class AmICitedBacklinksApi:
                 )
             else:
                 _query_params.append(('end_date', end_date))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status.value))
+            
+        if issue is not None:
+            
+            _query_params.append(('issue', issue))
+            
+        if enabled is not None:
+            
+            _query_params.append(('enabled', enabled))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if added_from is not None:
+            if isinstance(added_from, date):
+                _query_params.append(
+                    (
+                        'added_from',
+                        added_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_from', added_from))
+            
+        if added_to is not None:
+            if isinstance(added_to, date):
+                _query_params.append(
+                    (
+                        'added_to',
+                        added_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_to', added_to))
+            
+        if change is not None:
+            
+            _query_params.append(('change', change.value))
+            
+        if changed_from is not None:
+            if isinstance(changed_from, date):
+                _query_params.append(
+                    (
+                        'changed_from',
+                        changed_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_from', changed_from))
+            
+        if changed_to is not None:
+            if isinstance(changed_to, date):
+                _query_params.append(
+                    (
+                        'changed_to',
+                        changed_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_to', changed_to))
+            
+        if relevancy_min is not None:
+            
+            _query_params.append(('relevancy_min', relevancy_min))
+            
+        if relevancy_max is not None:
+            
+            _query_params.append(('relevancy_max', relevancy_max))
+            
+        if domain_rank_min is not None:
+            
+            _query_params.append(('domain_rank_min', domain_rank_min))
+            
+        if domain_rank_max is not None:
+            
+            _query_params.append(('domain_rank_max', domain_rank_max))
+            
+        if last_checked_from is not None:
+            if isinstance(last_checked_from, date):
+                _query_params.append(
+                    (
+                        'last_checked_from',
+                        last_checked_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_from', last_checked_from))
+            
+        if last_checked_to is not None:
+            if isinstance(last_checked_to, date):
+                _query_params.append(
+                    (
+                        'last_checked_to',
+                        last_checked_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_to', last_checked_to))
+            
+        if link_type is not None:
+            
+            _query_params.append(('link_type', link_type.value))
+            
+        if fetch_method is not None:
+            
+            _query_params.append(('fetch_method', fetch_method.value))
+            
+        if check_interval_seconds is not None:
+            
+            _query_params.append(('check_interval_seconds', check_interval_seconds))
             
         if workspace_id is not None:
             
@@ -2169,6 +2846,1394 @@ class AmICitedBacklinksApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v2/amicited/domains/{domain_id}/backlinks/{backlink_id}/source-metrics',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_backlink_statistics(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> BacklinkStatisticsResponse:
+        """Get Backlink Statistics
+
+        Return links added, who added them and status changes over a window.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_statistics_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatisticsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_backlink_statistics_with_http_info(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[BacklinkStatisticsResponse]:
+        """Get Backlink Statistics
+
+        Return links added, who added them and status changes over a window.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_statistics_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatisticsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_backlink_statistics_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Backlink Statistics
+
+        Return links added, who added them and status changes over a window.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_statistics_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatisticsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_backlink_statistics_serialize(
+        self,
+        domain_id,
+        start_date,
+        end_date,
+        workspace_id,
+        status,
+        issue,
+        enabled,
+        search,
+        added_from,
+        added_to,
+        change,
+        changed_from,
+        changed_to,
+        relevancy_min,
+        relevancy_max,
+        domain_rank_min,
+        domain_rank_max,
+        last_checked_from,
+        last_checked_to,
+        link_type,
+        fetch_method,
+        check_interval_seconds,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if start_date is not None:
+            if isinstance(start_date, date):
+                _query_params.append(
+                    (
+                        'start_date',
+                        start_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('start_date', start_date))
+            
+        if end_date is not None:
+            if isinstance(end_date, date):
+                _query_params.append(
+                    (
+                        'end_date',
+                        end_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('end_date', end_date))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status.value))
+            
+        if issue is not None:
+            
+            _query_params.append(('issue', issue))
+            
+        if enabled is not None:
+            
+            _query_params.append(('enabled', enabled))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if added_from is not None:
+            if isinstance(added_from, date):
+                _query_params.append(
+                    (
+                        'added_from',
+                        added_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_from', added_from))
+            
+        if added_to is not None:
+            if isinstance(added_to, date):
+                _query_params.append(
+                    (
+                        'added_to',
+                        added_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_to', added_to))
+            
+        if change is not None:
+            
+            _query_params.append(('change', change.value))
+            
+        if changed_from is not None:
+            if isinstance(changed_from, date):
+                _query_params.append(
+                    (
+                        'changed_from',
+                        changed_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_from', changed_from))
+            
+        if changed_to is not None:
+            if isinstance(changed_to, date):
+                _query_params.append(
+                    (
+                        'changed_to',
+                        changed_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_to', changed_to))
+            
+        if relevancy_min is not None:
+            
+            _query_params.append(('relevancy_min', relevancy_min))
+            
+        if relevancy_max is not None:
+            
+            _query_params.append(('relevancy_max', relevancy_max))
+            
+        if domain_rank_min is not None:
+            
+            _query_params.append(('domain_rank_min', domain_rank_min))
+            
+        if domain_rank_max is not None:
+            
+            _query_params.append(('domain_rank_max', domain_rank_max))
+            
+        if last_checked_from is not None:
+            if isinstance(last_checked_from, date):
+                _query_params.append(
+                    (
+                        'last_checked_from',
+                        last_checked_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_from', last_checked_from))
+            
+        if last_checked_to is not None:
+            if isinstance(last_checked_to, date):
+                _query_params.append(
+                    (
+                        'last_checked_to',
+                        last_checked_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_to', last_checked_to))
+            
+        if link_type is not None:
+            
+            _query_params.append(('link_type', link_type.value))
+            
+        if fetch_method is not None:
+            
+            _query_params.append(('fetch_method', fetch_method.value))
+            
+        if check_interval_seconds is not None:
+            
+            _query_params.append(('check_interval_seconds', check_interval_seconds))
+            
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/domains/{domain_id}/backlinks/statistics',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_backlink_status_history(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> BacklinkStatusHistoryResponse:
+        """Get Backlink Status History
+
+        Return daily backlink counts by status and status-change events.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_status_history_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatusHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_backlink_status_history_with_http_info(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[BacklinkStatusHistoryResponse]:
+        """Get Backlink Status History
+
+        Return daily backlink counts by status and status-change events.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_status_history_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatusHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_backlink_status_history_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        start_date: Annotated[date, Field(description="First day of the window")],
+        end_date: Annotated[date, Field(description="Last day of the window, inclusive")],
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Optional[BacklinkStatus] = None,
+        issue: Optional[Any] = None,
+        enabled: Optional[StrictBool] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
+        added_from: Optional[date] = None,
+        added_to: Optional[date] = None,
+        change: Optional[BacklinkChange] = None,
+        changed_from: Optional[date] = None,
+        changed_to: Optional[date] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        domain_rank_max: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None,
+        last_checked_from: Optional[date] = None,
+        last_checked_to: Optional[date] = None,
+        link_type: Optional[BacklinkLinkTypeFilter] = None,
+        fetch_method: Optional[BacklinkFetchMethod] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Backlink Status History
+
+        Return daily backlink counts by status and status-change events.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param start_date: First day of the window (required)
+        :type start_date: date
+        :param end_date: Last day of the window, inclusive (required)
+        :type end_date: date
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status:
+        :type status: BacklinkStatus
+        :param issue:
+        :type issue: Issue1
+        :param enabled:
+        :type enabled: bool
+        :param search:
+        :type search: str
+        :param added_from:
+        :type added_from: date
+        :param added_to:
+        :type added_to: date
+        :param change:
+        :type change: BacklinkChange
+        :param changed_from:
+        :type changed_from: date
+        :param changed_to:
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min:
+        :type domain_rank_min: int
+        :param domain_rank_max:
+        :type domain_rank_max: int
+        :param last_checked_from:
+        :type last_checked_from: date
+        :param last_checked_to:
+        :type last_checked_to: date
+        :param link_type:
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method:
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_backlink_status_history_serialize(
+            domain_id=domain_id,
+            start_date=start_date,
+            end_date=end_date,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkStatusHistoryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_backlink_status_history_serialize(
+        self,
+        domain_id,
+        start_date,
+        end_date,
+        workspace_id,
+        status,
+        issue,
+        enabled,
+        search,
+        added_from,
+        added_to,
+        change,
+        changed_from,
+        changed_to,
+        relevancy_min,
+        relevancy_max,
+        domain_rank_min,
+        domain_rank_max,
+        last_checked_from,
+        last_checked_to,
+        link_type,
+        fetch_method,
+        check_interval_seconds,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if start_date is not None:
+            if isinstance(start_date, date):
+                _query_params.append(
+                    (
+                        'start_date',
+                        start_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('start_date', start_date))
+            
+        if end_date is not None:
+            if isinstance(end_date, date):
+                _query_params.append(
+                    (
+                        'end_date',
+                        end_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('end_date', end_date))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status.value))
+            
+        if issue is not None:
+            
+            _query_params.append(('issue', issue))
+            
+        if enabled is not None:
+            
+            _query_params.append(('enabled', enabled))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if added_from is not None:
+            if isinstance(added_from, date):
+                _query_params.append(
+                    (
+                        'added_from',
+                        added_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_from', added_from))
+            
+        if added_to is not None:
+            if isinstance(added_to, date):
+                _query_params.append(
+                    (
+                        'added_to',
+                        added_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_to', added_to))
+            
+        if change is not None:
+            
+            _query_params.append(('change', change.value))
+            
+        if changed_from is not None:
+            if isinstance(changed_from, date):
+                _query_params.append(
+                    (
+                        'changed_from',
+                        changed_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_from', changed_from))
+            
+        if changed_to is not None:
+            if isinstance(changed_to, date):
+                _query_params.append(
+                    (
+                        'changed_to',
+                        changed_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_to', changed_to))
+            
+        if relevancy_min is not None:
+            
+            _query_params.append(('relevancy_min', relevancy_min))
+            
+        if relevancy_max is not None:
+            
+            _query_params.append(('relevancy_max', relevancy_max))
+            
+        if domain_rank_min is not None:
+            
+            _query_params.append(('domain_rank_min', domain_rank_min))
+            
+        if domain_rank_max is not None:
+            
+            _query_params.append(('domain_rank_max', domain_rank_max))
+            
+        if last_checked_from is not None:
+            if isinstance(last_checked_from, date):
+                _query_params.append(
+                    (
+                        'last_checked_from',
+                        last_checked_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_from', last_checked_from))
+            
+        if last_checked_to is not None:
+            if isinstance(last_checked_to, date):
+                _query_params.append(
+                    (
+                        'last_checked_to',
+                        last_checked_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_to', last_checked_to))
+            
+        if link_type is not None:
+            
+            _query_params.append(('link_type', link_type.value))
+            
+        if fetch_method is not None:
+            
+            _query_params.append(('fetch_method', fetch_method.value))
+            
+        if check_interval_seconds is not None:
+            
+            _query_params.append(('check_interval_seconds', check_interval_seconds))
+            
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/domains/{domain_id}/backlinks/status-history',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3115,14 +5180,738 @@ class AmICitedBacklinksApi:
 
 
     @validate_call
+    def list_backlink_ids(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
+        sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
+        page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> BacklinkIdsResponse:
+        """List Backlink Ids
+
+        Return every id matching the table's filters, up to the bulk ceiling.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status: Current status
+        :type status: BacklinkStatus
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
+        :param enabled: Monitoring switched on
+        :type enabled: bool
+        :param search: Source, destination or anchor substring
+        :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param sort: Ordering
+        :type sort: BacklinkSort
+        :param sort_order: Ordering direction
+        :type sort_order: BacklinkSortOrder
+        :param page:
+        :type page: int
+        :param page_size:
+        :type page_size: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_backlink_ids_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            sort=sort,
+            sort_order=sort_order,
+            page=page,
+            page_size=page_size,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkIdsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_backlink_ids_with_http_info(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
+        sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
+        page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[BacklinkIdsResponse]:
+        """List Backlink Ids
+
+        Return every id matching the table's filters, up to the bulk ceiling.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status: Current status
+        :type status: BacklinkStatus
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
+        :param enabled: Monitoring switched on
+        :type enabled: bool
+        :param search: Source, destination or anchor substring
+        :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param sort: Ordering
+        :type sort: BacklinkSort
+        :param sort_order: Ordering direction
+        :type sort_order: BacklinkSortOrder
+        :param page:
+        :type page: int
+        :param page_size:
+        :type page_size: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_backlink_ids_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            sort=sort,
+            sort_order=sort_order,
+            page=page,
+            page_size=page_size,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkIdsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_backlink_ids_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
+        sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
+        sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
+        page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Backlink Ids
+
+        Return every id matching the table's filters, up to the bulk ceiling.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param status: Current status
+        :type status: BacklinkStatus
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
+        :param enabled: Monitoring switched on
+        :type enabled: bool
+        :param search: Source, destination or anchor substring
+        :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
+        :param sort: Ordering
+        :type sort: BacklinkSort
+        :param sort_order: Ordering direction
+        :type sort_order: BacklinkSortOrder
+        :param page:
+        :type page: int
+        :param page_size:
+        :type page_size: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_backlink_ids_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            status=status,
+            issue=issue,
+            enabled=enabled,
+            search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
+            sort=sort,
+            sort_order=sort_order,
+            page=page,
+            page_size=page_size,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "BacklinkIdsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_backlink_ids_serialize(
+        self,
+        domain_id,
+        workspace_id,
+        status,
+        issue,
+        enabled,
+        search,
+        added_from,
+        added_to,
+        change,
+        changed_from,
+        changed_to,
+        relevancy_min,
+        relevancy_max,
+        domain_rank_min,
+        domain_rank_max,
+        last_checked_from,
+        last_checked_to,
+        link_type,
+        fetch_method,
+        check_interval_seconds,
+        sort,
+        sort_order,
+        page,
+        page_size,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status.value))
+            
+        if issue is not None:
+            
+            _query_params.append(('issue', issue))
+            
+        if enabled is not None:
+            
+            _query_params.append(('enabled', enabled))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if added_from is not None:
+            if isinstance(added_from, date):
+                _query_params.append(
+                    (
+                        'added_from',
+                        added_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_from', added_from))
+            
+        if added_to is not None:
+            if isinstance(added_to, date):
+                _query_params.append(
+                    (
+                        'added_to',
+                        added_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_to', added_to))
+            
+        if change is not None:
+            
+            _query_params.append(('change', change.value))
+            
+        if changed_from is not None:
+            if isinstance(changed_from, date):
+                _query_params.append(
+                    (
+                        'changed_from',
+                        changed_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_from', changed_from))
+            
+        if changed_to is not None:
+            if isinstance(changed_to, date):
+                _query_params.append(
+                    (
+                        'changed_to',
+                        changed_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_to', changed_to))
+            
+        if relevancy_min is not None:
+            
+            _query_params.append(('relevancy_min', relevancy_min))
+            
+        if relevancy_max is not None:
+            
+            _query_params.append(('relevancy_max', relevancy_max))
+            
+        if domain_rank_min is not None:
+            
+            _query_params.append(('domain_rank_min', domain_rank_min))
+            
+        if domain_rank_max is not None:
+            
+            _query_params.append(('domain_rank_max', domain_rank_max))
+            
+        if last_checked_from is not None:
+            if isinstance(last_checked_from, date):
+                _query_params.append(
+                    (
+                        'last_checked_from',
+                        last_checked_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_from', last_checked_from))
+            
+        if last_checked_to is not None:
+            if isinstance(last_checked_to, date):
+                _query_params.append(
+                    (
+                        'last_checked_to',
+                        last_checked_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_to', last_checked_to))
+            
+        if link_type is not None:
+            
+            _query_params.append(('link_type', link_type.value))
+            
+        if fetch_method is not None:
+            
+            _query_params.append(('fetch_method', fetch_method.value))
+            
+        if check_interval_seconds is not None:
+            
+            _query_params.append(('check_interval_seconds', check_interval_seconds))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort.value))
+            
+        if sort_order is not None:
+            
+            _query_params.append(('sort_order', sort_order.value))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/domains/{domain_id}/backlinks/ids',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def list_backlinks(
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
-        issue: Annotated[Optional[BacklinkIssue], Field(description="Observed issue")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
         enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
         sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
@@ -3150,12 +5939,40 @@ class AmICitedBacklinksApi:
         :type workspace_id: str
         :param status: Current status
         :type status: BacklinkStatus
-        :param issue: Observed issue
-        :type issue: BacklinkIssue
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
         :param enabled: Monitoring switched on
         :type enabled: bool
         :param search: Source, destination or anchor substring
         :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param sort: Ordering
         :type sort: BacklinkSort
         :param sort_order: Ordering direction
@@ -3193,6 +6010,20 @@ class AmICitedBacklinksApi:
             issue=issue,
             enabled=enabled,
             search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             sort=sort,
             sort_order=sort_order,
             page=page,
@@ -3224,9 +6055,23 @@ class AmICitedBacklinksApi:
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
-        issue: Annotated[Optional[BacklinkIssue], Field(description="Observed issue")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
         enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
         sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
@@ -3254,12 +6099,40 @@ class AmICitedBacklinksApi:
         :type workspace_id: str
         :param status: Current status
         :type status: BacklinkStatus
-        :param issue: Observed issue
-        :type issue: BacklinkIssue
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
         :param enabled: Monitoring switched on
         :type enabled: bool
         :param search: Source, destination or anchor substring
         :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param sort: Ordering
         :type sort: BacklinkSort
         :param sort_order: Ordering direction
@@ -3297,6 +6170,20 @@ class AmICitedBacklinksApi:
             issue=issue,
             enabled=enabled,
             search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             sort=sort,
             sort_order=sort_order,
             page=page,
@@ -3328,9 +6215,23 @@ class AmICitedBacklinksApi:
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         status: Annotated[Optional[BacklinkStatus], Field(description="Current status")] = None,
-        issue: Annotated[Optional[BacklinkIssue], Field(description="Observed issue")] = None,
+        issue: Annotated[Optional[Any], Field(description="Observed issue or any non-empty issue list")] = None,
         enabled: Annotated[Optional[StrictBool], Field(description="Monitoring switched on")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Source, destination or anchor substring")] = None,
+        added_from: Annotated[Optional[date], Field(description="Added on or after")] = None,
+        added_to: Annotated[Optional[date], Field(description="Added on or before")] = None,
+        change: Annotated[Optional[BacklinkChange], Field(description="A status change recorded by a check")] = None,
+        changed_from: Annotated[Optional[date], Field(description="Changed on or after")] = None,
+        changed_to: Annotated[Optional[date], Field(description="Changed on or before")] = None,
+        relevancy_min: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        relevancy_max: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
+        domain_rank_min: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at least")] = None,
+        domain_rank_max: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Source domain rank at most")] = None,
+        last_checked_from: Annotated[Optional[date], Field(description="Checked on or after")] = None,
+        last_checked_to: Annotated[Optional[date], Field(description="Checked on or before")] = None,
+        link_type: Annotated[Optional[BacklinkLinkTypeFilter], Field(description="Rel the link was last seen with")] = None,
+        fetch_method: Annotated[Optional[BacklinkFetchMethod], Field(description="How the last check read the source page")] = None,
+        check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None,
         sort: Annotated[Optional[BacklinkSort], Field(description="Ordering")] = None,
         sort_order: Annotated[Optional[BacklinkSortOrder], Field(description="Ordering direction")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
@@ -3358,12 +6259,40 @@ class AmICitedBacklinksApi:
         :type workspace_id: str
         :param status: Current status
         :type status: BacklinkStatus
-        :param issue: Observed issue
-        :type issue: BacklinkIssue
+        :param issue: Observed issue or any non-empty issue list
+        :type issue: Issue
         :param enabled: Monitoring switched on
         :type enabled: bool
         :param search: Source, destination or anchor substring
         :type search: str
+        :param added_from: Added on or after
+        :type added_from: date
+        :param added_to: Added on or before
+        :type added_to: date
+        :param change: A status change recorded by a check
+        :type change: BacklinkChange
+        :param changed_from: Changed on or after
+        :type changed_from: date
+        :param changed_to: Changed on or before
+        :type changed_to: date
+        :param relevancy_min:
+        :type relevancy_min: float
+        :param relevancy_max:
+        :type relevancy_max: float
+        :param domain_rank_min: Source domain rank at least
+        :type domain_rank_min: int
+        :param domain_rank_max: Source domain rank at most
+        :type domain_rank_max: int
+        :param last_checked_from: Checked on or after
+        :type last_checked_from: date
+        :param last_checked_to: Checked on or before
+        :type last_checked_to: date
+        :param link_type: Rel the link was last seen with
+        :type link_type: BacklinkLinkTypeFilter
+        :param fetch_method: How the last check read the source page
+        :type fetch_method: BacklinkFetchMethod
+        :param check_interval_seconds:
+        :type check_interval_seconds: int
         :param sort: Ordering
         :type sort: BacklinkSort
         :param sort_order: Ordering direction
@@ -3401,6 +6330,20 @@ class AmICitedBacklinksApi:
             issue=issue,
             enabled=enabled,
             search=search,
+            added_from=added_from,
+            added_to=added_to,
+            change=change,
+            changed_from=changed_from,
+            changed_to=changed_to,
+            relevancy_min=relevancy_min,
+            relevancy_max=relevancy_max,
+            domain_rank_min=domain_rank_min,
+            domain_rank_max=domain_rank_max,
+            last_checked_from=last_checked_from,
+            last_checked_to=last_checked_to,
+            link_type=link_type,
+            fetch_method=fetch_method,
+            check_interval_seconds=check_interval_seconds,
             sort=sort,
             sort_order=sort_order,
             page=page,
@@ -3430,6 +6373,20 @@ class AmICitedBacklinksApi:
         issue,
         enabled,
         search,
+        added_from,
+        added_to,
+        change,
+        changed_from,
+        changed_to,
+        relevancy_min,
+        relevancy_max,
+        domain_rank_min,
+        domain_rank_max,
+        last_checked_from,
+        last_checked_to,
+        link_type,
+        fetch_method,
+        check_interval_seconds,
         sort,
         sort_order,
         page,
@@ -3458,13 +6415,17 @@ class AmICitedBacklinksApi:
         if domain_id is not None:
             _path_params['domain_id'] = domain_id
         # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
         if status is not None:
             
             _query_params.append(('status', status.value))
             
         if issue is not None:
             
-            _query_params.append(('issue', issue.value))
+            _query_params.append(('issue', issue))
             
         if enabled is not None:
             
@@ -3473,6 +6434,116 @@ class AmICitedBacklinksApi:
         if search is not None:
             
             _query_params.append(('search', search))
+            
+        if added_from is not None:
+            if isinstance(added_from, date):
+                _query_params.append(
+                    (
+                        'added_from',
+                        added_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_from', added_from))
+            
+        if added_to is not None:
+            if isinstance(added_to, date):
+                _query_params.append(
+                    (
+                        'added_to',
+                        added_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('added_to', added_to))
+            
+        if change is not None:
+            
+            _query_params.append(('change', change.value))
+            
+        if changed_from is not None:
+            if isinstance(changed_from, date):
+                _query_params.append(
+                    (
+                        'changed_from',
+                        changed_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_from', changed_from))
+            
+        if changed_to is not None:
+            if isinstance(changed_to, date):
+                _query_params.append(
+                    (
+                        'changed_to',
+                        changed_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('changed_to', changed_to))
+            
+        if relevancy_min is not None:
+            
+            _query_params.append(('relevancy_min', relevancy_min))
+            
+        if relevancy_max is not None:
+            
+            _query_params.append(('relevancy_max', relevancy_max))
+            
+        if domain_rank_min is not None:
+            
+            _query_params.append(('domain_rank_min', domain_rank_min))
+            
+        if domain_rank_max is not None:
+            
+            _query_params.append(('domain_rank_max', domain_rank_max))
+            
+        if last_checked_from is not None:
+            if isinstance(last_checked_from, date):
+                _query_params.append(
+                    (
+                        'last_checked_from',
+                        last_checked_from.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_from', last_checked_from))
+            
+        if last_checked_to is not None:
+            if isinstance(last_checked_to, date):
+                _query_params.append(
+                    (
+                        'last_checked_to',
+                        last_checked_to.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('last_checked_to', last_checked_to))
+            
+        if link_type is not None:
+            
+            _query_params.append(('link_type', link_type.value))
+            
+        if fetch_method is not None:
+            
+            _query_params.append(('fetch_method', fetch_method.value))
+            
+        if check_interval_seconds is not None:
+            
+            _query_params.append(('check_interval_seconds', check_interval_seconds))
             
         if sort is not None:
             
@@ -3489,10 +6560,6 @@ class AmICitedBacklinksApi:
         if page_size is not None:
             
             _query_params.append(('page_size', page_size))
-            
-        if workspace_id is not None:
-            
-            _query_params.append(('workspace_id', workspace_id))
             
         # process the header parameters
         # process the form parameters

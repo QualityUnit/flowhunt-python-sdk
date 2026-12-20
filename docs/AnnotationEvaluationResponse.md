@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **sample_size** | **int** |  | [optional] 
 **currency_code** | **str** |  | [optional] 
 **superseded_by_evaluation_id** | **str** |  | [optional] 
-**evaluated_at** | **datetime** |  | 
+**evaluated_at** | **str** |  | 
 
 ## Example
 

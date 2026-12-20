@@ -70,8 +70,8 @@ class TestContentScoreSchema(unittest.TestCase):
                         snapshot_age_days = 56, 
                         authority_coverage = 1.337, 
                         measurement_freshness_days = 56, ), ),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                completed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                completed_at = '',
                 result = flowhunt.models.content_score_result_schema.ContentScoreResultSchema(
                     band = '', 
                     expected_rank = 1.337, 
@@ -229,7 +229,7 @@ class TestContentScoreSchema(unittest.TestCase):
                 is_draft = True,
                 source = '',
                 status = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

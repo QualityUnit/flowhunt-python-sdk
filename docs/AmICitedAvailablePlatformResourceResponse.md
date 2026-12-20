@@ -12,11 +12,15 @@ Name | Type | Description | Notes
 **external_account_id** | **str** |  | [optional] 
 **external_property** | **str** |  | [optional] 
 **status** | **str** |  | [optional] 
+**group** | **str** |  | [optional] 
 **spend_micros_30d** | **int** |  | [optional] 
 **currency_code** | **str** |  | [optional] 
 **export_available** | **bool** |  | [optional] 
 **export_error** | **str** |  | [optional] 
 **hosting_available** | **bool** |  | [optional] 
+**hosting_service_account** | **str** |  | [optional] 
+**ga4_account_id** | **str** |  | [optional] 
+**connected_domains** | **List[str]** |  | [optional] 
 
 ## Example
 

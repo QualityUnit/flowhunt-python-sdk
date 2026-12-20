@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** |  | 
 **path** | **str** |  | 
+**title** | **str** |  | [optional] 
 **host** | **str** |  | 
 **is_you** | **bool** |  | 
 **source_type** | [**SourceType**](SourceType.md) |  | 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 **prev_citations** | **int** |  | [optional] 
 **engines** | [**List[AmICitedPromptEngine]**](AmICitedPromptEngine.md) |  | 
 **by_provider** | **Dict[str, int]** |  | 
-**last** | **datetime** |  | [optional] 
+**last** | **str** |  | [optional] 
 **trend** | **List[int]** |  | 
 **web_vitals** | [**AmICitedSourceWebVitals**](AmICitedSourceWebVitals.md) |  | [optional] 
 **freshness** | [**AmICitedSourceFreshness**](AmICitedSourceFreshness.md) |  | [optional] 

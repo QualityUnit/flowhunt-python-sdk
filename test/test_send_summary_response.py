@@ -38,7 +38,7 @@ class TestSendSummaryResponse(unittest.TestCase):
                 send_id = '',
                 title = '',
                 audience = { },
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 counts = {
                     'key' : 56
                     }
@@ -48,7 +48,7 @@ class TestSendSummaryResponse(unittest.TestCase):
                 send_id = '',
                 title = '',
                 audience = { },
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

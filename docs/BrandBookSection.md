@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 **position** | **int** |  | 
 **source** | [**BrandBookSectionSource**](BrandBookSectionSource.md) |  | 
 **created_by_user_id** | **str** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

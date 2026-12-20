@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class FlowSessionEvaluateClientJsMetadata(BaseModel):
     """
-    Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via ``POST /flows/sessions/{id}/resume-hook``.
+    Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via ``POST /v3/flows/sessions/resume-hook``.
     """ # noqa: E501
     hook_id: StrictStr = Field(description="Hook ID for resuming the hook")
     hook_name: StrictStr = Field(description="Internal pyworkflow hook name")

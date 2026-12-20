@@ -1,6 +1,6 @@
 # InhouseAttachment
 
-Attachment whose bytes live in our S3 delivery bucket.
+Attachment whose bytes live in our own object storage.
 
 ## Properties
 
@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **file_id** | **str** | Session-local identifier | 
 **type** | [**DocumentType**](DocumentType.md) | Document type | 
 **source** | **str** |  | [optional] [default to 'inhouse']
+**private** | **bool** | Stored in the private bucket and served presigned | [optional] [default to False]
 
 ## Example
 

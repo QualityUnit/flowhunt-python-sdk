@@ -298,10 +298,10 @@ Return the immediate child directories of `directory`, with their totals.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.bing_wmt_grouped_response import BingWMTGroupedResponse
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -347,7 +347,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -383,7 +383,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -423,10 +423,10 @@ Return Bing totals and trends for current and comparison periods.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.bing_wmt_overview_response import BingWMTOverviewResponse
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -472,7 +472,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -508,7 +508,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -548,10 +548,10 @@ Return a filtered page-grain Bing report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.bing_wmt_grouped_response import BingWMTGroupedResponse
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -597,7 +597,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -633,7 +633,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -673,10 +673,10 @@ Return a filtered query-grain Bing report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.bing_wmt_grouped_response import BingWMTGroupedResponse
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -722,7 +722,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -758,7 +758,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

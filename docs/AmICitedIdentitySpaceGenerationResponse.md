@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **generation_id** | **str** |  | 
 **fingerprint** | **str** |  | 
-**published_at** | **datetime** |  | 
+**published_at** | **str** |  | 
 
 ## Example
 

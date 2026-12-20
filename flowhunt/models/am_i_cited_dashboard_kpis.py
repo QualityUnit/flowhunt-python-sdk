@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_kpi_metric import AmICitedKpiMetric
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +33,8 @@ class AmICitedDashboardKpis(BaseModel):
     citations: AmICitedKpiMetric
     tracked_prompts: AmICitedKpiMetric
     missing_prompts: AmICitedKpiMetric
-    __properties: ClassVar[List[str]] = ["visibility", "share_of_voice", "avg_position", "citations", "tracked_prompts", "missing_prompts"]
+    brand_mentions: Optional[AmICitedKpiMetric] = None
+    __properties: ClassVar[List[str]] = ["visibility", "share_of_voice", "avg_position", "citations", "tracked_prompts", "missing_prompts", "brand_mentions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +93,9 @@ class AmICitedDashboardKpis(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of missing_prompts
         if self.missing_prompts:
             _dict['missing_prompts'] = self.missing_prompts.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of brand_mentions
+        if self.brand_mentions:
+            _dict['brand_mentions'] = self.brand_mentions.to_dict()
         return _dict
 
     @classmethod
@@ -109,7 +113,8 @@ class AmICitedDashboardKpis(BaseModel):
             "avg_position": AmICitedKpiMetric.from_dict(obj["avg_position"]) if obj.get("avg_position") is not None else None,
             "citations": AmICitedKpiMetric.from_dict(obj["citations"]) if obj.get("citations") is not None else None,
             "tracked_prompts": AmICitedKpiMetric.from_dict(obj["tracked_prompts"]) if obj.get("tracked_prompts") is not None else None,
-            "missing_prompts": AmICitedKpiMetric.from_dict(obj["missing_prompts"]) if obj.get("missing_prompts") is not None else None
+            "missing_prompts": AmICitedKpiMetric.from_dict(obj["missing_prompts"]) if obj.get("missing_prompts") is not None else None,
+            "brand_mentions": AmICitedKpiMetric.from_dict(obj["brand_mentions"]) if obj.get("brand_mentions") is not None else None
         })
         return _obj
 

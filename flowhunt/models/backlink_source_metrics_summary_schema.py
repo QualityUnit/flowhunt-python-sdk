@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.backlink_source_keyword_schema import BacklinkSourceKeywordSchema
 from typing import Optional, Set
@@ -28,15 +27,16 @@ class BacklinkSourceMetricsSummarySchema(BaseModel):
     """
     DataForSEO aggregates and leading keywords for a backlink source page.
     """ # noqa: E501
-    fetched_at: Optional[datetime] = None
+    fetched_at: Optional[StrictStr] = None
     organic_keyword_count: Optional[StrictInt] = None
     organic_etv: Optional[Union[StrictFloat, StrictInt]] = None
     rank: Optional[StrictInt] = None
+    domain_rank: Optional[StrictInt] = None
     spam_score: Optional[StrictInt] = None
     referring_domains: Optional[StrictInt] = None
     backlinks: Optional[StrictInt] = None
     top_keywords: Optional[List[BacklinkSourceKeywordSchema]] = None
-    __properties: ClassVar[List[str]] = ["fetched_at", "organic_keyword_count", "organic_etv", "rank", "spam_score", "referring_domains", "backlinks", "top_keywords"]
+    __properties: ClassVar[List[str]] = ["fetched_at", "organic_keyword_count", "organic_etv", "rank", "domain_rank", "spam_score", "referring_domains", "backlinks", "top_keywords"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +100,7 @@ class BacklinkSourceMetricsSummarySchema(BaseModel):
             "organic_keyword_count": obj.get("organic_keyword_count"),
             "organic_etv": obj.get("organic_etv"),
             "rank": obj.get("rank"),
+            "domain_rank": obj.get("domain_rank"),
             "spam_score": obj.get("spam_score"),
             "referring_domains": obj.get("referring_domains"),
             "backlinks": obj.get("backlinks"),

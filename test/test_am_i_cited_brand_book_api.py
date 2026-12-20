@@ -54,10 +54,31 @@ class TestAmICitedBrandBookApi(unittest.TestCase):
         """
         pass
 
+    def test_get_brand_book_section_version(self) -> None:
+        """Test case for get_brand_book_section_version
+
+        Get Brand Book Section Version
+        """
+        pass
+
     def test_get_brand_book_skill(self) -> None:
         """Test case for get_brand_book_skill
 
         Get Brand Book Skill
+        """
+        pass
+
+    def test_list_brand_book_section_versions(self) -> None:
+        """Test case for list_brand_book_section_versions
+
+        List Brand Book Section Versions
+        """
+        pass
+
+    def test_restore_brand_book_section_version(self) -> None:
+        """Test case for restore_brand_book_section_version
+
+        Restore Brand Book Section Version
         """
         pass
 

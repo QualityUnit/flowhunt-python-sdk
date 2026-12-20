@@ -21,8 +21,8 @@ Name | Type | Description | Notes
 **list_price_micros** | **int** |  | 
 **regular_price_micros** | **int** |  | 
 **sale_price_micros** | **int** |  | 
-**sale_starts_at** | **datetime** |  | 
-**sale_ends_at** | **datetime** |  | 
+**sale_starts_at** | **str** |  | 
+**sale_ends_at** | **str** |  | 
 **markdown** | **float** | Null unless both regular and sale prices were reported. | 
 **purchase_cost_micros** | **int** |  | 
 **stock_value_cost_micros** | **int** |  | 

@@ -28,7 +28,6 @@ class FlowHuntProductSlug(str, Enum):
     """
     S = 'S'
     P = 'P'
-    A = 'A'
     M = 'M'
 
     @classmethod

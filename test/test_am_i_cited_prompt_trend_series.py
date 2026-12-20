@@ -36,6 +36,7 @@ class TestAmICitedPromptTrendSeries(unittest.TestCase):
         if include_optional:
             return AmICitedPromptTrendSeries(
                 label = '',
+                domain = '',
                 is_you = True,
                 data = [
                     1.337

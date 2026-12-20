@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,12 +33,13 @@ class LinkRuleSchema(BaseModel):
     status: StrictStr
     priority: StrictInt
     locale: Optional[StrictStr] = None
+    url_pattern: Optional[StrictStr] = None
     case_sensitive: Optional[StrictBool] = False
     source: StrictStr
     tag_id: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["rule_id", "domain_id", "keyword", "destination_url", "status", "priority", "locale", "case_sensitive", "source", "tag_id", "created_at", "updated_at"]
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["rule_id", "domain_id", "keyword", "destination_url", "status", "priority", "locale", "url_pattern", "case_sensitive", "source", "tag_id", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +99,7 @@ class LinkRuleSchema(BaseModel):
             "status": obj.get("status"),
             "priority": obj.get("priority"),
             "locale": obj.get("locale"),
+            "url_pattern": obj.get("url_pattern"),
             "case_sensitive": obj.get("case_sensitive") if obj.get("case_sensitive") is not None else False,
             "source": obj.get("source"),
             "tag_id": obj.get("tag_id"),

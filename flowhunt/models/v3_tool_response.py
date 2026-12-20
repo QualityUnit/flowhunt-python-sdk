@@ -33,6 +33,7 @@ class V3ToolResponse(BaseModel):
     tool_description: StrictStr = Field(description="Tool description for AI agents")
     display_name: StrictStr = Field(description="Display name for UI")
     category: StrictStr = Field(description="Tool category (e.g., 'data_processing', 'airtable')")
+    subcategory: Optional[StrictStr] = Field(default=None, description="Group inside the category, e.g. 'shop' under 'amicited'")
     icon: StrictStr = Field(description="Icon identifier")
     beta: Optional[StrictBool] = Field(default=False, description="Whether this tool is in beta")
     available_plans: Optional[List[StrictStr]] = Field(default=None, description="List of subscription plans this tool is available on")
@@ -40,7 +41,7 @@ class V3ToolResponse(BaseModel):
     returns_example: Optional[Dict[str, Any]] = Field(default=None, description="Example of the JSON the tool returns to the agent")
     parameters: Optional[List[V3ToolParameterResponse]] = Field(default=None, description="Tool parameters")
     exclusive_groups: Optional[Dict[str, V3ExclusiveGroupResponse]] = Field(default=None, description="Exclusive group definitions for this tool")
-    __properties: ClassVar[List[str]] = ["step_name", "tool_name", "tool_description", "display_name", "category", "icon", "beta", "available_plans", "is_hitl", "returns_example", "parameters", "exclusive_groups"]
+    __properties: ClassVar[List[str]] = ["step_name", "tool_name", "tool_description", "display_name", "category", "subcategory", "icon", "beta", "available_plans", "is_hitl", "returns_example", "parameters", "exclusive_groups"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -112,6 +113,7 @@ class V3ToolResponse(BaseModel):
             "tool_description": obj.get("tool_description"),
             "display_name": obj.get("display_name"),
             "category": obj.get("category"),
+            "subcategory": obj.get("subcategory"),
             "icon": obj.get("icon"),
             "beta": obj.get("beta") if obj.get("beta") is not None else False,
             "available_plans": obj.get("available_plans"),

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **scope** | **str** |  | [optional] 
 **prompt_ids** | **List[str]** |  | [optional] 
 **prompts** | [**List[AmICitedMonitoringProposalPrompt]**](AmICitedMonitoringProposalPrompt.md) |  | [optional] 
+**update_duplicates** | **bool** |  | [optional] [default to False]
 
 ## Example
 

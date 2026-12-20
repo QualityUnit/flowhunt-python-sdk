@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_prompt_detail_brand import AmICitedPromptDetailBrand
 from flowhunt.models.am_i_cited_prompt_detail_source import AmICitedPromptDetailSource
@@ -37,14 +36,15 @@ class AmICitedPromptDetailResponseEntry(BaseModel):
     ran: StrictBool
     cited: StrictBool
     position: Optional[StrictInt] = None
-    run_at: Optional[datetime] = None
+    run_at: Optional[StrictStr] = None
     answer: StrictStr
     brands: List[AmICitedPromptDetailBrand]
     sources: List[AmICitedPromptDetailSource]
     ads: Optional[List[AmICitedResponseAd]] = None
     products: Optional[List[AmICitedResponseProduct]] = None
     serp_features: Optional[AmICitedSerpFeatures] = None
-    __properties: ClassVar[List[str]] = ["provider", "label", "ran", "cited", "position", "run_at", "answer", "brands", "sources", "ads", "products", "serp_features"]
+    collector: Optional[StrictStr] = Field(default=None, description="Who collected this answer: 'desktop' for AmICited Desktop on the user's computer, null for AmICited's own scrapers.")
+    __properties: ClassVar[List[str]] = ["provider", "label", "ran", "cited", "position", "run_at", "answer", "brands", "sources", "ads", "products", "serp_features", "collector"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -139,7 +139,8 @@ class AmICitedPromptDetailResponseEntry(BaseModel):
             "sources": [AmICitedPromptDetailSource.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
             "ads": [AmICitedResponseAd.from_dict(_item) for _item in obj["ads"]] if obj.get("ads") is not None else None,
             "products": [AmICitedResponseProduct.from_dict(_item) for _item in obj["products"]] if obj.get("products") is not None else None,
-            "serp_features": AmICitedSerpFeatures.from_dict(obj["serp_features"]) if obj.get("serp_features") is not None else None
+            "serp_features": AmICitedSerpFeatures.from_dict(obj["serp_features"]) if obj.get("serp_features") is not None else None,
+            "collector": obj.get("collector")
         })
         return _obj
 

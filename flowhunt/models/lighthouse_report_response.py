@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.lighthouse_page_report import LighthousePageReport
@@ -34,9 +33,9 @@ class LighthouseReportResponse(BaseModel):
     run_id: Optional[StrictStr] = None
     strategy: StrictStr
     status: StrictStr
-    created_at: datetime
-    updated_at: datetime
-    expires_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
+    expires_at: StrictStr
     urls_available: StrictInt
     directories_available: StrictInt
     directories_sampled: StrictInt
@@ -44,7 +43,7 @@ class LighthouseReportResponse(BaseModel):
     urls_completed: StrictInt
     urls_failed: StrictInt
     error: Optional[StrictStr] = None
-    archived_at: Optional[datetime] = None
+    archived_at: Optional[StrictStr] = None
     archive_error: Optional[StrictStr] = None
     pages: List[LighthousePageReport]
     __properties: ClassVar[List[str]] = ["report_id", "domain_id", "source", "run_id", "strategy", "status", "created_at", "updated_at", "expires_at", "urls_available", "directories_available", "directories_sampled", "urls_planned", "urls_completed", "urls_failed", "error", "archived_at", "archive_error", "pages"]

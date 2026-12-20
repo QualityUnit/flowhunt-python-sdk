@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,8 +32,8 @@ class FreshnessSensitivityEvidenceResponse(BaseModel):
     old_urls: StrictInt
     unknown_urls: StrictInt
     coverage: Optional[Union[StrictFloat, StrictInt]] = None
-    source_at: Optional[datetime] = None
-    computed_at: datetime
+    source_at: Optional[StrictStr] = None
+    computed_at: StrictStr
     algorithm_version: StrictInt
     __properties: ClassVar[List[str]] = ["top_urls", "dated_urls", "fresh_urls", "old_urls", "unknown_urls", "coverage", "source_at", "computed_at", "algorithm_version"]
 

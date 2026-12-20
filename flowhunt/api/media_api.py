@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
 from flowhunt.models.document_content_response import DocumentContentResponse
 from flowhunt.models.transcript_task_request import TranscriptTaskRequest
@@ -46,7 +46,7 @@ class MediaApi:
     def get_transcript(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         postback_url: Annotated[Optional[StrictStr], Field(description="The post back URL where to send the response in body")] = None,
         _request_timeout: Union[
             None,
@@ -67,7 +67,7 @@ class MediaApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param postback_url: The post back URL where to send the response in body
         :type postback_url: str
         :param _request_timeout: timeout setting for this request. If one
@@ -121,7 +121,7 @@ class MediaApi:
     def get_transcript_with_http_info(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         postback_url: Annotated[Optional[StrictStr], Field(description="The post back URL where to send the response in body")] = None,
         _request_timeout: Union[
             None,
@@ -142,7 +142,7 @@ class MediaApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param postback_url: The post back URL where to send the response in body
         :type postback_url: str
         :param _request_timeout: timeout setting for this request. If one
@@ -196,7 +196,7 @@ class MediaApi:
     def get_transcript_without_preload_content(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         postback_url: Annotated[Optional[StrictStr], Field(description="The post back URL where to send the response in body")] = None,
         _request_timeout: Union[
             None,
@@ -217,7 +217,7 @@ class MediaApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param postback_url: The post back URL where to send the response in body
         :type postback_url: str
         :param _request_timeout: timeout setting for this request. If one
@@ -297,7 +297,7 @@ class MediaApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         if postback_url is not None:
             _form_params.append(('postback_url', postback_url))
         # process the body parameter

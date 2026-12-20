@@ -39,6 +39,7 @@ class TestLinkRuleUpdateRequest(unittest.TestCase):
                 destination_url = '0',
                 priority = 0.0,
                 locale = '',
+                url_pattern = '',
                 case_sensitive = True,
                 tag_id = ''
             )

@@ -44,8 +44,8 @@ class TestStatusPageSchema(unittest.TestCase):
                     ],
                 is_published = True,
                 show_history_days = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return StatusPageSchema(
@@ -54,8 +54,8 @@ class TestStatusPageSchema(unittest.TestCase):
                 slug = '',
                 is_published = True,
                 show_history_days = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

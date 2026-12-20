@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -29,7 +28,7 @@ class FreshnessRecheckResponse(BaseModel):
     """ # noqa: E501
     host: StrictStr
     scheduled: StrictBool
-    requested_at: datetime
+    requested_at: StrictStr
     __properties: ClassVar[List[str]] = ["host", "scheduled", "requested_at"]
 
     model_config = ConfigDict(

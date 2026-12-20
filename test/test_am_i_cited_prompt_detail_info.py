@@ -44,6 +44,7 @@ class TestAmICitedPromptDetailInfo(unittest.TestCase):
                 providers = [
                     ''
                     ],
+                collector = 'desktop',
                 status = '',
                 processing_status = '',
                 runs = 56,
@@ -56,8 +57,8 @@ class TestAmICitedPromptDetailInfo(unittest.TestCase):
                     old_urls = 56, 
                     unknown_urls = 56, 
                     coverage = 1.337, 
-                    source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    source_at = '', 
+                    computed_at = '', 
                     algorithm_version = 56, ),
                 web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                     lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -72,8 +73,8 @@ class TestAmICitedPromptDetailInfo(unittest.TestCase):
                     fcp = , 
                     ttfb = , 
                     top_urls = 56, 
-                    source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    source_at = '', 
+                    computed_at = '', 
                     algorithm_version = 56, ),
                 cpc = 1.337,
                 competition = 1.337

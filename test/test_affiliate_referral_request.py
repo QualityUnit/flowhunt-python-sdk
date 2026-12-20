@@ -36,8 +36,27 @@ class TestAffiliateReferralRequest(unittest.TestCase):
         if include_optional:
             return AffiliateReferralRequest(
                 expected_user_id = '',
-                pap_visitor_id = '',
-                a_aid = ''
+                pap_visitor_id = 'jUR,rZ#UM/?R,Fp^l6$ARj',
+                a_aid = 'jUR,rZ#UM/?R,Fp^l6$ARj',
+                app = 'M(]1UQGf> 5mK[hj^z~G 3',
+                utm_source = 'M(]1UQGf> 5mK[hj^z~G 3',
+                utm_medium = 'M(]1UQGf> 5mK[hj^z~G 3',
+                utm_campaign = 'M(]1UQGf> 5mK[hj^z~G 3',
+                utm_term = 'M(]1UQGf> 5mK[hj^z~G 3',
+                utm_content = 'M(]1UQGf> 5mK[hj^z~G 3',
+                gclid = 'M(]1UQGf> 5mK[hj^z~G 3',
+                gbraid = 'M(]1UQGf> 5mK[hj^z~G 3',
+                wbraid = 'M(]1UQGf> 5mK[hj^z~G 3',
+                msclkid = 'M(]1UQGf> 5mK[hj^z~G 3',
+                fbc = 'M(]1UQGf> 5mK[hj^z~G 3',
+                fbp = 'M(]1UQGf> 5mK[hj^z~G 3',
+                li_fat_id = 'M(]1UQGf> 5mK[hj^z~G 3',
+                ttclid = 'M(]1UQGf> 5mK[hj^z~G 3',
+                ga_client_id = 'M(]1UQGf> 5mK[hj^z~G 3',
+                ga_session_id = 'M(]1UQGf> 5mK[hj^z~G 3',
+                ga_session_number = 'M(]1UQGf> 5mK[hj^z~G 3',
+                referrer_host = 'M(]1UQGf> 5mK[hj^z~G 3',
+                landing_path = 'M(]1UQGf> 5mK[hj^z~G 3'
             )
         else:
             return AffiliateReferralRequest(

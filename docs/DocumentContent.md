@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **url** | **str** | URL of the document | [optional] 
 **img_url** | **str** | Image URL or Thumbnail URL | [optional] 
 **status_code** | **int** | HTTP Status Code | [optional] 
-**created_at** | **float** | Creation date of the document (timestamp) | [optional] [default to 1.793947468570699E9]
+**created_at** | **float** | Creation date of the document (timestamp) | [optional] [default to 1.797765832079036E9]
 **published_at** | **float** | Publication date of the document (timestamp) | [optional] 
 **title** | **str** | Title of the document | [optional] 
 **doc_name** | **str** | Original file name of the document | [optional] 
@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **channel_id** | **str** | Youtube Channel ID | [optional] 
 **channel_url** | **str** | Youtube Channel URL | [optional] 
 **channel_title** | **str** | Youtube Channel Title | [optional] 
+**transcript_unavailable_reason** | **str** | Why a YouTube video has no transcript, when YouTube confirmed it | [optional] 
 **duration** | **int** | Duration of the video in seconds | [optional] 
 **keywords** | **List[str]** | Keywords of the document | [optional] 
 **doc_type** | [**DocumentType**](DocumentType.md) | Document Type | [optional] 
@@ -36,6 +37,7 @@ Name | Type | Description | Notes
 **merchant_metadata** | [**MerchantMetadata**](MerchantMetadata.md) | Metadata associated with the document | [optional] 
 **etag** | **str** | ETag validator from the origin | [optional] 
 **http_last_modified** | **str** | Last-Modified validator from the origin | [optional] 
+**retry_after** | **int** | Seconds the origin asked the caller to wait | [optional] 
 **variant_key** | **str** | Request-variant key the validators were captured under | [optional] 
 
 ## Example

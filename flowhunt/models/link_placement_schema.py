@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,8 +33,8 @@ class LinkPlacementSchema(BaseModel):
     resource_title: Optional[StrictStr] = None
     links_written: Optional[StrictInt] = 0
     rule_ids: Optional[List[StrictStr]] = None
-    last_applied_at: Optional[datetime] = None
-    last_removed_at: Optional[datetime] = None
+    last_applied_at: Optional[StrictStr] = None
+    last_removed_at: Optional[StrictStr] = None
     last_error: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["platform", "resource_type", "external_resource_id", "resource_url", "resource_title", "links_written", "rule_ids", "last_applied_at", "last_removed_at", "last_error"]
 

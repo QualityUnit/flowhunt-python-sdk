@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.mmm_diagnostics import MmmDiagnostics
@@ -34,7 +33,7 @@ class MmmModelVersionResponse(BaseModel):
     version: StrictInt
     status: StrictStr
     dataset_fingerprint: StrictStr
-    trained_at: datetime
+    trained_at: StrictStr
     result: MmmModelResult
     diagnostics: MmmDiagnostics
     comparable_to_previous: StrictBool

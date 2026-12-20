@@ -31,6 +31,7 @@ from flowhunt.models.am_i_cited_prompts_metrics_response import AmICitedPromptsM
 from flowhunt.models.am_i_cited_setup_status_response import AmICitedSetupStatusResponse
 from flowhunt.models.am_i_cited_shopping_metrics_response import AmICitedShoppingMetricsResponse
 from flowhunt.models.am_i_cited_source_detail_response import AmICitedSourceDetailResponse
+from flowhunt.models.am_i_cited_source_groups_response import AmICitedSourceGroupsResponse
 from flowhunt.models.am_i_cited_source_urls_response import AmICitedSourceUrlsResponse
 from flowhunt.models.am_i_cited_sources_metrics_response import AmICitedSourcesMetricsResponse
 from flowhunt.models.citation_analysis_response import CitationAnalysisResponse
@@ -347,13 +348,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         top_n: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="How many of the top-cited source domains to include alongside the brand's own domain.")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -383,11 +384,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param top_n: How many of the top-cited source domains to include alongside the brand's own domain.
         :type top_n: int
-        :param provider: Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -447,13 +448,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         top_n: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="How many of the top-cited source domains to include alongside the brand's own domain.")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -483,11 +484,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param top_n: How many of the top-cited source domains to include alongside the brand's own domain.
         :type top_n: int
-        :param provider: Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -547,13 +548,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         top_n: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="How many of the top-cited source domains to include alongside the brand's own domain.")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -583,11 +584,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param top_n: How many of the top-cited source domains to include alongside the brand's own domain.
         :type top_n: int
-        :param provider: Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -768,13 +769,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         recent_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -804,11 +805,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param recent_limit:
         :type recent_limit: int
-        :param provider: Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -868,13 +869,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         recent_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -904,11 +905,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param recent_limit:
         :type recent_limit: int
-        :param provider: Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -968,13 +969,13 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         recent_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1004,11 +1005,11 @@ class AmICitedAnalyticsApi:
         :type end_date: date
         :param recent_limit:
         :type recent_limit: int
-        :param provider: Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1757,7 +1758,7 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Max ad occurrences.")] = None,
@@ -1845,7 +1846,7 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Max ad occurrences.")] = None,
@@ -1933,7 +1934,7 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Max ad occurrences.")] = None,
@@ -2747,7 +2748,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt whose cited pages to read")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -2835,7 +2836,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt whose cited pages to read")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -2923,7 +2924,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt whose cited pages to read")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3117,7 +3118,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3205,7 +3206,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3293,7 +3294,7 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3488,7 +3489,7 @@ class AmICitedAnalyticsApi:
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
         provider: Annotated[StrictStr, Field(description="AI engine whose answer history to browse (e.g. 'chatgpt', 'google_ai_overview', 'GoogleSearch').")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3580,7 +3581,7 @@ class AmICitedAnalyticsApi:
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
         provider: Annotated[StrictStr, Field(description="AI engine whose answer history to browse (e.g. 'chatgpt', 'google_ai_overview', 'GoogleSearch').")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3672,7 +3673,7 @@ class AmICitedAnalyticsApi:
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to detail")],
         provider: Annotated[StrictStr, Field(description="AI engine whose answer history to browse (e.g. 'chatgpt', 'google_ai_overview', 'GoogleSearch').")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -3874,9 +3875,9 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to map")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3900,11 +3901,11 @@ class AmICitedAnalyticsApi:
         :type domain_id: str
         :param prompt_id: Prompt to map (required)
         :type prompt_id: str
-        :param days: Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given
+        :param days: Window size ending today (UTC).
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3962,9 +3963,9 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to map")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3988,11 +3989,11 @@ class AmICitedAnalyticsApi:
         :type domain_id: str
         :param prompt_id: Prompt to map (required)
         :type prompt_id: str
-        :param days: Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given
+        :param days: Window size ending today (UTC).
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4050,9 +4051,9 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain")],
         prompt_id: Annotated[StrictStr, Field(description="Prompt to map")],
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4076,11 +4077,11 @@ class AmICitedAnalyticsApi:
         :type domain_id: str
         :param prompt_id: Prompt to map (required)
         :type prompt_id: str
-        :param days: Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given
+        :param days: Window size ending today (UTC).
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4544,17 +4545,18 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many prompt rows to return. Defaults to the whole set.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to one citation outcome ('cited', 'missing') or scrape-lifecycle state ('processing', 'failed'). Omit for all. Does not affect the header stats.")] = None,
         schedule: Annotated[Optional[AmICitedPromptSchedule], Field(description="Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         article: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.")] = None,
         intent: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.")] = None,
         prompt_id: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats.")] = None,
@@ -4585,11 +4587,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param search: Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.
         :type search: str
@@ -4601,6 +4603,8 @@ class AmICitedAnalyticsApi:
         :type status: str
         :param schedule: Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.
         :type schedule: AmICitedPromptSchedule
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param article: Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.
         :type article: str
         :param intent: Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.
@@ -4643,6 +4647,7 @@ class AmICitedAnalyticsApi:
             offset=offset,
             status=status,
             schedule=schedule,
+            collector=collector,
             article=article,
             intent=intent,
             prompt_id=prompt_id,
@@ -4672,17 +4677,18 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many prompt rows to return. Defaults to the whole set.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to one citation outcome ('cited', 'missing') or scrape-lifecycle state ('processing', 'failed'). Omit for all. Does not affect the header stats.")] = None,
         schedule: Annotated[Optional[AmICitedPromptSchedule], Field(description="Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         article: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.")] = None,
         intent: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.")] = None,
         prompt_id: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats.")] = None,
@@ -4713,11 +4719,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param search: Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.
         :type search: str
@@ -4729,6 +4735,8 @@ class AmICitedAnalyticsApi:
         :type status: str
         :param schedule: Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.
         :type schedule: AmICitedPromptSchedule
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param article: Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.
         :type article: str
         :param intent: Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.
@@ -4771,6 +4779,7 @@ class AmICitedAnalyticsApi:
             offset=offset,
             status=status,
             schedule=schedule,
+            collector=collector,
             article=article,
             intent=intent,
             prompt_id=prompt_id,
@@ -4800,17 +4809,18 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many prompt rows to return. Defaults to the whole set.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to one citation outcome ('cited', 'missing') or scrape-lifecycle state ('processing', 'failed'). Omit for all. Does not affect the header stats.")] = None,
         schedule: Annotated[Optional[AmICitedPromptSchedule], Field(description="Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         article: Annotated[Optional[StrictStr], Field(description="Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.")] = None,
         intent: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.")] = None,
         prompt_id: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats.")] = None,
@@ -4841,11 +4851,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param search: Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters.
         :type search: str
@@ -4857,6 +4867,8 @@ class AmICitedAnalyticsApi:
         :type status: str
         :param schedule: Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences.
         :type schedule: AmICitedPromptSchedule
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param article: Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats.
         :type article: str
         :param intent: Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats.
@@ -4899,6 +4911,7 @@ class AmICitedAnalyticsApi:
             offset=offset,
             status=status,
             schedule=schedule,
+            collector=collector,
             article=article,
             intent=intent,
             prompt_id=prompt_id,
@@ -4934,6 +4947,7 @@ class AmICitedAnalyticsApi:
         offset,
         status,
         schedule,
+        collector,
         article,
         intent,
         prompt_id,
@@ -5030,6 +5044,10 @@ class AmICitedAnalyticsApi:
             
             _query_params.append(('schedule', schedule.value))
             
+        if collector is not None:
+            
+            _query_params.append(('collector', collector))
+            
         if article is not None:
             
             _query_params.append(('article', article))
@@ -5084,6 +5102,7 @@ class AmICitedAnalyticsApi:
     def get_setup_status(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[Optional[StrictStr], Field(description="Domain to report on; omit before a domain exists")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5103,6 +5122,8 @@ class AmICitedAnalyticsApi:
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param domain_id: Domain to report on; omit before a domain exists
+        :type domain_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5127,6 +5148,7 @@ class AmICitedAnalyticsApi:
 
         _param = self._get_setup_status_serialize(
             workspace_id=workspace_id,
+            domain_id=domain_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5152,6 +5174,7 @@ class AmICitedAnalyticsApi:
     def get_setup_status_with_http_info(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[Optional[StrictStr], Field(description="Domain to report on; omit before a domain exists")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5171,6 +5194,8 @@ class AmICitedAnalyticsApi:
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param domain_id: Domain to report on; omit before a domain exists
+        :type domain_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5195,6 +5220,7 @@ class AmICitedAnalyticsApi:
 
         _param = self._get_setup_status_serialize(
             workspace_id=workspace_id,
+            domain_id=domain_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5220,6 +5246,7 @@ class AmICitedAnalyticsApi:
     def get_setup_status_without_preload_content(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[Optional[StrictStr], Field(description="Domain to report on; omit before a domain exists")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5239,6 +5266,8 @@ class AmICitedAnalyticsApi:
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
+        :param domain_id: Domain to report on; omit before a domain exists
+        :type domain_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5263,6 +5292,7 @@ class AmICitedAnalyticsApi:
 
         _param = self._get_setup_status_serialize(
             workspace_id=workspace_id,
+            domain_id=domain_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5283,6 +5313,7 @@ class AmICitedAnalyticsApi:
     def _get_setup_status_serialize(
         self,
         workspace_id,
+        domain_id,
         _request_auth,
         _content_type,
         _headers,
@@ -5308,6 +5339,10 @@ class AmICitedAnalyticsApi:
         if workspace_id is not None:
             
             _query_params.append(('workspace_id', workspace_id))
+            
+        if domain_id is not None:
+            
+            _query_params.append(('domain_id', domain_id))
             
         # process the header parameters
         # process the form parameters
@@ -5352,12 +5387,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         placement: Annotated[Optional[ShoppingPlacement], Field(description="'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.")] = None,
         _request_timeout: Union[
             None,
@@ -5386,11 +5421,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param placement: 'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.
         :type placement: ShoppingPlacement
@@ -5452,12 +5487,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         placement: Annotated[Optional[ShoppingPlacement], Field(description="'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.")] = None,
         _request_timeout: Union[
             None,
@@ -5486,11 +5521,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param placement: 'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.
         :type placement: ShoppingPlacement
@@ -5552,12 +5587,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         placement: Annotated[Optional[ShoppingPlacement], Field(description="'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.")] = None,
         _request_timeout: Union[
             None,
@@ -5586,11 +5621,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param placement: 'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both.
         :type placement: ShoppingPlacement
@@ -5774,11 +5809,12 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the host was cited for")],
         host: Annotated[str, Field(min_length=1, strict=True, max_length=255, description="Cited host")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the pages/responses to a single AI provider. Omit for all.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5794,7 +5830,7 @@ class AmICitedAnalyticsApi:
     ) -> AmICitedSourceDetailResponse:
         """Get Source Detail
 
-        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered. Optionally scoped to a single provider.
+        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered.
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
@@ -5808,10 +5844,12 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the pages/responses to a single AI provider. Omit for all.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5843,6 +5881,7 @@ class AmICitedAnalyticsApi:
             end_date=end_date,
             provider=provider,
             country=country,
+            tag_id=tag_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5870,11 +5909,12 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the host was cited for")],
         host: Annotated[str, Field(min_length=1, strict=True, max_length=255, description="Cited host")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the pages/responses to a single AI provider. Omit for all.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5890,7 +5930,7 @@ class AmICitedAnalyticsApi:
     ) -> ApiResponse[AmICitedSourceDetailResponse]:
         """Get Source Detail
 
-        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered. Optionally scoped to a single provider.
+        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered.
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
@@ -5904,10 +5944,12 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the pages/responses to a single AI provider. Omit for all.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5939,6 +5981,7 @@ class AmICitedAnalyticsApi:
             end_date=end_date,
             provider=provider,
             country=country,
+            tag_id=tag_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5966,11 +6009,12 @@ class AmICitedAnalyticsApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the host was cited for")],
         host: Annotated[str, Field(min_length=1, strict=True, max_length=255, description="Cited host")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the pages/responses to a single AI provider. Omit for all.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5986,7 +6030,7 @@ class AmICitedAnalyticsApi:
     ) -> RESTResponseType:
         """Get Source Detail
 
-        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered. Optionally scoped to a single provider.
+        Drill-down for one cited host (the Sources drawer): its top cited pages and the individual AI responses that cited it, each resolved back to the prompt it answered.
 
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
@@ -6000,10 +6044,12 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the pages/responses to a single AI provider. Omit for all.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6035,6 +6081,7 @@ class AmICitedAnalyticsApi:
             end_date=end_date,
             provider=provider,
             country=country,
+            tag_id=tag_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6062,6 +6109,7 @@ class AmICitedAnalyticsApi:
         end_date,
         provider,
         country,
+        tag_id,
         _request_auth,
         _content_type,
         _headers,
@@ -6134,6 +6182,10 @@ class AmICitedAnalyticsApi:
             
             _query_params.append(('country', country))
             
+        if tag_id is not None:
+            
+            _query_params.append(('tag_id', tag_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -6173,16 +6225,502 @@ class AmICitedAnalyticsApi:
 
 
     @validate_call
+    def get_source_groups(
+        self,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
+        country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
+        segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
+        url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
+        group_by: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many groups to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AmICitedSourceGroupsResponse:
+        """Get Source Groups
+
+
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param domain_id: AmICited domain to summarise (required)
+        :type domain_id: str
+        :param days: Window size ending today (UTC).
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
+        :param provider: Any of 1–32 comma-separated provider slugs.
+        :type provider: str
+        :param country: Restrict the rows to a single tracking country.
+        :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
+        :param segment: Narrow to one slice of the cited sources.
+        :type segment: CitationSegment
+        :param url_query: Keep only cited URLs containing this text (case-insensitive).
+        :type url_query: str
+        :param group_by:
+        :type group_by: str
+        :param limit: How many groups to return.
+        :type limit: int
+        :param offset: Row offset the page starts at.
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_source_groups_serialize(
+            workspace_id=workspace_id,
+            domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
+            provider=provider,
+            country=country,
+            tag_id=tag_id,
+            segment=segment,
+            url_query=url_query,
+            group_by=group_by,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedSourceGroupsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_source_groups_with_http_info(
+        self,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
+        country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
+        segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
+        url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
+        group_by: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many groups to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AmICitedSourceGroupsResponse]:
+        """Get Source Groups
+
+
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param domain_id: AmICited domain to summarise (required)
+        :type domain_id: str
+        :param days: Window size ending today (UTC).
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
+        :param provider: Any of 1–32 comma-separated provider slugs.
+        :type provider: str
+        :param country: Restrict the rows to a single tracking country.
+        :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
+        :param segment: Narrow to one slice of the cited sources.
+        :type segment: CitationSegment
+        :param url_query: Keep only cited URLs containing this text (case-insensitive).
+        :type url_query: str
+        :param group_by:
+        :type group_by: str
+        :param limit: How many groups to return.
+        :type limit: int
+        :param offset: Row offset the page starts at.
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_source_groups_serialize(
+            workspace_id=workspace_id,
+            domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
+            provider=provider,
+            country=country,
+            tag_id=tag_id,
+            segment=segment,
+            url_query=url_query,
+            group_by=group_by,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedSourceGroupsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_source_groups_without_preload_content(
+        self,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
+        country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
+        segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
+        url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
+        group_by: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="How many groups to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Row offset the page starts at.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Source Groups
+
+
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param domain_id: AmICited domain to summarise (required)
+        :type domain_id: str
+        :param days: Window size ending today (UTC).
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
+        :param provider: Any of 1–32 comma-separated provider slugs.
+        :type provider: str
+        :param country: Restrict the rows to a single tracking country.
+        :type country: str
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
+        :type tag_id: str
+        :param segment: Narrow to one slice of the cited sources.
+        :type segment: CitationSegment
+        :param url_query: Keep only cited URLs containing this text (case-insensitive).
+        :type url_query: str
+        :param group_by:
+        :type group_by: str
+        :param limit: How many groups to return.
+        :type limit: int
+        :param offset: Row offset the page starts at.
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_source_groups_serialize(
+            workspace_id=workspace_id,
+            domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
+            provider=provider,
+            country=country,
+            tag_id=tag_id,
+            segment=segment,
+            url_query=url_query,
+            group_by=group_by,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedSourceGroupsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_source_groups_serialize(
+        self,
+        workspace_id,
+        domain_id,
+        days,
+        start_date,
+        end_date,
+        provider,
+        country,
+        tag_id,
+        segment,
+        url_query,
+        group_by,
+        limit,
+        offset,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        if domain_id is not None:
+            
+            _query_params.append(('domain_id', domain_id))
+            
+        if days is not None:
+            
+            _query_params.append(('days', days))
+            
+        if start_date is not None:
+            if isinstance(start_date, date):
+                _query_params.append(
+                    (
+                        'start_date',
+                        start_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('start_date', start_date))
+            
+        if end_date is not None:
+            if isinstance(end_date, date):
+                _query_params.append(
+                    (
+                        'end_date',
+                        end_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('end_date', end_date))
+            
+        if provider is not None:
+            
+            _query_params.append(('provider', provider))
+            
+        if country is not None:
+            
+            _query_params.append(('country', country))
+            
+        if tag_id is not None:
+            
+            _query_params.append(('tag_id', tag_id))
+            
+        if segment is not None:
+            
+            _query_params.append(('segment', segment.value))
+            
+        if url_query is not None:
+            
+            _query_params.append(('url_query', url_query))
+            
+        if group_by is not None:
+            
+            _query_params.append(('group_by', group_by))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/analytics/sources-metrics/groups',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_source_urls(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single AI provider.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict the rows to prompts assigned to this tag.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
         page_type: Annotated[Optional[StrictStr], Field(description="Keep only pages with this page type.")] = None,
@@ -6217,11 +6755,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the rows to a single AI provider.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict the rows to a single tracking country.
         :type country: str
-        :param tag_id: Restrict the rows to prompts assigned to this tag.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow to one slice of the cited sources.
         :type segment: CitationSegment
@@ -6301,12 +6839,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single AI provider.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict the rows to prompts assigned to this tag.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
         page_type: Annotated[Optional[StrictStr], Field(description="Keep only pages with this page type.")] = None,
@@ -6341,11 +6879,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the rows to a single AI provider.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict the rows to a single tracking country.
         :type country: str
-        :param tag_id: Restrict the rows to prompts assigned to this tag.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow to one slice of the cited sources.
         :type segment: CitationSegment
@@ -6425,12 +6963,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single AI provider.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict the rows to a single tracking country.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict the rows to prompts assigned to this tag.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow to one slice of the cited sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Keep only cited URLs containing this text (case-insensitive).")] = None,
         page_type: Annotated[Optional[StrictStr], Field(description="Keep only pages with this page type.")] = None,
@@ -6465,11 +7003,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict the rows to a single AI provider.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict the rows to a single tracking country.
         :type country: str
-        :param tag_id: Restrict the rows to prompts assigned to this tag.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow to one slice of the cited sources.
         :type segment: CitationSegment
@@ -6700,12 +7238,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Narrow every figure to cited URLs containing this text (case-insensitive).")] = None,
         _request_timeout: Union[
@@ -6735,11 +7273,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.
         :type segment: CitationSegment
@@ -6804,12 +7342,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Narrow every figure to cited URLs containing this text (case-insensitive).")] = None,
         _request_timeout: Union[
@@ -6839,11 +7377,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.
         :type segment: CitationSegment
@@ -6908,12 +7446,12 @@ class AmICitedAnalyticsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to summarise")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         segment: Annotated[Optional[CitationSegment], Field(description="Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.")] = None,
         url_query: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]], Field(description="Narrow every figure to cited URLs containing this text (case-insensitive).")] = None,
         _request_timeout: Union[
@@ -6943,11 +7481,11 @@ class AmICitedAnalyticsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param segment: Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources.
         :type segment: CitationSegment

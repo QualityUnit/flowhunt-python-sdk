@@ -67,7 +67,7 @@ class TestFreshnessHostsResponse(unittest.TestCase):
                         truncated = True, 
                         sitemaps_failed = 56, 
                         fetch_error = '', 
-                        next_recheck_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        next_recheck_at = '', 
                         can_recheck = True, )
                     ]
             )
@@ -105,7 +105,7 @@ class TestFreshnessHostsResponse(unittest.TestCase):
                         truncated = True, 
                         sitemaps_failed = 56, 
                         fetch_error = '', 
-                        next_recheck_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        next_recheck_at = '', 
                         can_recheck = True, )
                     ],
         )

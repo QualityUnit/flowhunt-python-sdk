@@ -40,7 +40,7 @@ class TestAmICitedPromptDetailResponseEntry(unittest.TestCase):
                 ran = True,
                 cited = True,
                 position = 56,
-                run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                run_at = '',
                 answer = '',
                 brands = [
                     flowhunt.models.am_i_cited_prompt_detail_brand.AmICitedPromptDetailBrand(
@@ -151,7 +151,8 @@ class TestAmICitedPromptDetailResponseEntry(unittest.TestCase):
                         counts = {
                             'key' : 56
                             }, 
-                        truncated = True, ), )
+                        truncated = True, ), ),
+                collector = ''
             )
         else:
             return AmICitedPromptDetailResponseEntry(

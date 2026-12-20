@@ -6,7 +6,7 @@ TLS certificate details for the reviewed homepage.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expires_at** | **datetime** |  | [optional] 
+**expires_at** | **str** |  | [optional] 
 **days_remaining** | **int** |  | [optional] 
 **issuer** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 

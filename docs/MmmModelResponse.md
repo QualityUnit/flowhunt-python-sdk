@@ -20,9 +20,9 @@ Name | Type | Description | Notes
 **history_start** | **date** |  | 
 **history_end** | **date** |  | 
 **channel_count** | **int** |  | [optional] [default to 0]
-**created_at** | **datetime** |  | 
-**last_trained_at** | **datetime** |  | [optional] 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**last_trained_at** | **str** |  | [optional] 
+**updated_at** | **str** |  | 
 **channel_mapping** | [**List[MmmChannelMapping]**](MmmChannelMapping.md) |  | 
 **readiness** | [**MmmReadinessResponse**](MmmReadinessResponse.md) |  | 
 **current_version** | [**MmmModelVersionResponse**](MmmModelVersionResponse.md) |  | 

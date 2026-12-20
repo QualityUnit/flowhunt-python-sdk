@@ -41,7 +41,7 @@ class TestInferenceHistorySearchRequest(unittest.TestCase):
                 search_after = [
                     null
                     ],
-                base_model = 'flux-dev',
+                base_model = None,
                 style = '',
                 effect = '',
                 aspect_ratio = '1:1'

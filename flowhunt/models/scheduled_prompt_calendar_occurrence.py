@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -29,7 +28,7 @@ class ScheduledPromptCalendarOccurrence(BaseModel):
     """ # noqa: E501
     scheduled_prompt_id: StrictStr
     name: StrictStr
-    at: datetime
+    at: StrictStr
     __properties: ClassVar[List[str]] = ["scheduled_prompt_id", "name", "at"]
 
     model_config = ConfigDict(

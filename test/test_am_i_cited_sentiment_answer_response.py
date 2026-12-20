@@ -39,7 +39,7 @@ class TestAmICitedSentimentAnswerResponse(unittest.TestCase):
                 prompt_id = '',
                 prompt = '',
                 provider = '',
-                observed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                observed_at = '',
                 response = '',
                 brands = [
                     flowhunt.models.am_i_cited_sentiment_answer_brand.AmICitedSentimentAnswerBrand(
@@ -56,7 +56,7 @@ class TestAmICitedSentimentAnswerResponse(unittest.TestCase):
                 response_id = '',
                 prompt_id = '',
                 provider = '',
-                observed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                observed_at = '',
                 response = '',
                 brands = [
                     flowhunt.models.am_i_cited_sentiment_answer_brand.AmICitedSentimentAnswerBrand(

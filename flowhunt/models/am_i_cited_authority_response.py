@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_authority_date_range_response import AmICitedAuthorityDateRangeResponse
 from flowhunt.models.am_i_cited_authority_history_point_response import AmICitedAuthorityHistoryPointResponse
@@ -34,7 +33,7 @@ class AmICitedAuthorityResponse(BaseModel):
     date_range: AmICitedAuthorityDateRangeResponse
     comparison_date_range: Optional[AmICitedAuthorityDateRangeResponse] = None
     state: AuthorityState
-    last_refreshed_at: Optional[datetime] = None
+    last_refreshed_at: Optional[StrictStr] = None
     items: Optional[List[AmICitedAuthorityRowResponse]] = None
     total: StrictInt
     history: Optional[List[AmICitedAuthorityHistoryPointResponse]] = None

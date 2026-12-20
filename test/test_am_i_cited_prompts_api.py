@@ -138,6 +138,13 @@ class TestAmICitedPromptsApi(unittest.TestCase):
         """
         pass
 
+    def test_list_amicited_prompt_fanout_suggestions(self) -> None:
+        """Test case for list_amicited_prompt_fanout_suggestions
+
+        List Amicited Prompt Fanout Suggestions
+        """
+        pass
+
     def test_list_amicited_prompts(self) -> None:
         """Test case for list_amicited_prompts
 
@@ -191,6 +198,13 @@ class TestAmICitedPromptsApi(unittest.TestCase):
         """Test case for set_amicited_prompt_coverage_owner
 
         Set Amicited Prompt Coverage Owner
+        """
+        pass
+
+    def test_set_amicited_prompts_country_bulk(self) -> None:
+        """Test case for set_amicited_prompts_country_bulk
+
+        Set Amicited Prompts Country Bulk
         """
         pass
 

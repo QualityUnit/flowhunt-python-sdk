@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.am_i_cited_alert_settings import AmICitedAlertSettings
@@ -32,7 +32,8 @@ class AmICitedDomainCreateRequest(BaseModel):
     brand_name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional brand name. If omitted, one is guessed from the domain.")
     tags: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=40)]], Field(max_length=20)]] = None
     alert_settings: Optional[AmICitedAlertSettings] = None
-    __properties: ClassVar[List[str]] = ["homepage_url", "brand_name", "tags", "alert_settings"]
+    visibility_only: Optional[StrictBool] = False
+    __properties: ClassVar[List[str]] = ["homepage_url", "brand_name", "tags", "alert_settings", "visibility_only"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,7 +92,8 @@ class AmICitedDomainCreateRequest(BaseModel):
             "homepage_url": obj.get("homepage_url"),
             "brand_name": obj.get("brand_name"),
             "tags": obj.get("tags"),
-            "alert_settings": AmICitedAlertSettings.from_dict(obj["alert_settings"]) if obj.get("alert_settings") is not None else None
+            "alert_settings": AmICitedAlertSettings.from_dict(obj["alert_settings"]) if obj.get("alert_settings") is not None else None,
+            "visibility_only": obj.get("visibility_only") if obj.get("visibility_only") is not None else False
         })
         return _obj
 

@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
-from flowhunt.models.link_suggestion_schema import LinkSuggestionSchema
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_building_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,7 +27,7 @@ class LinkSuggestionListResponse(BaseModel):
     """
     One page of suggestions.
     """ # noqa: E501
-    suggestions: Optional[List[LinkSuggestionSchema]] = None
+    suggestions: Optional[List[AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema]] = None
     total: Optional[StrictInt] = 0
     page: Optional[StrictInt] = 1
     page_size: Optional[StrictInt] = 50
@@ -91,7 +91,7 @@ class LinkSuggestionListResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "suggestions": [LinkSuggestionSchema.from_dict(_item) for _item in obj["suggestions"]] if obj.get("suggestions") is not None else None,
+            "suggestions": [AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.from_dict(_item) for _item in obj["suggestions"]] if obj.get("suggestions") is not None else None,
             "total": obj.get("total") if obj.get("total") is not None else 0,
             "page": obj.get("page") if obj.get("page") is not None else 1,
             "page_size": obj.get("page_size") if obj.get("page_size") is not None else 50

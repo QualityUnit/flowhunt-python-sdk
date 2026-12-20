@@ -210,9 +210,9 @@ report is a filter rather than a three-way join.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_unified_keywords_response import AmICitedUnifiedKeywordsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.brand_segment import BrandSegment
 from flowhunt.models.demand_keyword_sort import DemandKeywordSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -251,7 +251,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     brand_segment = flowhunt.BrandSegment() # BrandSegment |  (optional)
     sort_by = flowhunt.DemandKeywordSort() # DemandKeywordSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
     organic_window = ['organic_window_example'] # List[str] |  (optional)
@@ -282,7 +282,7 @@ Name | Type | Description  | Notes
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **brand_segment** | [**BrandSegment**](.md)|  | [optional] 
  **sort_by** | [**DemandKeywordSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
  **organic_window** | [**List[str]**](str.md)|  | [optional] 

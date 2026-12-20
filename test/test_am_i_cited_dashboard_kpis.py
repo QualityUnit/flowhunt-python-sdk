@@ -58,6 +58,10 @@ class TestAmICitedDashboardKpis(unittest.TestCase):
                 missing_prompts = flowhunt.models.am_i_cited_kpi_metric.AmICitedKpiMetric(
                     value = 1.337, 
                     prev = 1.337, 
+                    unit = '', ),
+                brand_mentions = flowhunt.models.am_i_cited_kpi_metric.AmICitedKpiMetric(
+                    value = 1.337, 
+                    prev = 1.337, 
                     unit = '', )
             )
         else:

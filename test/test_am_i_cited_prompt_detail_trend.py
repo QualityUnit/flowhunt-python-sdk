@@ -47,6 +47,7 @@ class TestAmICitedPromptDetailTrend(unittest.TestCase):
                     'key' : [
                         flowhunt.models.am_i_cited_prompt_trend_series.AmICitedPromptTrendSeries(
                             label = '', 
+                            domain = '', 
                             is_you = True, 
                             data = [
                                 1.337
@@ -68,6 +69,7 @@ class TestAmICitedPromptDetailTrend(unittest.TestCase):
                     'key' : [
                         flowhunt.models.am_i_cited_prompt_trend_series.AmICitedPromptTrendSeries(
                             label = '', 
+                            domain = '', 
                             is_you = True, 
                             data = [
                                 1.337

@@ -607,7 +607,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict to one AI provider. Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict to one tracking country (ISO alpha-2). (optional)
 
     try:
@@ -631,7 +631,7 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict to one AI provider. Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict to one tracking country (ISO alpha-2). | [optional] 
 
 ### Return type

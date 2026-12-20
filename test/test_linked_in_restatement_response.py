@@ -51,8 +51,8 @@ class TestLinkedInRestatementResponse(unittest.TestCase):
                 days = [
                     flowhunt.models.linked_in_restatement_day_response.LinkedInRestatementDayResponse(
                         date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
-                        first_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        latest_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_import_at = '', 
+                        latest_import_at = '', 
                         imports = 56, 
                         first_conversions = 1.337, 
                         latest_conversions = 1.337, 
@@ -77,8 +77,8 @@ class TestLinkedInRestatementResponse(unittest.TestCase):
                 days = [
                     flowhunt.models.linked_in_restatement_day_response.LinkedInRestatementDayResponse(
                         date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
-                        first_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        latest_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_import_at = '', 
+                        latest_import_at = '', 
                         imports = 56, 
                         first_conversions = 1.337, 
                         latest_conversions = 1.337, 

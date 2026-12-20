@@ -39,7 +39,7 @@ class TestAmICitedUsageFeatureResponse(unittest.TestCase):
                 label = '',
                 used = 56,
                 limit = 56,
-                resets_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                resets_at = '',
                 unit = ''
             )
         else:
@@ -48,7 +48,7 @@ class TestAmICitedUsageFeatureResponse(unittest.TestCase):
                 label = '',
                 used = 56,
                 limit = 56,
-                resets_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                resets_at = '',
                 unit = '',
         )
         """

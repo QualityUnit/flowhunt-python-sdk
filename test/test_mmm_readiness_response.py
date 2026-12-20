@@ -36,7 +36,7 @@ class TestMmmReadinessResponse(unittest.TestCase):
         if include_optional:
             return MmmReadinessResponse(
                 status = '',
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
                 dataset_fingerprint = '',
                 weeks = 56,
                 issues = [
@@ -58,7 +58,7 @@ class TestMmmReadinessResponse(unittest.TestCase):
         else:
             return MmmReadinessResponse(
                 status = '',
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
                 dataset_fingerprint = '',
                 weeks = 56,
                 issues = [

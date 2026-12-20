@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **url** | **str** |  | [optional] 
 **path** | **str** |  | 
 **title** | **str** |  | [optional] 
-**created_at** | **datetime** |  | [optional] 
+**created_at** | **str** |  | [optional] 
 
 ## Example
 

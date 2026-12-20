@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **styles** | **List[str]** | The list of styles to use in the inference process | [optional] 
 **effects** | **List[str]** | The list of effects to use in the inference process | [optional] 
 **use_ai_agent** | **bool** | Whether to use the AI agent in the inference process | [optional] [default to False]
-**reference_images** | **List[str]** | URLs of reference images for models that support them (GPT-IMAGE-1, NANO_BANANA, GEMINI_2_5_FLASH) | [optional] 
+**reference_images** | **List[str]** | URLs of reference images for models that support them (GPT-IMAGE-2.6-SUNBURST, NANO_BANANA, GEMINI_2_5_FLASH) | [optional] 
 **reference_videos** | **List[str]** | URLs of reference videos for models that support them. | [optional] 
 **duration** | **int** | Duration in seconds for video models | [optional] 
 **resolution** | **str** | Resolution for video models, e.g., &#39;480p&#39;, &#39;720p&#39;, &#39;1080p&#39; | [optional] 

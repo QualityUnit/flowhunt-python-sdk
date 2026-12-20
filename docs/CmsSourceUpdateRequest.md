@@ -6,7 +6,7 @@ Choose the one system that is the domain's CMS.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source** | [**AmICitedCmsSource**](AmICitedCmsSource.md) | wordpress, shopify, woocommerce, magento2, shoptet or biznisweb (needs that platform connected to the domain), or wix, github or mcp (needs &#x60;mcp_connector_ids&#x60;). Null clears the choice. | [optional] 
+**source** | [**AmICitedCmsSource**](AmICitedCmsSource.md) | wordpress, shopify, woocommerce, magento2, shoptet, biznisweb or upgates (needs that platform connected to the domain), or wix, github or mcp (needs &#x60;mcp_connector_ids&#x60;). Null clears the choice. | [optional] 
 **mcp_connector_ids** | **List[str]** | MCP Connector ids of the CMS; required for wix, github, mcp. | [optional] 
 
 ## Example

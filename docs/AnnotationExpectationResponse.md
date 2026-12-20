@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **dimensions** | **Dict[str, object]** |  | [optional] 
 **baseline_days** | **int** |  | 
 **detrend** | [**DetrendReference**](DetrendReference.md) |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **checkpoints** | [**List[AnnotationCheckpointResponse]**](AnnotationCheckpointResponse.md) |  | [optional] 
 
 ## Example

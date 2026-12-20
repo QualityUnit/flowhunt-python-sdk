@@ -43,7 +43,7 @@ class AmICitedGA4SettingsResponse(BaseModel):
     default_direct_unattributed_share_move_threshold: Optional[Union[StrictFloat, StrictInt]] = 0.15
     default_attribution_lookback_days: Optional[StrictInt] = 90
     stored_row_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Null when the warehouse cannot measure it")
-    estimated_logical_bytes: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Estimated bytes of tenant rows serialized as compact JSON")
+    estimated_logical_bytes: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Tenant row count times each table's average logical row size")
     retained_fields: List[StrictStr]
     personal_data_fields: List[AmICitedGA4PersonalDataField]
     leftover_event_params: StrictStr

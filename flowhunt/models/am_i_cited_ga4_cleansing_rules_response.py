@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_ga4_cleansing_rule_request_output import AmICitedGA4CleansingRuleRequestOutput
@@ -30,7 +29,7 @@ class AmICitedGA4CleansingRulesResponse(BaseModel):
     """ # noqa: E501
     generation_id: Optional[StrictStr] = None
     fingerprint: Optional[StrictStr] = None
-    published_at: Optional[datetime] = None
+    published_at: Optional[StrictStr] = None
     event_name_mapping: Optional[List[AmICitedGA4CleansingRuleRequestOutput]] = None
     conversion_events: Optional[List[AmICitedGA4CleansingRuleRequestOutput]] = None
     internal_traffic: Optional[List[AmICitedGA4CleansingRuleRequestOutput]] = None

@@ -26,6 +26,13 @@ class TestWorkspacesApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_accept_invitation(self) -> None:
+        """Test case for accept_invitation
+
+        Accept Invitation
+        """
+        pass
+
     def test_add_workspace_user(self) -> None:
         """Test case for add_workspace_user
 
@@ -33,10 +40,24 @@ class TestWorkspacesApi(unittest.TestCase):
         """
         pass
 
+    def test_cancel_workspace_invitation(self) -> None:
+        """Test case for cancel_workspace_invitation
+
+        Cancel Workspace Invitation
+        """
+        pass
+
     def test_create_workspace(self) -> None:
         """Test case for create_workspace
 
         Create Workspace
+        """
+        pass
+
+    def test_decline_invitation(self) -> None:
+        """Test case for decline_invitation
+
+        Decline Invitation
         """
         pass
 
@@ -54,10 +75,24 @@ class TestWorkspacesApi(unittest.TestCase):
         """
         pass
 
+    def test_get_my_invitations(self) -> None:
+        """Test case for get_my_invitations
+
+        Get My Invitations
+        """
+        pass
+
     def test_get_workspace(self) -> None:
         """Test case for get_workspace
 
         Get Workspace
+        """
+        pass
+
+    def test_get_workspace_invitations(self) -> None:
+        """Test case for get_workspace_invitations
+
+        Get Workspace Invitations
         """
         pass
 

@@ -41,18 +41,18 @@ class TestAnnotationEvaluationResponse(unittest.TestCase):
                 baseline_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 post_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 post_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                baseline_value = ERROR_TO_EXAMPLE_VALUE,
-                post_value = ERROR_TO_EXAMPLE_VALUE,
-                delta_absolute = ERROR_TO_EXAMPLE_VALUE,
-                delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                reference_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                net_delta_percent = ERROR_TO_EXAMPLE_VALUE,
+                baseline_value = '',
+                post_value = '',
+                delta_absolute = '',
+                delta_percent = '',
+                reference_delta_percent = '',
+                net_delta_percent = '',
                 automatic_verdict = 'met',
                 inconclusive_reason = 'no_baseline_data',
                 sample_size = 56,
                 currency_code = '',
                 superseded_by_evaluation_id = '',
-                evaluated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                evaluated_at = ''
             )
         else:
             return AnnotationEvaluationResponse(
@@ -63,7 +63,7 @@ class TestAnnotationEvaluationResponse(unittest.TestCase):
                 post_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 post_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 automatic_verdict = 'met',
-                evaluated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                evaluated_at = '',
         )
         """
 

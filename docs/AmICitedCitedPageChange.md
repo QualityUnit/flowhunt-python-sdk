@@ -7,8 +7,8 @@ A content change on a cited competitor page, between two measurements.  The page
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** |  | 
-**previous_measured_at** | **datetime** |  | 
-**measured_at** | **datetime** |  | 
+**previous_measured_at** | **str** |  | 
+**measured_at** | **str** |  | 
 **signals** | [**List[AmICitedCitedPageSignalChange]**](AmICitedCitedPageSignalChange.md) |  | 
 
 ## Example

@@ -12,6 +12,10 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **int** |  | [optional] 
 **link_created_at** | **datetime** | When the link went live, if known | [optional] 
 **render_with_browser** | **bool** | Fetch the source page in a real browser so links added by JavaScript are seen. Costs more credits per check. | [optional] [default to False]
+**partner_id** | **str** | Link partner who supplied the link | [optional] 
+**owner_user_id** | **str** | Teammate responsible for the link | [optional] 
+**cost_amount** | **float** | What the link cost; 0 for free or exchanged, omit if unknown | [optional] 
+**cost_currency** | **str** | ISO 4217 code of the cost, required with cost_amount | [optional] 
 
 ## Example
 

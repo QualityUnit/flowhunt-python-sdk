@@ -17,10 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from flowhunt.models.uptime_alert_channel_schema import UptimeAlertChannelSchema
 from typing import Optional, Set
 from typing_extensions import Self
@@ -56,23 +54,13 @@ class UptimeMonitorSchema(BaseModel):
     current_status: StrictStr
     consecutive_failures: StrictInt
     current_incident_id: Optional[StrictStr] = None
-    last_checked_at: Optional[datetime] = None
-    next_check_at: Optional[datetime] = None
-    sla_target_pct: Optional[Annotated[str, Field(strict=True)]] = None
+    last_checked_at: Optional[StrictStr] = None
+    next_check_at: Optional[StrictStr] = None
+    sla_target_pct: Optional[StrictStr] = None
     badge_token: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["monitor_id", "domain_id", "url", "check_interval_seconds", "enabled", "is_homepage", "expected_status_codes", "keyword", "keyword_must_be_absent", "degraded_threshold_ms", "http_method", "request_headers", "request_body", "alert_user_ids", "alert_channels", "alert_on_degraded", "realert_interval_seconds", "monitor_type", "tcp_host", "tcp_port", "dns_hostname", "dns_record_type", "dns_expected_values", "transaction_steps", "current_status", "consecutive_failures", "current_incident_id", "last_checked_at", "next_check_at", "sla_target_pct", "badge_token", "created_at", "updated_at"]
-
-    @field_validator('sla_target_pct')
-    def sla_target_pct_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

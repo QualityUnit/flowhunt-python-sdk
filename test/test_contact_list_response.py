@@ -37,7 +37,7 @@ class TestContactListResponse(unittest.TestCase):
             return ContactListResponse(
                 list_id = '',
                 name = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 member_count = 56,
                 unsubscribed_count = 56
             )
@@ -45,7 +45,7 @@ class TestContactListResponse(unittest.TestCase):
             return ContactListResponse(
                 list_id = '',
                 name = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
                 member_count = 56,
                 unsubscribed_count = 56,
         )

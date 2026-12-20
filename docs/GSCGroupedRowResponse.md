@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **comparison_average_position** | **float** |  | [optional] 
 **intent** | **str** |  | [optional] 
 **intent_confidence** | **float** |  | [optional] 
+**search_demand** | **int** |  | [optional] 
+**search_demand_status** | **str** |  | [optional] 
 **page_type** | **str** |  | [optional] 
 **content_format** | **str** |  | [optional] 
 **content_angle** | **str** |  | [optional] 

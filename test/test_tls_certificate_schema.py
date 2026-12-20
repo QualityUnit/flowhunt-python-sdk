@@ -35,7 +35,7 @@ class TestTlsCertificateSchema(unittest.TestCase):
         model = TlsCertificateSchema()
         if include_optional:
             return TlsCertificateSchema(
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                expires_at = '',
                 days_remaining = 56,
                 issuer = '',
                 error = ''

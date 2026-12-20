@@ -37,15 +37,15 @@ class TestAmICitedUsageResponse(unittest.TestCase):
             return AmICitedUsageResponse(
                 plan = 'S',
                 billing_mode = 'legacy',
-                period_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                period_end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                period_start = '',
+                period_end = '',
                 features = [
                     flowhunt.models.am_i_cited_usage_feature_response.AmICitedUsageFeatureResponse(
                         key = '', 
                         label = '', 
                         used = 56, 
                         limit = 56, 
-                        resets_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        resets_at = '', 
                         unit = '', )
                     ],
                 credit_spend = flowhunt.models.am_i_cited_credit_spend_response.AmICitedCreditSpendResponse(
@@ -56,15 +56,15 @@ class TestAmICitedUsageResponse(unittest.TestCase):
             return AmICitedUsageResponse(
                 plan = 'S',
                 billing_mode = 'legacy',
-                period_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                period_end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                period_start = '',
+                period_end = '',
                 features = [
                     flowhunt.models.am_i_cited_usage_feature_response.AmICitedUsageFeatureResponse(
                         key = '', 
                         label = '', 
                         used = 56, 
                         limit = 56, 
-                        resets_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        resets_at = '', 
                         unit = '', )
                     ],
         )

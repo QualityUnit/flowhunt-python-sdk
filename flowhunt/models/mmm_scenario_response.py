@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from flowhunt.models.mmm_scenario_result import MmmScenarioResult
@@ -33,7 +32,7 @@ class MmmScenarioResponse(BaseModel):
     model_version_id: StrictStr
     multipliers: Dict[str, Union[StrictFloat, StrictInt]]
     result: MmmScenarioResult
-    created_at: datetime
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["id", "job_id", "model_version_id", "multipliers", "result", "created_at"]
 
     model_config = ConfigDict(

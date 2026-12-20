@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **provider** | [**CustomModelProvider**](CustomModelProvider.md) |  | 
 **model_family** | [**CustomModelFamily**](CustomModelFamily.md) |  | [optional] 
 **reasoning_effort** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

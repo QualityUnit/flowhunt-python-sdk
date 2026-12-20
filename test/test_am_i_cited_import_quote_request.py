@@ -37,6 +37,9 @@ class TestAmICitedImportQuoteRequest(unittest.TestCase):
             return AmICitedImportQuoteRequest(
                 integration_id = '',
                 external_account_id = '',
+                external_account_ids = [
+                    ''
+                    ],
                 external_property = '',
                 lookback_days = 1.0
             )

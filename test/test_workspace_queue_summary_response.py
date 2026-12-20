@@ -41,7 +41,7 @@ class TestWorkspaceQueueSummaryResponse(unittest.TestCase):
                 owner_name = '',
                 pending_count = 56,
                 unsubscribed = True,
-                earliest_next_send_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                earliest_next_send_at = '',
                 queued_items = [
                     flowhunt.models.queued_item_response.QueuedItemResponse(
                         event_type = '', 

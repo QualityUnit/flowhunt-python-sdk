@@ -44,8 +44,8 @@ class TestAmICitedCompetitorListResponse(unittest.TestCase):
                         competitor_domain = '', 
                         competitor_domain_id = '', 
                         is_active = True, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         web_vitals = flowhunt.models.am_i_cited_source_web_vitals.AmICitedSourceWebVitals(
                             lcp_p75_ms = 56, 
                             inp_p75_ms = 56, 
@@ -68,8 +68,8 @@ class TestAmICitedCompetitorListResponse(unittest.TestCase):
                         competitor_domain = '', 
                         competitor_domain_id = '', 
                         is_active = True, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         web_vitals = flowhunt.models.am_i_cited_source_web_vitals.AmICitedSourceWebVitals(
                             lcp_p75_ms = 56, 
                             inp_p75_ms = 56, 

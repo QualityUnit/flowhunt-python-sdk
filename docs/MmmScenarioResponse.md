@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **model_version_id** | **str** |  | 
 **multipliers** | **Dict[str, float]** |  | 
 **result** | [**MmmScenarioResult**](MmmScenarioResult.md) |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

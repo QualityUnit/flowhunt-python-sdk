@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.document_type import DocumentType
 from typing import Optional, Set
@@ -25,14 +25,15 @@ from typing_extensions import Self
 
 class InhouseAttachment(BaseModel):
     """
-    Attachment whose bytes live in our S3 delivery bucket.
+    Attachment whose bytes live in our own object storage.
     """ # noqa: E501
     file_name: StrictStr = Field(description="File name")
     file_type: StrictStr = Field(description="File type")
     file_id: StrictStr = Field(description="Session-local identifier")
     type: DocumentType = Field(description="Document type")
     source: Optional[StrictStr] = 'inhouse'
-    __properties: ClassVar[List[str]] = ["file_name", "file_type", "file_id", "type", "source"]
+    private: Optional[StrictBool] = Field(default=False, description="Stored in the private bucket and served presigned")
+    __properties: ClassVar[List[str]] = ["file_name", "file_type", "file_id", "type", "source", "private"]
 
     @field_validator('source')
     def source_validate_enum(cls, value):
@@ -99,7 +100,8 @@ class InhouseAttachment(BaseModel):
             "file_type": obj.get("file_type"),
             "file_id": obj.get("file_id"),
             "type": obj.get("type"),
-            "source": obj.get("source") if obj.get("source") is not None else 'inhouse'
+            "source": obj.get("source") if obj.get("source") is not None else 'inhouse',
+            "private": obj.get("private") if obj.get("private") is not None else False
         })
         return _obj
 

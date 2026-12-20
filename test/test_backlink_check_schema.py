@@ -35,7 +35,7 @@ class TestBacklinkCheckSchema(unittest.TestCase):
         model = BacklinkCheckSchema()
         if include_optional:
             return BacklinkCheckSchema(
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
                 status = '',
                 fetch_method = '',
                 transition = '',
@@ -55,7 +55,7 @@ class TestBacklinkCheckSchema(unittest.TestCase):
             )
         else:
             return BacklinkCheckSchema(
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
                 status = '',
                 link_found = True,
         )

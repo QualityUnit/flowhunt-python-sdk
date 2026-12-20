@@ -58,7 +58,7 @@ class TestSiteAuditPageSchema(unittest.TestCase):
                 in_sitemap = 'yes',
                 organic_rank = 56,
                 link_equity_gap = 56,
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 response_ms = 56,
                 bytes = 56,
                 content_type = '',
@@ -78,7 +78,7 @@ class TestSiteAuditPageSchema(unittest.TestCase):
                 is_orphan = True,
                 issue_count = 56,
                 error_count = 56,
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 redirect_hops = 56,
         )
         """

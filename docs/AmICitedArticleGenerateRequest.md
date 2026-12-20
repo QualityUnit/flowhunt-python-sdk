@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **tag_id** | **str** | Optional workspace tag (category) for the article | [optional] 
 **custom_instructions** | **str** | Free-text instruction prepended to the AI agent flow input (max 1000 chars) | [optional] 
 **flow_id** | **str** | Workspace flow ID to use as the generation flow. Required when content_type &#x3D;&#x3D; &#39;custom&#39;; ignored otherwise. | [optional] 
+**post_type_id** | **str** | Brand Book section id (kind post_types) to write. Required when content_type &#x3D;&#x3D; &#39;post_type&#39;; ignored otherwise. | [optional] 
 **content_score_id** | **str** | A finished content score on this domain whose report the AI agent writes from: its fixes, missing terms and sections, and questions. | [optional] 
 
 ## Example

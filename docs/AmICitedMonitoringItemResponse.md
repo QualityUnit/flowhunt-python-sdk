@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **one_time_premium_responses** | **int** |  | 
 **estimated_period_remaining_responses** | **int** |  | 
 **estimated_period_remaining_premium_responses** | **int** |  | 
-**next_run_at** | **datetime** |  | [optional] 
+**next_run_at** | **str** |  | [optional] 
 
 ## Example
 

@@ -13,11 +13,12 @@ Name | Type | Description | Notes
 **status** | **str** |  | 
 **priority** | **int** |  | 
 **locale** | **str** |  | [optional] 
+**url_pattern** | **str** |  | [optional] 
 **case_sensitive** | **bool** |  | [optional] [default to False]
 **source** | **str** |  | 
 **tag_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -35,8 +35,8 @@ class SourceOverviewResponse(BaseModel):
     covered_to: Optional[date] = None
     pending_from: Optional[date] = None
     pending_to: Optional[date] = None
-    last_run_at: Optional[datetime] = None
-    last_success_at: Optional[datetime] = None
+    last_run_at: Optional[StrictStr] = None
+    last_success_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["platform", "connected", "connection_id", "sync_state", "covered_from", "covered_to", "pending_from", "pending_to", "last_run_at", "last_success_at"]
 
     model_config = ConfigDict(

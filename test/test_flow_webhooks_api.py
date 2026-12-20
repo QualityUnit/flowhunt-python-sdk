@@ -68,6 +68,20 @@ class TestFlowWebhooksApi(unittest.TestCase):
         """
         pass
 
+    def test_list_webhook_trigger_urls(self) -> None:
+        """Test case for list_webhook_trigger_urls
+
+        List Webhook Trigger Urls
+        """
+        pass
+
+    def test_rotate_webhook_trigger_url(self) -> None:
+        """Test case for rotate_webhook_trigger_url
+
+        Rotate Webhook Trigger Url
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

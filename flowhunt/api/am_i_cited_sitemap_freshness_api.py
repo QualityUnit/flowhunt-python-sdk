@@ -743,9 +743,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -767,11 +767,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -827,9 +827,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -851,11 +851,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -911,9 +911,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -935,11 +935,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1658,9 +1658,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1682,11 +1682,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1742,9 +1742,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1766,11 +1766,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1826,9 +1826,9 @@ class AmICitedSitemapFreshnessApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[StrictInt], Field(description="Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1850,11 +1850,11 @@ class AmICitedSitemapFreshnessApi:
         :type domain_id: str
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
-        :param days: Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given
+        :param days: Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

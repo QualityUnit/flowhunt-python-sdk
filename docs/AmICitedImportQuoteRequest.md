@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **integration_id** | **str** |  | 
 **external_account_id** | **str** |  | [optional] 
+**external_account_ids** | **List[str]** |  | [optional] 
 **external_property** | **str** |  | [optional] 
 **lookback_days** | **int** |  | [optional] 
 

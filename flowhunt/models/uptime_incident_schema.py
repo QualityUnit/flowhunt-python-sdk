@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -30,14 +29,14 @@ class UptimeIncidentSchema(BaseModel):
     incident_id: StrictStr
     monitor_id: StrictStr
     url: StrictStr
-    started_at: datetime
-    resolved_at: Optional[datetime] = None
+    started_at: StrictStr
+    resolved_at: Optional[StrictStr] = None
     duration_seconds: StrictInt
     is_open: StrictBool
     cause: Optional[StrictStr] = None
     status_code_at_open: Optional[StrictInt] = None
     comment: Optional[StrictStr] = None
-    acknowledged_at: Optional[datetime] = None
+    acknowledged_at: Optional[StrictStr] = None
     acknowledged_by_email: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["incident_id", "monitor_id", "url", "started_at", "resolved_at", "duration_seconds", "is_open", "cause", "status_code_at_open", "comment", "acknowledged_at", "acknowledged_by_email"]
 

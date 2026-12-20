@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.backlink_source_metrics_summary_schema import BacklinkSourceMetricsSummarySchema
@@ -37,6 +36,7 @@ class BacklinkSchema(BaseModel):
     check_interval_seconds: StrictInt
     source_metrics: Optional[BacklinkSourceMetricsSummarySchema] = None
     source_metrics_state: Optional[SourceMetricsState] = None
+    source_domain_rank: Optional[StrictInt] = None
     render_with_browser: Optional[StrictBool] = False
     last_check_method: Optional[StrictStr] = Field(default=None, description="How the latest check read the page: http or browser")
     enabled: StrictBool
@@ -50,15 +50,20 @@ class BacklinkSchema(BaseModel):
     destination_final_url: Optional[StrictStr] = None
     relevancy_score: Optional[Union[StrictFloat, StrictInt]] = None
     last_error: Optional[StrictStr] = None
-    link_created_at: Optional[datetime] = None
-    first_seen_at: Optional[datetime] = None
-    last_seen_at: Optional[datetime] = None
-    lost_at: Optional[datetime] = None
-    last_checked_at: Optional[datetime] = None
-    next_check_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["backlink_id", "domain_id", "source_url", "destination_url", "note", "check_interval_seconds", "source_metrics", "source_metrics_state", "render_with_browser", "last_check_method", "enabled", "current_status", "consecutive_failures", "anchor_text", "rel_attributes", "issues", "source_status_code", "destination_status_code", "destination_final_url", "relevancy_score", "last_error", "link_created_at", "first_seen_at", "last_seen_at", "lost_at", "last_checked_at", "next_check_at", "created_at", "updated_at"]
+    link_created_at: Optional[StrictStr] = None
+    partner_id: Optional[StrictStr] = None
+    owner_user_id: Optional[StrictStr] = None
+    cost_amount: Optional[Union[StrictFloat, StrictInt]] = None
+    cost_currency: Optional[StrictStr] = None
+    first_seen_at: Optional[StrictStr] = None
+    last_seen_at: Optional[StrictStr] = None
+    lost_at: Optional[StrictStr] = None
+    last_checked_at: Optional[StrictStr] = None
+    last_status_change_at: Optional[StrictStr] = None
+    next_check_at: Optional[StrictStr] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["backlink_id", "domain_id", "source_url", "destination_url", "note", "check_interval_seconds", "source_metrics", "source_metrics_state", "source_domain_rank", "render_with_browser", "last_check_method", "enabled", "current_status", "consecutive_failures", "anchor_text", "rel_attributes", "issues", "source_status_code", "destination_status_code", "destination_final_url", "relevancy_score", "last_error", "link_created_at", "partner_id", "owner_user_id", "cost_amount", "cost_currency", "first_seen_at", "last_seen_at", "lost_at", "last_checked_at", "last_status_change_at", "next_check_at", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -122,6 +127,7 @@ class BacklinkSchema(BaseModel):
             "check_interval_seconds": obj.get("check_interval_seconds"),
             "source_metrics": BacklinkSourceMetricsSummarySchema.from_dict(obj["source_metrics"]) if obj.get("source_metrics") is not None else None,
             "source_metrics_state": obj.get("source_metrics_state"),
+            "source_domain_rank": obj.get("source_domain_rank"),
             "render_with_browser": obj.get("render_with_browser") if obj.get("render_with_browser") is not None else False,
             "last_check_method": obj.get("last_check_method"),
             "enabled": obj.get("enabled"),
@@ -136,10 +142,15 @@ class BacklinkSchema(BaseModel):
             "relevancy_score": obj.get("relevancy_score"),
             "last_error": obj.get("last_error"),
             "link_created_at": obj.get("link_created_at"),
+            "partner_id": obj.get("partner_id"),
+            "owner_user_id": obj.get("owner_user_id"),
+            "cost_amount": obj.get("cost_amount"),
+            "cost_currency": obj.get("cost_currency"),
             "first_seen_at": obj.get("first_seen_at"),
             "last_seen_at": obj.get("last_seen_at"),
             "lost_at": obj.get("lost_at"),
             "last_checked_at": obj.get("last_checked_at"),
+            "last_status_change_at": obj.get("last_status_change_at"),
             "next_check_at": obj.get("next_check_at"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")

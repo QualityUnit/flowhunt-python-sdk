@@ -37,6 +37,9 @@ class TestAmICitedPlatformConnectionUpsertRequest(unittest.TestCase):
             return AmICitedPlatformConnectionUpsertRequest(
                 integration_id = '',
                 external_account_id = '',
+                external_account_ids = [
+                    ''
+                    ],
                 external_property = '',
                 brand_terms = [
                     ''

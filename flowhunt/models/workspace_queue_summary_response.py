@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.queued_item_response import QueuedItemResponse
@@ -34,7 +33,7 @@ class WorkspaceQueueSummaryResponse(BaseModel):
     owner_name: Optional[StrictStr] = None
     pending_count: Optional[StrictInt] = 0
     unsubscribed: Optional[StrictBool] = False
-    earliest_next_send_at: Optional[datetime] = None
+    earliest_next_send_at: Optional[StrictStr] = None
     queued_items: Optional[List[QueuedItemResponse]] = None
     __properties: ClassVar[List[str]] = ["workspace_id", "workspace_name", "owner_email", "owner_name", "pending_count", "unsubscribed", "earliest_next_send_at", "queued_items"]
 

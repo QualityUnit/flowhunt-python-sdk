@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **title** | **str** |  | 
 **product** | **str** |  | 
 **blocks** | **List[Dict[str, object]]** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

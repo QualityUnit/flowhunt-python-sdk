@@ -1,6 +1,6 @@
 # AmICitedMonitoringOverrides
 
-Prospective monitoring fields; omitted fields retain stored values.
+Proposed monitoring settings.
 
 ## Properties
 

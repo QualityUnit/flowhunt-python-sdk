@@ -42,7 +42,7 @@ class TestScheduledPromptRunListResponse(unittest.TestCase):
                         scheduled_prompt_name = '', 
                         domain_id = '', 
                         trigger = 'schedule', 
-                        scheduled_for = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        scheduled_for = '', 
                         status = 'queued', 
                         outcome = 'found', 
                         prompt_version = 56, 
@@ -56,9 +56,9 @@ class TestScheduledPromptRunListResponse(unittest.TestCase):
                         summary = '', 
                         error = '', 
                         triggered_by_user_id = '', 
-                        started_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        finished_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        started_at = '', 
+                        finished_at = '', 
+                        created_at = '', )
                     ],
                 total = 56,
                 page = 56,
@@ -73,7 +73,7 @@ class TestScheduledPromptRunListResponse(unittest.TestCase):
                         scheduled_prompt_name = '', 
                         domain_id = '', 
                         trigger = 'schedule', 
-                        scheduled_for = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        scheduled_for = '', 
                         status = 'queued', 
                         outcome = 'found', 
                         prompt_version = 56, 
@@ -87,9 +87,9 @@ class TestScheduledPromptRunListResponse(unittest.TestCase):
                         summary = '', 
                         error = '', 
                         triggered_by_user_id = '', 
-                        started_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        finished_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        started_at = '', 
+                        finished_at = '', 
+                        created_at = '', )
                     ],
                 total = 56,
                 page = 56,

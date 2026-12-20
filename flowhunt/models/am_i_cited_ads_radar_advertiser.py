@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -35,8 +34,8 @@ class AmICitedAdsRadarAdvertiser(BaseModel):
     ads: StrictInt
     prompts: StrictInt
     avg_position: Optional[Union[StrictFloat, StrictInt]] = None
-    first_seen: Optional[datetime] = None
-    last_seen: Optional[datetime] = None
+    first_seen: Optional[StrictStr] = None
+    last_seen: Optional[StrictStr] = None
     own: Optional[StrictBool] = False
     __properties: ClassVar[List[str]] = ["advertiser", "advertiser_url", "advertiser_favicon_url", "domain", "appearances", "ads", "prompts", "avg_position", "first_seen", "last_seen", "own"]
 

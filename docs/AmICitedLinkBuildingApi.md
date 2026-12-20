@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**list_suggestions**](AmICitedLinkBuildingApi.md#list_suggestions) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions | List Suggestions
 [**pause_rule**](AmICitedLinkBuildingApi.md#pause_rule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/pause | Pause Rule
 [**preview_url**](AmICitedLinkBuildingApi.md#preview_url) | **GET** /v2/amicited/domains/{domain_id}/link-building/suggestions/preview | Preview Url
+[**refresh_page_suggestions**](AmICitedLinkBuildingApi.md#refresh_page_suggestions) | **POST** /v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh | Refresh Page Suggestions
 [**remove_all**](AmICitedLinkBuildingApi.md#remove_all) | **POST** /v2/amicited/domains/{domain_id}/link-building/remove | Remove All
 [**resume_rule**](AmICitedLinkBuildingApi.md#resume_rule) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/{rule_id}/resume | Resume Rule
 [**set_rules_locale_bulk**](AmICitedLinkBuildingApi.md#set_rules_locale_bulk) | **POST** /v2/amicited/domains/{domain_id}/link-building/rules/bulk-locale | Set Rules Locale Bulk
@@ -398,7 +399,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disable_suggestion**
-> LinkSuggestionSchema disable_suggestion(domain_id, suggestion_id, workspace_id)
+> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema disable_suggestion(domain_id, suggestion_id, workspace_id)
 
 Disable Suggestion
 
@@ -411,7 +412,7 @@ Take one suggestion out of the next apply run without deleting it.
 
 ```python
 import flowhunt
-from flowhunt.models.link_suggestion_schema import LinkSuggestionSchema
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_building_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -467,7 +468,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**LinkSuggestionSchema**](LinkSuggestionSchema.md)
+[**AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**](AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md)
 
 ### Authorization
 
@@ -488,7 +489,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **enable_suggestion**
-> LinkSuggestionSchema enable_suggestion(domain_id, suggestion_id, workspace_id)
+> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema enable_suggestion(domain_id, suggestion_id, workspace_id)
 
 Enable Suggestion
 
@@ -501,7 +502,7 @@ Turn one suggestion back on before the next apply run.
 
 ```python
 import flowhunt
-from flowhunt.models.link_suggestion_schema import LinkSuggestionSchema
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_building_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -557,7 +558,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**LinkSuggestionSchema**](LinkSuggestionSchema.md)
+[**AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema**](AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema.md)
 
 ### Authorization
 
@@ -578,7 +579,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **export_placements**
-> LinkPlacementListResponse export_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+> LinkPlacementListResponse export_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
 
 Export Placements
 
@@ -592,6 +593,8 @@ Return every placement the filter matches, unpaged, for CSV export.
 ```python
 import flowhunt
 from flowhunt.models.link_placement_list_response import LinkPlacementListResponse
+from flowhunt.models.link_placement_sort import LinkPlacementSort
+from flowhunt.models.link_rule_sort_order import LinkRuleSortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -625,12 +628,14 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | 
     filter = ['filter_example'] # List[str] |  (optional)
     rule_id = 'rule_id_example' # str |  (optional)
+    sort = flowhunt.LinkPlacementSort() # LinkPlacementSort |  (optional)
+    sort_order = flowhunt.LinkRuleSortOrder() # LinkRuleSortOrder |  (optional)
     page = 1 # int |  (optional) (default to 1)
     page_size = 50 # int |  (optional) (default to 50)
 
     try:
         # Export Placements
-        api_response = api_instance.export_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+        api_response = api_instance.export_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
         print("The response of AmICitedLinkBuildingApi->export_placements:\n")
         pprint(api_response)
     except Exception as e:
@@ -648,6 +653,8 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**|  | 
  **filter** | [**List[str]**](str.md)|  | [optional] 
  **rule_id** | **str**|  | [optional] 
+ **sort** | [**LinkPlacementSort**](.md)|  | [optional] 
+ **sort_order** | [**LinkRuleSortOrder**](.md)|  | [optional] 
  **page** | **int**|  | [optional] [default to 1]
  **page_size** | **int**|  | [optional] [default to 50]
 
@@ -878,7 +885,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **export_suggestions**
-> LinkSuggestionListResponse export_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+> LinkSuggestionListResponse export_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
 
 Export Suggestions
 
@@ -891,7 +898,9 @@ Return every suggestion the filter matches, unpaged, for CSV export.
 
 ```python
 import flowhunt
+from flowhunt.models.link_rule_sort_order import LinkRuleSortOrder
 from flowhunt.models.link_suggestion_list_response import LinkSuggestionListResponse
+from flowhunt.models.link_suggestion_sort import LinkSuggestionSort
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -925,12 +934,14 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | 
     filter = ['filter_example'] # List[str] |  (optional)
     rule_id = 'rule_id_example' # str |  (optional)
+    sort = flowhunt.LinkSuggestionSort() # LinkSuggestionSort |  (optional)
+    sort_order = flowhunt.LinkRuleSortOrder() # LinkRuleSortOrder |  (optional)
     page = 1 # int |  (optional) (default to 1)
     page_size = 50 # int |  (optional) (default to 50)
 
     try:
         # Export Suggestions
-        api_response = api_instance.export_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+        api_response = api_instance.export_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
         print("The response of AmICitedLinkBuildingApi->export_suggestions:\n")
         pprint(api_response)
     except Exception as e:
@@ -948,6 +959,8 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**|  | 
  **filter** | [**List[str]**](str.md)|  | [optional] 
  **rule_id** | **str**|  | [optional] 
+ **sort** | [**LinkSuggestionSort**](.md)|  | [optional] 
+ **sort_order** | [**LinkRuleSortOrder**](.md)|  | [optional] 
  **page** | **int**|  | [optional] [default to 1]
  **page_size** | **int**|  | [optional] [default to 50]
 
@@ -1373,7 +1386,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedLinkBuildingApi(api_client)
     domain_id = 'domain_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Import Rules Csv
@@ -1393,7 +1406,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domain_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 
@@ -1506,7 +1519,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_placements**
-> LinkPlacementListResponse list_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+> LinkPlacementListResponse list_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
 
 List Placements
 
@@ -1520,6 +1533,8 @@ Return one filtered page of the shop resources carrying links.
 ```python
 import flowhunt
 from flowhunt.models.link_placement_list_response import LinkPlacementListResponse
+from flowhunt.models.link_placement_sort import LinkPlacementSort
+from flowhunt.models.link_rule_sort_order import LinkRuleSortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1553,12 +1568,14 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | 
     filter = ['filter_example'] # List[str] |  (optional)
     rule_id = 'rule_id_example' # str |  (optional)
+    sort = flowhunt.LinkPlacementSort() # LinkPlacementSort |  (optional)
+    sort_order = flowhunt.LinkRuleSortOrder() # LinkRuleSortOrder |  (optional)
     page = 1 # int |  (optional) (default to 1)
     page_size = 50 # int |  (optional) (default to 50)
 
     try:
         # List Placements
-        api_response = api_instance.list_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+        api_response = api_instance.list_placements(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
         print("The response of AmICitedLinkBuildingApi->list_placements:\n")
         pprint(api_response)
     except Exception as e:
@@ -1576,6 +1593,8 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**|  | 
  **filter** | [**List[str]**](str.md)|  | [optional] 
  **rule_id** | **str**|  | [optional] 
+ **sort** | [**LinkPlacementSort**](.md)|  | [optional] 
+ **sort_order** | [**LinkRuleSortOrder**](.md)|  | [optional] 
  **page** | **int**|  | [optional] [default to 1]
  **page_size** | **int**|  | [optional] [default to 50]
 
@@ -1806,7 +1825,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_suggestions**
-> LinkSuggestionListResponse list_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+> LinkSuggestionListResponse list_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
 
 List Suggestions
 
@@ -1819,7 +1838,9 @@ Return one filtered page of the domain's generated link suggestions.
 
 ```python
 import flowhunt
+from flowhunt.models.link_rule_sort_order import LinkRuleSortOrder
 from flowhunt.models.link_suggestion_list_response import LinkSuggestionListResponse
+from flowhunt.models.link_suggestion_sort import LinkSuggestionSort
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1853,12 +1874,14 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | 
     filter = ['filter_example'] # List[str] |  (optional)
     rule_id = 'rule_id_example' # str |  (optional)
+    sort = flowhunt.LinkSuggestionSort() # LinkSuggestionSort |  (optional)
+    sort_order = flowhunt.LinkRuleSortOrder() # LinkRuleSortOrder |  (optional)
     page = 1 # int |  (optional) (default to 1)
     page_size = 50 # int |  (optional) (default to 50)
 
     try:
         # List Suggestions
-        api_response = api_instance.list_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, page=page, page_size=page_size)
+        api_response = api_instance.list_suggestions(domain_id, workspace_id, filter=filter, rule_id=rule_id, sort=sort, sort_order=sort_order, page=page, page_size=page_size)
         print("The response of AmICitedLinkBuildingApi->list_suggestions:\n")
         pprint(api_response)
     except Exception as e:
@@ -1876,6 +1899,8 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**|  | 
  **filter** | [**List[str]**](str.md)|  | [optional] 
  **rule_id** | **str**|  | [optional] 
+ **sort** | [**LinkSuggestionSort**](.md)|  | [optional] 
+ **sort_order** | [**LinkRuleSortOrder**](.md)|  | [optional] 
  **page** | **int**|  | [optional] [default to 1]
  **page_size** | **int**|  | [optional] [default to 50]
 
@@ -2070,6 +2095,97 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **refresh_page_suggestions**
+> LinkPageRefreshResponse refresh_page_suggestions(domain_id, workspace_id, link_page_refresh_request)
+
+Refresh Page Suggestions
+
+Queue one explicit page-scoped suggestion regeneration.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.link_page_refresh_request import LinkPageRefreshRequest
+from flowhunt.models.link_page_refresh_response import LinkPageRefreshResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedLinkBuildingApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    link_page_refresh_request = flowhunt.LinkPageRefreshRequest() # LinkPageRefreshRequest | 
+
+    try:
+        # Refresh Page Suggestions
+        api_response = api_instance.refresh_page_suggestions(domain_id, workspace_id, link_page_refresh_request)
+        print("The response of AmICitedLinkBuildingApi->refresh_page_suggestions:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedLinkBuildingApi->refresh_page_suggestions: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+ **link_page_refresh_request** | [**LinkPageRefreshRequest**](LinkPageRefreshRequest.md)|  | 
+
+### Return type
+
+[**LinkPageRefreshResponse**](LinkPageRefreshResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

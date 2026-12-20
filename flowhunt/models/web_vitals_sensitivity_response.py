@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.web_vitals_sensitivity_metric_response import WebVitalsSensitivityMetricResponse
 from typing import Optional, Set
@@ -34,8 +33,8 @@ class WebVitalsSensitivityResponse(BaseModel):
     fcp: WebVitalsSensitivityMetricResponse
     ttfb: WebVitalsSensitivityMetricResponse
     top_urls: StrictInt
-    source_at: Optional[datetime] = None
-    computed_at: datetime
+    source_at: Optional[StrictStr] = None
+    computed_at: StrictStr
     algorithm_version: StrictInt
     __properties: ClassVar[List[str]] = ["lcp", "inp", "cls", "fcp", "ttfb", "top_urls", "source_at", "computed_at", "algorithm_version"]
 

@@ -23,15 +23,18 @@ Name | Type | Description | Notes
 **params** | [**SiteAuditParamsSchema**](SiteAuditParamsSchema.md) |  | 
 **scan_date** | **date** |  | [optional] 
 **parent_run_id** | **str** |  | [optional] 
-**scheduled_for** | **datetime** |  | [optional] 
-**quote_expires_at** | **datetime** |  | [optional] 
-**confirmed_at** | **datetime** |  | [optional] 
-**started_at** | **datetime** |  | [optional] 
-**finished_at** | **datetime** |  | [optional] 
-**last_progress_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
+**scheduled_for** | **str** |  | [optional] 
+**quote_expires_at** | **str** |  | [optional] 
+**confirmed_at** | **str** |  | [optional] 
+**started_at** | **str** |  | [optional] 
+**finished_at** | **str** |  | [optional] 
+**last_progress_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
 **last_error** | **str** |  | [optional] 
 **progress** | **float** |  | 
+**pages_per_minute** | **float** |  | [optional] 
+**estimated_finish_at** | **str** |  | [optional] 
+**slowed_down** | **bool** |  | [optional] [default to False]
 
 ## Example
 

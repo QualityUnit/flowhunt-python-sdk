@@ -29,6 +29,7 @@ from flowhunt.models.site_audit_confirm_request import SiteAuditConfirmRequest
 from flowhunt.models.site_audit_internal_links_response import SiteAuditInternalLinksResponse
 from flowhunt.models.site_audit_issues_response import SiteAuditIssuesResponse
 from flowhunt.models.site_audit_links_response import SiteAuditLinksResponse
+from flowhunt.models.site_audit_live_response import SiteAuditLiveResponse
 from flowhunt.models.site_audit_outbound_domains_response import SiteAuditOutboundDomainsResponse
 from flowhunt.models.site_audit_overview_response import SiteAuditOverviewResponse
 from flowhunt.models.site_audit_pages_response import SiteAuditPagesResponse
@@ -3044,6 +3045,388 @@ class AmICitedSiteAuditApi:
 
 
     @validate_call
+    def get_site_audit_live_results(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SiteAuditLiveResponse:
+        """Get Site Audit Live Results
+
+        Return durable extraction facts while one audit run is live.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param limit:
+        :type limit: int
+        :param offset:
+        :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_site_audit_live_results_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditLiveResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_site_audit_live_results_with_http_info(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SiteAuditLiveResponse]:
+        """Get Site Audit Live Results
+
+        Return durable extraction facts while one audit run is live.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param limit:
+        :type limit: int
+        :param offset:
+        :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_site_audit_live_results_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditLiveResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_site_audit_live_results_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Site Audit Live Results
+
+        Return durable extraction facts while one audit run is live.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param limit:
+        :type limit: int
+        :param offset:
+        :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_site_audit_live_results_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            limit=limit,
+            offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditLiveResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_site_audit_live_results_serialize(
+        self,
+        domain_id,
+        run_id,
+        workspace_id,
+        limit,
+        offset,
+        sort,
+        descending,
+        search,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        if run_id is not None:
+            _path_params['run_id'] = run_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if descending is not None:
+            
+            _query_params.append(('descending', descending))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_site_audit_overview(
         self,
         domain_id: StrictStr,
@@ -5927,6 +6310,9 @@ class AmICitedSiteAuditApi:
         run_id: Optional[StrictStr] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5956,6 +6342,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5985,6 +6377,9 @@ class AmICitedSiteAuditApi:
             run_id=run_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6015,6 +6410,9 @@ class AmICitedSiteAuditApi:
         run_id: Optional[StrictStr] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6044,6 +6442,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6073,6 +6477,9 @@ class AmICitedSiteAuditApi:
             run_id=run_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6103,6 +6510,9 @@ class AmICitedSiteAuditApi:
         run_id: Optional[StrictStr] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6132,6 +6542,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6161,6 +6577,9 @@ class AmICitedSiteAuditApi:
             run_id=run_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6186,6 +6605,9 @@ class AmICitedSiteAuditApi:
         run_id,
         limit,
         offset,
+        sort,
+        descending,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -6229,6 +6651,18 @@ class AmICitedSiteAuditApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if descending is not None:
+            
+            _query_params.append(('descending', descending))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters
@@ -6275,6 +6709,9 @@ class AmICitedSiteAuditApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6300,6 +6737,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6327,6 +6770,9 @@ class AmICitedSiteAuditApi:
             workspace_id=workspace_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6355,6 +6801,9 @@ class AmICitedSiteAuditApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6380,6 +6829,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6407,6 +6862,9 @@ class AmICitedSiteAuditApi:
             workspace_id=workspace_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6435,6 +6893,9 @@ class AmICitedSiteAuditApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        sort: Optional[StrictStr] = None,
+        descending: Optional[StrictBool] = None,
+        search: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6460,6 +6921,12 @@ class AmICitedSiteAuditApi:
         :type limit: int
         :param offset:
         :type offset: int
+        :param sort:
+        :type sort: str
+        :param descending:
+        :type descending: bool
+        :param search:
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6487,6 +6954,9 @@ class AmICitedSiteAuditApi:
             workspace_id=workspace_id,
             limit=limit,
             offset=offset,
+            sort=sort,
+            descending=descending,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6510,6 +6980,9 @@ class AmICitedSiteAuditApi:
         workspace_id,
         limit,
         offset,
+        sort,
+        descending,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -6545,6 +7018,18 @@ class AmICitedSiteAuditApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if descending is not None:
+            
+            _query_params.append(('descending', descending))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters
@@ -6957,9 +7442,9 @@ class AmICitedSiteAuditApi:
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         run_id: Optional[StrictStr] = None,
-        sort: Optional[Annotated[str, Field(strict=True)]] = None,
+        sort: Optional[StrictStr] = None,
         descending: Optional[StrictBool] = None,
-        search: Optional[StrictStr] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None,
         page_type: Optional[Annotated[str, Field(strict=True)]] = None,
         content_format: Optional[Annotated[str, Field(strict=True)]] = None,
         content_angle: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -7069,9 +7554,9 @@ class AmICitedSiteAuditApi:
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         run_id: Optional[StrictStr] = None,
-        sort: Optional[Annotated[str, Field(strict=True)]] = None,
+        sort: Optional[StrictStr] = None,
         descending: Optional[StrictBool] = None,
-        search: Optional[StrictStr] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None,
         page_type: Optional[Annotated[str, Field(strict=True)]] = None,
         content_format: Optional[Annotated[str, Field(strict=True)]] = None,
         content_angle: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -7181,9 +7666,9 @@ class AmICitedSiteAuditApi:
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         run_id: Optional[StrictStr] = None,
-        sort: Optional[Annotated[str, Field(strict=True)]] = None,
+        sort: Optional[StrictStr] = None,
         descending: Optional[StrictBool] = None,
-        search: Optional[StrictStr] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None,
         page_type: Optional[Annotated[str, Field(strict=True)]] = None,
         content_format: Optional[Annotated[str, Field(strict=True)]] = None,
         content_angle: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -8759,6 +9244,303 @@ class AmICitedSiteAuditApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/amicited/domains/{domain_id}/site-audit/sitemap-discoveries/{discovery_id}/read',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def run_site_audit_now(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SiteAuditRunSchema:
+        """Run Site Audit Now
+
+        Start a scheduled periodic scan once now; the schedule stays as it is.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._run_site_audit_now_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditRunSchema",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def run_site_audit_now_with_http_info(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SiteAuditRunSchema]:
+        """Run Site Audit Now
+
+        Start a scheduled periodic scan once now; the schedule stays as it is.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._run_site_audit_now_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditRunSchema",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def run_site_audit_now_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        run_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Run Site Audit Now
+
+        Start a scheduled periodic scan once now; the schedule stays as it is.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param run_id: (required)
+        :type run_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._run_site_audit_now_serialize(
+            domain_id=domain_id,
+            run_id=run_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SiteAuditRunSchema",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _run_site_audit_now_serialize(
+        self,
+        domain_id,
+        run_id,
+        workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        if run_id is not None:
+            _path_params['run_id'] = run_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

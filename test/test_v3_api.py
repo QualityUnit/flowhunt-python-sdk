@@ -33,13 +33,6 @@ class TestV3Api(unittest.TestCase):
         """
         pass
 
-    def test_check_migration_readiness(self) -> None:
-        """Test case for check_migration_readiness
-
-        Check Migration Readiness
-        """
-        pass
-
     def test_create_chatbot_session_v3(self) -> None:
         """Test case for create_chatbot_session_v3
 
@@ -156,13 +149,6 @@ class TestV3Api(unittest.TestCase):
         """Test case for list_tools
 
         List Tools
-        """
-        pass
-
-    def test_migrate_flow_to_v3(self) -> None:
-        """Test case for migrate_flow_to_v3
-
-        Migrate Flow To V3
         """
         pass
 

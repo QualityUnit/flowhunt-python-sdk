@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -31,7 +30,7 @@ class AmICitedEshopSettingsResponse(BaseModel):
     reporting_timezone: Optional[StrictStr] = Field(default='UTC', description="IANA zone the shop's day-and-hour reports are read in. Stored timestamps stay UTC; this decides only the hour a mart groups on, so changing it rebuilds partitions rather than re-importing.")
     store_customer_identity: Optional[StrictBool] = Field(default=False, description="False means the importer stores no email, name or address for this shop -- a customer is an HMAC and nothing else. Stored as a decision rather than inferred from whether personal data exists, because 'we have none' and 'we agreed to collect none' look identical in the data and are not the same fact.")
     fx_rates: Dict[str, Union[StrictFloat, StrictInt]]
-    updated_at: datetime
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["reporting_currency_code", "reporting_timezone", "store_customer_identity", "fx_rates", "updated_at"]
 
     model_config = ConfigDict(

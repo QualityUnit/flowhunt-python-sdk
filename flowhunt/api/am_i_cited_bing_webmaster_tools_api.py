@@ -20,6 +20,7 @@ from datetime import date
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.bing_wmt_batch_url_submission_request import BingWMTBatchURLSubmissionRequest
 from flowhunt.models.bing_wmt_crawl_issues_response import BingWMTCrawlIssuesResponse
 from flowhunt.models.bing_wmt_crawl_stats_response import BingWMTCrawlStatsResponse
@@ -37,7 +38,6 @@ from flowhunt.models.index_now_submit_request import IndexNowSubmitRequest
 from flowhunt.models.index_now_submit_response import IndexNowSubmitResponse
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -922,7 +922,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -975,7 +975,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1062,7 +1062,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1115,7 +1115,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1202,7 +1202,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1255,7 +1255,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1532,7 +1532,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1585,7 +1585,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1672,7 +1672,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1725,7 +1725,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1812,7 +1812,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1865,7 +1865,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2142,7 +2142,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2195,7 +2195,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2282,7 +2282,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2335,7 +2335,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2422,7 +2422,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2475,7 +2475,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2752,7 +2752,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2805,7 +2805,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2892,7 +2892,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2945,7 +2945,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -3032,7 +3032,7 @@ class AmICitedBingWebmasterToolsApi:
         position_min: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         position_max: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[OrganicSearchSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3085,7 +3085,7 @@ class AmICitedBingWebmasterToolsApi:
         :param sort_by:
         :type sort_by: OrganicSearchSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

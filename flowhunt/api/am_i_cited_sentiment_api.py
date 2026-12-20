@@ -47,12 +47,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -80,11 +80,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -143,12 +143,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -176,11 +176,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -239,12 +239,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -272,11 +272,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -452,7 +452,7 @@ class AmICitedSentimentApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
         response_id: Annotated[str, Field(strict=True, max_length=100, description="The answer a mention row points at.")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -540,7 +540,7 @@ class AmICitedSentimentApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
         response_id: Annotated[str, Field(strict=True, max_length=100, description="The answer a mention row points at.")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -628,7 +628,7 @@ class AmICitedSentimentApi:
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
         response_id: Annotated[str, Field(strict=True, max_length=100, description="The answer a mention row points at.")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
@@ -821,12 +821,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         brand: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="One brand's normalized key, as the report's brand rows carry it. Omit for every brand.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Rows per page.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000, strict=True, ge=0)]], Field(description="Rows to skip.")] = None,
@@ -857,11 +857,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param brand: One brand's normalized key, as the report's brand rows carry it. Omit for every brand.
         :type brand: str
@@ -929,12 +929,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         brand: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="One brand's normalized key, as the report's brand rows carry it. Omit for every brand.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Rows per page.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000, strict=True, ge=0)]], Field(description="Rows to skip.")] = None,
@@ -965,11 +965,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param brand: One brand's normalized key, as the report's brand rows carry it. Omit for every brand.
         :type brand: str
@@ -1037,12 +1037,12 @@ class AmICitedSentimentApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to report on")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.")] = None,
-        tag_id: Annotated[Optional[StrictStr], Field(description="Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.")] = None,
+        tag_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=5000)]], Field(description="Any of 1–100 comma-separated tag UUIDs.")] = None,
         brand: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="One brand's normalized key, as the report's brand rows carry it. Omit for every brand.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Rows per page.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000, strict=True, ge=0)]], Field(description="Rows to skip.")] = None,
@@ -1073,11 +1073,11 @@ class AmICitedSentimentApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict every figure to one AI engine (e.g. 'chatgpt', 'google_ai_overview'). Omit for all engines.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries.
         :type country: str
-        :param tag_id: Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts.
+        :param tag_id: Any of 1–100 comma-separated tag UUIDs.
         :type tag_id: str
         :param brand: One brand's normalized key, as the report's brand rows carry it. Omit for every brand.
         :type brand: str

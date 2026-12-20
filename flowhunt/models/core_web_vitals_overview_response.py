@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
@@ -31,7 +30,7 @@ class CoreWebVitalsOverviewResponse(BaseModel):
     """ # noqa: E501
     availability: MetricAvailability
     passes: Optional[StrictBool] = None
-    fetched_at: Optional[datetime] = None
+    fetched_at: Optional[StrictStr] = None
     lcp_p75_ms: Optional[StrictInt] = None
     inp_p75_ms: Optional[StrictInt] = None
     cls_p75: Optional[Union[StrictFloat, StrictInt]] = None

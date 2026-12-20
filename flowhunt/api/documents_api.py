@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
-from typing import Any, List, Optional
+from pydantic import StrictBytes, StrictStr
+from typing import Any, List, Optional, Tuple, Union
 from flowhunt.models.app_url_input import AppUrlInput
 from flowhunt.models.completed import Completed
 from flowhunt.models.document_bulk_delete_request import DocumentBulkDeleteRequest
@@ -3500,7 +3500,7 @@ class DocumentsApi:
     def import_faq(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -3521,7 +3521,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param cat_id:
         :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3575,7 +3575,7 @@ class DocumentsApi:
     def import_faq_with_http_info(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -3596,7 +3596,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param cat_id:
         :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3650,7 +3650,7 @@ class DocumentsApi:
     def import_faq_without_preload_content(
         self,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         cat_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -3671,7 +3671,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param cat_id:
         :type cat_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3755,7 +3755,7 @@ class DocumentsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -5914,7 +5914,7 @@ class DocumentsApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5936,7 +5936,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5989,7 +5989,7 @@ class DocumentsApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6011,7 +6011,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6064,7 +6064,7 @@ class DocumentsApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6086,7 +6086,7 @@ class DocumentsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6166,7 +6166,7 @@ class DocumentsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

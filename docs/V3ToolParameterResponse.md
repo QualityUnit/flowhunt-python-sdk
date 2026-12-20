@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **input_type** | **str** | Input type class name (e.g., &#39;V3MultiselectInput&#39;) | [optional] 
 **advanced** | **bool** | Whether this is an advanced parameter | [optional] 
 **user_specified_param** | **bool** | If True, parameter must be set by user, not AI agent | [optional] [default to False]
+**available_plans** | **List[str]** | Plan codes allowed to set this parameter to anything but its default; absent means every plan | [optional] 
 **loading_options_api** | **str** | API endpoint for dynamic dropdown options | [optional] 
 **grouped_options** | **Dict[str, List[str]]** | Grouped options for AI model dropdown fields | [optional] 
 **exclusive_group** | **str** | Name of exclusive group this parameter belongs to | [optional] 

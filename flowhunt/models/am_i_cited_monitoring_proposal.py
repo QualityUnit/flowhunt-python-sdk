@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.am_i_cited_monitoring_proposal_prompt import AmICitedMonitoringProposalPrompt
@@ -32,7 +32,8 @@ class AmICitedMonitoringProposal(BaseModel):
     scope: Optional[StrictStr] = None
     prompt_ids: Optional[Annotated[List[StrictStr], Field(max_length=1000)]] = None
     prompts: Optional[Annotated[List[AmICitedMonitoringProposalPrompt], Field(max_length=1000)]] = None
-    __properties: ClassVar[List[str]] = ["kind", "scope", "prompt_ids", "prompts"]
+    update_duplicates: Optional[StrictBool] = False
+    __properties: ClassVar[List[str]] = ["kind", "scope", "prompt_ids", "prompts", "update_duplicates"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -112,7 +113,8 @@ class AmICitedMonitoringProposal(BaseModel):
             "kind": obj.get("kind"),
             "scope": obj.get("scope"),
             "prompt_ids": obj.get("prompt_ids"),
-            "prompts": [AmICitedMonitoringProposalPrompt.from_dict(_item) for _item in obj["prompts"]] if obj.get("prompts") is not None else None
+            "prompts": [AmICitedMonitoringProposalPrompt.from_dict(_item) for _item in obj["prompts"]] if obj.get("prompts") is not None else None,
+            "update_duplicates": obj.get("update_duplicates") if obj.get("update_duplicates") is not None else False
         })
         return _obj
 

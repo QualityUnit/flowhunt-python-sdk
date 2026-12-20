@@ -12,14 +12,14 @@ Name | Type | Description | Notes
 **status** | **str** |  | 
 **source** | **str** |  | 
 **run_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **urls_planned** | **int** |  | 
 **urls_completed** | **int** |  | 
 **urls_failed** | **int** |  | 
 **urls** | **List[str]** |  | 
 **measurement** | [**LighthousePageMeasurement**](LighthousePageMeasurement.md) |  | [optional] 
-**archived_at** | **datetime** |  | 
+**archived_at** | **str** |  | 
 
 ## Example
 

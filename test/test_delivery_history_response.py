@@ -48,7 +48,7 @@ class TestDeliveryHistoryResponse(unittest.TestCase):
                     ''
                     ],
                 title = '',
-                sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                sent_at = '',
                 event_payloads = [
                     { }
                     ]
@@ -58,7 +58,7 @@ class TestDeliveryHistoryResponse(unittest.TestCase):
                 delivery_id = '',
                 workspace_id = '',
                 status = '',
-                sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                sent_at = '',
         )
         """
 

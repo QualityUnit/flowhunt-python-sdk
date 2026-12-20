@@ -37,7 +37,7 @@ class TestBacklinkChecksResponse(unittest.TestCase):
             return BacklinkChecksResponse(
                 checks = [
                     flowhunt.models.backlink_check_schema.BacklinkCheckSchema(
-                        checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        checked_at = '', 
                         status = '', 
                         fetch_method = '', 
                         transition = '', 

@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,7 +31,7 @@ class UptimeSlaReportMonitorSchema(BaseModel):
     url: StrictStr
     kind: Optional[StrictStr] = 'monitor'
     uptime_pct: Optional[Union[StrictFloat, StrictInt]] = None
-    target_pct: Optional[Annotated[str, Field(strict=True)]] = None
+    target_pct: Optional[StrictStr] = None
     met: Optional[StrictBool] = None
     downtime_minutes: Optional[Union[StrictFloat, StrictInt]] = None
     error_budget_minutes_total: Optional[Union[StrictFloat, StrictInt]] = None
@@ -50,16 +49,6 @@ class UptimeSlaReportMonitorSchema(BaseModel):
 
         if value not in set(['monitor', 'heartbeat']):
             raise ValueError("must be one of enum values ('monitor', 'heartbeat')")
-        return value
-
-    @field_validator('target_pct')
-    def target_pct_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
     model_config = ConfigDict(

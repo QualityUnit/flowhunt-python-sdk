@@ -32,7 +32,6 @@ class BrandingUpdateRequest(BaseModel):
     brand_avatar_url: Optional[StrictStr] = None
     dashboard_primary_color: Optional[StrictStr] = None
     dashboard_secondary_color: Optional[StrictStr] = None
-    show_ads_ai: Optional[StrictBool] = None
     show_photomatic_ai: Optional[StrictBool] = None
     show_ai_factory: Optional[StrictBool] = None
     show_amicited: Optional[StrictBool] = None
@@ -51,7 +50,7 @@ class BrandingUpdateRequest(BaseModel):
     smtp_sender_email: Optional[StrictStr] = None
     smtp_password: Optional[StrictStr] = None
     custom_domain: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
-    __properties: ClassVar[List[str]] = ["branding_logo_url", "brand_avatar_url", "dashboard_primary_color", "dashboard_secondary_color", "show_ads_ai", "show_photomatic_ai", "show_ai_factory", "show_amicited", "custom_my_agents_label", "custom_my_assistants_label", "custom_active_services_label", "custom_more_label", "custom_agents_search_label", "custom_no_agents_label", "custom_agent_column_label", "entity_name", "project_name", "smtp_host", "smtp_port", "smtp_encryption", "smtp_sender_email", "smtp_password", "custom_domain"]
+    __properties: ClassVar[List[str]] = ["branding_logo_url", "brand_avatar_url", "dashboard_primary_color", "dashboard_secondary_color", "show_photomatic_ai", "show_ai_factory", "show_amicited", "custom_my_agents_label", "custom_my_assistants_label", "custom_active_services_label", "custom_more_label", "custom_agents_search_label", "custom_no_agents_label", "custom_agent_column_label", "entity_name", "project_name", "smtp_host", "smtp_port", "smtp_encryption", "smtp_sender_email", "smtp_password", "custom_domain"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,7 +107,6 @@ class BrandingUpdateRequest(BaseModel):
             "brand_avatar_url": obj.get("brand_avatar_url"),
             "dashboard_primary_color": obj.get("dashboard_primary_color"),
             "dashboard_secondary_color": obj.get("dashboard_secondary_color"),
-            "show_ads_ai": obj.get("show_ads_ai"),
             "show_photomatic_ai": obj.get("show_photomatic_ai"),
             "show_ai_factory": obj.get("show_ai_factory"),
             "show_amicited": obj.get("show_amicited"),

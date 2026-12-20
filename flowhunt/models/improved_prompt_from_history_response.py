@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.agent_prompt_candidate import AgentPromptCandidate
 from flowhunt.models.suggestion_status import SuggestionStatus
@@ -35,7 +35,8 @@ class ImprovedPromptFromHistoryResponse(BaseModel):
     rationale: Optional[StrictStr] = Field(default=None, description="Short explanation of what the suggestion addresses")
     status: Optional[SuggestionStatus] = Field(default=None, description="PENDING while the suggester flow runs (poll `job_id`), SUCCESS once a usable rewrite is ready, FAILED when the run produced none. Absent when the response only offers agent `candidates`.")
     job_id: Optional[StrictStr] = Field(default=None, description="Run id to poll via `improve_prompt/status` while `status` is PENDING")
-    __properties: ClassVar[List[str]] = ["candidates", "agent_id", "current_prompt", "suggested_prompt", "rationale", "status", "job_id"]
+    run_failed: Optional[StrictBool] = Field(default=False, description="True when `status` is FAILED because the run itself failed or timed out, so retrying is the answer and rewording the annotation is not")
+    __properties: ClassVar[List[str]] = ["candidates", "agent_id", "current_prompt", "suggested_prompt", "rationale", "status", "job_id", "run_failed"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,7 +102,8 @@ class ImprovedPromptFromHistoryResponse(BaseModel):
             "suggested_prompt": obj.get("suggested_prompt"),
             "rationale": obj.get("rationale"),
             "status": obj.get("status"),
-            "job_id": obj.get("job_id")
+            "job_id": obj.get("job_id"),
+            "run_failed": obj.get("run_failed") if obj.get("run_failed") is not None else False
         })
         return _obj
 

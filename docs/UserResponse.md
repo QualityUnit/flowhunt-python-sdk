@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **sudoer** | **bool** | Whether the user has superuser privileges | [optional] [default to False]
 **onboarding** | [**OnboardingStateResponse**](OnboardingStateResponse.md) | Current onboarding state from user settings; frontend redirects to /welcome when completed is false. | [optional] 
 **account_just_created** | **bool** | True on the FIRST /v2/auth/me response after account creation, false thereafter. The frontend uses this one-shot flag to fire the Trial_sign_up GTM dataLayer event exactly once per account across concurrent tabs, reloads and devices (issue #6983). Always false for internal email domains configured via TRIAL_SIGN_UP_INTERNAL_EMAIL_DOMAINS. | [optional] [default to False]
+**white_label_end_user** | **bool** | True when the user has no workspace of their own and only belongs to white label workspaces as a maintainer or guest. They cannot create workspaces; the frontend hides the create-workspace controls. | [optional] [default to False]
 **affiliate_referral_eligible** | **bool** | Short-lived hint that signup referral attribution may still be submitted. The referral endpoint independently enforces the window. | [optional] [default to False]
 
 ## Example

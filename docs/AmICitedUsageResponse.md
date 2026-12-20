@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **plan** | [**SubscriptionPlan**](SubscriptionPlan.md) |  | 
 **billing_mode** | **str** |  | 
-**period_start** | **datetime** |  | 
-**period_end** | **datetime** |  | 
+**period_start** | **str** |  | 
+**period_end** | **str** |  | 
 **features** | [**List[AmICitedUsageFeatureResponse]**](AmICitedUsageFeatureResponse.md) |  | 
 **credit_spend** | [**AmICitedCreditSpendResponse**](AmICitedCreditSpendResponse.md) |  | [optional] 
 

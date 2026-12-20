@@ -39,6 +39,7 @@ class TestAmICitedSentimentBrand(unittest.TestCase):
                 normalized = '',
                 domain = '',
                 is_you = True,
+                is_competitor = True,
                 mentions = 56,
                 share = 1.337,
                 scored = 56,

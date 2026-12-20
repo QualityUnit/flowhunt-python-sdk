@@ -57,6 +57,9 @@ class TestAmICitedDomainResponse(unittest.TestCase):
                     keyword_top10_enabled = True, 
                     keyword_min_impressions = 0.0, 
                     keyword_tracked_only = True, 
+                    ai_clicks_drop_enabled = True, 
+                    min_previous_ai_clicks = 0.0, 
+                    hourly_drop_enabled = True, 
                     data_health_enabled = True, 
                     channels = flowhunt.models.am_i_cited_alert_channels.AmICitedAlertChannels(
                         in_app = True, 
@@ -68,7 +71,6 @@ class TestAmICitedDomainResponse(unittest.TestCase):
                 cms_mcp_connector_ids = [
                     ''
                     ],
-                is_active = True,
                 sitemap_annotations_enabled = True,
                 page_query_mode = 'blocklist',
                 page_query_parameters = [
@@ -76,13 +78,13 @@ class TestAmICitedDomainResponse(unittest.TestCase):
                     ],
                 trailing_slash_style = 'auto',
                 trailing_slash_resolved = 'auto',
-                credit_blocked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                credit_blocked_at = '',
                 crawl_header_names = [
                     ''
                     ],
                 crawl_headers = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return AmICitedDomainResponse(
@@ -91,15 +93,14 @@ class TestAmICitedDomainResponse(unittest.TestCase):
                 domain_hash = '',
                 domain_name = '',
                 homepage_url = '',
-                is_active = True,
                 sitemap_annotations_enabled = True,
                 page_query_mode = 'blocklist',
                 page_query_parameters = [
                     ''
                     ],
                 trailing_slash_style = 'auto',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

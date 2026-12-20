@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.content_score_ranking_ranges_schema import ContentScoreRankingRangesSchema
@@ -47,8 +46,8 @@ class ContentScoreSchema(BaseModel):
     p_top10: Optional[Union[StrictFloat, StrictInt]] = None
     model_version: Optional[StrictInt] = None
     ranking_ranges: Optional[ContentScoreRankingRangesSchema] = None
-    created_at: datetime
-    completed_at: Optional[datetime] = None
+    created_at: StrictStr
+    completed_at: Optional[StrictStr] = None
     result: Optional[ContentScoreResultSchema] = None
     __properties: ClassVar[List[str]] = ["score_id", "domain_id", "keyword", "country", "url", "is_draft", "article_id", "source", "status", "error", "band", "expected_rank", "rank_band_low", "rank_band_high", "p_top3", "p_top10", "model_version", "ranking_ranges", "created_at", "completed_at", "result"]
 

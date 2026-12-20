@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.lighthouse_page_measurement import LighthousePageMeasurement
@@ -34,14 +33,14 @@ class LighthouseReportSummaryResponse(BaseModel):
     status: StrictStr
     source: StrictStr
     run_id: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     urls_planned: StrictInt
     urls_completed: StrictInt
     urls_failed: StrictInt
     urls: List[StrictStr]
     measurement: Optional[LighthousePageMeasurement] = None
-    archived_at: datetime
+    archived_at: StrictStr
     __properties: ClassVar[List[str]] = ["report_id", "domain_id", "strategy", "status", "source", "run_id", "created_at", "updated_at", "urls_planned", "urls_completed", "urls_failed", "urls", "measurement", "archived_at"]
 
     @field_validator('strategy')

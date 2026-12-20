@@ -75,7 +75,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                                 ], 
                             citations = 56, 
                             avg_position = 1.337, 
-                            measured_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            measured_at = '', 
                             analysis_language = '', 
                             analysis_method = '', 
                             text_analysis_eligible_word_count = 56, 
@@ -115,6 +115,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                     providers = [
                         ''
                         ], 
+                    collector = 'desktop', 
                     status = '', 
                     processing_status = '', 
                     runs = 56, 
@@ -127,8 +128,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         old_urls = 56, 
                         unknown_urls = 56, 
                         coverage = 1.337, 
-                        source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        source_at = '', 
+                        computed_at = '', 
                         algorithm_version = 56, ), 
                     web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                         lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -143,8 +144,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         fcp = , 
                         ttfb = , 
                         top_urls = 56, 
-                        source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        source_at = '', 
+                        computed_at = '', 
                         algorithm_version = 56, ), 
                     cpc = 1.337, 
                     competition = 1.337, ),
@@ -155,8 +156,9 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                     engines_cited = 56, 
                     engines_ran = 56, 
                     engines_missing = 56, 
-                    last_refreshed = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    last_refreshed = '', 
                     ad_responses = 56, 
+                    ad_runs = 56, 
                     ad_response_share = 1.337, 
                     ads = 56, 
                     product_responses = 56, 
@@ -168,7 +170,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         ran = True, 
                         cited = True, 
                         position = 56, 
-                        run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        run_at = '', 
                         answer = '', 
                         brands = [
                             flowhunt.models.am_i_cited_prompt_detail_brand.AmICitedPromptDetailBrand(
@@ -279,7 +281,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                                 counts = {
                                     'key' : 56
                                     }, 
-                                truncated = True, ), ), )
+                                truncated = True, ), ), 
+                        collector = '', )
                     ],
                 mentions = [
                     flowhunt.models.am_i_cited_prompt_detail_mention.AmICitedPromptDetailMention(
@@ -302,6 +305,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         'key' : [
                             flowhunt.models.am_i_cited_prompt_trend_series.AmICitedPromptTrendSeries(
                                 label = '', 
+                                domain = '', 
                                 is_you = True, 
                                 data = [
                                     1.337
@@ -328,6 +332,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                     providers = [
                         ''
                         ], 
+                    collector = 'desktop', 
                     status = '', 
                     processing_status = '', 
                     runs = 56, 
@@ -340,8 +345,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         old_urls = 56, 
                         unknown_urls = 56, 
                         coverage = 1.337, 
-                        source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        source_at = '', 
+                        computed_at = '', 
                         algorithm_version = 56, ), 
                     web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                         lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -356,8 +361,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         fcp = , 
                         ttfb = , 
                         top_urls = 56, 
-                        source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        source_at = '', 
+                        computed_at = '', 
                         algorithm_version = 56, ), 
                     cpc = 1.337, 
                     competition = 1.337, ),
@@ -368,8 +373,9 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                     engines_cited = 56, 
                     engines_ran = 56, 
                     engines_missing = 56, 
-                    last_refreshed = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    last_refreshed = '', 
                     ad_responses = 56, 
+                    ad_runs = 56, 
                     ad_response_share = 1.337, 
                     ads = 56, 
                     product_responses = 56, 
@@ -381,7 +387,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         ran = True, 
                         cited = True, 
                         position = 56, 
-                        run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        run_at = '', 
                         answer = '', 
                         brands = [
                             flowhunt.models.am_i_cited_prompt_detail_brand.AmICitedPromptDetailBrand(
@@ -492,7 +498,8 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                                 counts = {
                                     'key' : 56
                                     }, 
-                                truncated = True, ), ), )
+                                truncated = True, ), ), 
+                        collector = '', )
                     ],
                 mentions = [
                     flowhunt.models.am_i_cited_prompt_detail_mention.AmICitedPromptDetailMention(
@@ -515,6 +522,7 @@ class TestAmICitedPromptDetailResponse(unittest.TestCase):
                         'key' : [
                             flowhunt.models.am_i_cited_prompt_trend_series.AmICitedPromptTrendSeries(
                                 label = '', 
+                                domain = '', 
                                 is_you = True, 
                                 data = [
                                     1.337

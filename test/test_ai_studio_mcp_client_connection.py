@@ -40,9 +40,11 @@ class TestAIStudioMCPClientConnection(unittest.TestCase):
                 client_name = '',
                 dynamically_registered = True,
                 scope = '',
-                connected_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_refreshed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                connected_at = '',
+                last_refreshed_at = '',
+                expires_at = '',
+                shared_with_other_workspaces = True,
+                revoke_ends_connection = True
             )
         else:
             return AIStudioMCPClientConnection(
@@ -51,9 +53,11 @@ class TestAIStudioMCPClientConnection(unittest.TestCase):
                 client_name = '',
                 dynamically_registered = True,
                 scope = '',
-                connected_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_refreshed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                connected_at = '',
+                last_refreshed_at = '',
+                expires_at = '',
+                shared_with_other_workspaces = True,
+                revoke_ends_connection = True,
         )
         """
 

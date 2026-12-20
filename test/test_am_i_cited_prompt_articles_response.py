@@ -43,7 +43,7 @@ class TestAmICitedPromptArticlesResponse(unittest.TestCase):
                         meta_description = '', 
                         status = '', 
                         tag_id = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ]
             )
         else:
@@ -56,7 +56,7 @@ class TestAmICitedPromptArticlesResponse(unittest.TestCase):
                         meta_description = '', 
                         status = '', 
                         tag_id = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
         )
         """

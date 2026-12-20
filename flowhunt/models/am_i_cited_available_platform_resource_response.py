@@ -32,12 +32,16 @@ class AmICitedAvailablePlatformResourceResponse(BaseModel):
     external_account_id: Optional[StrictStr] = None
     external_property: Optional[StrictStr] = None
     status: Optional[StrictStr] = None
+    group: Optional[StrictStr] = None
     spend_micros_30d: Optional[StrictInt] = None
     currency_code: Optional[StrictStr] = None
     export_available: Optional[StrictBool] = None
     export_error: Optional[StrictStr] = None
     hosting_available: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "integration_id", "external_account_id", "external_property", "status", "spend_micros_30d", "currency_code", "export_available", "export_error", "hosting_available"]
+    hosting_service_account: Optional[StrictStr] = None
+    ga4_account_id: Optional[StrictStr] = None
+    connected_domains: Optional[List[StrictStr]] = None
+    __properties: ClassVar[List[str]] = ["id", "name", "integration_id", "external_account_id", "external_property", "status", "group", "spend_micros_30d", "currency_code", "export_available", "export_error", "hosting_available", "hosting_service_account", "ga4_account_id", "connected_domains"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,11 +100,15 @@ class AmICitedAvailablePlatformResourceResponse(BaseModel):
             "external_account_id": obj.get("external_account_id"),
             "external_property": obj.get("external_property"),
             "status": obj.get("status"),
+            "group": obj.get("group"),
             "spend_micros_30d": obj.get("spend_micros_30d"),
             "currency_code": obj.get("currency_code"),
             "export_available": obj.get("export_available"),
             "export_error": obj.get("export_error"),
-            "hosting_available": obj.get("hosting_available")
+            "hosting_available": obj.get("hosting_available"),
+            "hosting_service_account": obj.get("hosting_service_account"),
+            "ga4_account_id": obj.get("ga4_account_id"),
+            "connected_domains": obj.get("connected_domains")
         })
         return _obj
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **country** | **str** |  | [optional] 
 **tag_id** | **str** |  | [optional] 
 **providers** | **List[str]** |  | [optional] 
+**collector** | **str** | &#39;desktop&#39; when AmICited Desktop checks this prompt on the user&#39;s computer and the cloud never runs it; null for a cloud prompt. | [optional] 
 **status** | **str** |  | 
 **processing_status** | **str** |  | 
 **error_message** | **str** |  | [optional] 

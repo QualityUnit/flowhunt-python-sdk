@@ -20,13 +20,15 @@ from typing_extensions import Self
 
 class BacklinkSort(str, Enum):
     """
-    Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not. See ``AmICitedBacklinkApplicationService.list_for_domain``.
+    Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not, and the last status change is answered from the check history. See ``AmICitedBacklinkApplicationService.list_for_domain``.
     """
 
     """
     allowed enum values
     """
     CREATED = 'created'
+    LAST_CHECKED = 'last_checked'
+    LAST_CHANGE = 'last_change'
     CLICKS = 'clicks'
     IMPRESSIONS = 'impressions'
 

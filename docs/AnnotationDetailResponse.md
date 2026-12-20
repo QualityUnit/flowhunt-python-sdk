@@ -11,20 +11,20 @@ Name | Type | Description | Notes
 **note** | **str** |  | 
 **category** | [**AnnotationCategory**](AnnotationCategory.md) |  | 
 **source_key** | **str** |  | [optional] 
-**event_at** | **datetime** |  | 
+**event_at** | **str** |  | 
 **scope_type** | [**AnnotationScopeType**](AnnotationScopeType.md) |  | 
 **scope_value** | **str** |  | 
 **production_cost_micros** | **int** |  | [optional] 
 **cost_currency_code** | **str** |  | [optional] 
 **created_by_user_id** | **str** |  | [optional] 
 **created_by_name** | **str** |  | [optional] 
-**closed_at** | **datetime** |  | [optional] 
+**closed_at** | **str** |  | [optional] 
 **closed_verdict** | [**AnnotationClosureVerdict**](AnnotationClosureVerdict.md) |  | [optional] 
 **closed_reason** | **str** |  | [optional] 
 **closed_by_name** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
-**deleted_at** | **datetime** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
+**deleted_at** | **str** |  | [optional] 
 **expectations** | [**List[AnnotationExpectationResponse]**](AnnotationExpectationResponse.md) |  | [optional] 
 
 ## Example

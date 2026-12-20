@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **meta_description** | **str** |  | [optional] 
 **status** | **str** |  | 
 **tag_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

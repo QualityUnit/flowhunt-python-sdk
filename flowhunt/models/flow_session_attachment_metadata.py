@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.document_type import DocumentType
 from typing import Optional, Set
@@ -31,7 +31,8 @@ class FlowSessionAttachmentMetadata(BaseModel):
     file_name: StrictStr = Field(description="File name")
     file_type: Optional[StrictStr] = Field(default=None, description="File type")
     document_type: Optional[DocumentType] = Field(default=None, description="Document Type")
-    __properties: ClassVar[List[str]] = ["file_id", "file_name", "file_type", "document_type"]
+    private: Optional[StrictBool] = Field(default=False, description="Stored in the private bucket")
+    __properties: ClassVar[List[str]] = ["file_id", "file_name", "file_type", "document_type", "private"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,7 +88,8 @@ class FlowSessionAttachmentMetadata(BaseModel):
             "file_id": obj.get("file_id"),
             "file_name": obj.get("file_name"),
             "file_type": obj.get("file_type"),
-            "document_type": obj.get("document_type")
+            "document_type": obj.get("document_type"),
+            "private": obj.get("private") if obj.get("private") is not None else False
         })
         return _obj
 

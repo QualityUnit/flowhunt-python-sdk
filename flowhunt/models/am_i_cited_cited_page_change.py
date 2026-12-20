@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.am_i_cited_cited_page_signal_change import AmICitedCitedPageSignalChange
@@ -29,8 +28,8 @@ class AmICitedCitedPageChange(BaseModel):
     A content change on a cited competitor page, between two measurements.  The page is re-checked about monthly, so the change happened after ``previous_measured_at`` and on or before ``measured_at``.
     """ # noqa: E501
     url: StrictStr
-    previous_measured_at: datetime
-    measured_at: datetime
+    previous_measured_at: StrictStr
+    measured_at: StrictStr
     signals: List[AmICitedCitedPageSignalChange]
     __properties: ClassVar[List[str]] = ["url", "previous_measured_at", "measured_at", "signals"]
 

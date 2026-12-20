@@ -18,8 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +34,21 @@ class BacklinkCreateRequest(BaseModel):
     check_interval_seconds: Optional[Annotated[int, Field(le=2592000, strict=True, ge=86400)]] = None
     link_created_at: Optional[datetime] = Field(default=None, description="When the link went live, if known")
     render_with_browser: Optional[StrictBool] = Field(default=False, description="Fetch the source page in a real browser so links added by JavaScript are seen. Costs more credits per check.")
-    __properties: ClassVar[List[str]] = ["source_url", "destination_url", "note", "check_interval_seconds", "link_created_at", "render_with_browser"]
+    partner_id: Optional[StrictStr] = Field(default=None, description="Link partner who supplied the link")
+    owner_user_id: Optional[StrictStr] = Field(default=None, description="Teammate responsible for the link")
+    cost_amount: Optional[Union[Annotated[float, Field(strict=True, ge=0.0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="What the link cost; 0 for free or exchanged, omit if unknown")
+    cost_currency: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="ISO 4217 code of the cost, required with cost_amount")
+    __properties: ClassVar[List[str]] = ["source_url", "destination_url", "note", "check_interval_seconds", "link_created_at", "render_with_browser", "partner_id", "owner_user_id", "cost_amount", "cost_currency"]
+
+    @field_validator('cost_currency')
+    def cost_currency_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[A-Za-z]{3}$", value):
+            raise ValueError(r"must validate the regular expression /^[A-Za-z]{3}$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +106,11 @@ class BacklinkCreateRequest(BaseModel):
             "note": obj.get("note"),
             "check_interval_seconds": obj.get("check_interval_seconds"),
             "link_created_at": obj.get("link_created_at"),
-            "render_with_browser": obj.get("render_with_browser") if obj.get("render_with_browser") is not None else False
+            "render_with_browser": obj.get("render_with_browser") if obj.get("render_with_browser") is not None else False,
+            "partner_id": obj.get("partner_id"),
+            "owner_user_id": obj.get("owner_user_id"),
+            "cost_amount": obj.get("cost_amount"),
+            "cost_currency": obj.get("cost_currency")
         })
         return _obj
 

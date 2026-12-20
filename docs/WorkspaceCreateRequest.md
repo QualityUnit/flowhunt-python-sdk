@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Name of the workspace | 
+**owner_workspace_id** | **str** | Create the workspace for the owner of this workspace instead of yourself. You must be an owner or admin of this workspace and its owner must have an active white label, otherwise the request is refused with 403. Omit it to own the new workspace yourself. | [optional] 
 
 ## Example
 

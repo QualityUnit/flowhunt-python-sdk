@@ -46,7 +46,7 @@ class TestFlowSessionViewSearchRequest(unittest.TestCase):
                 credits_filter = {gte=10},
                 chatbot_name = 'Chatbot 1',
                 flow_name = 'My agent',
-                ipaddress_filter = {match=127.0.0.1},
+                ipaddress_filter = {query=127.0.0.1},
                 pagination = {scroll_id=123e4567-e89b-12d3-a456-426614174000, sorting_key_value=2026-10-05T12:00:00Z},
                 stable_session_cursor = True,
                 positive_feedback = 1,

@@ -43,6 +43,7 @@ class TestV3ToolListResponse(unittest.TestCase):
                             tool_description = '', 
                             display_name = '', 
                             category = '', 
+                            subcategory = '', 
                             icon = '', 
                             beta = True, 
                             available_plans = [

@@ -18,6 +18,8 @@ The one system a domain's CMS tools and Agent Mode use as its CMS.
 
 * `WIX` (value: `'wix'`)
 
+* `UPGATES` (value: `'upgates'`)
+
 * `GITHUB` (value: `'github'`)
 
 * `MCP` (value: `'mcp'`)

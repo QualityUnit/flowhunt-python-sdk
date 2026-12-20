@@ -43,6 +43,9 @@ class AmICitedPlatformPath(str, Enum):
     CMS_MINUS_WORDPRESS = 'cms-wordpress'
     CMS_MINUS_GITHUB = 'cms-github'
     CMS_MINUS_WIX = 'cms-wix'
+    CMS_MINUS_UPGATES = 'cms-upgates'
+    UX_MINUS_ANALYTICS = 'ux-analytics'
+    SOCIAL_MINUS_INSIGHTS = 'social-insights'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

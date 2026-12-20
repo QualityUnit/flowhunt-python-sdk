@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -30,7 +30,7 @@ class RankingsWeekResponse(BaseModel):
     week_start: date
     label: StrictStr = Field(description="ISO week, as in the dated API URLs: 2026-W42.")
     data_to: date = Field(description="The last day the numbers cover.")
-    published_at: datetime
+    published_at: StrictStr
     __properties: ClassVar[List[str]] = ["week_start", "label", "data_to", "published_at"]
 
     model_config = ConfigDict(

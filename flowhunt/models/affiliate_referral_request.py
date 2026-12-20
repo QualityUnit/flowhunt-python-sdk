@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -25,12 +25,241 @@ from typing_extensions import Self
 
 class AffiliateReferralRequest(BaseModel):
     """
-    The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated.
+    The affiliate identifiers a freshly created account came in with.  Both are attacker-controlled (a cookie and a query param off a public link), so they are length-capped here and treated as opaque strings from then on — stored and forwarded to Post Affiliate Pro as JSON, never interpolated. Control characters are refused too: no real PAP id carries one, and Postgres rejects a NUL byte in a text column, which would surface as a 500 the browser retries on every app load.
     """ # noqa: E501
     expected_user_id: Optional[StrictStr] = Field(default=None, description="User identity captured with the browser's pending referral. Compared with the authenticated caller; never used as a target.")
     pap_visitor_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="PAPVisitorId cookie value set by the PAP click script.")
     a_aid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Affiliate id from the `a_aid` link param; the fallback when the click script was blocked or bypassed.")
-    __properties: ClassVar[List[str]] = ["expected_user_id", "pap_visitor_id", "a_aid"]
+    app: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    utm_source: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    utm_medium: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    utm_campaign: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    utm_term: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    utm_content: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    gclid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    gbraid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    wbraid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    msclkid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    fbc: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    fbp: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    li_fat_id: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    ttclid: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    ga_client_id: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    ga_session_id: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    ga_session_number: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    referrer_host: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    landing_path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    __properties: ClassVar[List[str]] = ["expected_user_id", "pap_visitor_id", "a_aid", "app", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "msclkid", "fbc", "fbp", "li_fat_id", "ttclid", "ga_client_id", "ga_session_id", "ga_session_number", "referrer_host", "landing_path"]
+
+    @field_validator('pap_visitor_id')
+    def pap_visitor_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\x00-\x1f\x7f]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\x00-\x1f\x7f]*$/")
+        return value
+
+    @field_validator('a_aid')
+    def a_aid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\x00-\x1f\x7f]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\x00-\x1f\x7f]*$/")
+        return value
+
+    @field_validator('app')
+    def app_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('utm_source')
+    def utm_source_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('utm_medium')
+    def utm_medium_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('utm_campaign')
+    def utm_campaign_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('utm_term')
+    def utm_term_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('utm_content')
+    def utm_content_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('gclid')
+    def gclid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('gbraid')
+    def gbraid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('wbraid')
+    def wbraid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('msclkid')
+    def msclkid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('fbc')
+    def fbc_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('fbp')
+    def fbp_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('li_fat_id')
+    def li_fat_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('ttclid')
+    def ttclid_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('ga_client_id')
+    def ga_client_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('ga_session_id')
+    def ga_session_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('ga_session_number')
+    def ga_session_number_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('referrer_host')
+    def referrer_host_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
+
+    @field_validator('landing_path')
+    def landing_path_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[^\p{Cc}]*$", value):
+            raise ValueError(r"must validate the regular expression /^[^\p{Cc}]*$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +314,26 @@ class AffiliateReferralRequest(BaseModel):
         _obj = cls.model_validate({
             "expected_user_id": obj.get("expected_user_id"),
             "pap_visitor_id": obj.get("pap_visitor_id"),
-            "a_aid": obj.get("a_aid")
+            "a_aid": obj.get("a_aid"),
+            "app": obj.get("app"),
+            "utm_source": obj.get("utm_source"),
+            "utm_medium": obj.get("utm_medium"),
+            "utm_campaign": obj.get("utm_campaign"),
+            "utm_term": obj.get("utm_term"),
+            "utm_content": obj.get("utm_content"),
+            "gclid": obj.get("gclid"),
+            "gbraid": obj.get("gbraid"),
+            "wbraid": obj.get("wbraid"),
+            "msclkid": obj.get("msclkid"),
+            "fbc": obj.get("fbc"),
+            "fbp": obj.get("fbp"),
+            "li_fat_id": obj.get("li_fat_id"),
+            "ttclid": obj.get("ttclid"),
+            "ga_client_id": obj.get("ga_client_id"),
+            "ga_session_id": obj.get("ga_session_id"),
+            "ga_session_number": obj.get("ga_session_number"),
+            "referrer_host": obj.get("referrer_host"),
+            "landing_path": obj.get("landing_path")
         })
         return _obj
 

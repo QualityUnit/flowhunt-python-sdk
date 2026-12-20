@@ -7,7 +7,7 @@ One whole-workspace response; `items` is the MCP pageable subject.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **items** | [**List[WorkspaceOverviewItemResponse]**](WorkspaceOverviewItemResponse.md) |  | 
-**generated_at** | **datetime** |  | 
+**generated_at** | **str** |  | 
 **total_domains** | **int** |  | 
 **attention_domain_count** | **int** |  | 
 **attention_complete** | **bool** |  | 

@@ -45,7 +45,7 @@ class TestAmICitedWebDataHealthResponse(unittest.TestCase):
                         delta = 1.337, 
                         tolerance = 1.337, 
                         detail = '', 
-                        checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        checked_at = '', 
                         stale = True, )
                     ],
                 health = flowhunt.models.am_i_cited_report_health_response.AmICitedReportHealthResponse(
@@ -79,7 +79,7 @@ class TestAmICitedWebDataHealthResponse(unittest.TestCase):
                         delta = 1.337, 
                         tolerance = 1.337, 
                         detail = '', 
-                        checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        checked_at = '', 
                         stale = True, )
                     ],
                 health = flowhunt.models.am_i_cited_report_health_response.AmICitedReportHealthResponse(

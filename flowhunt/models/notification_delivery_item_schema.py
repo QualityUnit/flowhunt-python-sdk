@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -35,7 +34,7 @@ class NotificationDeliveryItemSchema(BaseModel):
     event_types: List[StrictStr]
     title: Optional[StrictStr] = None
     items: List[StrictStr]
-    sent_at: datetime
+    sent_at: StrictStr
     __properties: ClassVar[List[str]] = ["delivery_id", "status", "suppressed_reason", "recipient_email", "event_count", "event_types", "title", "items", "sent_at"]
 
     model_config = ConfigDict(

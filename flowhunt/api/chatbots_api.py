@@ -21,6 +21,7 @@ from typing import List
 from flowhunt.models.chatbot_bulk_delete_request import ChatbotBulkDeleteRequest
 from flowhunt.models.chatbot_bulk_update_request import ChatbotBulkUpdateRequest
 from flowhunt.models.chatbot_create_request import ChatbotCreateRequest
+from flowhunt.models.chatbot_embed_response import ChatbotEmbedResponse
 from flowhunt.models.chatbot_response import ChatbotResponse
 from flowhunt.models.chatbot_search_request import ChatbotSearchRequest
 from flowhunt.models.chatbot_update_request import ChatbotUpdateRequest
@@ -1216,7 +1217,7 @@ class ChatbotsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ChatbotResponse:
+    ) -> ChatbotEmbedResponse:
         """Get Chatbot
 
         Return a chatbot's configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot's appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
@@ -1257,7 +1258,7 @@ class ChatbotsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ChatbotResponse",
+            '200': "ChatbotEmbedResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1288,7 +1289,7 @@ class ChatbotsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ChatbotResponse]:
+    ) -> ApiResponse[ChatbotEmbedResponse]:
         """Get Chatbot
 
         Return a chatbot's configuration.  Deliberately reachable without a credential: the embedded widget loader and the public ``/start_chat`` share page read a chatbot's appearance on behalf of anonymous site visitors. Such a caller gets only the embed-safe subset — a signed-in user with workspace ``READ`` gets the full response (#7268).
@@ -1329,7 +1330,7 @@ class ChatbotsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ChatbotResponse",
+            '200': "ChatbotEmbedResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1401,7 +1402,7 @@ class ChatbotsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ChatbotResponse",
+            '200': "ChatbotEmbedResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

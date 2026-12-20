@@ -1864,10 +1864,10 @@ class AmICitedCompetitorsApi:
         self,
         workspace_id: StrictStr,
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to find rivals for")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict to one AI provider. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict to one tracking country (ISO alpha-2).")] = None,
         _request_timeout: Union[
             None,
@@ -1896,7 +1896,7 @@ class AmICitedCompetitorsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict to one AI provider. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict to one tracking country (ISO alpha-2).
         :type country: str
@@ -1956,10 +1956,10 @@ class AmICitedCompetitorsApi:
         self,
         workspace_id: StrictStr,
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to find rivals for")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict to one AI provider. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict to one tracking country (ISO alpha-2).")] = None,
         _request_timeout: Union[
             None,
@@ -1988,7 +1988,7 @@ class AmICitedCompetitorsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict to one AI provider. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict to one tracking country (ISO alpha-2).
         :type country: str
@@ -2048,10 +2048,10 @@ class AmICitedCompetitorsApi:
         self,
         workspace_id: StrictStr,
         domain_id: Annotated[StrictStr, Field(description="AmICited domain to find rivals for")],
-        days: Annotated[Optional[Annotated[int, Field(le=180, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC).")] = None,
         start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
         end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
-        provider: Annotated[Optional[StrictStr], Field(description="Restrict to one AI provider. Omit for all providers.")] = None,
+        provider: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2500)]], Field(description="Any of 1–32 comma-separated provider slugs.")] = None,
         country: Annotated[Optional[StrictStr], Field(description="Restrict to one tracking country (ISO alpha-2).")] = None,
         _request_timeout: Union[
             None,
@@ -2080,7 +2080,7 @@ class AmICitedCompetitorsApi:
         :type start_date: date
         :param end_date: Last day of a custom range, inclusive (UTC).
         :type end_date: date
-        :param provider: Restrict to one AI provider. Omit for all providers.
+        :param provider: Any of 1–32 comma-separated provider slugs.
         :type provider: str
         :param country: Restrict to one tracking country (ISO alpha-2).
         :type country: str

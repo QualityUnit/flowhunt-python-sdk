@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -35,10 +34,10 @@ class AmICitedReportScheduleResponse(BaseModel):
     send_hour_utc: StrictInt
     recipient_user_ids: List[StrictStr]
     enabled: StrictBool
-    last_sent_at: Optional[datetime] = None
+    last_sent_at: Optional[StrictStr] = None
     created_by: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["schedule_id", "domain_id", "name", "report_slugs", "frequency", "send_hour_utc", "recipient_user_ids", "enabled", "last_sent_at", "created_by", "created_at", "updated_at"]
 
     model_config = ConfigDict(

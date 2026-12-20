@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **domain_hash** | **str** |  | 
 **name** | **str** |  | 
 **color** | **str** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

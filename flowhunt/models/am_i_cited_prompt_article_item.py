@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -33,7 +32,7 @@ class AmICitedPromptArticleItem(BaseModel):
     meta_description: Optional[StrictStr] = None
     status: StrictStr
     tag_id: Optional[StrictStr] = None
-    created_at: datetime
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["article_id", "domain_id", "title", "meta_description", "status", "tag_id", "created_at"]
 
     model_config = ConfigDict(

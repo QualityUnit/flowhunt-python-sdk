@@ -35,17 +35,18 @@ class TestUptimeTimeseriesPointSchema(unittest.TestCase):
         model = UptimeTimeseriesPointSchema()
         if include_optional:
             return UptimeTimeseriesPointSchema(
-                bucket_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                bucket_start = '',
                 checks = 56,
                 up_checks = 56,
                 maintenance_checks = 56,
+                blocked_checks = 56,
                 avg_response_time_ms = 1.337,
                 avg_response_bytes = 1.337,
                 uptime_ratio = 1.337
             )
         else:
             return UptimeTimeseriesPointSchema(
-                bucket_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                bucket_start = '',
                 checks = 56,
                 up_checks = 56,
                 maintenance_checks = 56,

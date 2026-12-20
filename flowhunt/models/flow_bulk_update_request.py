@@ -28,7 +28,7 @@ class FlowBulkUpdateRequest(BaseModel):
     """
     FlowBulkUpdateRequest
     """ # noqa: E501
-    items: Annotated[List[FlowBulkCategoryUpdateItem], Field(min_length=1, max_length=30)]
+    items: Annotated[List[FlowBulkCategoryUpdateItem], Field(min_length=1, max_length=50)]
     __properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(

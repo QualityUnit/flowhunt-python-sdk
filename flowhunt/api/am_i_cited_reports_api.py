@@ -51,6 +51,7 @@ from flowhunt.models.am_i_cited_traffic_series_response import AmICitedTrafficSe
 from flowhunt.models.am_i_cited_traffic_sources_response import AmICitedTrafficSourcesResponse
 from flowhunt.models.am_i_cited_unified_pages_response import AmICitedUnifiedPagesResponse
 from flowhunt.models.annotation_scope_type import AnnotationScopeType
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.authority_scope_filter import AuthorityScopeFilter
 from flowhunt.models.authority_sort import AuthoritySort
 from flowhunt.models.cannibalization_detail_response import CannibalizationDetailResponse
@@ -85,7 +86,6 @@ from flowhunt.models.quadrant_scope import QuadrantScope
 from flowhunt.models.quadrant_visibility_axis import QuadrantVisibilityAxis
 from flowhunt.models.query_coverage_sort import QueryCoverageSort
 from flowhunt.models.relation_timeline_response import RelationTimelineResponse
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.models.striking_distance_sort import StrikingDistanceSort
 from flowhunt.models.translation_gaps_response import TranslationGapsResponse
 from flowhunt.models.warehouse_platform import WarehousePlatform
@@ -119,7 +119,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         scope: Optional[AuthorityScopeFilter] = None,
         sort_by: Optional[AuthoritySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -156,7 +156,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: AuthoritySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -227,7 +227,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         scope: Optional[AuthorityScopeFilter] = None,
         sort_by: Optional[AuthoritySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -264,7 +264,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: AuthoritySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -335,7 +335,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         scope: Optional[AuthorityScopeFilter] = None,
         sort_by: Optional[AuthoritySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -372,7 +372,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: AuthoritySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -3122,7 +3122,7 @@ class AmICitedReportsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         days: Optional[StrictInt] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         depth: Optional[Annotated[int, Field(le=2, strict=True, ge=1)]] = None,
         include_restamped: Optional[StrictBool] = None,
         _request_timeout: Union[
@@ -3140,7 +3140,7 @@ class AmICitedReportsApi:
     ) -> AmICitedCompetitorVelocityResponse:
         """Get Competitor Sitemap Velocity
 
-        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days) override the ``days`` preset.
+        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days) override the ``days`` preset.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -3154,7 +3154,7 @@ class AmICitedReportsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param depth:
         :type depth: int
@@ -3222,7 +3222,7 @@ class AmICitedReportsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         days: Optional[StrictInt] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         depth: Optional[Annotated[int, Field(le=2, strict=True, ge=1)]] = None,
         include_restamped: Optional[StrictBool] = None,
         _request_timeout: Union[
@@ -3240,7 +3240,7 @@ class AmICitedReportsApi:
     ) -> ApiResponse[AmICitedCompetitorVelocityResponse]:
         """Get Competitor Sitemap Velocity
 
-        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days) override the ``days`` preset.
+        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days) override the ``days`` preset.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -3254,7 +3254,7 @@ class AmICitedReportsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param depth:
         :type depth: int
@@ -3322,7 +3322,7 @@ class AmICitedReportsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         days: Optional[StrictInt] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         depth: Optional[Annotated[int, Field(le=2, strict=True, ge=1)]] = None,
         include_restamped: Optional[StrictBool] = None,
         _request_timeout: Union[
@@ -3340,7 +3340,7 @@ class AmICitedReportsApi:
     ) -> RESTResponseType:
         """Get Competitor Sitemap Velocity
 
-        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days) override the ``days`` preset.
+        Return host and section publishing velocity over a preset or custom window.  ``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days) override the ``days`` preset.
 
         :param workspace_id: (required)
         :type workspace_id: str
@@ -3354,7 +3354,7 @@ class AmICitedReportsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param depth:
         :type depth: int
@@ -4228,7 +4228,7 @@ class AmICitedReportsApi:
         directory: Optional[StrictStr] = None,
         include_restamped: Optional[StrictBool] = None,
         sort_by: Optional[ContentChangeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -4273,7 +4273,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentChangeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -4352,7 +4352,7 @@ class AmICitedReportsApi:
         directory: Optional[StrictStr] = None,
         include_restamped: Optional[StrictBool] = None,
         sort_by: Optional[ContentChangeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -4397,7 +4397,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentChangeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -4476,7 +4476,7 @@ class AmICitedReportsApi:
         directory: Optional[StrictStr] = None,
         include_restamped: Optional[StrictBool] = None,
         sort_by: Optional[ContentChangeSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -4521,7 +4521,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentChangeSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -4771,7 +4771,7 @@ class AmICitedReportsApi:
         min_occurrences: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         keyword_contains: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
         sort_by: Optional[ContentKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -4816,7 +4816,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -4895,7 +4895,7 @@ class AmICitedReportsApi:
         min_occurrences: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         keyword_contains: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
         sort_by: Optional[ContentKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -4940,7 +4940,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -5019,7 +5019,7 @@ class AmICitedReportsApi:
         min_occurrences: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         keyword_contains: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None,
         sort_by: Optional[ContentKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5064,7 +5064,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: ContentKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -5315,7 +5315,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_gap_ratio: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[CtrGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5362,7 +5362,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: CtrGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -5443,7 +5443,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_gap_ratio: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[CtrGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5490,7 +5490,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: CtrGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -5571,7 +5571,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_gap_ratio: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = None,
         sort_by: Optional[CtrGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5618,7 +5618,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: CtrGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -5875,7 +5875,7 @@ class AmICitedReportsApi:
         last_impression_before: Optional[date] = None,
         refresh_verdicts: Optional[StrictBool] = None,
         sort_by: Optional[IndexBloatSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5924,7 +5924,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: IndexBloatSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -6007,7 +6007,7 @@ class AmICitedReportsApi:
         last_impression_before: Optional[date] = None,
         refresh_verdicts: Optional[StrictBool] = None,
         sort_by: Optional[IndexBloatSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -6056,7 +6056,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: IndexBloatSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -6139,7 +6139,7 @@ class AmICitedReportsApi:
         last_impression_before: Optional[date] = None,
         refresh_verdicts: Optional[StrictBool] = None,
         sort_by: Optional[IndexBloatSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -6188,7 +6188,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: IndexBloatSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -7196,7 +7196,7 @@ class AmICitedReportsApi:
         min_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         min_citations: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         sort_by: Optional[InverseGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -7235,7 +7235,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InverseGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -7308,7 +7308,7 @@ class AmICitedReportsApi:
         min_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         min_citations: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         sort_by: Optional[InverseGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -7347,7 +7347,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InverseGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -7420,7 +7420,7 @@ class AmICitedReportsApi:
         min_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         min_citations: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         sort_by: Optional[InverseGapSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -7459,7 +7459,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InverseGapSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8127,7 +8127,7 @@ class AmICitedReportsApi:
         max_citation_rate: Optional[Union[Annotated[float, Field(le=1.0, strict=True, ge=0.0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
         include_low_confidence: Optional[StrictBool] = None,
         sort_by: Optional[InvisibleWinnerSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -8171,7 +8171,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InvisibleWinnerSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8251,7 +8251,7 @@ class AmICitedReportsApi:
         max_citation_rate: Optional[Union[Annotated[float, Field(le=1.0, strict=True, ge=0.0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
         include_low_confidence: Optional[StrictBool] = None,
         sort_by: Optional[InvisibleWinnerSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -8295,7 +8295,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InvisibleWinnerSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8375,7 +8375,7 @@ class AmICitedReportsApi:
         max_citation_rate: Optional[Union[Annotated[float, Field(le=1.0, strict=True, ge=0.0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = None,
         include_low_confidence: Optional[StrictBool] = None,
         sort_by: Optional[InvisibleWinnerSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
@@ -8419,7 +8419,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: InvisibleWinnerSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8666,7 +8666,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[KeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -8705,7 +8705,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: KeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8778,7 +8778,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[KeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -8817,7 +8817,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: KeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -8890,7 +8890,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[KeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -8929,7 +8929,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: KeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -12323,7 +12323,7 @@ class AmICitedReportsApi:
         search: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
         sort_by: Optional[PaidGapsSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -12370,7 +12370,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidGapsSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -12451,7 +12451,7 @@ class AmICitedReportsApi:
         search: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
         sort_by: Optional[PaidGapsSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -12498,7 +12498,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidGapsSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -12579,7 +12579,7 @@ class AmICitedReportsApi:
         search: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         intent: Optional[Annotated[str, Field(strict=True)]] = None,
         sort_by: Optional[PaidGapsSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -12626,7 +12626,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidGapsSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -12877,7 +12877,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[PaidKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -12916,7 +12916,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -12989,7 +12989,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[PaidKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -13028,7 +13028,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -13101,7 +13101,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[PaidKeywordPagePairSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -13140,7 +13140,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: PaidKeywordPagePairSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -17582,7 +17582,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         directory: Optional[StrictStr] = None,
         sort_by: Optional[QueryCoverageSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -17621,7 +17621,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: QueryCoverageSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -17694,7 +17694,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         directory: Optional[StrictStr] = None,
         sort_by: Optional[QueryCoverageSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -17733,7 +17733,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: QueryCoverageSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -17806,7 +17806,7 @@ class AmICitedReportsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         directory: Optional[StrictStr] = None,
         sort_by: Optional[QueryCoverageSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -17845,7 +17845,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: QueryCoverageSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -19241,7 +19241,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         target_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         sort_by: Optional[StrikingDistanceSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -19286,7 +19286,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: StrikingDistanceSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -19365,7 +19365,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         target_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         sort_by: Optional[StrikingDistanceSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -19410,7 +19410,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: StrikingDistanceSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -19489,7 +19489,7 @@ class AmICitedReportsApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         target_position: Optional[Union[Annotated[float, Field(le=100.0, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = None,
         sort_by: Optional[StrikingDistanceSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -19534,7 +19534,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: StrikingDistanceSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -19778,6 +19778,7 @@ class AmICitedReportsApi:
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         scope_type: Optional[AnnotationScopeType] = None,
         scope_value: Optional[StrictStr] = None,
+        scope_values: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=200)]], Field(description="Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19809,6 +19810,8 @@ class AmICitedReportsApi:
         :type scope_type: AnnotationScopeType
         :param scope_value:
         :type scope_value: str
+        :param scope_values: Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.
+        :type scope_values: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -19839,6 +19842,7 @@ class AmICitedReportsApi:
             filter=filter,
             scope_type=scope_type,
             scope_value=scope_value,
+            scope_values=scope_values,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -19870,6 +19874,7 @@ class AmICitedReportsApi:
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         scope_type: Optional[AnnotationScopeType] = None,
         scope_value: Optional[StrictStr] = None,
+        scope_values: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=200)]], Field(description="Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19901,6 +19906,8 @@ class AmICitedReportsApi:
         :type scope_type: AnnotationScopeType
         :param scope_value:
         :type scope_value: str
+        :param scope_values: Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.
+        :type scope_values: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -19931,6 +19938,7 @@ class AmICitedReportsApi:
             filter=filter,
             scope_type=scope_type,
             scope_value=scope_value,
+            scope_values=scope_values,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -19962,6 +19970,7 @@ class AmICitedReportsApi:
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         scope_type: Optional[AnnotationScopeType] = None,
         scope_value: Optional[StrictStr] = None,
+        scope_values: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=200)]], Field(description="Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -19993,6 +20002,8 @@ class AmICitedReportsApi:
         :type scope_type: AnnotationScopeType
         :param scope_value:
         :type scope_value: str
+        :param scope_values: Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`.
+        :type scope_values: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -20023,6 +20034,7 @@ class AmICitedReportsApi:
             filter=filter,
             scope_type=scope_type,
             scope_value=scope_value,
+            scope_values=scope_values,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -20049,6 +20061,7 @@ class AmICitedReportsApi:
         filter,
         scope_type,
         scope_value,
+        scope_values,
         _request_auth,
         _content_type,
         _headers,
@@ -20059,6 +20072,7 @@ class AmICitedReportsApi:
 
         _collection_formats: Dict[str, str] = {
             'filter': 'multi',
+            'scope_values': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -20117,6 +20131,10 @@ class AmICitedReportsApi:
         if scope_value is not None:
             
             _query_params.append(('scope_value', scope_value))
+            
+        if scope_values is not None:
+            
+            _query_params.append(('scope_values', scope_values))
             
         # process the header parameters
         # process the form parameters
@@ -20589,7 +20607,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[StrictStr] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=5000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -20626,7 +20644,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: str
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -20697,7 +20715,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[StrictStr] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=5000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -20734,7 +20752,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: str
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -20805,7 +20823,7 @@ class AmICitedReportsApi:
         comparison_start_date: Annotated[Optional[date], Field(description="First day of the comparison window")] = None,
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         sort_by: Optional[StrictStr] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=5000, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -20842,7 +20860,7 @@ class AmICitedReportsApi:
         :param sort_by:
         :type sort_by: str
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

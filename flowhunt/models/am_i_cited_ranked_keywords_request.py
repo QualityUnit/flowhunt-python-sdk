@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -30,7 +30,8 @@ class AmICitedRankedKeywordsRequest(BaseModel):
     url: Annotated[str, Field(min_length=1, strict=True, max_length=500)] = Field(description="URL (or domain) to analyze")
     country: Optional[StrictStr] = Field(default='US', description="ISO alpha-2 tracking country")
     limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = Field(default=100, description="Maximum number of ranked keywords to return")
-    __properties: ClassVar[List[str]] = ["url", "country", "limit"]
+    transactional_domain: Optional[StrictBool] = Field(default=False, description="Find transactional organic keywords across the domain")
+    __properties: ClassVar[List[str]] = ["url", "country", "limit", "transactional_domain"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +86,8 @@ class AmICitedRankedKeywordsRequest(BaseModel):
         _obj = cls.model_validate({
             "url": obj.get("url"),
             "country": obj.get("country") if obj.get("country") is not None else 'US',
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100
+            "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "transactional_domain": obj.get("transactional_domain") if obj.get("transactional_domain") is not None else False
         })
         return _obj
 

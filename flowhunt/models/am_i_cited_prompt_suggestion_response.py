@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,10 +33,10 @@ class AmICitedPromptSuggestionResponse(BaseModel):
     title: StrictStr
     source_type: StrictStr
     occurrence_count: StrictInt
-    first_seen: datetime
-    last_seen: datetime
-    created_at: datetime
-    updated_at: datetime
+    first_seen: StrictStr
+    last_seen: StrictStr
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["suggestion_id", "workspace_id", "domain_id", "prompt_id", "title", "source_type", "occurrence_count", "first_seen", "last_seen", "created_at", "updated_at"]
 
     model_config = ConfigDict(

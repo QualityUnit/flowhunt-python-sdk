@@ -39,12 +39,12 @@ class TestAuditOverviewResponse(unittest.TestCase):
                 run_id = '',
                 status = '',
                 stop_reason = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                finished_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                finished_at = '',
                 scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 active_run_id = '',
                 active_status = '',
-                active_created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                active_created_at = '',
                 report_run_id = '',
                 report_scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date()
             )

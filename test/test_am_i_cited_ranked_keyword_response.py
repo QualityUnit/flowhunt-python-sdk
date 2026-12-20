@@ -45,6 +45,7 @@ class TestAmICitedRankedKeywordResponse(unittest.TestCase):
                 rank_group = 56,
                 etv = 1.337,
                 ranked_url = '',
+                search_intent = '',
                 monthly_searches = [
                     flowhunt.models.am_i_cited_ranked_keyword_monthly_search_response.AmICitedRankedKeywordMonthlySearchResponse(
                         year = 56, 

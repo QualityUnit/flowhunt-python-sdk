@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **to_date** | **datetime** | To date | [optional] 
 **limit** | **int** | The number of results to return | [optional] [default to 10]
 **search_after** | [**List[InferenceHistorySearchRequestSearchAfterInner]**](InferenceHistorySearchRequestSearchAfterInner.md) | The search_after parameter for pagination (contains sort values from previous page) | [optional] 
-**base_model** | [**BaseFoundationModel**](BaseFoundationModel.md) | The base model to filter by | [optional] 
+**base_model** | [**BaseModel**](BaseModel.md) |  | [optional] 
 **style** | **str** | The style to filter by | [optional] 
 **effect** | **str** | The effect to filter by | [optional] 
 **aspect_ratio** | [**AspecRatio**](AspecRatio.md) | The aspect ratio to filter by | [optional] 

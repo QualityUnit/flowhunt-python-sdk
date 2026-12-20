@@ -11,9 +11,12 @@ Method | HTTP request | Description
 [**list_available_platform_resources**](AmICitedPlatformConnectionsApi.md#list_available_platform_resources) | **GET** /v2/amicited/platform-connections/resources/{platform} | List Available Platform Resources
 [**list_domain_platform_connections**](AmICitedPlatformConnectionsApi.md#list_domain_platform_connections) | **GET** /v2/amicited/platform-connections/domains/{domain_id} | List Domain Platform Connections
 [**list_import_options**](AmICitedPlatformConnectionsApi.md#list_import_options) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/import-options | List Import Options
+[**list_meta_campaigns**](AmICitedPlatformConnectionsApi.md#list_meta_campaigns) | **GET** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns | List Meta Campaigns
 [**list_platform_sync_statuses**](AmICitedPlatformConnectionsApi.md#list_platform_sync_statuses) | **GET** /v2/amicited/platform-connections/sync-status | List Platform Sync Statuses
+[**preview_meta_campaigns**](AmICitedPlatformConnectionsApi.md#preview_meta_campaigns) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaigns/preview | Preview Meta Campaigns
 [**reimport_history**](AmICitedPlatformConnectionsApi.md#reimport_history) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/reimport-history | Reimport History
 [**retry_import**](AmICitedPlatformConnectionsApi.md#retry_import) | **POST** /v2/amicited/platform-connections/domains/{domain_id}/{platform}/retry-import | Retry Import
+[**set_meta_campaign_scope**](AmICitedPlatformConnectionsApi.md#set_meta_campaign_scope) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/meta/campaign-scope | Set Meta Campaign Scope
 [**upsert_domain_platform_connection**](AmICitedPlatformConnectionsApi.md#upsert_domain_platform_connection) | **PUT** /v2/amicited/platform-connections/domains/{domain_id}/{platform} | Upsert Domain Platform Connection
 
 
@@ -664,6 +667,94 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_meta_campaigns**
+> AmICitedMetaCampaignAssignmentsResponse list_meta_campaigns(domain_id, workspace_id)
+
+List Meta Campaigns
+
+List the mapped Meta accounts' campaigns and which domain imports each.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_meta_campaign_assignments_response import AmICitedMetaCampaignAssignmentsResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedPlatformConnectionsApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+
+    try:
+        # List Meta Campaigns
+        api_response = api_instance.list_meta_campaigns(domain_id, workspace_id)
+        print("The response of AmICitedPlatformConnectionsApi->list_meta_campaigns:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedPlatformConnectionsApi->list_meta_campaigns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+
+### Return type
+
+[**AmICitedMetaCampaignAssignmentsResponse**](AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_platform_sync_statuses**
 > AmICitedSyncReadinessResponse list_platform_sync_statuses(workspace_id, domain_id, mart_tables=mart_tables, start_date=start_date, end_date=end_date, comparison_start_date=comparison_start_date, comparison_end_date=comparison_end_date)
 
@@ -752,6 +843,97 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **preview_meta_campaigns**
+> AmICitedMetaCampaignAssignmentsResponse preview_meta_campaigns(domain_id, workspace_id, am_i_cited_meta_campaign_scope_request)
+
+Preview Meta Campaigns
+
+Show how a proposed scope would assign the campaigns, without saving it.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_meta_campaign_assignments_response import AmICitedMetaCampaignAssignmentsResponse
+from flowhunt.models.am_i_cited_meta_campaign_scope_request import AmICitedMetaCampaignScopeRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedPlatformConnectionsApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    am_i_cited_meta_campaign_scope_request = flowhunt.AmICitedMetaCampaignScopeRequest() # AmICitedMetaCampaignScopeRequest | 
+
+    try:
+        # Preview Meta Campaigns
+        api_response = api_instance.preview_meta_campaigns(domain_id, workspace_id, am_i_cited_meta_campaign_scope_request)
+        print("The response of AmICitedPlatformConnectionsApi->preview_meta_campaigns:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedPlatformConnectionsApi->preview_meta_campaigns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+ **am_i_cited_meta_campaign_scope_request** | [**AmICitedMetaCampaignScopeRequest**](AmICitedMetaCampaignScopeRequest.md)|  | 
+
+### Return type
+
+[**AmICitedMetaCampaignAssignmentsResponse**](AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -941,6 +1123,97 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_meta_campaign_scope**
+> AmICitedMetaCampaignAssignmentsResponse set_meta_campaign_scope(domain_id, workspace_id, am_i_cited_meta_campaign_scope_request)
+
+Set Meta Campaign Scope
+
+Save the scope and re-import the domain's Meta history under it.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_meta_campaign_assignments_response import AmICitedMetaCampaignAssignmentsResponse
+from flowhunt.models.am_i_cited_meta_campaign_scope_request import AmICitedMetaCampaignScopeRequest
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedPlatformConnectionsApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    am_i_cited_meta_campaign_scope_request = flowhunt.AmICitedMetaCampaignScopeRequest() # AmICitedMetaCampaignScopeRequest | 
+
+    try:
+        # Set Meta Campaign Scope
+        api_response = api_instance.set_meta_campaign_scope(domain_id, workspace_id, am_i_cited_meta_campaign_scope_request)
+        print("The response of AmICitedPlatformConnectionsApi->set_meta_campaign_scope:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedPlatformConnectionsApi->set_meta_campaign_scope: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+ **am_i_cited_meta_campaign_scope_request** | [**AmICitedMetaCampaignScopeRequest**](AmICitedMetaCampaignScopeRequest.md)|  | 
+
+### Return type
+
+[**AmICitedMetaCampaignAssignmentsResponse**](AmICitedMetaCampaignAssignmentsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -43,8 +43,8 @@ class TestSourceOverviewResponse(unittest.TestCase):
                 covered_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 pending_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 pending_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                last_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_success_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                last_run_at = '',
+                last_success_at = ''
             )
         else:
             return SourceOverviewResponse(

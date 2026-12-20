@@ -38,14 +38,14 @@ class TestRankingsWeekResponse(unittest.TestCase):
                 week_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 label = '',
                 data_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                published_at = ''
             )
         else:
             return RankingsWeekResponse(
                 week_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 label = '',
                 data_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                published_at = '',
         )
         """
 

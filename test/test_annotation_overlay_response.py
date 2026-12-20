@@ -35,11 +35,49 @@ class TestAnnotationOverlayResponse(unittest.TestCase):
         model = AnnotationOverlayResponse()
         if include_optional:
             return AnnotationOverlayResponse(
-                annotations = ERROR_TO_EXAMPLE_VALUE
+                annotations = [
+                    flowhunt.models.annotation_overlay_item_response.AnnotationOverlayItemResponse(
+                        annotation_id = '', 
+                        event_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        title = '', 
+                        category = 'publish', 
+                        scope_type = 'url', 
+                        scope_label = '', 
+                        created_by_name = '', 
+                        outcome = 'due', 
+                        net_delta_percent = '', 
+                        next_evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        checkpoint_count = 56, 
+                        checkpoints = [
+                            flowhunt.models.annotation_overlay_checkpoint_response.AnnotationOverlayCheckpointResponse(
+                                evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                                status = 'pending', 
+                                final_verdict = 'met', )
+                            ], )
+                    ]
             )
         else:
             return AnnotationOverlayResponse(
-                annotations = ERROR_TO_EXAMPLE_VALUE,
+                annotations = [
+                    flowhunt.models.annotation_overlay_item_response.AnnotationOverlayItemResponse(
+                        annotation_id = '', 
+                        event_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        title = '', 
+                        category = 'publish', 
+                        scope_type = 'url', 
+                        scope_label = '', 
+                        created_by_name = '', 
+                        outcome = 'due', 
+                        net_delta_percent = '', 
+                        next_evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        checkpoint_count = 56, 
+                        checkpoints = [
+                            flowhunt.models.annotation_overlay_checkpoint_response.AnnotationOverlayCheckpointResponse(
+                                evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                                status = 'pending', 
+                                final_verdict = 'met', )
+                            ], )
+                    ],
         )
         """
 

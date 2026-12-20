@@ -24,8 +24,8 @@ Name | Type | Description | Notes
 **p_top10** | **float** |  | [optional] 
 **model_version** | **int** |  | [optional] 
 **ranking_ranges** | [**ContentScoreRankingRangesSchema**](ContentScoreRankingRangesSchema.md) |  | [optional] 
-**created_at** | **datetime** |  | 
-**completed_at** | **datetime** |  | [optional] 
+**created_at** | **str** |  | 
+**completed_at** | **str** |  | [optional] 
 **result** | [**ContentScoreResultSchema**](ContentScoreResultSchema.md) |  | [optional] 
 
 ## Example

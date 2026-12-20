@@ -28,6 +28,8 @@ from flowhunt.models.am_i_cited_monitoring_forecast_response import AmICitedMoni
 from flowhunt.models.am_i_cited_monitoring_preview_request import AmICitedMonitoringPreviewRequest
 from flowhunt.models.am_i_cited_monitoring_preview_response import AmICitedMonitoringPreviewResponse
 from flowhunt.models.am_i_cited_prompt_articles_response import AmICitedPromptArticlesResponse
+from flowhunt.models.am_i_cited_prompt_bulk_country_request import AmICitedPromptBulkCountryRequest
+from flowhunt.models.am_i_cited_prompt_bulk_country_response import AmICitedPromptBulkCountryResponse
 from flowhunt.models.am_i_cited_prompt_bulk_create_request import AmICitedPromptBulkCreateRequest
 from flowhunt.models.am_i_cited_prompt_bulk_delete_request import AmICitedPromptBulkDeleteRequest
 from flowhunt.models.am_i_cited_prompt_bulk_lookup_request import AmICitedPromptBulkLookupRequest
@@ -40,6 +42,7 @@ from flowhunt.models.am_i_cited_prompt_bulk_tag_request import AmICitedPromptBul
 from flowhunt.models.am_i_cited_prompt_create_request import AmICitedPromptCreateRequest
 from flowhunt.models.am_i_cited_prompt_export_csv_request import AmICitedPromptExportCsvRequest
 from flowhunt.models.am_i_cited_prompt_export_response import AmICitedPromptExportResponse
+from flowhunt.models.am_i_cited_prompt_fan_out_suggestions_response import AmICitedPromptFanOutSuggestionsResponse
 from flowhunt.models.am_i_cited_prompt_generate_request import AmICitedPromptGenerateRequest
 from flowhunt.models.am_i_cited_prompt_list_response import AmICitedPromptListResponse
 from flowhunt.models.am_i_cited_prompt_reprocess_response import AmICitedPromptReprocessResponse
@@ -1883,7 +1886,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Optional[Annotated[int, Field(le=180, strict=True, ge=1)]] = None,
+        days: Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]] = None,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
         _request_timeout: Union[
@@ -1971,7 +1974,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Optional[Annotated[int, Field(le=180, strict=True, ge=1)]] = None,
+        days: Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]] = None,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
         _request_timeout: Union[
@@ -2059,7 +2062,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Optional[Annotated[int, Field(le=180, strict=True, ge=1)]] = None,
+        days: Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]] = None,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
         _request_timeout: Union[
@@ -3166,7 +3169,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
         start_date: Annotated[Optional[date], Field(description="First UTC day for organic owner evidence; requires end_date and overrides days")] = None,
         end_date: Annotated[Optional[date], Field(description="Last UTC day for organic owner evidence; requires start_date")] = None,
         _request_timeout: Union[
@@ -3254,7 +3257,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
         start_date: Annotated[Optional[date], Field(description="First UTC day for organic owner evidence; requires end_date and overrides days")] = None,
         end_date: Annotated[Optional[date], Field(description="Last UTC day for organic owner evidence; requires start_date")] = None,
         _request_timeout: Union[
@@ -3342,7 +3345,7 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Trailing window length for organic owner evidence; ignored when start_date is provided")] = None,
         start_date: Annotated[Optional[date], Field(description="First UTC day for organic owner evidence; requires end_date and overrides days")] = None,
         end_date: Annotated[Optional[date], Field(description="Last UTC day for organic owner evidence; requires start_date")] = None,
         _request_timeout: Union[
@@ -3829,9 +3832,9 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3859,7 +3862,7 @@ class AmICitedPromptsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3917,9 +3920,9 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3947,7 +3950,7 @@ class AmICitedPromptsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4005,9 +4008,9 @@ class AmICitedPromptsApi:
         prompt_id: StrictStr,
         domain_id: StrictStr,
         workspace_id: StrictStr,
-        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window length in days; ignored when start_date and end_date are given")] = None,
         start_date: Annotated[Optional[date], Field(description="First day (UTC) of a custom range; needs end_date")] = None,
-        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 365 days; overrides days")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day (UTC) of a custom range of at most 3660 days; overrides days")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4035,7 +4038,7 @@ class AmICitedPromptsApi:
         :type days: int
         :param start_date: First day (UTC) of a custom range; needs end_date
         :type start_date: date
-        :param end_date: Last day (UTC) of a custom range of at most 365 days; overrides days
+        :param end_date: Last day (UTC) of a custom range of at most 3660 days; overrides days
         :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -5138,12 +5141,292 @@ class AmICitedPromptsApi:
 
 
     @validate_call
+    def list_amicited_prompt_fanout_suggestions(
+        self,
+        domain_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AmICitedPromptFanOutSuggestionsResponse:
+        """List Amicited Prompt Fanout Suggestions
+
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_amicited_prompt_fanout_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptFanOutSuggestionsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_amicited_prompt_fanout_suggestions_with_http_info(
+        self,
+        domain_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AmICitedPromptFanOutSuggestionsResponse]:
+        """List Amicited Prompt Fanout Suggestions
+
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_amicited_prompt_fanout_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptFanOutSuggestionsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_amicited_prompt_fanout_suggestions_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        workspace_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Amicited Prompt Fanout Suggestions
+
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_amicited_prompt_fanout_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptFanOutSuggestionsResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_amicited_prompt_fanout_suggestions_serialize(
+        self,
+        domain_id,
+        workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def list_amicited_prompts(
         self,
         workspace_id: StrictStr,
         domain_id: Annotated[StrictStr, Field(description="AmICited domain ID")],
         tag_id: Annotated[Optional[StrictStr], Field(description="Optional tag filter")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on prompt text")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         _request_timeout: Union[
@@ -5171,6 +5454,8 @@ class AmICitedPromptsApi:
         :type tag_id: str
         :param search: Case-insensitive substring match on prompt text
         :type search: str
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param limit:
         :type limit: int
         :param offset:
@@ -5202,6 +5487,7 @@ class AmICitedPromptsApi:
             domain_id=domain_id,
             tag_id=tag_id,
             search=search,
+            collector=collector,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -5232,6 +5518,7 @@ class AmICitedPromptsApi:
         domain_id: Annotated[StrictStr, Field(description="AmICited domain ID")],
         tag_id: Annotated[Optional[StrictStr], Field(description="Optional tag filter")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on prompt text")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         _request_timeout: Union[
@@ -5259,6 +5546,8 @@ class AmICitedPromptsApi:
         :type tag_id: str
         :param search: Case-insensitive substring match on prompt text
         :type search: str
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param limit:
         :type limit: int
         :param offset:
@@ -5290,6 +5579,7 @@ class AmICitedPromptsApi:
             domain_id=domain_id,
             tag_id=tag_id,
             search=search,
+            collector=collector,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -5320,6 +5610,7 @@ class AmICitedPromptsApi:
         domain_id: Annotated[StrictStr, Field(description="AmICited domain ID")],
         tag_id: Annotated[Optional[StrictStr], Field(description="Optional tag filter")] = None,
         search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring match on prompt text")] = None,
+        collector: Annotated[Optional[StrictStr], Field(description="Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.")] = None,
         limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         _request_timeout: Union[
@@ -5347,6 +5638,8 @@ class AmICitedPromptsApi:
         :type tag_id: str
         :param search: Case-insensitive substring match on prompt text
         :type search: str
+        :param collector: Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats.
+        :type collector: str
         :param limit:
         :type limit: int
         :param offset:
@@ -5378,6 +5671,7 @@ class AmICitedPromptsApi:
             domain_id=domain_id,
             tag_id=tag_id,
             search=search,
+            collector=collector,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -5403,6 +5697,7 @@ class AmICitedPromptsApi:
         domain_id,
         tag_id,
         search,
+        collector,
         limit,
         offset,
         _request_auth,
@@ -5442,6 +5737,10 @@ class AmICitedPromptsApi:
         if search is not None:
             
             _query_params.append(('search', search))
+            
+        if collector is not None:
+            
+            _query_params.append(('collector', collector))
             
         if limit is not None:
             
@@ -7545,6 +7844,301 @@ class AmICitedPromptsApi:
         return self.api_client.param_serialize(
             method='PUT',
             resource_path='/v2/amicited/domains/{domain_id}/prompts/{prompt_id}/coverage/owner',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def set_amicited_prompts_country_bulk(
+        self,
+        workspace_id: StrictStr,
+        am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AmICitedPromptBulkCountryResponse:
+        """Set Amicited Prompts Country Bulk
+
+        Move many AmICited prompts to another tracking country. Prompts that already exist in that country are left in place and returned as skipped.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param am_i_cited_prompt_bulk_country_request: (required)
+        :type am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_amicited_prompts_country_bulk_serialize(
+            workspace_id=workspace_id,
+            am_i_cited_prompt_bulk_country_request=am_i_cited_prompt_bulk_country_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptBulkCountryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def set_amicited_prompts_country_bulk_with_http_info(
+        self,
+        workspace_id: StrictStr,
+        am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AmICitedPromptBulkCountryResponse]:
+        """Set Amicited Prompts Country Bulk
+
+        Move many AmICited prompts to another tracking country. Prompts that already exist in that country are left in place and returned as skipped.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param am_i_cited_prompt_bulk_country_request: (required)
+        :type am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_amicited_prompts_country_bulk_serialize(
+            workspace_id=workspace_id,
+            am_i_cited_prompt_bulk_country_request=am_i_cited_prompt_bulk_country_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptBulkCountryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def set_amicited_prompts_country_bulk_without_preload_content(
+        self,
+        workspace_id: StrictStr,
+        am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Set Amicited Prompts Country Bulk
+
+        Move many AmICited prompts to another tracking country. Prompts that already exist in that country are left in place and returned as skipped.
+
+        :param workspace_id: (required)
+        :type workspace_id: str
+        :param am_i_cited_prompt_bulk_country_request: (required)
+        :type am_i_cited_prompt_bulk_country_request: AmICitedPromptBulkCountryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_amicited_prompts_country_bulk_serialize(
+            workspace_id=workspace_id,
+            am_i_cited_prompt_bulk_country_request=am_i_cited_prompt_bulk_country_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AmICitedPromptBulkCountryResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _set_amicited_prompts_country_bulk_serialize(
+        self,
+        workspace_id,
+        am_i_cited_prompt_bulk_country_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if am_i_cited_prompt_bulk_country_request is not None:
+            _body_params = am_i_cited_prompt_bulk_country_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/amicited/prompts/bulk-country',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

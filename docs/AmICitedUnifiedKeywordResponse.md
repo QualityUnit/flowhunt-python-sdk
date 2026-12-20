@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **conversions** | **float** |  | [optional] 
 **intent** | **str** |  | [optional] 
 **intent_confidence** | **float** |  | [optional] 
+**search_demand** | **int** |  | [optional] 
+**search_demand_status** | **str** |  | [optional] 
 
 ## Example
 

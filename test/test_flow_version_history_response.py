@@ -65,8 +65,12 @@ class TestFlowVersionHistoryResponse(unittest.TestCase):
                         aistudio_integrations = [
                             'liveagent'
                             ], 
-                        aistudio_completed = True, ), 
+                        aistudio_completed = True, 
+                        phone_number = '', 
+                        acquisition_channel = 'X', 
+                        acquisition_channel_other = '', ), 
                     account_just_created = True, 
+                    white_label_end_user = True, 
                     affiliate_referral_eligible = True, ),
                 branch = 'P',
                 created_at = '',

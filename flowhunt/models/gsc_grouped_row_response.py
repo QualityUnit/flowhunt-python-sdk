@@ -38,10 +38,12 @@ class GSCGroupedRowResponse(BaseModel):
     comparison_average_position: Optional[Union[StrictFloat, StrictInt]] = None
     intent: Optional[StrictStr] = None
     intent_confidence: Optional[Union[StrictFloat, StrictInt]] = None
+    search_demand: Optional[StrictInt] = None
+    search_demand_status: Optional[StrictStr] = None
     page_type: Optional[StrictStr] = None
     content_format: Optional[StrictStr] = None
     content_angle: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["clicks", "impressions", "ctr", "average_position", "dimension", "url_count", "comparison_clicks", "comparison_impressions", "comparison_ctr", "comparison_average_position", "intent", "intent_confidence", "page_type", "content_format", "content_angle"]
+    __properties: ClassVar[List[str]] = ["clicks", "impressions", "ctr", "average_position", "dimension", "url_count", "comparison_clicks", "comparison_impressions", "comparison_ctr", "comparison_average_position", "intent", "intent_confidence", "search_demand", "search_demand_status", "page_type", "content_format", "content_angle"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -106,6 +108,8 @@ class GSCGroupedRowResponse(BaseModel):
             "comparison_average_position": obj.get("comparison_average_position"),
             "intent": obj.get("intent"),
             "intent_confidence": obj.get("intent_confidence"),
+            "search_demand": obj.get("search_demand"),
+            "search_demand_status": obj.get("search_demand_status"),
             "page_type": obj.get("page_type"),
             "content_format": obj.get("content_format"),
             "content_angle": obj.get("content_angle")

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **providers** | **List[str]** |  | 
 **citations** | **int** |  | 
 **avg_position** | **float** |  | [optional] 
-**measured_at** | **datetime** |  | [optional] 
+**measured_at** | **str** |  | [optional] 
 **analysis_language** | **str** |  | [optional] 
 **analysis_method** | **str** |  | [optional] 
 **text_analysis_eligible_word_count** | **int** |  | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **post_type** | **str** | A post type slug from &#x60;cms_list_post_types&#x60;, e.g. post or page. | 
 **title** | **str** | The title. | 
-**body_markdown** | **str** | The body in markdown; images in it are uploaded to the CMS. | 
+**body_markdown** | **str** | The body in markdown. Image uploads depend on the CMS. | 
 **slug** | **str** | The URL slug. | [optional] 
 **excerpt** | **str** | A summary. | [optional] 
 **cover_image_url** | **str** | A public image URL for the cover. | [optional] 

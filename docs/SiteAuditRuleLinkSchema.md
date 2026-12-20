@@ -10,6 +10,9 @@ Name | Type | Description | Notes
 **links** | **int** |  | 
 **source_pages** | **int** |  | 
 **link_rule_id** | **str** |  | [optional] 
+**matched_rule_id** | **str** |  | [optional] 
+**rule_match** | **bool** |  | [optional] [default to False]
+**anchor_variants_complete** | **bool** |  | [optional] 
 **keyword** | **str** |  | [optional] 
 **anchor_text** | **str** |  | [optional] 
 **link_title** | **str** |  | [optional] 

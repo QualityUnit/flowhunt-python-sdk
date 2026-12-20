@@ -17,10 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from datetime import date
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from flowhunt.models.final_verdict import FinalVerdict
 from flowhunt.models.inconclusive_reason import InconclusiveReason
 from typing import Optional, Set
@@ -36,79 +35,19 @@ class AnnotationEvaluationResponse(BaseModel):
     baseline_end: date
     post_start: date
     post_end: date
-    baseline_value: Optional[Annotated[str, Field(strict=True)]] = None
-    post_value: Optional[Annotated[str, Field(strict=True)]] = None
-    delta_absolute: Optional[Annotated[str, Field(strict=True)]] = None
-    delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    reference_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    net_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
+    baseline_value: Optional[StrictStr] = None
+    post_value: Optional[StrictStr] = None
+    delta_absolute: Optional[StrictStr] = None
+    delta_percent: Optional[StrictStr] = None
+    reference_delta_percent: Optional[StrictStr] = None
+    net_delta_percent: Optional[StrictStr] = None
     automatic_verdict: FinalVerdict
     inconclusive_reason: Optional[InconclusiveReason] = None
     sample_size: Optional[StrictInt] = None
     currency_code: Optional[StrictStr] = None
     superseded_by_evaluation_id: Optional[StrictStr] = None
-    evaluated_at: datetime
+    evaluated_at: StrictStr
     __properties: ClassVar[List[str]] = ["evaluation_id", "method_version", "baseline_start", "baseline_end", "post_start", "post_end", "baseline_value", "post_value", "delta_absolute", "delta_percent", "reference_delta_percent", "net_delta_percent", "automatic_verdict", "inconclusive_reason", "sample_size", "currency_code", "superseded_by_evaluation_id", "evaluated_at"]
-
-    @field_validator('baseline_value')
-    def baseline_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('post_value')
-    def post_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('delta_absolute')
-    def delta_absolute_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('delta_percent')
-    def delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('reference_delta_percent')
-    def reference_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('net_delta_percent')
-    def net_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

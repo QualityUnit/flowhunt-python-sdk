@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **old_urls** | **int** |  | 
 **unknown_urls** | **int** |  | 
 **coverage** | **float** |  | [optional] 
-**source_at** | **datetime** |  | [optional] 
-**computed_at** | **datetime** |  | 
+**source_at** | **str** |  | [optional] 
+**computed_at** | **str** |  | 
 **algorithm_version** | **int** |  | 
 
 ## Example

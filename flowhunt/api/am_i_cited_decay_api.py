@@ -21,10 +21,10 @@ from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.am_i_cited_decay_response import AmICitedDecayResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.decay_altitude import DecayAltitude
 from flowhunt.models.decay_direction import DecayDirection
 from flowhunt.models.decay_sort import DecaySort
-from flowhunt.models.sort_order import SortOrder
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -59,7 +59,7 @@ class AmICitedDecayApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_abs_delta_clicks: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         sort_by: Optional[DecaySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -104,7 +104,7 @@ class AmICitedDecayApi:
         :param sort_by:
         :type sort_by: DecaySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -183,7 +183,7 @@ class AmICitedDecayApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_abs_delta_clicks: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         sort_by: Optional[DecaySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -228,7 +228,7 @@ class AmICitedDecayApi:
         :param sort_by:
         :type sort_by: DecaySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -307,7 +307,7 @@ class AmICitedDecayApi:
         min_impressions: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         min_abs_delta_clicks: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         sort_by: Optional[DecaySort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -352,7 +352,7 @@ class AmICitedDecayApi:
         :param sort_by:
         :type sort_by: DecaySort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -29,8 +28,8 @@ class AmICitedFanOutHistoryQueryItem(BaseModel):
     """ # noqa: E501
     query_text: StrictStr
     providers: List[StrictStr]
-    first_seen: Optional[datetime] = None
-    last_seen: Optional[datetime] = None
+    first_seen: Optional[StrictStr] = None
+    last_seen: Optional[StrictStr] = None
     observations: StrictInt
     days_seen: StrictInt
     presence: List[StrictBool]

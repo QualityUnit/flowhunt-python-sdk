@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,8 +33,8 @@ class StatusPageSchema(BaseModel):
     monitor_ids: Optional[List[StrictStr]] = None
     is_published: StrictBool
     show_history_days: StrictInt
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["status_page_id", "domain_id", "title", "slug", "monitor_ids", "is_published", "show_history_days", "created_at", "updated_at"]
 
     model_config = ConfigDict(

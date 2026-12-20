@@ -49,6 +49,9 @@ class TestV3ToolParameterResponse(unittest.TestCase):
                 input_type = '',
                 advanced = True,
                 user_specified_param = True,
+                available_plans = [
+                    ''
+                    ],
                 loading_options_api = '',
                 grouped_options = {
                     'key' : [

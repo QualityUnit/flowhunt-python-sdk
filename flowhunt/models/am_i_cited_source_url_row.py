@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.am_i_cited_prompt_engine import AmICitedPromptEngine
@@ -33,6 +32,7 @@ class AmICitedSourceUrlRow(BaseModel):
     """ # noqa: E501
     url: StrictStr
     path: StrictStr
+    title: Optional[StrictStr] = None
     host: StrictStr
     is_you: StrictBool
     source_type: SourceType
@@ -42,14 +42,14 @@ class AmICitedSourceUrlRow(BaseModel):
     prev_citations: Optional[StrictInt] = None
     engines: List[AmICitedPromptEngine]
     by_provider: Dict[str, StrictInt]
-    last: Optional[datetime] = None
+    last: Optional[StrictStr] = None
     trend: List[StrictInt]
     web_vitals: Optional[AmICitedSourceWebVitals] = None
     freshness: Optional[AmICitedSourceFreshness] = None
     page_type: Optional[StrictStr] = None
     content_format: Optional[StrictStr] = None
     content_angle: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["url", "path", "host", "is_you", "source_type", "citations", "share", "delta", "prev_citations", "engines", "by_provider", "last", "trend", "web_vitals", "freshness", "page_type", "content_format", "content_angle"]
+    __properties: ClassVar[List[str]] = ["url", "path", "title", "host", "is_you", "source_type", "citations", "share", "delta", "prev_citations", "engines", "by_provider", "last", "trend", "web_vitals", "freshness", "page_type", "content_format", "content_angle"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -117,6 +117,7 @@ class AmICitedSourceUrlRow(BaseModel):
         _obj = cls.model_validate({
             "url": obj.get("url"),
             "path": obj.get("path"),
+            "title": obj.get("title"),
             "host": obj.get("host"),
             "is_you": obj.get("is_you"),
             "source_type": obj.get("source_type"),

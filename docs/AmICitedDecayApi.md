@@ -30,10 +30,10 @@ with a 400 rather than answered.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_decay_response import AmICitedDecayResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.decay_altitude import DecayAltitude
 from flowhunt.models.decay_direction import DecayDirection
 from flowhunt.models.decay_sort import DecaySort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -75,7 +75,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_impressions = 100 # int |  (optional) (default to 100)
     min_abs_delta_clicks = 0 # int |  (optional) (default to 0)
     sort_by = flowhunt.DecaySort() # DecaySort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
  **min_impressions** | **int**|  | [optional] [default to 100]
  **min_abs_delta_clicks** | **int**|  | [optional] [default to 0]
  **sort_by** | [**DecaySort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

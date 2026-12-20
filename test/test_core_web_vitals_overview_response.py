@@ -37,7 +37,7 @@ class TestCoreWebVitalsOverviewResponse(unittest.TestCase):
             return CoreWebVitalsOverviewResponse(
                 availability = 'available',
                 passes = True,
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 lcp_p75_ms = 56,
                 inp_p75_ms = 56,
                 cls_p75 = 1.337,

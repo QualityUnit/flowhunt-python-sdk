@@ -36,8 +36,8 @@ class TestAmICitedMonitoringForecastResponse(unittest.TestCase):
         if include_optional:
             return AmICitedMonitoringForecastResponse(
                 scope = '',
-                period_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                period_end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                period_start = '',
+                period_end = '',
                 billing_mode = '',
                 allowance = flowhunt.models.am_i_cited_monitoring_allowance_response.AmICitedMonitoringAllowanceResponse(
                     responses = flowhunt.models.am_i_cited_monitoring_allowance_item.AmICitedMonitoringAllowanceItem(
@@ -86,15 +86,15 @@ class TestAmICitedMonitoringForecastResponse(unittest.TestCase):
                         one_time_premium_responses = 56, 
                         estimated_period_remaining_responses = 56, 
                         estimated_period_remaining_premium_responses = 56, 
-                        next_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        next_run_at = '', )
                     ],
                 total = 56
             )
         else:
             return AmICitedMonitoringForecastResponse(
                 scope = '',
-                period_start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                period_end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                period_start = '',
+                period_end = '',
                 billing_mode = '',
                 allowance = flowhunt.models.am_i_cited_monitoring_allowance_response.AmICitedMonitoringAllowanceResponse(
                     responses = flowhunt.models.am_i_cited_monitoring_allowance_item.AmICitedMonitoringAllowanceItem(
@@ -143,7 +143,7 @@ class TestAmICitedMonitoringForecastResponse(unittest.TestCase):
                         one_time_premium_responses = 56, 
                         estimated_period_remaining_responses = 56, 
                         estimated_period_remaining_premium_responses = 56, 
-                        next_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        next_run_at = '', )
                     ],
                 total = 56,
         )

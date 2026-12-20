@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **status** | **str** |  | 
 **skip_reason** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 
-**sent_at** | **datetime** |  | [optional] 
+**sent_at** | **str** |  | [optional] 
 
 ## Example
 

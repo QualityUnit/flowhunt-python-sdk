@@ -6,7 +6,7 @@ One row of the recent-checks feed.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**checked_at** | **datetime** |  | 
+**checked_at** | **str** |  | 
 **status** | **str** |  | 
 **status_code** | **int** |  | [optional] 
 **response_time_ms** | **int** |  | [optional] 

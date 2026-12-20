@@ -56,7 +56,7 @@ class TestAmICitedInverseGapResponse(unittest.TestCase):
                         providers = [
                             ''
                             ], 
-                        last_cited_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_cited_at = '', 
                         position = 1.337, 
                         clicks = 56, 
                         impressions = 56, 

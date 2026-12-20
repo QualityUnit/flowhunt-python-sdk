@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -38,7 +37,7 @@ class DeliveryHistoryResponse(BaseModel):
     event_count: Optional[StrictInt] = 0
     event_types: Optional[List[StrictStr]] = None
     title: Optional[StrictStr] = None
-    sent_at: datetime
+    sent_at: StrictStr
     event_payloads: Optional[List[Dict[str, Any]]] = None
     __properties: ClassVar[List[str]] = ["delivery_id", "workspace_id", "workspace_name", "is_personal", "recipient_email", "recipient_name", "status", "suppressed_reason", "event_count", "event_types", "title", "sent_at", "event_payloads"]
 

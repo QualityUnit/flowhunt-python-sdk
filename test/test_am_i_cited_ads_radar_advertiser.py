@@ -43,8 +43,8 @@ class TestAmICitedAdsRadarAdvertiser(unittest.TestCase):
                 ads = 56,
                 prompts = 56,
                 avg_position = 1.337,
-                first_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                first_seen = '',
+                last_seen = '',
                 own = True
             )
         else:

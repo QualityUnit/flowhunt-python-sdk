@@ -55,7 +55,7 @@ class TestAmICitedMonitoringItemResponse(unittest.TestCase):
                 one_time_premium_responses = 56,
                 estimated_period_remaining_responses = 56,
                 estimated_period_remaining_premium_responses = 56,
-                next_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                next_run_at = ''
             )
         else:
             return AmICitedMonitoringItemResponse(

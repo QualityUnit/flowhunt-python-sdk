@@ -29,9 +29,10 @@ class AmICitedImportQuoteRequest(BaseModel):
     """ # noqa: E501
     integration_id: StrictStr
     external_account_id: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
+    external_account_ids: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=255)]], Field(max_length=25)]] = None
     external_property: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None
     lookback_days: Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]] = None
-    __properties: ClassVar[List[str]] = ["integration_id", "external_account_id", "external_property", "lookback_days"]
+    __properties: ClassVar[List[str]] = ["integration_id", "external_account_id", "external_account_ids", "external_property", "lookback_days"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +87,7 @@ class AmICitedImportQuoteRequest(BaseModel):
         _obj = cls.model_validate({
             "integration_id": obj.get("integration_id"),
             "external_account_id": obj.get("external_account_id"),
+            "external_account_ids": obj.get("external_account_ids"),
             "external_property": obj.get("external_property"),
             "lookback_days": obj.get("lookback_days")
         })

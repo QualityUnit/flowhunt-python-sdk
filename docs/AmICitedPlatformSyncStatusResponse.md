@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **eligible_cutoff** | **date** |  | [optional] 
 **expected_delay_days** | **int** |  | [optional] 
 **published_through** | **date** |  | [optional] 
-**last_run_at** | **datetime** |  | [optional] 
-**last_success_at** | **datetime** |  | [optional] 
+**last_run_at** | **str** |  | [optional] 
+**last_success_at** | **str** |  | [optional] 
 **rows_imported_last_run** | **int** |  | 
 **covered_from** | **date** |  | [optional] 
 **covered_to** | **date** |  | [optional] 
@@ -22,7 +22,8 @@ Name | Type | Description | Notes
 **pending_to** | **date** |  | [optional] 
 **last_error** | **str** |  | [optional] 
 **last_note** | **str** |  | [optional] 
-**updated_at** | **datetime** |  | 
+**resumes_after_reconnect** | **bool** |  | [optional] [default to False]
+**updated_at** | **str** |  | 
 
 ## Example
 

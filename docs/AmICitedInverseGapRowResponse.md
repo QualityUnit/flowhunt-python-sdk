@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **citations** | **int** |  | 
 **prompts** | **int** |  | 
 **providers** | **List[str]** |  | [optional] 
-**last_cited_at** | **datetime** |  | [optional] 
+**last_cited_at** | **str** |  | [optional] 
 **position** | **float** |  | [optional] 
 **clicks** | **int** |  | 
 **impressions** | **int** |  | 

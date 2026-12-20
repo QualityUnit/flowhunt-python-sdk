@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,7 +33,7 @@ class AmICitedRecentMention(BaseModel):
     domain_name: StrictStr
     title: Optional[StrictStr] = None
     position: Optional[StrictInt] = None
-    created_at: datetime
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["source_id", "prompt_id", "provider", "url", "domain_name", "title", "position", "created_at"]
 
     model_config = ConfigDict(

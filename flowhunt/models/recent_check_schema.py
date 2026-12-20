@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -27,7 +26,7 @@ class RecentCheckSchema(BaseModel):
     """
     One row of the recent-checks feed.
     """ # noqa: E501
-    checked_at: datetime
+    checked_at: StrictStr
     status: StrictStr
     status_code: Optional[StrictInt] = None
     response_time_ms: Optional[StrictInt] = None

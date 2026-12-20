@@ -8,13 +8,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **response_id** | **str** |  | 
 **provider** | **str** |  | 
-**run_at** | **datetime** |  | [optional] 
+**run_at** | **str** |  | [optional] 
 **answer** | **str** |  | 
 **sources** | [**List[AmICitedPromptDetailSource]**](AmICitedPromptDetailSource.md) |  | [optional] [default to []]
 **brands** | [**List[AmICitedPromptDetailBrand]**](AmICitedPromptDetailBrand.md) |  | [optional] [default to []]
 **ads** | [**List[AmICitedResponseAd]**](AmICitedResponseAd.md) |  | [optional] 
 **products** | [**List[AmICitedResponseProduct]**](AmICitedResponseProduct.md) |  | [optional] 
 **serp_features** | [**AmICitedSerpFeatures**](AmICitedSerpFeatures.md) |  | [optional] 
+**collector** | **str** | Who collected this answer: &#39;desktop&#39; for AmICited Desktop on the user&#39;s computer, null for AmICited&#39;s own scrapers. | [optional] 
 
 ## Example
 

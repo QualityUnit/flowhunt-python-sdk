@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **inference_id** | **str** | The ID of the inference | 
 **image_url_outputs** | **List[str]** | The URL of the image | 
-**date_created** | **datetime** | The date the image was created | 
+**date_created** | **str** | The date the image was created | 
 **prompt** | **str** | The prompt used for the inference | 
 **styles** | **List[str]** | The styles used for the inference | 
 **effects** | **List[str]** | The effects used for the inference | 

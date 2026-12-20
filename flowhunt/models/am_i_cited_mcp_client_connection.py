@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,10 +31,13 @@ class AmICitedMCPClientConnection(BaseModel):
     client_name: StrictStr
     dynamically_registered: StrictBool
     scope: StrictStr
-    connected_at: datetime
-    last_refreshed_at: datetime
-    expires_at: datetime
-    __properties: ClassVar[List[str]] = ["connection_id", "client_id", "client_name", "dynamically_registered", "scope", "connected_at", "last_refreshed_at", "expires_at"]
+    connected_at: StrictStr
+    last_refreshed_at: StrictStr
+    expires_at: StrictStr
+    all_workspaces: Optional[StrictBool] = Field(default=False, description="An AmICited Desktop sign-in that covers every workspace of its user")
+    user_email: Optional[StrictStr] = Field(default=None, description="Whose sign-in it is; set only on all_workspaces rows")
+    is_own: Optional[StrictBool] = Field(default=False, description="True when the grant belongs to the requesting user")
+    __properties: ClassVar[List[str]] = ["connection_id", "client_id", "client_name", "dynamically_registered", "scope", "connected_at", "last_refreshed_at", "expires_at", "all_workspaces", "user_email", "is_own"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,7 +97,10 @@ class AmICitedMCPClientConnection(BaseModel):
             "scope": obj.get("scope"),
             "connected_at": obj.get("connected_at"),
             "last_refreshed_at": obj.get("last_refreshed_at"),
-            "expires_at": obj.get("expires_at")
+            "expires_at": obj.get("expires_at"),
+            "all_workspaces": obj.get("all_workspaces") if obj.get("all_workspaces") is not None else False,
+            "user_email": obj.get("user_email"),
+            "is_own": obj.get("is_own") if obj.get("is_own") is not None else False
         })
         return _obj
 

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -36,11 +35,16 @@ class LinkRunSchema(BaseModel):
     links_added: StrictInt
     links_removed: StrictInt
     failed: StrictInt
+    snapshot_id: Optional[StrictStr] = None
+    processed: Optional[StrictInt] = 0
+    skipped: Optional[StrictInt] = 0
+    zero_matches: Optional[StrictInt] = 0
+    truncated: Optional[StrictInt] = 0
     error: Optional[StrictStr] = None
     page_source: Optional[StrictStr] = None
-    started_at: datetime
-    finished_at: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["run_id", "domain_id", "kind", "status", "scanned", "changed", "links_added", "links_removed", "failed", "error", "page_source", "started_at", "finished_at"]
+    started_at: StrictStr
+    finished_at: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["run_id", "domain_id", "kind", "status", "scanned", "changed", "links_added", "links_removed", "failed", "snapshot_id", "processed", "skipped", "zero_matches", "truncated", "error", "page_source", "started_at", "finished_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +106,11 @@ class LinkRunSchema(BaseModel):
             "links_added": obj.get("links_added"),
             "links_removed": obj.get("links_removed"),
             "failed": obj.get("failed"),
+            "snapshot_id": obj.get("snapshot_id"),
+            "processed": obj.get("processed") if obj.get("processed") is not None else 0,
+            "skipped": obj.get("skipped") if obj.get("skipped") is not None else 0,
+            "zero_matches": obj.get("zero_matches") if obj.get("zero_matches") is not None else 0,
+            "truncated": obj.get("truncated") if obj.get("truncated") is not None else 0,
             "error": obj.get("error"),
             "page_source": obj.get("page_source"),
             "started_at": obj.get("started_at"),

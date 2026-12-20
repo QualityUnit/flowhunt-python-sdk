@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -31,12 +30,12 @@ class UptimeMaintenanceWindowSchema(BaseModel):
     domain_id: Optional[StrictStr] = None
     monitor_id: Optional[StrictStr] = None
     title: StrictStr
-    starts_at: datetime
-    ends_at: datetime
+    starts_at: StrictStr
+    ends_at: StrictStr
     recurrence: StrictStr
     enabled: StrictBool
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["window_id", "domain_id", "monitor_id", "title", "starts_at", "ends_at", "recurrence", "enabled", "created_at", "updated_at"]
 
     model_config = ConfigDict(

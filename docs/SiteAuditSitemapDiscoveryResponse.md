@@ -15,9 +15,9 @@ Name | Type | Description | Notes
 **files_checked** | **int** |  | 
 **files_failed** | **int** |  | 
 **current_sitemap_url** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
-**expires_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
+**expires_at** | **str** |  | 
 **error** | **str** |  | [optional] 
 **truncated** | **bool** |  | [optional] [default to False]
 

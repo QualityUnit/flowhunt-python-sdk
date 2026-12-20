@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
-from typing import List
+from pydantic import StrictBytes, StrictStr
+from typing import List, Tuple, Union
 from flowhunt.models.delete_node_request import DeleteNodeRequest
 from flowhunt.models.get_node_request import GetNodeRequest
 from flowhunt.models.memory_document_process_request import MemoryDocumentProcessRequest
@@ -2761,7 +2761,7 @@ class MemoryApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,7 +2783,7 @@ class MemoryApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2836,7 +2836,7 @@ class MemoryApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2858,7 +2858,7 @@ class MemoryApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2911,7 +2911,7 @@ class MemoryApi:
         self,
         cat_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2933,7 +2933,7 @@ class MemoryApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3013,7 +3013,7 @@ class MemoryApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

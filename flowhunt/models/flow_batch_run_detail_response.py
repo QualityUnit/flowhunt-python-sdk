@@ -43,9 +43,10 @@ class FlowBatchRunDetailResponse(BaseModel):
     failed_rows: StrictInt
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    running_rows: Optional[StrictInt] = Field(default=0, description="Number of rows in the whole batch that are running now")
     rows: Optional[List[FlowBatchRowResponse]] = None
     next_cursor: Optional[StrictInt] = Field(default=None, description="row_index of the last returned row when more pages exist, or null on the final page")
-    __properties: ClassVar[List[str]] = ["batch_run_id", "flow_id", "workspace_id", "user_id", "name", "columns", "max_parallel", "status", "total_rows", "completed_rows", "failed_rows", "created_at", "updated_at", "rows", "next_cursor"]
+    __properties: ClassVar[List[str]] = ["batch_run_id", "flow_id", "workspace_id", "user_id", "name", "columns", "max_parallel", "status", "total_rows", "completed_rows", "failed_rows", "created_at", "updated_at", "running_rows", "rows", "next_cursor"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -125,6 +126,7 @@ class FlowBatchRunDetailResponse(BaseModel):
             "failed_rows": obj.get("failed_rows"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
+            "running_rows": obj.get("running_rows") if obj.get("running_rows") is not None else 0,
             "rows": [FlowBatchRowResponse.from_dict(_item) for _item in obj["rows"]] if obj.get("rows") is not None else None,
             "next_cursor": obj.get("next_cursor")
         })

@@ -52,6 +52,7 @@ class TestFlowBatchRunDetailResponse(unittest.TestCase):
                 failed_rows = 56,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                running_rows = 56,
                 rows = [
                     flowhunt.models.flow_batch_row_response.FlowBatchRowResponse(
                         row_id = '', 

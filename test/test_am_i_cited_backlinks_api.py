@@ -26,6 +26,13 @@ class TestAmICitedBacklinksApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_bulk_backlink_action(self) -> None:
+        """Test case for bulk_backlink_action
+
+        Bulk Backlink Action
+        """
+        pass
+
     def test_create_backlink(self) -> None:
         """Test case for create_backlink
 
@@ -75,6 +82,20 @@ class TestAmICitedBacklinksApi(unittest.TestCase):
         """
         pass
 
+    def test_get_backlink_statistics(self) -> None:
+        """Test case for get_backlink_statistics
+
+        Get Backlink Statistics
+        """
+        pass
+
+    def test_get_backlink_status_history(self) -> None:
+        """Test case for get_backlink_status_history
+
+        Get Backlink Status History
+        """
+        pass
+
     def test_get_backlink_traffic(self) -> None:
         """Test case for get_backlink_traffic
 
@@ -93,6 +114,13 @@ class TestAmICitedBacklinksApi(unittest.TestCase):
         """Test case for get_daily_status
 
         Get Daily Status
+        """
+        pass
+
+    def test_list_backlink_ids(self) -> None:
+        """Test case for list_backlink_ids
+
+        List Backlink Ids
         """
         pass
 

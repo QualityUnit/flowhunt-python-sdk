@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.component_availability import ComponentAvailability
 from flowhunt.models.workspace_overview_item_response import WorkspaceOverviewItemResponse
@@ -32,7 +31,7 @@ class AmICitedWorkspaceOverviewResponse(BaseModel):
     One whole-workspace response; `items` is the MCP pageable subject.
     """ # noqa: E501
     items: List[WorkspaceOverviewItemResponse]
-    generated_at: datetime
+    generated_at: StrictStr
     total_domains: StrictInt
     attention_domain_count: StrictInt
     attention_complete: StrictBool

@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**get_site_audit_anchor_alignment**](AmICitedSiteAuditApi.md#get_site_audit_anchor_alignment) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-alignment | Get Site Audit Anchor Alignment
 [**get_site_audit_anchor_texts**](AmICitedSiteAuditApi.md#get_site_audit_anchor_texts) | **GET** /v2/amicited/domains/{domain_id}/site-audit/anchor-texts | Get Site Audit Anchor Texts
 [**get_site_audit_internal_links**](AmICitedSiteAuditApi.md#get_site_audit_internal_links) | **GET** /v2/amicited/domains/{domain_id}/site-audit/internal-links | Get Site Audit Internal Links
+[**get_site_audit_live_results**](AmICitedSiteAuditApi.md#get_site_audit_live_results) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/live | Get Site Audit Live Results
 [**get_site_audit_overview**](AmICitedSiteAuditApi.md#get_site_audit_overview) | **GET** /v2/amicited/domains/{domain_id}/site-audit/overview | Get Site Audit Overview
 [**get_site_audit_response_times**](AmICitedSiteAuditApi.md#get_site_audit_response_times) | **GET** /v2/amicited/domains/{domain_id}/site-audit/response-times | Get Site Audit Response Times
 [**get_site_audit_rule_link_drift**](AmICitedSiteAuditApi.md#get_site_audit_rule_link_drift) | **GET** /v2/amicited/domains/{domain_id}/site-audit/rule-link-drift | Get Site Audit Rule Link Drift
@@ -30,6 +31,7 @@ Method | HTTP request | Description
 [**list_site_audit_runs**](AmICitedSiteAuditApi.md#list_site_audit_runs) | **GET** /v2/amicited/domains/{domain_id}/site-audit/runs | List Site Audit Runs
 [**quote_site_audit**](AmICitedSiteAuditApi.md#quote_site_audit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/quotes | Quote Site Audit
 [**read_site_audit_sitemap_discovery**](AmICitedSiteAuditApi.md#read_site_audit_sitemap_discovery) | **POST** /v2/amicited/domains/{domain_id}/site-audit/sitemap-discoveries/{discovery_id}/read | Read Site Audit Sitemap Discovery
+[**run_site_audit_now**](AmICitedSiteAuditApi.md#run_site_audit_now) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/run-now | Run Site Audit Now
 [**stop_site_audit**](AmICitedSiteAuditApi.md#stop_site_audit) | **POST** /v2/amicited/domains/{domain_id}/site-audit/runs/{run_id}/stop | Stop Site Audit
 
 
@@ -854,6 +856,106 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SiteAuditInternalLinksResponse**](SiteAuditInternalLinksResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_site_audit_live_results**
+> SiteAuditLiveResponse get_site_audit_live_results(domain_id, run_id, workspace_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
+
+Get Site Audit Live Results
+
+Return durable extraction facts while one audit run is live.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.site_audit_live_response import SiteAuditLiveResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedSiteAuditApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    run_id = 'run_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    limit = 50 # int |  (optional) (default to 50)
+    offset = 0 # int |  (optional) (default to 0)
+    sort = 'sort_example' # str |  (optional)
+    descending = True # bool |  (optional)
+    search = 'search_example' # str |  (optional)
+
+    try:
+        # Get Site Audit Live Results
+        api_response = api_instance.get_site_audit_live_results(domain_id, run_id, workspace_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
+        print("The response of AmICitedSiteAuditApi->get_site_audit_live_results:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedSiteAuditApi->get_site_audit_live_results: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **run_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+ **limit** | **int**|  | [optional] [default to 50]
+ **offset** | **int**|  | [optional] [default to 0]
+ **sort** | **str**|  | [optional] 
+ **descending** | **bool**|  | [optional] 
+ **search** | **str**|  | [optional] 
+
+### Return type
+
+[**SiteAuditLiveResponse**](SiteAuditLiveResponse.md)
 
 ### Authorization
 
@@ -1706,7 +1808,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_site_audit_issues**
-> SiteAuditIssuesResponse list_site_audit_issues(domain_id, workspace_id, code, run_id=run_id, limit=limit, offset=offset)
+> SiteAuditIssuesResponse list_site_audit_issues(domain_id, workspace_id, code, run_id=run_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
 
 List Site Audit Issues
 
@@ -1755,10 +1857,13 @@ with flowhunt.ApiClient(configuration) as api_client:
     run_id = 'run_id_example' # str |  (optional)
     limit = 50 # int |  (optional) (default to 50)
     offset = 0 # int |  (optional) (default to 0)
+    sort = 'sort_example' # str |  (optional)
+    descending = True # bool |  (optional)
+    search = 'search_example' # str |  (optional)
 
     try:
         # List Site Audit Issues
-        api_response = api_instance.list_site_audit_issues(domain_id, workspace_id, code, run_id=run_id, limit=limit, offset=offset)
+        api_response = api_instance.list_site_audit_issues(domain_id, workspace_id, code, run_id=run_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
         print("The response of AmICitedSiteAuditApi->list_site_audit_issues:\n")
         pprint(api_response)
     except Exception as e:
@@ -1778,6 +1883,9 @@ Name | Type | Description  | Notes
  **run_id** | **str**|  | [optional] 
  **limit** | **int**|  | [optional] [default to 50]
  **offset** | **int**|  | [optional] [default to 0]
+ **sort** | **str**|  | [optional] 
+ **descending** | **bool**|  | [optional] 
+ **search** | **str**|  | [optional] 
 
 ### Return type
 
@@ -1802,7 +1910,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_site_audit_outbound_domains**
-> SiteAuditOutboundDomainsResponse list_site_audit_outbound_domains(domain_id, workspace_id, limit=limit, offset=offset)
+> SiteAuditOutboundDomainsResponse list_site_audit_outbound_domains(domain_id, workspace_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
 
 List Site Audit Outbound Domains
 
@@ -1849,10 +1957,13 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | Workspace scope
     limit = 50 # int |  (optional) (default to 50)
     offset = 0 # int |  (optional) (default to 0)
+    sort = 'sort_example' # str |  (optional)
+    descending = True # bool |  (optional)
+    search = 'search_example' # str |  (optional)
 
     try:
         # List Site Audit Outbound Domains
-        api_response = api_instance.list_site_audit_outbound_domains(domain_id, workspace_id, limit=limit, offset=offset)
+        api_response = api_instance.list_site_audit_outbound_domains(domain_id, workspace_id, limit=limit, offset=offset, sort=sort, descending=descending, search=search)
         print("The response of AmICitedSiteAuditApi->list_site_audit_outbound_domains:\n")
         pprint(api_response)
     except Exception as e:
@@ -1870,6 +1981,9 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**| Workspace scope | 
  **limit** | **int**|  | [optional] [default to 50]
  **offset** | **int**|  | [optional] [default to 0]
+ **sort** | **str**|  | [optional] 
+ **descending** | **bool**|  | [optional] 
+ **search** | **str**|  | [optional] 
 
 ### Return type
 
@@ -2050,7 +2164,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     domain_id = 'domain_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
     run_id = 'run_id_example' # str |  (optional)
-    sort = 'pagerank' # str |  (optional) (default to 'pagerank')
+    sort = pagerank # str |  (optional) (default to pagerank)
     descending = True # bool |  (optional) (default to True)
     search = 'search_example' # str |  (optional)
     page_type = 'page_type_example' # str |  (optional)
@@ -2079,7 +2193,7 @@ Name | Type | Description  | Notes
  **domain_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
  **run_id** | **str**|  | [optional] 
- **sort** | **str**|  | [optional] [default to &#39;pagerank&#39;]
+ **sort** | **str**|  | [optional] [default to pagerank]
  **descending** | **bool**|  | [optional] [default to True]
  **search** | **str**|  | [optional] 
  **page_type** | **str**|  | [optional] 
@@ -2487,6 +2601,96 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **run_site_audit_now**
+> SiteAuditRunSchema run_site_audit_now(domain_id, run_id, workspace_id)
+
+Run Site Audit Now
+
+Start a scheduled periodic scan once now; the schedule stays as it is.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.site_audit_run_schema import SiteAuditRunSchema
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedSiteAuditApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    run_id = 'run_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+
+    try:
+        # Run Site Audit Now
+        api_response = api_instance.run_site_audit_now(domain_id, run_id, workspace_id)
+        print("The response of AmICitedSiteAuditApi->run_site_audit_now:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedSiteAuditApi->run_site_audit_now: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **run_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+
+### Return type
+
+[**SiteAuditRunSchema**](SiteAuditRunSchema.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -61,6 +61,13 @@ class TestAmICitedAnnotationsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_annotation_behaviour(self) -> None:
+        """Test case for get_annotation_behaviour
+
+        Get Annotation Behaviour
+        """
+        pass
+
     def test_get_annotation_metric_registry(self) -> None:
         """Test case for get_annotation_metric_registry
 

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **title** | **str** |  | 
 **body** | **str** |  | 
 **deep_link** | **str** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

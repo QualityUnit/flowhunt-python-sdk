@@ -1,6 +1,6 @@
 # WorkspaceModelBulkDeleteRequest
 
-Batch delete payload: up to 30 workspace model IDs.
+Batch delete payload: workspace model IDs, capped at MAX_BULK_ITEMS.
 
 ## Properties
 

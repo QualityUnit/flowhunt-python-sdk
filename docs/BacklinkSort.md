@@ -1,10 +1,14 @@
 # BacklinkSort
 
-Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not. See ``AmICitedBacklinkApplicationService.list_for_domain``.
+Allowlisted orderings for the backlink audit table.  The two organic orderings are answered from the warehouse rather than the backlink row, so they cost a grouped page read the default ordering does not, and the last status change is answered from the check history. See ``AmICitedBacklinkApplicationService.list_for_domain``.
 
 ## Enum
 
 * `CREATED` (value: `'created'`)
+
+* `LAST_CHECKED` (value: `'last_checked'`)
+
+* `LAST_CHANGE` (value: `'last_change'`)
 
 * `CLICKS` (value: `'clicks'`)
 

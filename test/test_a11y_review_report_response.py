@@ -121,14 +121,14 @@ class TestA11yReviewReportResponse(unittest.TestCase):
                         }, ),
                 domain_registration = flowhunt.models.domain_registration_schema.DomainRegistrationSchema(
                     host = '', 
-                    expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    expires_at = '', 
                     days_remaining = 56, 
                     registrar = '', 
                     error = '', 
                     registration_data_available = True, 
                     not_found = True, ),
                 tls = flowhunt.models.tls_certificate_schema.TlsCertificateSchema(
-                    expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    expires_at = '', 
                     days_remaining = 56, 
                     issuer = '', 
                     error = '', ),

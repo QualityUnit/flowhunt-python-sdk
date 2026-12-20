@@ -43,6 +43,9 @@ class AmICitedPlatform(str, Enum):
     WORDPRESS = 'wordpress'
     GITHUB = 'github'
     WIX = 'wix'
+    UPGATES = 'upgates'
+    CLARITY = 'clarity'
+    INSTAGRAM = 'instagram'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

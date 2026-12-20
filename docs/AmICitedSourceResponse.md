@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **title** | **str** |  | [optional] 
 **snippet** | **str** |  | [optional] 
 **position** | **int** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

@@ -42,10 +42,11 @@ class TestBacklinkSchema(unittest.TestCase):
                 note = '',
                 check_interval_seconds = 56,
                 source_metrics = flowhunt.models.backlink_source_metrics_summary_schema.BacklinkSourceMetricsSummarySchema(
-                    fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fetched_at = '', 
                     organic_keyword_count = 56, 
                     organic_etv = 1.337, 
                     rank = 56, 
+                    domain_rank = 56, 
                     spam_score = 56, 
                     referring_domains = 56, 
                     backlinks = 56, 
@@ -58,6 +59,7 @@ class TestBacklinkSchema(unittest.TestCase):
                             cpc = 1.337, )
                         ], ),
                 source_metrics_state = 'never',
+                source_domain_rank = 56,
                 render_with_browser = True,
                 last_check_method = '',
                 enabled = True,
@@ -75,14 +77,19 @@ class TestBacklinkSchema(unittest.TestCase):
                 destination_final_url = '',
                 relevancy_score = 1.337,
                 last_error = '',
-                link_created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                first_seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                lost_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                next_check_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                link_created_at = '',
+                partner_id = '',
+                owner_user_id = '',
+                cost_amount = 1.337,
+                cost_currency = '',
+                first_seen_at = '',
+                last_seen_at = '',
+                lost_at = '',
+                last_checked_at = '',
+                last_status_change_at = '',
+                next_check_at = '',
+                created_at = '',
+                updated_at = ''
             )
         else:
             return BacklinkSchema(
@@ -94,8 +101,8 @@ class TestBacklinkSchema(unittest.TestCase):
                 enabled = True,
                 current_status = '',
                 consecutive_failures = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

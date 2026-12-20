@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **send_id** | **str** |  | 
 **title** | **str** |  | 
 **audience** | **Dict[str, object]** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 **counts** | **Dict[str, int]** |  | [optional] 
 
 ## Example

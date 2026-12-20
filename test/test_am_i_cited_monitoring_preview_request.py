@@ -47,7 +47,8 @@ class TestAmICitedMonitoringPreviewRequest(unittest.TestCase):
                         flowhunt.models.am_i_cited_monitoring_proposal_prompt.AmICitedMonitoringProposalPrompt(
                             content = '0', 
                             country = 'US', )
-                        ], ),
+                        ], 
+                    update_duplicates = True, ),
                 overrides = flowhunt.models.am_i_cited_monitoring_overrides.AmICitedMonitoringOverrides(
                     schedule = 'hourly', 
                     providers = [
@@ -67,7 +68,8 @@ class TestAmICitedMonitoringPreviewRequest(unittest.TestCase):
                         flowhunt.models.am_i_cited_monitoring_proposal_prompt.AmICitedMonitoringProposalPrompt(
                             content = '0', 
                             country = 'US', )
-                        ], ),
+                        ], 
+                    update_duplicates = True, ),
         )
         """
 

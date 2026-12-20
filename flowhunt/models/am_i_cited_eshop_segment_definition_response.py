@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -30,8 +29,8 @@ class AmICitedEshopSegmentDefinitionResponse(BaseModel):
     definition_id: StrictStr
     name: StrictStr
     rule: Dict[str, Any]
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["definition_id", "name", "rule", "created_at", "updated_at"]
 
     model_config = ConfigDict(

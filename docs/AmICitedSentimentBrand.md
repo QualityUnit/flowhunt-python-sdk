@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **normalized** | **str** |  | 
 **domain** | **str** |  | [optional] 
 **is_you** | **bool** |  | 
+**is_competitor** | **bool** |  | [optional] [default to False]
 **mentions** | **int** |  | 
 **share** | **float** |  | 
 **scored** | **int** |  | 

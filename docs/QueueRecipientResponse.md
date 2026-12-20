@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **pending_count** | **int** |  | [optional] [default to 0]
 **frequency** | **str** |  | [optional] 
-**next_send_at** | **datetime** |  | [optional] 
+**next_send_at** | **str** |  | [optional] 
 
 ## Example
 

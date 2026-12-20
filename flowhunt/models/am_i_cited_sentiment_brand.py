@@ -31,6 +31,7 @@ class AmICitedSentimentBrand(BaseModel):
     normalized: StrictStr
     domain: Optional[StrictStr] = None
     is_you: StrictBool
+    is_competitor: Optional[StrictBool] = False
     mentions: StrictInt
     share: Union[StrictFloat, StrictInt]
     scored: StrictInt
@@ -41,7 +42,7 @@ class AmICitedSentimentBrand(BaseModel):
     negative: StrictInt
     entity_type: Optional[StrictStr] = None
     products: Optional[List[AmICitedSentimentBrandProduct]] = None
-    __properties: ClassVar[List[str]] = ["name", "normalized", "domain", "is_you", "mentions", "share", "scored", "avg", "prev_avg", "positive", "neutral", "negative", "entity_type", "products"]
+    __properties: ClassVar[List[str]] = ["name", "normalized", "domain", "is_you", "is_competitor", "mentions", "share", "scored", "avg", "prev_avg", "positive", "neutral", "negative", "entity_type", "products"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +106,7 @@ class AmICitedSentimentBrand(BaseModel):
             "normalized": obj.get("normalized"),
             "domain": obj.get("domain"),
             "is_you": obj.get("is_you"),
+            "is_competitor": obj.get("is_competitor") if obj.get("is_competitor") is not None else False,
             "mentions": obj.get("mentions"),
             "share": obj.get("share"),
             "scored": obj.get("scored"),

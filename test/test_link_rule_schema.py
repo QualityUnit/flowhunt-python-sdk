@@ -42,11 +42,12 @@ class TestLinkRuleSchema(unittest.TestCase):
                 status = '',
                 priority = 56,
                 locale = '',
+                url_pattern = '',
                 case_sensitive = True,
                 source = '',
                 tag_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return LinkRuleSchema(
@@ -57,8 +58,8 @@ class TestLinkRuleSchema(unittest.TestCase):
                 status = '',
                 priority = 56,
                 source = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

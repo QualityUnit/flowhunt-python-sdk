@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **sentiment** | **int** |  | 
 **band** | **str** |  | 
 **excerpt** | **str** |  | [optional] 
-**observed_at** | **datetime** |  | 
+**observed_at** | **str** |  | 
 **response_id** | **str** |  | 
 
 ## Example

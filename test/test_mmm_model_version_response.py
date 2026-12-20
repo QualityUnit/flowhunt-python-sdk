@@ -40,7 +40,7 @@ class TestMmmModelVersionResponse(unittest.TestCase):
                 version = 56,
                 status = '',
                 dataset_fingerprint = '',
-                trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                trained_at = '',
                 result = flowhunt.models.mmm_model_result.MmmModelResult(
                     schema_version = 56, 
                     engine = 'google-meridian', 
@@ -172,7 +172,7 @@ class TestMmmModelVersionResponse(unittest.TestCase):
                 version = 56,
                 status = '',
                 dataset_fingerprint = '',
-                trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                trained_at = '',
                 result = flowhunt.models.mmm_model_result.MmmModelResult(
                     schema_version = 56, 
                     engine = 'google-meridian', 

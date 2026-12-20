@@ -13,11 +13,12 @@ Name | Type | Description | Notes
 **integration_id** | **str** |  | 
 **account_name** | **str** |  | [optional] 
 **external_account_id** | **str** |  | [optional] 
+**external_account_ids** | **List[str]** |  | [optional] 
 **external_property** | **str** |  | [optional] 
 **brand_terms** | **List[str]** |  | 
 **auto_indexing_enabled** | **bool** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

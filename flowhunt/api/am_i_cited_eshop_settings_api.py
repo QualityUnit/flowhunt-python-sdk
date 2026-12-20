@@ -17,8 +17,8 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import date
-from pydantic import Field, StrictStr
-from typing import Any, List, Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from flowhunt.models.am_i_cited_eshop_cost_inputs_response import AmICitedEshopCostInputsResponse
 from flowhunt.models.am_i_cited_eshop_cost_inputs_upsert_request import AmICitedEshopCostInputsUpsertRequest
@@ -3316,7 +3316,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3339,7 +3339,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3392,7 +3392,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3415,7 +3415,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3468,7 +3468,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3491,7 +3491,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3573,7 +3573,7 @@ class AmICitedEshopSettingsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -3628,7 +3628,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3651,7 +3651,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3704,7 +3704,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3727,7 +3727,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3780,7 +3780,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV matching the export's header")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV matching the export's header")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3803,7 +3803,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV matching the export's header (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3885,7 +3885,7 @@ class AmICitedEshopSettingsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -3941,7 +3941,7 @@ class AmICitedEshopSettingsApi:
         channel_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3966,7 +3966,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: date, spend, and optionally sub_label, clicks, ... (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4021,7 +4021,7 @@ class AmICitedEshopSettingsApi:
         channel_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4046,7 +4046,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: date, spend, and optionally sub_label, clicks, ... (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4101,7 +4101,7 @@ class AmICitedEshopSettingsApi:
         channel_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: date, spend, and optionally sub_label, clicks, ...")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4126,7 +4126,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: date, spend, and optionally sub_label, clicks, ... (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4212,7 +4212,7 @@ class AmICitedEshopSettingsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -4267,7 +4267,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: name, kind, optional ad_platform")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: name, kind, optional ad_platform")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4290,7 +4290,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: name, kind, optional ad_platform (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4343,7 +4343,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: name, kind, optional ad_platform")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: name, kind, optional ad_platform")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4366,7 +4366,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: name, kind, optional ad_platform (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4419,7 +4419,7 @@ class AmICitedEshopSettingsApi:
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="Domain scope")],
-        file: Annotated[StrictStr, Field(description="CSV: name, kind, optional ad_platform")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="CSV: name, kind, optional ad_platform")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4442,7 +4442,7 @@ class AmICitedEshopSettingsApi:
         :param domain_id: Domain scope (required)
         :type domain_id: str
         :param file: CSV: name, kind, optional ad_platform (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4524,7 +4524,7 @@ class AmICitedEshopSettingsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

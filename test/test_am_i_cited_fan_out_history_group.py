@@ -43,8 +43,8 @@ class TestAmICitedFanOutHistoryGroup(unittest.TestCase):
                         providers = [
                             ''
                             ], 
-                        first_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        last_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_seen = '', 
+                        last_seen = '', 
                         observations = 56, 
                         days_seen = 56, 
                         presence = [
@@ -62,8 +62,8 @@ class TestAmICitedFanOutHistoryGroup(unittest.TestCase):
                         providers = [
                             ''
                             ], 
-                        first_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        last_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_seen = '', 
+                        last_seen = '', 
                         observations = 56, 
                         days_seen = 56, 
                         presence = [

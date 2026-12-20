@@ -28,7 +28,7 @@ class ScheduleBulkUpdateRequest(BaseModel):
     """
     ScheduleBulkUpdateRequest
     """ # noqa: E501
-    items: Annotated[List[ScheduleBulkUpdateItem], Field(max_length=30)]
+    items: Annotated[List[ScheduleBulkUpdateItem], Field(max_length=50)]
     __properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(

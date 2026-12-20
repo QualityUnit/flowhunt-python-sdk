@@ -48,7 +48,7 @@ class TestAmICitedImportQuoteResponse(unittest.TestCase):
                 credit_billing_basis = 'rows',
                 max_rows_per_run = 56,
                 estimated_runs = 56,
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                expires_at = ''
             )
         else:
             return AmICitedImportQuoteResponse(
@@ -63,7 +63,7 @@ class TestAmICitedImportQuoteResponse(unittest.TestCase):
                 credit_billing_basis = 'rows',
                 max_rows_per_run = 56,
                 estimated_runs = 56,
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                expires_at = '',
         )
         """
 

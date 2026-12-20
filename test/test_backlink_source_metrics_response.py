@@ -35,10 +35,11 @@ class TestBacklinkSourceMetricsResponse(unittest.TestCase):
         model = BacklinkSourceMetricsResponse()
         if include_optional:
             return BacklinkSourceMetricsResponse(
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 organic_keyword_count = 56,
                 organic_etv = 1.337,
                 rank = 56,
+                domain_rank = 56,
                 spam_score = 56,
                 referring_domains = 56,
                 backlinks = 56,

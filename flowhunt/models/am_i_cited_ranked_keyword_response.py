@@ -37,8 +37,9 @@ class AmICitedRankedKeywordResponse(BaseModel):
     rank_group: Optional[StrictInt] = None
     etv: Optional[Union[StrictFloat, StrictInt]] = None
     ranked_url: Optional[StrictStr] = None
+    search_intent: Optional[StrictStr] = None
     monthly_searches: Optional[List[AmICitedRankedKeywordMonthlySearchResponse]] = None
-    __properties: ClassVar[List[str]] = ["keyword", "search_volume", "cpc", "competition", "competition_level", "keyword_difficulty", "rank_absolute", "rank_group", "etv", "ranked_url", "monthly_searches"]
+    __properties: ClassVar[List[str]] = ["keyword", "search_volume", "cpc", "competition", "competition_level", "keyword_difficulty", "rank_absolute", "rank_group", "etv", "ranked_url", "search_intent", "monthly_searches"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,6 +109,7 @@ class AmICitedRankedKeywordResponse(BaseModel):
             "rank_group": obj.get("rank_group"),
             "etv": obj.get("etv"),
             "ranked_url": obj.get("ranked_url"),
+            "search_intent": obj.get("search_intent"),
             "monthly_searches": [AmICitedRankedKeywordMonthlySearchResponse.from_dict(_item) for _item in obj["monthly_searches"]] if obj.get("monthly_searches") is not None else None
         })
         return _obj

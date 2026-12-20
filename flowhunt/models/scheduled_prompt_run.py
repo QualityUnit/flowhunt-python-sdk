@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.run_outcome import RunOutcome
@@ -35,7 +35,7 @@ class ScheduledPromptRun(BaseModel):
     scheduled_prompt_name: StrictStr
     domain_id: StrictStr
     trigger: RunTrigger
-    scheduled_for: datetime
+    scheduled_for: StrictStr
     status: RunStatus
     outcome: RunOutcome
     prompt_version: StrictInt
@@ -49,9 +49,9 @@ class ScheduledPromptRun(BaseModel):
     summary: StrictStr
     error: StrictStr
     triggered_by_user_id: StrictStr
-    started_at: datetime
-    finished_at: datetime
-    created_at: datetime
+    started_at: StrictStr
+    finished_at: StrictStr
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["run_id", "scheduled_prompt_id", "scheduled_prompt_name", "domain_id", "trigger", "scheduled_for", "status", "outcome", "prompt_version", "window_start", "window_end", "comparison_start", "comparison_end", "session_id", "inbox_entry_id", "headline", "summary", "error", "triggered_by_user_id", "started_at", "finished_at", "created_at"]
 
     model_config = ConfigDict(

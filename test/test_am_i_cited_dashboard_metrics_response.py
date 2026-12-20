@@ -55,7 +55,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                     avg_position = , 
                     citations = , 
                     tracked_prompts = , 
-                    missing_prompts = , ),
+                    missing_prompts = , 
+                    brand_mentions = , ),
                 platforms = [
                     flowhunt.models.am_i_cited_platform_entry.AmICitedPlatformEntry(
                         provider = '', 
@@ -140,8 +141,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                             old_urls = 56, 
                             unknown_urls = 56, 
                             coverage = 1.337, 
-                            source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                            computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            source_at = '', 
+                            computed_at = '', 
                             algorithm_version = 56, ), 
                         web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                             lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -156,8 +157,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                             fcp = , 
                             ttfb = , 
                             top_urls = 56, 
-                            source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                            computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            source_at = '', 
+                            computed_at = '', 
                             algorithm_version = 56, ), 
                         cpc = 1.337, 
                         competition = 1.337, 
@@ -178,7 +179,7 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                         domain_name = '', 
                         title = '', 
                         position = 56, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
                 ribbon = [
                     56
@@ -205,7 +206,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                     avg_position = , 
                     citations = , 
                     tracked_prompts = , 
-                    missing_prompts = , ),
+                    missing_prompts = , 
+                    brand_mentions = , ),
                 platforms = [
                     flowhunt.models.am_i_cited_platform_entry.AmICitedPlatformEntry(
                         provider = '', 
@@ -281,8 +283,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                             old_urls = 56, 
                             unknown_urls = 56, 
                             coverage = 1.337, 
-                            source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                            computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            source_at = '', 
+                            computed_at = '', 
                             algorithm_version = 56, ), 
                         web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                             lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -297,8 +299,8 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                             fcp = , 
                             ttfb = , 
                             top_urls = 56, 
-                            source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                            computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            source_at = '', 
+                            computed_at = '', 
                             algorithm_version = 56, ), 
                         cpc = 1.337, 
                         competition = 1.337, 
@@ -319,7 +321,7 @@ class TestAmICitedDashboardMetricsResponse(unittest.TestCase):
                         domain_name = '', 
                         title = '', 
                         position = 56, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
                 ribbon = [
                     56

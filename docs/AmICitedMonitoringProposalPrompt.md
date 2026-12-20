@@ -1,6 +1,6 @@
 # AmICitedMonitoringProposalPrompt
 
-One proposed prompt whose creation is forecast without persisting it.
+Proposed prompt.
 
 ## Properties
 

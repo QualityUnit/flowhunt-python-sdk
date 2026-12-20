@@ -865,7 +865,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.MemoryApi(api_client)
     cat_id = 'cat_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Upload Memory Node Document
@@ -885,7 +885,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cat_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 

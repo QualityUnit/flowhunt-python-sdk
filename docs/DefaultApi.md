@@ -180,7 +180,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_public_branding**
-> BrandingResponse get_public_branding(domain)
+> PublicBrandingResponse get_public_branding(domain)
 
 Get Public Branding
 
@@ -191,7 +191,7 @@ Get branding by custom domain (public, no auth required).
 
 ```python
 import flowhunt
-from flowhunt.models.branding_response import BrandingResponse
+from flowhunt.models.public_branding_response import PublicBrandingResponse
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -228,7 +228,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrandingResponse**](BrandingResponse.md)
+[**PublicBrandingResponse**](PublicBrandingResponse.md)
 
 ### Authorization
 

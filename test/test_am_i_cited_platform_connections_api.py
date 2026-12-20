@@ -75,10 +75,24 @@ class TestAmICitedPlatformConnectionsApi(unittest.TestCase):
         """
         pass
 
+    def test_list_meta_campaigns(self) -> None:
+        """Test case for list_meta_campaigns
+
+        List Meta Campaigns
+        """
+        pass
+
     def test_list_platform_sync_statuses(self) -> None:
         """Test case for list_platform_sync_statuses
 
         List Platform Sync Statuses
+        """
+        pass
+
+    def test_preview_meta_campaigns(self) -> None:
+        """Test case for preview_meta_campaigns
+
+        Preview Meta Campaigns
         """
         pass
 
@@ -93,6 +107,13 @@ class TestAmICitedPlatformConnectionsApi(unittest.TestCase):
         """Test case for retry_import
 
         Retry Import
+        """
+        pass
+
+    def test_set_meta_campaign_scope(self) -> None:
+        """Test case for set_meta_campaign_scope
+
+        Set Meta Campaign Scope
         """
         pass
 

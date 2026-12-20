@@ -33,6 +33,13 @@ class TestAmICitedGoogleSearchConsoleApi(unittest.TestCase):
         """
         pass
 
+    def test_get_gsc_advanced_report(self) -> None:
+        """Test case for get_gsc_advanced_report
+
+        Get Gsc Advanced Report
+        """
+        pass
+
     def test_get_gsc_countries(self) -> None:
         """Test case for get_gsc_countries
 
@@ -58,6 +65,13 @@ class TestAmICitedGoogleSearchConsoleApi(unittest.TestCase):
         """Test case for get_gsc_directories
 
         Get Gsc Directories
+        """
+        pass
+
+    def test_get_gsc_hourly_insight(self) -> None:
+        """Test case for get_gsc_hourly_insight
+
+        Get Gsc Hourly Insight
         """
         pass
 

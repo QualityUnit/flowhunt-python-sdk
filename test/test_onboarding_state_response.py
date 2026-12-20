@@ -44,7 +44,10 @@ class TestOnboardingStateResponse(unittest.TestCase):
                 aistudio_integrations = [
                     'liveagent'
                     ],
-                aistudio_completed = True
+                aistudio_completed = True,
+                phone_number = '',
+                acquisition_channel = 'X',
+                acquisition_channel_other = ''
             )
         else:
             return OnboardingStateResponse(

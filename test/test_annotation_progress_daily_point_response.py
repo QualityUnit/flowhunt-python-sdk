@@ -36,8 +36,8 @@ class TestAnnotationProgressDailyPointResponse(unittest.TestCase):
         if include_optional:
             return AnnotationProgressDailyPointResponse(
                 var_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                value = ERROR_TO_EXAMPLE_VALUE,
-                reference_value = ERROR_TO_EXAMPLE_VALUE
+                value = '',
+                reference_value = ''
             )
         else:
             return AnnotationProgressDailyPointResponse(

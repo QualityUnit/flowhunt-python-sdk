@@ -39,7 +39,8 @@ class TestInhouseAttachment(unittest.TestCase):
                 file_type = 'text/plain',
                 file_id = '123e45676614174000',
                 type = file,
-                source = 'inhouse'
+                source = 'inhouse',
+                private = True
             )
         else:
             return InhouseAttachment(

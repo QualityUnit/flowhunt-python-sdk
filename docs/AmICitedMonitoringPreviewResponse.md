@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **delta** | [**AmICitedMonitoringDeltaResponse**](AmICitedMonitoringDeltaResponse.md) |  | 
 **allowance_after** | [**AmICitedMonitoringProjectedAllowanceResponse**](AmICitedMonitoringProjectedAllowanceResponse.md) |  | 
 **deduplicated_count** | **int** |  | 
-**period_end** | **datetime** |  | [optional] 
+**period_end** | **str** |  | [optional] 
 
 ## Example
 

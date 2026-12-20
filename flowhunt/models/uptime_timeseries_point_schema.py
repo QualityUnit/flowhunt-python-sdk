@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,14 +26,15 @@ class UptimeTimeseriesPointSchema(BaseModel):
     """
     One bucket of the availability, response-time, and page-size chart.
     """ # noqa: E501
-    bucket_start: datetime
+    bucket_start: StrictStr
     checks: StrictInt
     up_checks: StrictInt
     maintenance_checks: StrictInt
+    blocked_checks: Optional[StrictInt] = 0
     avg_response_time_ms: Optional[Union[StrictFloat, StrictInt]] = None
     avg_response_bytes: Optional[Union[StrictFloat, StrictInt]] = None
     uptime_ratio: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["bucket_start", "checks", "up_checks", "maintenance_checks", "avg_response_time_ms", "avg_response_bytes", "uptime_ratio"]
+    __properties: ClassVar[List[str]] = ["bucket_start", "checks", "up_checks", "maintenance_checks", "blocked_checks", "avg_response_time_ms", "avg_response_bytes", "uptime_ratio"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,6 +91,7 @@ class UptimeTimeseriesPointSchema(BaseModel):
             "checks": obj.get("checks"),
             "up_checks": obj.get("up_checks"),
             "maintenance_checks": obj.get("maintenance_checks"),
+            "blocked_checks": obj.get("blocked_checks") if obj.get("blocked_checks") is not None else 0,
             "avg_response_time_ms": obj.get("avg_response_time_ms"),
             "avg_response_bytes": obj.get("avg_response_bytes"),
             "uptime_ratio": obj.get("uptime_ratio")

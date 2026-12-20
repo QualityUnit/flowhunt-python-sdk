@@ -25,9 +25,9 @@ from flowhunt.models.am_i_cited_ai_keyword_volumes_response import AmICitedAiKey
 from flowhunt.models.am_i_cited_ranked_keywords_request import AmICitedRankedKeywordsRequest
 from flowhunt.models.am_i_cited_ranked_keywords_response import AmICitedRankedKeywordsResponse
 from flowhunt.models.am_i_cited_unified_keywords_response import AmICitedUnifiedKeywordsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.brand_segment import BrandSegment
 from flowhunt.models.demand_keyword_sort import DemandKeywordSort
-from flowhunt.models.sort_order import SortOrder
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -636,7 +636,7 @@ class AmICitedKeywordsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         brand_segment: Optional[BrandSegment] = None,
         sort_by: Optional[DemandKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         organic_window: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=80)]], Field(max_length=2)]] = None,
@@ -677,7 +677,7 @@ class AmICitedKeywordsApi:
         :param sort_by:
         :type sort_by: DemandKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -756,7 +756,7 @@ class AmICitedKeywordsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         brand_segment: Optional[BrandSegment] = None,
         sort_by: Optional[DemandKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         organic_window: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=80)]], Field(max_length=2)]] = None,
@@ -797,7 +797,7 @@ class AmICitedKeywordsApi:
         :param sort_by:
         :type sort_by: DemandKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -876,7 +876,7 @@ class AmICitedKeywordsApi:
         comparison_end_date: Annotated[Optional[date], Field(description="Last day of the comparison window, inclusive")] = None,
         brand_segment: Optional[BrandSegment] = None,
         sort_by: Optional[DemandKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
         organic_window: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=80)]], Field(max_length=2)]] = None,
@@ -917,7 +917,7 @@ class AmICitedKeywordsApi:
         :param sort_by:
         :type sort_by: DemandKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

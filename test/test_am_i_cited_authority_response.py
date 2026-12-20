@@ -42,7 +42,7 @@ class TestAmICitedAuthorityResponse(unittest.TestCase):
                     start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
                 state = 'never',
-                last_refreshed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_refreshed_at = '',
                 items = [
                     flowhunt.models.am_i_cited_authority_row_response.AmICitedAuthorityRowResponse(
                         scope = 'domain', 

@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from datetime import date
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.site_audit_params_schema import SiteAuditParamsSchema
 from typing import Optional, Set
@@ -45,16 +45,19 @@ class SiteAuditRunSchema(BaseModel):
     params: SiteAuditParamsSchema
     scan_date: Optional[date] = None
     parent_run_id: Optional[StrictStr] = None
-    scheduled_for: Optional[datetime] = None
-    quote_expires_at: Optional[datetime] = None
-    confirmed_at: Optional[datetime] = None
-    started_at: Optional[datetime] = None
-    finished_at: Optional[datetime] = None
-    last_progress_at: Optional[datetime] = None
-    created_at: datetime
+    scheduled_for: Optional[StrictStr] = None
+    quote_expires_at: Optional[StrictStr] = None
+    confirmed_at: Optional[StrictStr] = None
+    started_at: Optional[StrictStr] = None
+    finished_at: Optional[StrictStr] = None
+    last_progress_at: Optional[StrictStr] = None
+    created_at: StrictStr
     last_error: Optional[StrictStr] = None
     progress: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["run_id", "domain_id", "status", "stop_reason", "url_total", "urls_planned", "urls_fetched", "urls_failed", "links_found", "quoted_micro_credits", "charged_micro_credits", "quoted_credits", "charged_credits", "current_rps", "params", "scan_date", "parent_run_id", "scheduled_for", "quote_expires_at", "confirmed_at", "started_at", "finished_at", "last_progress_at", "created_at", "last_error", "progress"]
+    pages_per_minute: Optional[Union[StrictFloat, StrictInt]] = None
+    estimated_finish_at: Optional[StrictStr] = None
+    slowed_down: Optional[StrictBool] = False
+    __properties: ClassVar[List[str]] = ["run_id", "domain_id", "status", "stop_reason", "url_total", "urls_planned", "urls_fetched", "urls_failed", "links_found", "quoted_micro_credits", "charged_micro_credits", "quoted_credits", "charged_credits", "current_rps", "params", "scan_date", "parent_run_id", "scheduled_for", "quote_expires_at", "confirmed_at", "started_at", "finished_at", "last_progress_at", "created_at", "last_error", "progress", "pages_per_minute", "estimated_finish_at", "slowed_down"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -135,7 +138,10 @@ class SiteAuditRunSchema(BaseModel):
             "last_progress_at": obj.get("last_progress_at"),
             "created_at": obj.get("created_at"),
             "last_error": obj.get("last_error"),
-            "progress": obj.get("progress")
+            "progress": obj.get("progress"),
+            "pages_per_minute": obj.get("pages_per_minute"),
+            "estimated_finish_at": obj.get("estimated_finish_at"),
+            "slowed_down": obj.get("slowed_down") if obj.get("slowed_down") is not None else False
         })
         return _obj
 

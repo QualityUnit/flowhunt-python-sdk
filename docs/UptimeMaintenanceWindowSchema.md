@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 **domain_id** | **str** |  | [optional] 
 **monitor_id** | **str** |  | [optional] 
 **title** | **str** |  | 
-**starts_at** | **datetime** |  | 
-**ends_at** | **datetime** |  | 
+**starts_at** | **str** |  | 
+**ends_at** | **str** |  | 
 **recurrence** | **str** |  | 
 **enabled** | **bool** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

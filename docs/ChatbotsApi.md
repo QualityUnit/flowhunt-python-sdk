@@ -361,7 +361,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_chatbot**
-> ChatbotResponse get_chatbot(chatbot_id, workspace_id)
+> ChatbotEmbedResponse get_chatbot(chatbot_id, workspace_id)
 
 Get Chatbot
 
@@ -377,7 +377,7 @@ a signed-in user with workspace ``READ`` gets the full response (#7268).
 
 ```python
 import flowhunt
-from flowhunt.models.chatbot_response import ChatbotResponse
+from flowhunt.models.chatbot_embed_response import ChatbotEmbedResponse
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -416,7 +416,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ChatbotResponse**](ChatbotResponse.md)
+[**ChatbotEmbedResponse**](ChatbotEmbedResponse.md)
 
 ### Authorization
 

@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**get_setup_status**](AmICitedAnalyticsApi.md#get_setup_status) | **GET** /v2/amicited/analytics/setup-status | Get Setup Status
 [**get_shopping_metrics**](AmICitedAnalyticsApi.md#get_shopping_metrics) | **GET** /v2/amicited/analytics/shopping | Get Shopping Metrics
 [**get_source_detail**](AmICitedAnalyticsApi.md#get_source_detail) | **GET** /v2/amicited/analytics/source-detail | Get Source Detail
+[**get_source_groups**](AmICitedAnalyticsApi.md#get_source_groups) | **GET** /v2/amicited/analytics/sources-metrics/groups | Get Source Groups
 [**get_source_urls**](AmICitedAnalyticsApi.md#get_source_urls) | **GET** /v2/amicited/analytics/sources-metrics/urls | Get Source Urls
 [**get_sources_metrics**](AmICitedAnalyticsApi.md#get_sources_metrics) | **GET** /v2/amicited/analytics/sources-metrics | Get Sources Metrics
 [**list_prompt_citation_reports**](AmICitedAnalyticsApi.md#list_prompt_citation_reports) | **GET** /v2/amicited/analytics/prompt-citation-analysis/reports | List Prompt Citation Reports
@@ -172,9 +173,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
     top_n = 5 # int | How many of the top-cited source domains to include alongside the brand's own domain. (optional) (default to 5)
-    provider = 'provider_example' # str | Restrict the series to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
-    tag_id = 'tag_id_example' # str | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
 
     try:
         # Get Citations Timeseries
@@ -198,9 +199,9 @@ Name | Type | Description  | Notes
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
  **top_n** | **int**| How many of the top-cited source domains to include alongside the brand&#39;s own domain. | [optional] [default to 5]
- **provider** | **str**| Restrict the series to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
- **tag_id** | **str**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
 
 ### Return type
 
@@ -281,9 +282,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
     recent_limit = 8 # int |  (optional) (default to 8)
-    provider = 'provider_example' # str | Restrict the whole dashboard to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
-    tag_id = 'tag_id_example' # str | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
 
     try:
         # Get Dashboard Metrics
@@ -307,9 +308,9 @@ Name | Type | Description  | Notes
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
  **recent_limit** | **int**|  | [optional] [default to 8]
- **provider** | **str**| Restrict the whole dashboard to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
- **tag_id** | **str**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
 
 ### Return type
 
@@ -1140,9 +1141,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | AmICited domain
     prompt_id = 'prompt_id_example' # str | Prompt to map
-    days = 30 # int | Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given (optional) (default to 30)
+    days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day (UTC) of a custom range; needs end_date (optional)
-    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
 
     try:
         # Get Prompt Semantic Map
@@ -1163,9 +1164,9 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| AmICited domain | 
  **prompt_id** | **str**| Prompt to map | 
- **days** | **int**| Range (days) the per-domain weighted position score covers; ignored when start_date and end_date are given | [optional] [default to 30]
+ **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day (UTC) of a custom range; needs end_date | [optional] 
- **end_date** | **date**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] 
+ **end_date** | **date**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] 
 
 ### Return type
 
@@ -1280,7 +1281,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_prompts_metrics**
-> AmICitedPromptsMetricsResponse get_prompts_metrics(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, search=search, limit=limit, offset=offset, status=status, schedule=schedule, article=article, intent=intent, prompt_id=prompt_id)
+> AmICitedPromptsMetricsResponse get_prompts_metrics(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, search=search, limit=limit, offset=offset, status=status, schedule=schedule, collector=collector, article=article, intent=intent, prompt_id=prompt_id)
 
 Get Prompts Metrics
 
@@ -1337,21 +1338,22 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
-    tag_id = 'tag_id_example' # str | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
     search = 'search_example' # str | Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. (optional)
     limit = 500 # int | How many prompt rows to return. Defaults to the whole set. (optional) (default to 500)
     offset = 0 # int | Row offset the page starts at. (optional) (default to 0)
     status = 'status_example' # str | Restrict the returned rows to one citation outcome ('cited', 'missing') or scrape-lifecycle state ('processing', 'failed'). Omit for all. Does not affect the header stats. (optional)
     schedule = flowhunt.AmICitedPromptSchedule() # AmICitedPromptSchedule | Restrict the returned rows to one scan cadence (e.g. 'daily'). Omit for all cadences. (optional)
+    collector = 'collector_example' # str | Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
     article = 'article_example' # str | Restrict the returned rows to the prompts that have already produced an article ('with') or have not produced one yet ('without'). Omit for both. Does not affect the header stats. (optional)
     intent = 'intent_example' # str | Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. (optional)
     prompt_id = ['prompt_id_example'] # List[str] | Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. (optional)
 
     try:
         # Get Prompts Metrics
-        api_response = api_instance.get_prompts_metrics(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, search=search, limit=limit, offset=offset, status=status, schedule=schedule, article=article, intent=intent, prompt_id=prompt_id)
+        api_response = api_instance.get_prompts_metrics(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, search=search, limit=limit, offset=offset, status=status, schedule=schedule, collector=collector, article=article, intent=intent, prompt_id=prompt_id)
         print("The response of AmICitedAnalyticsApi->get_prompts_metrics:\n")
         pprint(api_response)
     except Exception as e:
@@ -1370,14 +1372,15 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
- **tag_id** | **str**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
  **search** | **str**| Case-insensitive substring match on the prompt text. Omit or empty for no text filter. Stacks with the other filters. | [optional] 
  **limit** | **int**| How many prompt rows to return. Defaults to the whole set. | [optional] [default to 500]
  **offset** | **int**| Row offset the page starts at. | [optional] [default to 0]
  **status** | **str**| Restrict the returned rows to one citation outcome (&#39;cited&#39;, &#39;missing&#39;) or scrape-lifecycle state (&#39;processing&#39;, &#39;failed&#39;). Omit for all. Does not affect the header stats. | [optional] 
  **schedule** | [**AmICitedPromptSchedule**](.md)| Restrict the returned rows to one scan cadence (e.g. &#39;daily&#39;). Omit for all cadences. | [optional] 
+ **collector** | **str**| Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | [optional] 
  **article** | **str**| Restrict the returned rows to the prompts that have already produced an article (&#39;with&#39;) or have not produced one yet (&#39;without&#39;). Omit for both. Does not affect the header stats. | [optional] 
  **intent** | **str**| Restrict the returned rows to the prompts whose search intent is this one. A prompt nothing has labelled yet is excluded by any intent. Omit for every prompt. Does not affect the header stats. | [optional] 
  **prompt_id** | [**List[str]**](str.md)| Restrict the returned rows to these prompts (repeat the parameter for several). Omit for every prompt. Does not affect the header stats. | [optional] 
@@ -1405,7 +1408,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_setup_status**
-> AmICitedSetupStatusResponse get_setup_status(workspace_id)
+> AmICitedSetupStatusResponse get_setup_status(workspace_id, domain_id=domain_id)
 
 Get Setup Status
 
@@ -1453,10 +1456,11 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.AmICitedAnalyticsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
+    domain_id = 'domain_id_example' # str | Domain to report on; omit before a domain exists (optional)
 
     try:
         # Get Setup Status
-        api_response = api_instance.get_setup_status(workspace_id)
+        api_response = api_instance.get_setup_status(workspace_id, domain_id=domain_id)
         print("The response of AmICitedAnalyticsApi->get_setup_status:\n")
         pprint(api_response)
     except Exception as e:
@@ -1471,6 +1475,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
+ **domain_id** | **str**| Domain to report on; omit before a domain exists | [optional] 
 
 ### Return type
 
@@ -1546,9 +1551,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict every figure to the product cards one provider showed: 'chatgpt' or 'GoogleSearch'. Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
-    tag_id = 'tag_id_example' # str | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
     placement = flowhunt.ShoppingPlacement() # ShoppingPlacement | 'free' for ChatGPT's product cards and Google's free listings, 'ads' for Google Shopping ads. Omit for both. (optional)
 
     try:
@@ -1572,9 +1577,9 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict every figure to the product cards one provider showed: &#39;chatgpt&#39; or &#39;GoogleSearch&#39;. Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
- **tag_id** | **str**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
  **placement** | [**ShoppingPlacement**](.md)| &#39;free&#39; for ChatGPT&#39;s product cards and Google&#39;s free listings, &#39;ads&#39; for Google Shopping ads. Omit for both. | [optional] 
 
 ### Return type
@@ -1600,13 +1605,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_source_detail**
-> AmICitedSourceDetailResponse get_source_detail(workspace_id, domain_id, host, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country)
+> AmICitedSourceDetailResponse get_source_detail(workspace_id, domain_id, host, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id)
 
 Get Source Detail
 
 Drill-down for one cited host (the Sources drawer): its top cited pages
 and the individual AI responses that cited it, each resolved back to the
-prompt it answered. Optionally scoped to a single provider.
+prompt it answered.
 
 ### Example
 
@@ -1651,12 +1656,13 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict the pages/responses to a single AI provider. Omit for all. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
 
     try:
         # Get Source Detail
-        api_response = api_instance.get_source_detail(workspace_id, domain_id, host, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country)
+        api_response = api_instance.get_source_detail(workspace_id, domain_id, host, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id)
         print("The response of AmICitedAnalyticsApi->get_source_detail:\n")
         pprint(api_response)
     except Exception as e:
@@ -1676,12 +1682,122 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict the pages/responses to a single AI provider. Omit for all. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
 
 ### Return type
 
 [**AmICitedSourceDetailResponse**](AmICitedSourceDetailResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_source_groups**
+> AmICitedSourceGroupsResponse get_source_groups(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, segment=segment, url_query=url_query, group_by=group_by, limit=limit, offset=offset)
+
+Get Source Groups
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_source_groups_response import AmICitedSourceGroupsResponse
+from flowhunt.models.citation_segment import CitationSegment
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedAnalyticsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    domain_id = 'domain_id_example' # str | AmICited domain to summarise
+    days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
+    start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
+    end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
+    country = 'country_example' # str | Restrict the rows to a single tracking country. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
+    segment = flowhunt.CitationSegment() # CitationSegment | Narrow to one slice of the cited sources. (optional)
+    url_query = 'url_query_example' # str | Keep only cited URLs containing this text (case-insensitive). (optional)
+    group_by = domain # str |  (optional) (default to domain)
+    limit = 25 # int | How many groups to return. (optional) (default to 25)
+    offset = 0 # int | Row offset the page starts at. (optional) (default to 0)
+
+    try:
+        # Get Source Groups
+        api_response = api_instance.get_source_groups(workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date, provider=provider, country=country, tag_id=tag_id, segment=segment, url_query=url_query, group_by=group_by, limit=limit, offset=offset)
+        print("The response of AmICitedAnalyticsApi->get_source_groups:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedAnalyticsApi->get_source_groups: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**| Workspace scope | 
+ **domain_id** | **str**| AmICited domain to summarise | 
+ **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
+ **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
+ **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
+ **country** | **str**| Restrict the rows to a single tracking country. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
+ **segment** | [**CitationSegment**](.md)| Narrow to one slice of the cited sources. | [optional] 
+ **url_query** | **str**| Keep only cited URLs containing this text (case-insensitive). | [optional] 
+ **group_by** | **str**|  | [optional] [default to domain]
+ **limit** | **int**| How many groups to return. | [optional] [default to 25]
+ **offset** | **int**| Row offset the page starts at. | [optional] [default to 0]
+
+### Return type
+
+[**AmICitedSourceGroupsResponse**](AmICitedSourceGroupsResponse.md)
 
 ### Authorization
 
@@ -1755,9 +1871,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict the rows to a single AI provider. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict the rows to a single tracking country. (optional)
-    tag_id = 'tag_id_example' # str | Restrict the rows to prompts assigned to this tag. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
     segment = flowhunt.CitationSegment() # CitationSegment | Narrow to one slice of the cited sources. (optional)
     url_query = 'url_query_example' # str | Keep only cited URLs containing this text (case-insensitive). (optional)
     page_type = 'page_type_example' # str | Keep only pages with this page type. (optional)
@@ -1787,9 +1903,9 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict the rows to a single AI provider. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict the rows to a single tracking country. | [optional] 
- **tag_id** | **str**| Restrict the rows to prompts assigned to this tag. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
  **segment** | [**CitationSegment**](.md)| Narrow to one slice of the cited sources. | [optional] 
  **url_query** | **str**| Keep only cited URLs containing this text (case-insensitive). | [optional] 
  **page_type** | **str**| Keep only pages with this page type. | [optional] 
@@ -1873,9 +1989,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     days = 30 # int | Window size ending today (UTC). (optional) (default to 30)
     start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
     end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
-    provider = 'provider_example' # str | Restrict every figure to a single AI provider (e.g. 'chatgpt', 'google_ai_overview'). Omit for all providers. (optional)
+    provider = 'provider_example' # str | Any of 1–32 comma-separated provider slugs. (optional)
     country = 'country_example' # str | Restrict results to a single tracking country (ISO alpha-2, e.g. 'US', 'DE'). Omit for all countries. (optional)
-    tag_id = 'tag_id_example' # str | Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. (optional)
+    tag_id = 'tag_id_example' # str | Any of 1–100 comma-separated tag UUIDs. (optional)
     segment = flowhunt.CitationSegment() # CitationSegment | Narrow every figure to one slice of the cited sources: 'offsite' (every host but the tracked domain), a platform ('youtube', 'linkedin', 'reddit', 'facebook', 'medium', 'wikipedia', 'x'), or a source type ('ugc' for every platform, 'edu', 'org', 'other'). Omit for all sources. (optional)
     url_query = 'url_query_example' # str | Narrow every figure to cited URLs containing this text (case-insensitive). (optional)
 
@@ -1900,9 +2016,9 @@ Name | Type | Description  | Notes
  **days** | **int**| Window size ending today (UTC). | [optional] [default to 30]
  **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
  **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
- **provider** | **str**| Restrict every figure to a single AI provider (e.g. &#39;chatgpt&#39;, &#39;google_ai_overview&#39;). Omit for all providers. | [optional] 
+ **provider** | **str**| Any of 1–32 comma-separated provider slugs. | [optional] 
  **country** | **str**| Restrict results to a single tracking country (ISO alpha-2, e.g. &#39;US&#39;, &#39;DE&#39;). Omit for all countries. | [optional] 
- **tag_id** | **str**| Restrict results to prompts assigned to this tag. Omit for all tagged and untagged prompts. | [optional] 
+ **tag_id** | **str**| Any of 1–100 comma-separated tag UUIDs. | [optional] 
  **segment** | [**CitationSegment**](.md)| Narrow every figure to one slice of the cited sources: &#39;offsite&#39; (every host but the tracked domain), a platform (&#39;youtube&#39;, &#39;linkedin&#39;, &#39;reddit&#39;, &#39;facebook&#39;, &#39;medium&#39;, &#39;wikipedia&#39;, &#39;x&#39;), or a source type (&#39;ugc&#39; for every platform, &#39;edu&#39;, &#39;org&#39;, &#39;other&#39;). Omit for all sources. | [optional] 
  **url_query** | **str**| Narrow every figure to cited URLs containing this text (case-insensitive). | [optional] 
 

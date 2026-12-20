@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.am_i_cited_ads_radar_ad_prompt import AmICitedAdsRadarAdPrompt
@@ -40,8 +39,8 @@ class AmICitedAdsRadarAd(BaseModel):
     avg_position: Optional[Union[StrictFloat, StrictInt]] = None
     providers: Dict[str, StrictInt]
     prompts: Optional[List[AmICitedAdsRadarAdPrompt]] = None
-    first_seen: Optional[datetime] = None
-    last_seen: Optional[datetime] = None
+    first_seen: Optional[StrictStr] = None
+    last_seen: Optional[StrictStr] = None
     own: Optional[StrictBool] = False
     __properties: ClassVar[List[str]] = ["title", "snippet", "url", "domain", "image_url", "advertiser", "advertiser_url", "advertiser_favicon_url", "appearances", "avg_position", "providers", "prompts", "first_seen", "last_seen", "own"]
 

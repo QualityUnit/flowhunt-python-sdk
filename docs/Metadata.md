@@ -69,6 +69,7 @@ Name | Type | Description | Notes
 **file_name** | **str** | File name | 
 **file_type** | **str** | File type | [optional] 
 **document_type** | **str** | Type of document (e.g., google_sheets) | 
+**private** | **bool** | Stored in the private bucket | [optional] [default to False]
 **slug** | **str** | Integration slug that is missing | 
 **integration_url** | **str** | URL for the user to set up the integration | 
 **document_id** | **str** | ID of the document requiring access | 

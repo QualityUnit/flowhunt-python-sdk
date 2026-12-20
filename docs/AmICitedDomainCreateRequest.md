@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **brand_name** | **str** | Optional brand name. If omitted, one is guessed from the domain. | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] 
+**visibility_only** | **bool** |  | [optional] [default to False]
 
 ## Example
 

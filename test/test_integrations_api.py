@@ -26,6 +26,13 @@ class TestIntegrationsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_complete_integration_callback(self) -> None:
+        """Test case for complete_integration_callback
+
+        Complete Integration Callback
+        """
+        pass
+
     def test_content_updated(self) -> None:
         """Test case for content_updated
 
@@ -310,6 +317,13 @@ class TestIntegrationsApi(unittest.TestCase):
         """Test case for get_wordpress_sites
 
         Get Wordpress Sites
+        """
+        pass
+
+    def test_integration_authorize(self) -> None:
+        """Test case for integration_authorize
+
+        Integration Authorize
         """
         pass
 

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -28,16 +27,16 @@ class TechnicalHealthSchema(BaseModel):
     Latest SSL / DNS / domain-registration snapshot for a monitor.  An empty ``domain_expires_at`` has two readings and the two flags tell them apart. ``domain_registration_data_available`` False means the registry publishes nothing over RDAP. ``domain_not_found`` True means the registry does publish and has no record of this host, so the host is unregistered or misspelled. Both default to the pre-existing reading so snapshots stored before the flags existed keep their meaning.
     """ # noqa: E501
     host: StrictStr
-    checked_at: datetime
+    checked_at: StrictStr
     ssl_ok: Optional[StrictBool] = None
-    ssl_expires_at: Optional[datetime] = None
+    ssl_expires_at: Optional[StrictStr] = None
     ssl_days_remaining: Optional[StrictInt] = None
     ssl_issuer: Optional[StrictStr] = None
     ssl_error: Optional[StrictStr] = None
     dns_ok: Optional[StrictBool] = None
     dns_addresses: Optional[List[StrictStr]] = None
     dns_error: Optional[StrictStr] = None
-    domain_expires_at: Optional[datetime] = None
+    domain_expires_at: Optional[StrictStr] = None
     domain_days_remaining: Optional[StrictInt] = None
     domain_registrar: Optional[StrictStr] = None
     domain_error: Optional[StrictStr] = None

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -28,7 +27,7 @@ class DomainRegistrationSchema(BaseModel):
     RDAP registration details for the reviewed homepage's domain.  ``registration_data_available`` False means the registry publishes nothing over RDAP, which is why only ``host`` is filled in and ``error`` is not set. ``not_found`` True means the registry does publish, and has no record of this domain: it is unregistered or misspelled. Both default to the pre-existing reading so reviews stored before the flags existed keep rendering as they do today.
     """ # noqa: E501
     host: Optional[StrictStr] = None
-    expires_at: Optional[datetime] = None
+    expires_at: Optional[StrictStr] = None
     days_remaining: Optional[StrictInt] = None
     registrar: Optional[StrictStr] = None
     error: Optional[StrictStr] = None

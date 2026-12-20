@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,9 +27,10 @@ class AmICitedPromptTrendSeries(BaseModel):
     A single host's value series for the prompt trend chart.
     """ # noqa: E501
     label: StrictStr
+    domain: Optional[StrictStr] = None
     is_you: StrictBool
     data: List[Union[StrictFloat, StrictInt]]
-    __properties: ClassVar[List[str]] = ["label", "is_you", "data"]
+    __properties: ClassVar[List[str]] = ["label", "domain", "is_you", "data"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +84,7 @@ class AmICitedPromptTrendSeries(BaseModel):
 
         _obj = cls.model_validate({
             "label": obj.get("label"),
+            "domain": obj.get("domain"),
             "is_you": obj.get("is_you"),
             "data": obj.get("data")
         })

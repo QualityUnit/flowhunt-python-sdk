@@ -36,9 +36,9 @@ class TestTechnicalHealthSchema(unittest.TestCase):
         if include_optional:
             return TechnicalHealthSchema(
                 host = '',
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
                 ssl_ok = True,
-                ssl_expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                ssl_expires_at = '',
                 ssl_days_remaining = 56,
                 ssl_issuer = '',
                 ssl_error = '',
@@ -47,7 +47,7 @@ class TestTechnicalHealthSchema(unittest.TestCase):
                     ''
                     ],
                 dns_error = '',
-                domain_expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                domain_expires_at = '',
                 domain_days_remaining = 56,
                 domain_registrar = '',
                 domain_error = '',
@@ -57,7 +57,7 @@ class TestTechnicalHealthSchema(unittest.TestCase):
         else:
             return TechnicalHealthSchema(
                 host = '',
-                checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                checked_at = '',
         )
         """
 

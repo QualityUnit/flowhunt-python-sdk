@@ -44,7 +44,8 @@ class TestAmICitedMonitoringProposal(unittest.TestCase):
                     flowhunt.models.am_i_cited_monitoring_proposal_prompt.AmICitedMonitoringProposalPrompt(
                         content = '0', 
                         country = 'US', )
-                    ]
+                    ],
+                update_duplicates = True
             )
         else:
             return AmICitedMonitoringProposal(

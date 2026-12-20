@@ -27,7 +27,7 @@ class FlowSessionInvokeRequest(BaseModel):
     """
     FlowSessionInvokeRequest
     """ # noqa: E501
-    message: Annotated[str, Field(strict=True, max_length=16384)] = Field(description="The message")
+    message: StrictStr = Field(description="The message")
     post_back_url: Optional[StrictStr] = Field(default=None, description="The postback URL")
     interactive_auth_enabled: Optional[StrictBool] = Field(default=False, description="Allow signed-in MCP OAuth for this invocation")
     interactive_auth_return_route: Optional[StrictStr] = Field(default=None, description="Same-origin AI Studio route to restore after OAuth")

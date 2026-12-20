@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **subscriber_id** | **str** |  | 
 **status_page_id** | **str** |  | 
 **email** | **str** |  | 
-**confirmed_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
+**confirmed_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
 
 ## Example
 

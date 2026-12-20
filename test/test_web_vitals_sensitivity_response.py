@@ -56,8 +56,8 @@ class TestWebVitalsSensitivityResponse(unittest.TestCase):
                     known_urls = 56, 
                     good_urls = 56, ),
                 top_urls = 56,
-                source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                source_at = '',
+                computed_at = '',
                 algorithm_version = 56
             )
         else:
@@ -83,7 +83,7 @@ class TestWebVitalsSensitivityResponse(unittest.TestCase):
                     known_urls = 56, 
                     good_urls = 56, ),
                 top_urls = 56,
-                computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                computed_at = '',
                 algorithm_version = 56,
         )
         """

@@ -13,19 +13,20 @@ Name | Type | Description | Notes
 **content** | **str** |  | 
 **country** | **str** |  | [optional] 
 **status** | [**AmICitedPromptStatus**](AmICitedPromptStatus.md) |  | 
-**status_timestamp** | **datetime** |  | 
+**status_timestamp** | **str** |  | 
 **schedule** | [**AmICitedPromptSchedule**](AmICitedPromptSchedule.md) |  | 
 **semantic_map_enabled** | **bool** |  | [optional] [default to False]
 **providers** | **List[str]** |  | [optional] 
+**collector** | **str** | &#39;desktop&#39; when AmICited Desktop checks this prompt on the user&#39;s computer and the cloud never runs it; null for a cloud prompt. | [optional] 
 **search_volume** | **int** |  | [optional] 
 **freshness_sensitivity** | **int** |  | [optional] 
 **freshness_sensitivity_evidence** | [**FreshnessSensitivityEvidenceResponse**](FreshnessSensitivityEvidenceResponse.md) |  | [optional] 
 **web_vitals_sensitivity** | [**WebVitalsSensitivityResponse**](WebVitalsSensitivityResponse.md) |  | [optional] 
 **cpc** | **float** |  | [optional] 
 **competition** | **float** |  | [optional] 
-**volume_fetched_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**volume_fetched_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

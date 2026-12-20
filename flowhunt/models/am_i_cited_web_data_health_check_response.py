@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -35,7 +35,7 @@ class AmICitedWebDataHealthCheckResponse(BaseModel):
     delta: Union[StrictFloat, StrictInt]
     tolerance: Union[StrictFloat, StrictInt]
     detail: StrictStr
-    checked_at: datetime
+    checked_at: StrictStr
     stale: Optional[StrictBool] = False
     __properties: ClassVar[List[str]] = ["check_date", "check_name", "status", "observed", "expected", "delta", "tolerance", "detail", "checked_at", "stale"]
 

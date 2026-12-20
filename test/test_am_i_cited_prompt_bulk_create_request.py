@@ -46,7 +46,8 @@ class TestAmICitedPromptBulkCreateRequest(unittest.TestCase):
                 country = 'US',
                 providers = [
                     ''
-                    ]
+                    ],
+                update_duplicates = True
             )
         else:
             return AmICitedPromptBulkCreateRequest(

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -32,10 +31,12 @@ class AIStudioMCPClientConnection(BaseModel):
     client_name: StrictStr
     dynamically_registered: StrictBool
     scope: StrictStr
-    connected_at: datetime
-    last_refreshed_at: datetime
-    expires_at: datetime
-    __properties: ClassVar[List[str]] = ["connection_id", "client_id", "client_name", "dynamically_registered", "scope", "connected_at", "last_refreshed_at", "expires_at"]
+    connected_at: StrictStr
+    last_refreshed_at: StrictStr
+    expires_at: StrictStr
+    shared_with_other_workspaces: StrictBool
+    revoke_ends_connection: StrictBool
+    __properties: ClassVar[List[str]] = ["connection_id", "client_id", "client_name", "dynamically_registered", "scope", "connected_at", "last_refreshed_at", "expires_at", "shared_with_other_workspaces", "revoke_ends_connection"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,7 +96,9 @@ class AIStudioMCPClientConnection(BaseModel):
             "scope": obj.get("scope"),
             "connected_at": obj.get("connected_at"),
             "last_refreshed_at": obj.get("last_refreshed_at"),
-            "expires_at": obj.get("expires_at")
+            "expires_at": obj.get("expires_at"),
+            "shared_with_other_workspaces": obj.get("shared_with_other_workspaces"),
+            "revoke_ends_connection": obj.get("revoke_ends_connection")
         })
         return _obj
 

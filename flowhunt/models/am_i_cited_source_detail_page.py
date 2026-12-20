@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -33,7 +32,7 @@ class AmICitedSourceDetailPage(BaseModel):
     citations: StrictInt
     engines: List[StrictStr]
     prompt_ids: Optional[List[StrictStr]] = None
-    last: Optional[datetime] = None
+    last: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["url", "path", "title", "citations", "engines", "prompt_ids", "last"]
 
     model_config = ConfigDict(

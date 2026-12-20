@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **list_id** | **str** |  | 
 **name** | **str** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 **member_count** | **int** |  | 
 **unsubscribed_count** | **int** |  | 
 

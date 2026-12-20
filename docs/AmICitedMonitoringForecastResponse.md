@@ -7,8 +7,8 @@ Paginated monitoring forecast with allowance and owner-wide aggregate.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scope** | **str** |  | 
-**period_start** | **datetime** |  | 
-**period_end** | **datetime** |  | 
+**period_start** | **str** |  | 
+**period_end** | **str** |  | 
 **billing_mode** | **str** |  | 
 **allowance** | [**AmICitedMonitoringAllowanceResponse**](AmICitedMonitoringAllowanceResponse.md) |  | 
 **summary** | [**AmICitedMonitoringSummaryResponse**](AmICitedMonitoringSummaryResponse.md) |  | 

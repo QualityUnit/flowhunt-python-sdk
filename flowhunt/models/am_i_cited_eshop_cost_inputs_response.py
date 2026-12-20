@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,23 +33,9 @@ class AmICitedEshopCostInputsResponse(BaseModel):
     shipping_net_per_order_micros: StrictInt
     shipping_net_per_order_by_country: Dict[str, StrictInt]
     fixed_monthly_overhead_micros: StrictInt
-    payment_fee_pct: Annotated[str, Field(strict=True)]
-    missing_cost_margin_pct: Annotated[str, Field(strict=True)]
+    payment_fee_pct: StrictStr
+    missing_cost_margin_pct: StrictStr
     __properties: ClassVar[List[str]] = ["effective_from", "effective_to", "packaging_cost_per_order_micros", "shipping_net_per_order_micros", "shipping_net_per_order_by_country", "fixed_monthly_overhead_micros", "payment_fee_pct", "missing_cost_margin_pct"]
-
-    @field_validator('payment_fee_pct')
-    def payment_fee_pct_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('missing_cost_margin_pct')
-    def missing_cost_margin_pct_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

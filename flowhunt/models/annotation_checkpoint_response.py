@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.annotation_evaluation_response import AnnotationEvaluationResponse
@@ -38,10 +38,10 @@ class AnnotationCheckpointResponse(BaseModel):
     final_verdict: Optional[FinalVerdict] = None
     resolved_by_user_id: Optional[StrictStr] = None
     resolved_reason: Optional[StrictStr] = None
-    resolved_at: Optional[datetime] = None
+    resolved_at: Optional[StrictStr] = None
     resolved_evaluation_id: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     latest_evaluation: Optional[AnnotationEvaluationResponse] = None
     __properties: ClassVar[List[str]] = ["checkpoint_id", "expectation_id", "horizon_days", "evaluate_on", "status", "final_verdict", "resolved_by_user_id", "resolved_reason", "resolved_at", "resolved_evaluation_id", "created_at", "updated_at", "latest_evaluation"]
 

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -29,7 +28,7 @@ class AmICitedIdentitySpaceGenerationResponse(BaseModel):
     """ # noqa: E501
     generation_id: StrictStr
     fingerprint: StrictStr
-    published_at: datetime
+    published_at: StrictStr
     __properties: ClassVar[List[str]] = ["generation_id", "fingerprint", "published_at"]
 
     model_config = ConfigDict(

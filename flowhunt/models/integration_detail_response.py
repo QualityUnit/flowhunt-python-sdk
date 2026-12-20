@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -30,7 +29,7 @@ class IntegrationDetailResponse(BaseModel):
     slug: StrictStr = Field(description="The type of the integration.")
     integration_id: Optional[StrictStr] = None
     integration_name: StrictStr = Field(description="The name of the integration.")
-    created_at: datetime = Field(description="The creation date of the integration.")
+    created_at: StrictStr = Field(description="The creation date of the integration.")
     metadata: Optional[Any] = None
     __properties: ClassVar[List[str]] = ["slug", "integration_id", "integration_name", "created_at", "metadata"]
 

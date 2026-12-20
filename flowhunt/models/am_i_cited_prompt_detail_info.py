@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.freshness_sensitivity_evidence_response import FreshnessSensitivityEvidenceResponse
 from flowhunt.models.web_vitals_sensitivity_response import WebVitalsSensitivityResponse
@@ -35,6 +35,7 @@ class AmICitedPromptDetailInfo(BaseModel):
     country: Optional[StrictStr] = None
     tag_id: Optional[StrictStr] = None
     providers: Optional[List[StrictStr]] = None
+    collector: Optional[StrictStr] = Field(default=None, description="'desktop' when AmICited Desktop checks this prompt on the user's computer and the cloud never runs it; null for a cloud prompt.")
     status: StrictStr
     processing_status: StrictStr
     runs: StrictInt
@@ -44,7 +45,17 @@ class AmICitedPromptDetailInfo(BaseModel):
     web_vitals_sensitivity: Optional[WebVitalsSensitivityResponse] = None
     cpc: Optional[Union[StrictFloat, StrictInt]] = None
     competition: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["prompt_id", "content", "schedule", "semantic_map_enabled", "country", "tag_id", "providers", "status", "processing_status", "runs", "search_volume", "freshness_sensitivity", "freshness_sensitivity_evidence", "web_vitals_sensitivity", "cpc", "competition"]
+    __properties: ClassVar[List[str]] = ["prompt_id", "content", "schedule", "semantic_map_enabled", "country", "tag_id", "providers", "collector", "status", "processing_status", "runs", "search_volume", "freshness_sensitivity", "freshness_sensitivity_evidence", "web_vitals_sensitivity", "cpc", "competition"]
+
+    @field_validator('collector')
+    def collector_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['desktop']):
+            raise ValueError("must be one of enum values ('desktop')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -110,6 +121,7 @@ class AmICitedPromptDetailInfo(BaseModel):
             "country": obj.get("country"),
             "tag_id": obj.get("tag_id"),
             "providers": obj.get("providers"),
+            "collector": obj.get("collector"),
             "status": obj.get("status"),
             "processing_status": obj.get("processing_status"),
             "runs": obj.get("runs"),

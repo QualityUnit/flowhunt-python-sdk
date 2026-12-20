@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from flowhunt.models.annotation_category import AnnotationCategory
 from flowhunt.models.annotation_outcome import AnnotationOutcome
 from flowhunt.models.annotation_overlay_checkpoint_response import AnnotationOverlayCheckpointResponse
@@ -40,21 +39,11 @@ class AnnotationOverlayItemResponse(BaseModel):
     scope_label: StrictStr
     created_by_name: Optional[StrictStr] = None
     outcome: AnnotationOutcome
-    net_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
+    net_delta_percent: Optional[StrictStr] = None
     next_evaluate_on: Optional[date] = None
     checkpoint_count: StrictInt
     checkpoints: List[AnnotationOverlayCheckpointResponse]
     __properties: ClassVar[List[str]] = ["annotation_id", "event_date", "title", "category", "scope_type", "scope_label", "created_by_name", "outcome", "net_delta_percent", "next_evaluate_on", "checkpoint_count", "checkpoints"]
-
-    @field_validator('net_delta_percent')
-    def net_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -35,14 +35,14 @@ class TestPublicStatusIncidentSchema(unittest.TestCase):
         model = PublicStatusIncidentSchema()
         if include_optional:
             return PublicStatusIncidentSchema(
-                started_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                resolved_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                started_at = '',
+                resolved_at = '',
                 duration_seconds = 56,
                 affected_monitor_label = ''
             )
         else:
             return PublicStatusIncidentSchema(
-                started_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                started_at = '',
                 duration_seconds = 56,
                 affected_monitor_label = '',
         )

@@ -10,16 +10,17 @@ Name | Type | Description | Notes
 **domain_id** | **str** |  | 
 **name** | **str** |  | 
 **ping_url** | **str** |  | 
+**badge_url** | **str** |  | [optional] 
 **expected_interval_seconds** | **int** |  | 
 **grace_seconds** | **int** |  | 
 **enabled** | **bool** |  | 
 **alert_user_ids** | **List[str]** |  | [optional] [default to []]
 **current_status** | **str** |  | 
 **current_incident_id** | **str** |  | [optional] 
-**last_ping_at** | **datetime** |  | [optional] 
-**next_due_at** | **datetime** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**last_ping_at** | **str** |  | [optional] 
+**next_due_at** | **str** |  | [optional] 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

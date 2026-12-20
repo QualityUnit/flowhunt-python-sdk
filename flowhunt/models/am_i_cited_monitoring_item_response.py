@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.am_i_cited_prompt_schedule import AmICitedPromptSchedule
@@ -42,7 +41,7 @@ class AmICitedMonitoringItemResponse(BaseModel):
     one_time_premium_responses: StrictInt
     estimated_period_remaining_responses: StrictInt
     estimated_period_remaining_premium_responses: StrictInt
-    next_run_at: Optional[datetime] = None
+    next_run_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["prompt_id", "domain_id", "content", "country", "schedule", "providers", "effective_providers", "premium_providers", "estimated_monthly_responses", "estimated_monthly_premium_responses", "one_time_responses", "one_time_premium_responses", "estimated_period_remaining_responses", "estimated_period_remaining_premium_responses", "next_run_at"]
 
     model_config = ConfigDict(

@@ -89,6 +89,13 @@ class TestAmICitedSiteAuditApi(unittest.TestCase):
         """
         pass
 
+    def test_get_site_audit_live_results(self) -> None:
+        """Test case for get_site_audit_live_results
+
+        Get Site Audit Live Results
+        """
+        pass
+
     def test_get_site_audit_overview(self) -> None:
         """Test case for get_site_audit_overview
 
@@ -205,6 +212,13 @@ class TestAmICitedSiteAuditApi(unittest.TestCase):
         """Test case for read_site_audit_sitemap_discovery
 
         Read Site Audit Sitemap Discovery
+        """
+        pass
+
+    def test_run_site_audit_now(self) -> None:
+        """Test case for run_site_audit_now
+
+        Run Site Audit Now
         """
         pass
 

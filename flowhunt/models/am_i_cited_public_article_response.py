@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_public_article_prompt import AmICitedPublicArticlePrompt
@@ -34,7 +33,7 @@ class AmICitedPublicArticleResponse(BaseModel):
     meta_description: Optional[StrictStr] = None
     featured_image_url: Optional[StrictStr] = None
     domain: Optional[StrictStr] = None
-    updated_at: datetime
+    updated_at: StrictStr
     prompts: Optional[List[AmICitedPublicArticlePrompt]] = None
     __properties: ClassVar[List[str]] = ["title", "language", "content_md", "meta_description", "featured_image_url", "domain", "updated_at", "prompts"]
 

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.custom_model_compatibility import CustomModelCompatibility
@@ -38,8 +37,8 @@ class CustomModelResponse(BaseModel):
     provider: CustomModelProvider
     model_family: Optional[CustomModelFamily] = None
     reasoning_effort: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["custom_model_id", "name", "api_base_url", "model_id", "compatibility", "provider", "model_family", "reasoning_effort", "created_at", "updated_at"]
 
     @field_validator('reasoning_effort')

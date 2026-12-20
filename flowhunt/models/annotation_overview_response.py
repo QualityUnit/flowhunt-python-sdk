@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -29,7 +28,7 @@ class AnnotationOverviewResponse(BaseModel):
     """ # noqa: E501
     annotation_id: StrictStr
     title: StrictStr
-    event_at: datetime
+    event_at: StrictStr
     category: StrictStr
     __properties: ClassVar[List[str]] = ["annotation_id", "title", "event_at", "category"]
 

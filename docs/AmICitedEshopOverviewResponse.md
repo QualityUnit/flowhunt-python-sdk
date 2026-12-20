@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **is_connected** | **bool** |  | 
 **platform** | **str** |  | 
 **sync_state** | **str** |  | 
-**last_success_at** | **datetime** |  | 
+**last_success_at** | **str** |  | 
 **last_error** | **str** |  | 
 **covered_from** | **date** |  | 
 **covered_to** | **date** |  | 

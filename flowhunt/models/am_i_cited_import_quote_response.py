@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -40,7 +40,7 @@ class AmICitedImportQuoteResponse(BaseModel):
     credit_billing_basis: StrictStr
     max_rows_per_run: StrictInt
     estimated_runs: StrictInt
-    expires_at: datetime
+    expires_at: StrictStr
     __properties: ClassVar[List[str]] = ["quote_id", "platform", "window_start", "window_end", "estimated_rows", "estimated_rows_low", "estimated_rows_high", "measured", "is_lower_bound", "cost_credits", "credit_billing_basis", "max_rows_per_run", "estimated_runs", "expires_at"]
 
     @field_validator('credit_billing_basis')

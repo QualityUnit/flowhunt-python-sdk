@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -44,9 +44,9 @@ class MmmModelSummaryResponse(BaseModel):
     history_start: Optional[date] = None
     history_end: Optional[date] = None
     channel_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = 0
-    created_at: datetime
-    last_trained_at: Optional[datetime] = None
-    updated_at: datetime
+    created_at: StrictStr
+    last_trained_at: Optional[StrictStr] = None
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["id", "domain_id", "purpose", "experimental", "organic_channel_keys", "name", "outcome", "goal", "currency", "status", "current_version_id", "history_start", "history_end", "channel_count", "created_at", "last_trained_at", "updated_at"]
 
     model_config = ConfigDict(

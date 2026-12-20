@@ -4,6 +4,7 @@ All URIs are relative to *https://api.flowhunt.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**complete_integration_callback**](IntegrationsApi.md#complete_integration_callback) | **POST** /v2/integrations/{slug}/complete | Complete Integration Callback
 [**content_updated**](IntegrationsApi.md#content_updated) | **POST** /v2/integrations/shopify/webhooks/content | Content Updated
 [**create_integration**](IntegrationsApi.md#create_integration) | **POST** /v2/integrations/{slug}/integrate | Create Integration
 [**customer_data_request**](IntegrationsApi.md#customer_data_request) | **POST** /v2/integrations/shopify/webhooks/customers/data_request | Customer Data Request
@@ -45,6 +46,7 @@ Method | HTTP request | Description
 [**get_wordpress_post_categories**](IntegrationsApi.md#get_wordpress_post_categories) | **GET** /v2/integrations/wordpress/{integration_id}/categories | Get Wordpress Post Categories
 [**get_wordpress_post_tags**](IntegrationsApi.md#get_wordpress_post_tags) | **GET** /v2/integrations/wordpress/{integration_id}/tags | Get Wordpress Post Tags
 [**get_wordpress_sites**](IntegrationsApi.md#get_wordpress_sites) | **GET** /v2/integrations/wordpress/sites | Get Wordpress Sites
+[**integration_authorize**](IntegrationsApi.md#integration_authorize) | **GET** /v2/integrations/{slug}/authorize | Integration Authorize
 [**integration_callback**](IntegrationsApi.md#integration_callback) | **GET** /v2/integrations/{slug}/callback | Integration Callback
 [**list_jira_webhooks**](IntegrationsApi.md#list_jira_webhooks) | **GET** /v2/integrations/atlassian/jira/webhooks | List Jira Webhooks
 [**list_product_fruits_kb_categories**](IntegrationsApi.md#list_product_fruits_kb_categories) | **GET** /v2/integrations/product-fruits/kb/categories | List Product Fruits Kb Categories
@@ -61,6 +63,87 @@ Method | HTTP request | Description
 [**update_admin_consent**](IntegrationsApi.md#update_admin_consent) | **POST** /v2/integrations/microsoft_entra_id/admin_consent | Update Admin Consent
 [**update_allowed_directories**](IntegrationsApi.md#update_allowed_directories) | **PUT** /v2/integrations/google/allowed_directories | Update Allowed Directories
 
+
+# **complete_integration_callback**
+> IntegrationFlowResponse complete_integration_callback(slug, integration_callback_complete_request)
+
+Complete Integration Callback
+
+### Example
+
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.integration_callback_complete_request import IntegrationCallbackCompleteRequest
+from flowhunt.models.integration_flow_response import IntegrationFlowResponse
+from flowhunt.models.integration_slug import IntegrationSlug
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.IntegrationsApi(api_client)
+    slug = flowhunt.IntegrationSlug() # IntegrationSlug | 
+    integration_callback_complete_request = flowhunt.IntegrationCallbackCompleteRequest() # IntegrationCallbackCompleteRequest | 
+
+    try:
+        # Complete Integration Callback
+        api_response = api_instance.complete_integration_callback(slug, integration_callback_complete_request)
+        print("The response of IntegrationsApi->complete_integration_callback:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->complete_integration_callback: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | [**IntegrationSlug**](.md)|  | 
+ **integration_callback_complete_request** | [**IntegrationCallbackCompleteRequest**](IntegrationCallbackCompleteRequest.md)|  | 
+
+### Return type
+
+[**IntegrationFlowResponse**](IntegrationFlowResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **content_updated**
 > object content_updated(content_update_payload, x_shopify_topic=x_shopify_topic, x_shopify_shop_domain=x_shopify_shop_domain, x_shopify_hmac_sha256=x_shopify_hmac_sha256)
@@ -370,7 +453,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_integration**
-> Completed delete_integration(slug, integration_id, workspace_id)
+> Completed delete_integration(slug, integration_id, workspace_id, disconnect_amicited=disconnect_amicited)
 
 Delete Integration
 
@@ -408,10 +491,11 @@ with flowhunt.ApiClient(configuration) as api_client:
     slug = flowhunt.IntegrationSlug() # IntegrationSlug | 
     integration_id = 'integration_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
+    disconnect_amicited = False # bool |  (optional) (default to False)
 
     try:
         # Delete Integration
-        api_response = api_instance.delete_integration(slug, integration_id, workspace_id)
+        api_response = api_instance.delete_integration(slug, integration_id, workspace_id, disconnect_amicited=disconnect_amicited)
         print("The response of IntegrationsApi->delete_integration:\n")
         pprint(api_response)
     except Exception as e:
@@ -428,6 +512,7 @@ Name | Type | Description  | Notes
  **slug** | [**IntegrationSlug**](.md)|  | 
  **integration_id** | **str**|  | 
  **workspace_id** | **str**|  | 
+ **disconnect_amicited** | **bool**|  | [optional] [default to False]
 
 ### Return type
 
@@ -3274,6 +3359,75 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **integration_authorize**
+> object integration_authorize(slug, state)
+
+Integration Authorize
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.models.integration_slug import IntegrationSlug
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.IntegrationsApi(api_client)
+    slug = flowhunt.IntegrationSlug() # IntegrationSlug | 
+    state = 'state_example' # str | 
+
+    try:
+        # Integration Authorize
+        api_response = api_instance.integration_authorize(slug, state)
+        print("The response of IntegrationsApi->integration_authorize:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->integration_authorize: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | [**IntegrationSlug**](.md)|  | 
+ **state** | **str**|  | 
+
+### Return type
+
+**object**
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 

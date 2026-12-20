@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **countries** | [**List[ImportantEventCountrySchema]**](ImportantEventCountrySchema.md) |  | 
 **status** | [**ImportantEventsCoverageStatus**](ImportantEventsCoverageStatus.md) |  | 
-**fetched_at** | **datetime** |  | 
+**fetched_at** | **str** |  | 
 **stale_age_seconds** | **int** |  | 
 
 ## Example

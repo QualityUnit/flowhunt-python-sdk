@@ -2149,7 +2149,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     flow_id = 'flow_id_example' # str | 
     batch_run_id = 'batch_run_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Import Csv
@@ -2170,7 +2170,7 @@ Name | Type | Description  | Notes
  **flow_id** | **str**|  | 
  **batch_run_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 
@@ -2241,7 +2241,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     flow_id = 'flow_id_example' # str | 
     batch_run_id = 'batch_run_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Import Csv
@@ -2262,7 +2262,7 @@ Name | Type | Description  | Notes
  **flow_id** | **str**|  | 
  **batch_run_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 

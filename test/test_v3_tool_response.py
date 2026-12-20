@@ -40,6 +40,7 @@ class TestV3ToolResponse(unittest.TestCase):
                 tool_description = '',
                 display_name = '',
                 category = '',
+                subcategory = '',
                 icon = '',
                 beta = True,
                 available_plans = [
@@ -63,6 +64,9 @@ class TestV3ToolResponse(unittest.TestCase):
                         input_type = '', 
                         advanced = True, 
                         user_specified_param = True, 
+                        available_plans = [
+                            ''
+                            ], 
                         loading_options_api = '', 
                         grouped_options = {
                             'key' : [

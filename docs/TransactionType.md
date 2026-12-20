@@ -203,6 +203,12 @@
 
 * `AMC_RKW` (value: `'AMC_RKW'`)
 
+* `AMC_KWR` (value: `'AMC_KWR'`)
+
+* `AMC_KWS` (value: `'AMC_KWS'`)
+
+* `AMC_LMK` (value: `'AMC_LMK'`)
+
 * `AMC_LR` (value: `'AMC_LR'`)
 
 * `AMC_A11_Y` (value: `'AMC_A11Y'`)

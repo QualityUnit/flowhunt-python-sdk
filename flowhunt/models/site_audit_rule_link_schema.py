@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,13 +30,16 @@ class SiteAuditRuleLinkSchema(BaseModel):
     links: StrictInt
     source_pages: StrictInt
     link_rule_id: Optional[StrictStr] = None
+    matched_rule_id: Optional[StrictStr] = None
+    rule_match: Optional[StrictBool] = False
+    anchor_variants_complete: Optional[StrictBool] = None
     keyword: Optional[StrictStr] = None
     anchor_text: Optional[StrictStr] = None
     link_title: Optional[StrictStr] = None
     placement: StrictStr
     drift_from_keyword: Optional[Union[StrictFloat, StrictInt]] = None
     drift_from_destination: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["target_url", "links", "source_pages", "link_rule_id", "keyword", "anchor_text", "link_title", "placement", "drift_from_keyword", "drift_from_destination"]
+    __properties: ClassVar[List[str]] = ["target_url", "links", "source_pages", "link_rule_id", "matched_rule_id", "rule_match", "anchor_variants_complete", "keyword", "anchor_text", "link_title", "placement", "drift_from_keyword", "drift_from_destination"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +96,9 @@ class SiteAuditRuleLinkSchema(BaseModel):
             "links": obj.get("links"),
             "source_pages": obj.get("source_pages"),
             "link_rule_id": obj.get("link_rule_id"),
+            "matched_rule_id": obj.get("matched_rule_id"),
+            "rule_match": obj.get("rule_match") if obj.get("rule_match") is not None else False,
+            "anchor_variants_complete": obj.get("anchor_variants_complete"),
             "keyword": obj.get("keyword"),
             "anchor_text": obj.get("anchor_text"),
             "link_title": obj.get("link_title"),

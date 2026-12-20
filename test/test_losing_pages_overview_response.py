@@ -51,7 +51,7 @@ class TestLosingPagesOverviewResponse(unittest.TestCase):
                             flowhunt.models.annotation_overview_response.AnnotationOverviewResponse(
                                 annotation_id = '', 
                                 title = '', 
-                                event_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                                event_at = '', 
                                 category = '', )
                             ], )
                     ]

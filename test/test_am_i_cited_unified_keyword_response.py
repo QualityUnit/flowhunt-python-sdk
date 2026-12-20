@@ -75,7 +75,9 @@ class TestAmICitedUnifiedKeywordResponse(unittest.TestCase):
                     ],
                 conversions = 1.337,
                 intent = '',
-                intent_confidence = 1.337
+                intent_confidence = 1.337,
+                search_demand = 56,
+                search_demand_status = ''
             )
         else:
             return AmICitedUnifiedKeywordResponse(

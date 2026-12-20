@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query_text** | **str** |  | 
 **providers** | **List[str]** |  | 
-**first_seen** | **datetime** |  | [optional] 
-**last_seen** | **datetime** |  | [optional] 
+**first_seen** | **str** |  | [optional] 
+**last_seen** | **str** |  | [optional] 
 **observations** | **int** |  | 
 **days_seen** | **int** |  | 
 **presence** | **List[bool]** |  | 

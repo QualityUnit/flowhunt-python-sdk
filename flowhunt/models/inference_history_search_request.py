@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from flowhunt.models.aspec_ratio import AspecRatio
-from flowhunt.models.base_foundation_model import BaseFoundationModel
+from flowhunt.models.base_model import BaseModel
 from flowhunt.models.inference_history_search_request_search_after_inner import InferenceHistorySearchRequestSearchAfterInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,7 +35,7 @@ class InferenceHistorySearchRequest(BaseModel):
     to_date: Optional[datetime] = Field(default=None, description="To date")
     limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=10, description="The number of results to return")
     search_after: Optional[List[InferenceHistorySearchRequestSearchAfterInner]] = Field(default=None, description="The search_after parameter for pagination (contains sort values from previous page)")
-    base_model: Optional[BaseFoundationModel] = Field(default=None, description="The base model to filter by")
+    base_model: Optional[BaseModel] = None
     style: Optional[StrictStr] = Field(default=None, description="The style to filter by")
     effect: Optional[StrictStr] = Field(default=None, description="The effect to filter by")
     aspect_ratio: Optional[AspecRatio] = Field(default=None, description="The aspect ratio to filter by")
@@ -87,6 +87,9 @@ class InferenceHistorySearchRequest(BaseModel):
                 if _item_search_after:
                     _items.append(_item_search_after.to_dict())
             _dict['search_after'] = _items
+        # override the default output from pydantic by calling `to_dict()` of base_model
+        if self.base_model:
+            _dict['base_model'] = self.base_model.to_dict()
         return _dict
 
     @classmethod
@@ -103,7 +106,7 @@ class InferenceHistorySearchRequest(BaseModel):
             "to_date": obj.get("to_date"),
             "limit": obj.get("limit") if obj.get("limit") is not None else 10,
             "search_after": [InferenceHistorySearchRequestSearchAfterInner.from_dict(_item) for _item in obj["search_after"]] if obj.get("search_after") is not None else None,
-            "base_model": obj.get("base_model"),
+            "base_model": BaseModel.from_dict(obj["base_model"]) if obj.get("base_model") is not None else None,
             "style": obj.get("style"),
             "effect": obj.get("effect"),
             "aspect_ratio": obj.get("aspect_ratio")

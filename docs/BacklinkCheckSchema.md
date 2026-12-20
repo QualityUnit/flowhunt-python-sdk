@@ -6,7 +6,7 @@ One recorded backlink check.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**checked_at** | **datetime** |  | 
+**checked_at** | **str** |  | 
 **status** | **str** |  | 
 **fetch_method** | **str** |  | [optional] 
 **transition** | **str** |  | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scheduled_prompt_id** | **str** |  | 
 **name** | **str** |  | 
-**at** | **datetime** |  | 
+**at** | **str** |  | 
 
 ## Example
 

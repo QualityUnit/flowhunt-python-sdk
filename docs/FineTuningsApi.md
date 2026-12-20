@@ -748,7 +748,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.FineTuningsApi(api_client)
     ft_type = flowhunt.FTType() # FTType | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Upload Image Ft
@@ -768,7 +768,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **ft_type** | [**FTType**](.md)|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 

@@ -180,6 +180,13 @@ class TestAmICitedLinkBuildingApi(unittest.TestCase):
         """
         pass
 
+    def test_refresh_page_suggestions(self) -> None:
+        """Test case for refresh_page_suggestions
+
+        Refresh Page Suggestions
+        """
+        pass
+
     def test_remove_all(self) -> None:
         """Test case for remove_all
 

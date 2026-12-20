@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.0.0"
+__version__ = "4.1.0"
 
 # Define package exports
 __all__ = [
@@ -42,8 +42,10 @@ __all__ = [
     "AmICitedCompetitorsApi",
     "AmICitedContentScoresApi",
     "AmICitedCrUXApi",
+    "AmICitedDashboardUsageApi",
     "AmICitedDataChatApi",
     "AmICitedDecayApi",
+    "AmICitedDesktopApi",
     "AmICitedDirectoriesApi",
     "AmICitedDomainsApi",
     "AmICitedEshopDiagnosticsApi",
@@ -57,9 +59,17 @@ __all__ = [
     "AmICitedImagesApi",
     "AmICitedImportantEventsApi",
     "AmICitedInboxApi",
+    "AmICitedInstagramApi",
+    "AmICitedIssuesApi",
+    "AmICitedKeywordListsApi",
+    "AmICitedKeywordPlannerApi",
+    "AmICitedKeywordResearchApi",
     "AmICitedKeywordsApi",
     "AmICitedLinkBuildingApi",
+    "AmICitedLinkExchangeApi",
+    "AmICitedLinkResearchApi",
     "AmICitedLinkedInApi",
+    "AmICitedLocalResultsApi",
     "AmICitedMCPApi",
     "AmICitedMarketingMixApi",
     "AmICitedMetaApi",
@@ -75,12 +85,14 @@ __all__ = [
     "AmICitedScheduledPromptsApi",
     "AmICitedSentimentApi",
     "AmICitedSiteAuditApi",
+    "AmICitedSiteAuditAnchorSearchApi",
     "AmICitedSitemapFreshnessApi",
     "AmICitedSourcesApi",
     "AmICitedStatusPagesApi",
     "AmICitedTagsApi",
     "AmICitedUptimeApi",
     "AmICitedUsageApi",
+    "AmICitedVisitorBehaviourApi",
     "AmICitedWaterfallApi",
     "AmICitedWorkspaceOverviewApi",
     "AmICitedLlmsTxtReviewApi",
@@ -104,7 +116,6 @@ __all__ = [
     "GitHubApi",
     "GitLabApi",
     "GoogleApi",
-    "GoogleAdsApi",
     "HubSpotApi",
     "ImagesApi",
     "InstagramApi",
@@ -133,7 +144,6 @@ __all__ = [
     "ShopifyApi",
     "SlackApi",
     "TagsApi",
-    "TrackingApi",
     "WebAuthApi",
     "WixApi",
     "WordPressApi",
@@ -169,6 +179,7 @@ __all__ = [
     "AIStudioSystemPromptGenerateRequest",
     "AIStudioSystemPromptResponse",
     "AbcClass",
+    "AcquisitionChannel",
     "AdDeliveryMetricsResponse",
     "AdPlatform",
     "AddressListRequest",
@@ -231,6 +242,7 @@ __all__ = [
     "AmICitedAdsRadarDay",
     "AmICitedAdsRadarResponse",
     "AmICitedAdsRadarTotals",
+    "AmICitedAgentRunQuotaResponse",
     "AmICitedAiKeywordVolumeRequest",
     "AmICitedAiKeywordVolumeResponse",
     "AmICitedAiKeywordVolumesResponse",
@@ -242,6 +254,7 @@ __all__ = [
     "AmICitedAnswerFeatures",
     "AmICitedArticleGenerateRequest",
     "AmICitedArticleListResponse",
+    "AmICitedArticlePostType",
     "AmICitedArticlePromptItem",
     "AmICitedArticlePromptsResponse",
     "AmICitedArticlePublicShareRequest",
@@ -289,6 +302,9 @@ __all__ = [
     "AmICitedCitedPageChange",
     "AmICitedCitedPageChangesResponse",
     "AmICitedCitedPageSignalChange",
+    "AmICitedClarityOverviewResponse",
+    "AmICitedClarityPageTrendResponse",
+    "AmICitedClarityPagesResponse",
     "AmICitedClickWaterfallResponse",
     "AmICitedCmsSource",
     "AmICitedComparisonAmICitedAdDeliveryPoint",
@@ -349,6 +365,8 @@ __all__ = [
     "AmICitedCtrGapRowResponse",
     "AmICitedCtrGapSegmentResponse",
     "AmICitedDailyCostMix",
+    "AmICitedDashboardArea",
+    "AmICitedDashboardEvent",
     "AmICitedDashboardKpis",
     "AmICitedDashboardMetricsResponse",
     "AmICitedDataChatRequest",
@@ -634,6 +652,7 @@ __all__ = [
     "AmICitedIndexBloatTimelinePointResponse",
     "AmICitedIndexBloatTimelineResponse",
     "AmICitedIndexBloatVerdictResponse",
+    "AmICitedInstagramReportResponse",
     "AmICitedIntentBandSeries",
     "AmICitedIntentSeriesPoint",
     "AmICitedIntentSeriesResponse",
@@ -646,6 +665,15 @@ __all__ = [
     "AmICitedInvisibleWinnerRowResponse",
     "AmICitedInvisibleWinnerThresholdsResponse",
     "AmICitedInvisibleWinnersResponse",
+    "AmICitedIssueResponse",
+    "AmICitedIssueScanAiAnswersResponse",
+    "AmICitedIssueScanAnswerCellResponse",
+    "AmICitedIssueScanRequest",
+    "AmICitedIssueScanResponse",
+    "AmICitedIssueScanStageResponse",
+    "AmICitedIssueStatusRequest",
+    "AmICitedIssueWeeklyAgentRequest",
+    "AmICitedIssuesResponse",
     "AmICitedItemCountBucket",
     "AmICitedKeywordPagePairResponse",
     "AmICitedKeywordPagePairsDateRangeResponse",
@@ -655,6 +683,9 @@ __all__ = [
     "AmICitedLandingPageRowResponse",
     "AmICitedLlmsTxtRunRequest",
     "AmICitedLlmsTxtRunResponse",
+    "AmICitedLocalResultOutcomeItem",
+    "AmICitedLocalResultsSubmitRequest",
+    "AmICitedLocalResultsSubmitResponse",
     "AmICitedMCPClientConnection",
     "AmICitedMCPConnectionResponse",
     "AmICitedMCPConnectionsResponse",
@@ -667,6 +698,11 @@ __all__ = [
     "AmICitedMarketingChannelUpsertRequest",
     "AmICitedMarketingSpendSourceDay",
     "AmICitedMatchedPromptResponse",
+    "AmICitedMetaCampaignAssignment",
+    "AmICitedMetaCampaignAssignmentsResponse",
+    "AmICitedMetaCampaignOtherDomain",
+    "AmICitedMetaCampaignScope",
+    "AmICitedMetaCampaignScopeRequest",
     "AmICitedMetaScalingResponse",
     "AmICitedMetricsRange",
     "AmICitedMetricsTimeseries",
@@ -730,6 +766,8 @@ __all__ = [
     "AmICitedPromptArticleItem",
     "AmICitedPromptArticlesResponse",
     "AmICitedPromptBrand",
+    "AmICitedPromptBulkCountryRequest",
+    "AmICitedPromptBulkCountryResponse",
     "AmICitedPromptBulkCreateRequest",
     "AmICitedPromptBulkDeleteRequest",
     "AmICitedPromptBulkLookupRequest",
@@ -752,6 +790,8 @@ __all__ = [
     "AmICitedPromptEngine",
     "AmICitedPromptExportCsvRequest",
     "AmICitedPromptExportResponse",
+    "AmICitedPromptFanOutSuggestion",
+    "AmICitedPromptFanOutSuggestionsResponse",
     "AmICitedPromptGenerateRequest",
     "AmICitedPromptListResponse",
     "AmICitedPromptMetricRow",
@@ -855,9 +895,11 @@ __all__ = [
     "AmICitedSourceDomainRow",
     "AmICitedSourceDomainSeries",
     "AmICitedSourceFreshness",
+    "AmICitedSourceGroupsResponse",
     "AmICitedSourceListResponse",
     "AmICitedSourceProviderSeries",
     "AmICitedSourceResponse",
+    "AmICitedSourceSubredditRow",
     "AmICitedSourceUrlRow",
     "AmICitedSourceUrlSeries",
     "AmICitedSourceUrlsResponse",
@@ -885,6 +927,7 @@ __all__ = [
     "AmICitedTopSource",
     "AmICitedTrafficChannelRow",
     "AmICitedTrafficPageTypeRow",
+    "AmICitedTrafficScopeSeries",
     "AmICitedTrafficSegmentRow",
     "AmICitedTrafficSeriesPoint",
     "AmICitedTrafficSeriesResponse",
@@ -923,8 +966,33 @@ __all__ = [
     "AmICitedWebDataHealthCheckResponse",
     "AmICitedWebDataHealthResponse",
     "AmICitedWeekdayEffectiveness",
+    "AmICitedWeeklyAgentResponse",
+    "AmICitedWeeklyAgentRunResponse",
     "AmICitedWeeklyReturningShare",
     "AmICitedWorkspaceOverviewResponse",
+    "AnchorSearchAnalysisRequest",
+    "AnchorSearchAnalysisResponse",
+    "AnchorSearchBin",
+    "AnchorSearchCorrelations",
+    "AnchorSearchCoverage",
+    "AnchorSearchDensity",
+    "AnchorSearchDensityCell",
+    "AnchorSearchDensitySeries",
+    "AnchorSearchGraphSnapshot",
+    "AnchorSearchLinkScope",
+    "AnchorSearchMatchMode",
+    "AnchorSearchMetricPeriod",
+    "AnchorSearchRow",
+    "AnchorSearchRows",
+    "AnchorSearchScatter",
+    "AnchorSearchScope",
+    "AnchorSearchSort",
+    "AnchorSearchSummary",
+    "AnchorType",
+    "AnchorUseSchema",
+    "AnnotationBehaviourDailyResponse",
+    "AnnotationBehaviourMetricResponse",
+    "AnnotationBehaviourResponse",
     "AnnotationBulkAction",
     "AnnotationBulkRequest",
     "AnnotationBulkResponse",
@@ -953,6 +1021,7 @@ __all__ = [
     "AnnotationProgressProjectionResponse",
     "AnnotationProgressResponse",
     "AnnotationProgressRowResponse",
+    "AnnotationRef",
     "AnnotationReportDailyPointResponse",
     "AnnotationReportLedgerResponse",
     "AnnotationReportLedgerRowResponse",
@@ -969,6 +1038,9 @@ __all__ = [
     "AnnotationStatus",
     "AnnotationSummaryResponse",
     "AnnotationUpdateRequest",
+    "AnomaliesInsight",
+    "AnomalyIncident",
+    "AnomalyPoint",
     "ApiKeyBulkDeleteRequest",
     "ApiKeyBulkUpdateItem",
     "ApiKeyBulkUpdateRequest",
@@ -976,12 +1048,16 @@ __all__ = [
     "ApiKeyResponse",
     "ApiKeySearchRequest",
     "ApiKeyUpdateRequest",
+    "AppDomainAmicitedAnchorSearchModelsSortOrder",
     "AppDomainAmicitedAnnotationMetricsRegistryMetricChannel",
     "AppDomainAmicitedAnnotationMetricsRegistryMetricUnit",
     "AppDomainAmicitedAnnotationsEnumsMetricChannel",
     "AppDomainAmicitedAnnotationsEnumsMetricUnit",
+    "AppDomainAmicitedKeywordWarehouseModelsSortOrder",
     "AppPresentationSchemasResponsesAmicitedEshopAssortmentAmICitedEshopProductTrend",
     "AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend",
+    "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
+    "AppPresentationSchemasResponsesAmicitedLinkExchangeLinkSuggestionSchema",
     "AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries",
     "AppPresentationSchemasResponsesAmicitedTrafficSourcesAmICitedTrafficSourceSeries",
     "AppUrlInput",
@@ -998,6 +1074,8 @@ __all__ = [
     "Audience",
     "AuditErrorPagesOverviewResponse",
     "AuditOverviewResponse",
+    "AuthorityFlowResponse",
+    "AuthorityFlowRowSchema",
     "AuthorityScope",
     "AuthorityScopeFilter",
     "AuthoritySort",
@@ -1005,15 +1083,22 @@ __all__ = [
     "AutoRechargeSettingsRequest",
     "AvailableModelsResponse",
     "AvatarChip",
+    "BacklinkBulkAction",
+    "BacklinkBulkActionRequest",
+    "BacklinkBulkActionResponse",
     "BacklinkBulkCreateRequest",
     "BacklinkBulkCreateResponse",
     "BacklinkBulkFailureSchema",
+    "BacklinkChange",
     "BacklinkCheckSchema",
     "BacklinkChecksResponse",
     "BacklinkCreateRequest",
     "BacklinkDailyStatusResponse",
     "BacklinkDayStatusSchema",
+    "BacklinkFetchMethod",
+    "BacklinkIdsResponse",
     "BacklinkIssue",
+    "BacklinkLinkTypeFilter",
     "BacklinkListResponse",
     "BacklinkOrganicTimeseriesResponse",
     "BacklinkSchema",
@@ -1023,7 +1108,13 @@ __all__ = [
     "BacklinkSourceMetricsRefreshResponse",
     "BacklinkSourceMetricsResponse",
     "BacklinkSourceMetricsSummarySchema",
+    "BacklinkStatisticsDaySchema",
+    "BacklinkStatisticsResponse",
+    "BacklinkStatisticsSegmentSchema",
+    "BacklinkStatisticsTotalsSchema",
     "BacklinkStatus",
+    "BacklinkStatusHistoryDaySchema",
+    "BacklinkStatusHistoryResponse",
     "BacklinkSummarySchema",
     "BacklinkTrafficItemSchema",
     "BacklinkTrafficPointSchema",
@@ -1032,6 +1123,7 @@ __all__ = [
     "BacklinkTrafficTotalsResponse",
     "BacklinkUpdateRequest",
     "BaseFoundationModel",
+    "BaseModel",
     "BaselineValue",
     "BatchImpactItemSchema",
     "BatchWindowResultSchema",
@@ -1060,13 +1152,21 @@ __all__ = [
     "BrandBookSectionKind",
     "BrandBookSectionSource",
     "BrandBookSectionUpdateRequest",
+    "BrandBookSectionVersion",
+    "BrandBookSectionVersionSummary",
     "BrandBookSkillResponse",
     "BrandBookSourceResponse",
+    "BrandBookVersionsResponse",
     "BrandCompetitorSchema",
+    "BrandInsight",
     "BrandOverrideAction",
+    "BrandPoint",
+    "BrandPulse",
     "BrandSegment",
     "BrandingResponse",
     "BrandingUpdateRequest",
+    "BrokenPageSchema",
+    "BrokenPagesResponse",
     "BuyerType",
     "CampaignBlock",
     "CampaignDiagnosticResponse",
@@ -1075,6 +1175,7 @@ __all__ = [
     "CampaignDiagnosticsCountsResponse",
     "CampaignDiagnosticsMethodResponse",
     "CampaignDiagnosticsReachResponse",
+    "CampaignMatch",
     "CampaignRenderRequest",
     "CampaignRenderResponse",
     "CannibalizationDailyResponse",
@@ -1137,6 +1238,7 @@ __all__ = [
     "ChatbotBulkUpdateItem",
     "ChatbotBulkUpdateRequest",
     "ChatbotCreateRequest",
+    "ChatbotEmbedResponse",
     "ChatbotResponse",
     "ChatbotSearchRequest",
     "ChatbotStatus",
@@ -1146,8 +1248,17 @@ __all__ = [
     "CitationReportListResponse",
     "CitationReportSummary",
     "CitationSegment",
+    "CitedProspectSchema",
+    "CitedProspectsResponse",
+    "ClarityCoverageResponse",
+    "ClarityPageResponse",
+    "ClaritySegmentResponse",
+    "ClaritySignalResponse",
+    "ClaritySummaryResponse",
+    "ClarityTrendPointResponse",
     "ClickUpSpaceResponse",
     "ClickUpWorkspaceResponse",
+    "ClientErrorReport",
     "CmsConnectionResponse",
     "CmsContentCreateRequest",
     "CmsContentGetRequest",
@@ -1180,7 +1291,16 @@ __all__ = [
     "ComparisonResponseMetaPerformanceDayResponse",
     "ComparisonResponseProfitTrueDayResponse",
     "ComparisonResponseSaturationDayResponse",
+    "CompetitorBacklinkLookupSchema",
+    "CompetitorBacklinkLookupsResponse",
+    "CompetitorBacklinkSummarySchema",
+    "CompetitorBacklinksResponse",
+    "CompetitorGapPagesResponse",
+    "CompetitorGapResponse",
+    "CompetitorGapRowSchema",
+    "CompetitorLinkSchema",
     "CompetitorMentionSchema",
+    "CompetitorReferringSiteSchema",
     "CompetitorStructureGapSchema",
     "CompetitorStructureHostSchema",
     "CompetitorVelocityHostSchema",
@@ -1235,6 +1355,7 @@ __all__ = [
     "CoreWebVitalsOverviewResponse",
     "CostRecurrence",
     "CostSource",
+    "CountryHourItem",
     "CoverageRowSchema",
     "CoverageThresholdsResponse",
     "CredibleInterval",
@@ -1278,6 +1399,11 @@ __all__ = [
     "CustomerDataRequestPayload",
     "CustomerRedactPayload",
     "DailyValueResponse",
+    "DashboardPageView",
+    "DashboardUIEvent",
+    "DashboardUsageRequest",
+    "DashboardUsageRequestEventsInner",
+    "DashboardUsageResponse",
     "Data",
     "DaypartingDayOfMonthResponse",
     "DaypartingHourResponse",
@@ -1293,7 +1419,12 @@ __all__ = [
     "DeliveryHistoryResponse",
     "DeltaAbsolute",
     "DeltaPercent",
+    "DemandCellItem",
+    "DemandInsight",
     "DemandKeywordSort",
+    "DemandStatus",
+    "DesktopUsageEventRequest",
+    "DesktopUsageEventResponse",
     "DetrendReference",
     "DirectoryTreeSort",
     "DistanceToCitationSchema",
@@ -1314,6 +1445,7 @@ __all__ = [
     "DocumentStatus",
     "DocumentType",
     "DocumentUpdateRequest",
+    "DomainProfileSchema",
     "DomainRegistrationSchema",
     "DomainSemanticMapMeta",
     "DomainSemanticMapResponse",
@@ -1328,6 +1460,9 @@ __all__ = [
     "EmailPreviewResponse",
     "EshopPlatform",
     "EshopRevenueOverviewResponse",
+    "EventImpact",
+    "EventWindow",
+    "EventsInsight",
     "ExpectationOperator",
     "ExpectationTargetType",
     "FTType",
@@ -1386,6 +1521,7 @@ __all__ = [
     "FlowCommitResponse",
     "FlowConfig",
     "FlowCreate",
+    "FlowCreditUsage",
     "FlowCronCreateRequest",
     "FlowCronResponse",
     "FlowCronSearchRequest",
@@ -1399,10 +1535,14 @@ __all__ = [
     "FlowHuntAccountsAudienceRequest",
     "FlowHuntProductSlug",
     "FlowInvokeRequest",
+    "FlowInvokeResponse",
+    "FlowInvokeStatus",
+    "FlowInvokeSyncRequest",
     "FlowMessageFeedbackRequest",
     "FlowMessageFeedbackResponse",
     "FlowNode",
     "FlowNodeData",
+    "FlowPromptChange",
     "FlowResponse",
     "FlowSearchRequest",
     "FlowSessionAgentCotMetadata",
@@ -1446,12 +1586,14 @@ __all__ = [
     "FlowSessionViewResponse",
     "FlowSessionViewSearchRequest",
     "FlowSessionViewUpdateRequest",
+    "FlowTargetSchema",
     "FlowType",
     "FlowUpdate",
     "FlowValidateRequest",
     "FlowValidationError",
     "FlowValidationResponse",
     "FlowVersionHistoryResponse",
+    "FlowVersionPromptChangesResponse",
     "FreshnessChangesResponse",
     "FreshnessCoverageReasonsSchema",
     "FreshnessDaySchema",
@@ -1468,6 +1610,9 @@ __all__ = [
     "FreshnessSensitivityEvidenceResponse",
     "FreshnessTimelineResponse",
     "FreshnessUrlEventSchema",
+    "GSCAdvancedPageResponse",
+    "GSCAdvancedPointResponse",
+    "GSCAdvancedReportResponse",
     "GSCBatchIndexingRequest",
     "GSCBatchIndexingResponse",
     "GSCCountryDeviceRowResponse",
@@ -1489,6 +1634,9 @@ __all__ = [
     "GSCSitemapsResponse",
     "GSCSurface",
     "GSCURLInspectionRequest",
+    "GapCompetitorSchema",
+    "GapLinkSchema",
+    "GapPageSchema",
     "GeneralMCPSubserverCapabilitiesResponse",
     "GeneralMCPSubserverResponse",
     "GenerateAgentConfigRequest",
@@ -1500,31 +1648,6 @@ __all__ = [
     "GitLabBranchesResponse",
     "GitLabProjectResponse",
     "GitLabProjectsResponse",
-    "GoogleAdsActionType",
-    "GoogleAdsAnalyzeKeywordsRequest",
-    "GoogleAdsCampaignResponse",
-    "GoogleAdsCampaignStatus",
-    "GoogleAdsCampaignUpdateRequest",
-    "GoogleAdsCampaignsResponse",
-    "GoogleAdsCampaignsSearchRequest",
-    "GoogleAdsCustomerResponse",
-    "GoogleAdsCustomerUpdateRequest",
-    "GoogleAdsCustomersResponse",
-    "GoogleAdsCustomersSearchRequest",
-    "GoogleAdsGroupResponse",
-    "GoogleAdsGroupStatus",
-    "GoogleAdsGroupUpdateRequest",
-    "GoogleAdsGroupsResponse",
-    "GoogleAdsGroupsSearchRequest",
-    "GoogleAdsKeywordAddRequest",
-    "GoogleAdsKeywordRecommendation",
-    "GoogleAdsKeywordRemoveRequest",
-    "GoogleAdsMatchType",
-    "GoogleAdsRecommendation",
-    "GoogleAdsRecommendationConfidence",
-    "GoogleAdsRecommendationStatus",
-    "GoogleAdsRecommendationType",
-    "GoogleAdsRecommendationsRequest",
     "GoogleAllowedDirectoriesRequest",
     "GoogleAllowedDirectoriesResponse",
     "GoogleCalendarResponse",
@@ -1549,11 +1672,13 @@ __all__ = [
     "GoogleSheetResponse",
     "GoogleSheetsResponse",
     "GroupingPeriod",
+    "GscHourlyInsight",
     "HITLRespondRequest",
     "HTTPValidationError",
     "HubSpotActorIdResponse",
     "HubSpotActorsResponse",
     "HumanAgentSender",
+    "IdeaSort",
     "ImageConvertRequest",
     "ImageInferenceRequest",
     "ImageInferenceResponse",
@@ -1602,7 +1727,10 @@ __all__ = [
     "InferenceUserResponse",
     "InhouseAttachment",
     "InitialIssueSeed",
+    "InstagramDayResponse",
+    "InstagramPeriodResponse",
     "InstagramProfileInformationResponse",
+    "IntegrationCallbackCompleteRequest",
     "IntegrationCategory",
     "IntegrationDetailResponse",
     "IntegrationFlowResponse",
@@ -1610,8 +1738,34 @@ __all__ = [
     "IntegrationResponse",
     "IntegrationSearchRequest",
     "IntegrationSlug",
+    "IntentHourItem",
+    "IntentInsight",
+    "IntentTotal",
     "InverseGapSort",
     "InvisibleWinnerSort",
+    "Issue",
+    "Issue1",
+    "IssueEffort",
+    "IssueKind",
+    "IssuePriority",
+    "IssueResolution",
+    "IssueScanAgent",
+    "IssueScanAgentAccess",
+    "IssueScanBot",
+    "IssueScanCheck",
+    "IssueScanCrux",
+    "IssueScanDiscover",
+    "IssueScanGoogle",
+    "IssueScanGoogleResult",
+    "IssueScanLabPage",
+    "IssueScanOrganicResult",
+    "IssueScanPage",
+    "IssueScanPages",
+    "IssueScanPrompt",
+    "IssueScanScore",
+    "IssueScanScoreParts",
+    "IssueScanSpeed",
+    "IssueStatus",
     "JiraAssigneeResponse",
     "JiraAssigneesResponse",
     "JiraIssueResponse",
@@ -1622,7 +1776,29 @@ __all__ = [
     "JiraTransitionsResponse",
     "JiraWebhookResponse",
     "JiraWebhooksResponse",
+    "KeywordIdeaRow",
+    "KeywordIdeasPage",
+    "KeywordIdeasRequest",
+    "KeywordListAddRequest",
+    "KeywordListCreateRequest",
+    "KeywordListDetailResponse",
+    "KeywordListRemoveRequest",
+    "KeywordListSummaryResponse",
+    "KeywordListUpdateRequest",
+    "KeywordListsResponse",
+    "KeywordMonthlySearch",
     "KeywordPagePairSort",
+    "KeywordResearchHistoryResponse",
+    "KeywordResearchResultResponse",
+    "KeywordResearchRow",
+    "KeywordResearchSearchRequest",
+    "KeywordResearchSearchSummaryResponse",
+    "KeywordResearchSource",
+    "KeywordRevenueInsight",
+    "KeywordRevenueItem",
+    "KeywordSeedSuggestions",
+    "KeywordSeedSuggestionsRequest",
+    "LagBucketItem",
     "LangfuseRequest",
     "LighthouseAudit",
     "LighthouseAuditEvidenceInnerValue",
@@ -1637,17 +1813,48 @@ __all__ = [
     "LighthouseReportSummaryResponse",
     "LighthouseResourceType",
     "LighthouseResources",
+    "LinkAiCitationsSchema",
     "LinkBuildingSettingsResponse",
     "LinkBuildingSettingsUpdateRequest",
+    "LinkClusterSchema",
+    "LinkContentMatchSchema",
+    "LinkDemandEvidence",
+    "LinkDemandPlannerProvenance",
+    "LinkDomainPriceInput",
+    "LinkImpactLinkSchema",
+    "LinkImpactPointSchema",
     "LinkKeywordMatch",
     "LinkLocalesResponse",
+    "LinkOfferAnalysisResponse",
+    "LinkOfferEvaluationResponse",
+    "LinkOfferRequest",
+    "LinkPageLabelsSchema",
+    "LinkPageRefreshRequest",
+    "LinkPageRefreshResponse",
+    "LinkPartnerCreateRequest",
+    "LinkPartnerCurrenciesResponse",
+    "LinkPartnerDomainsAppendRequest",
+    "LinkPartnerEconomicsSchema",
+    "LinkPartnerListResponse",
+    "LinkPartnerOfferedDomainSchema",
+    "LinkPartnerSchema",
+    "LinkPartnerSpendSchema",
+    "LinkPartnerStage",
+    "LinkPartnerUpdateRequest",
     "LinkPlacementListResponse",
     "LinkPlacementSchema",
+    "LinkPlacementSort",
     "LinkPolicySchema",
     "LinkPreviewMatchSchema",
     "LinkPreviewResponse",
+    "LinkProspectAddRequest",
+    "LinkProspectAddResponse",
+    "LinkPublicProfileCreateRequest",
+    "LinkPublicProfileResponse",
     "LinkRelevance",
     "LinkResourceType",
+    "LinkRiskReasonSchema",
+    "LinkRiskSchema",
     "LinkRuleBulkFilter",
     "LinkRuleBulkIdsRequest",
     "LinkRuleBulkLocaleRequest",
@@ -1666,11 +1873,21 @@ __all__ = [
     "LinkRunListResponse",
     "LinkRunSchema",
     "LinkRunSort",
+    "LinkSiteSummarySchema",
     "LinkSuggestionBulkEnabledRequest",
     "LinkSuggestionBulkFilter",
     "LinkSuggestionBulkResultResponse",
     "LinkSuggestionListResponse",
-    "LinkSuggestionSchema",
+    "LinkSuggestionSort",
+    "LinkTargetAnchorMixResponse",
+    "LinkTargetCandidateSchema",
+    "LinkTargetCandidatesResponse",
+    "LinkTargetCreateRequest",
+    "LinkTargetImpactResponse",
+    "LinkTargetListResponse",
+    "LinkTargetPriority",
+    "LinkTargetSchema",
+    "LinkTargetUpdateRequest",
     "LinkedInAudienceResponse",
     "LinkedInAudienceRowResponse",
     "LinkedInAudienceTotalsResponse",
@@ -1720,12 +1937,22 @@ __all__ = [
     "LlmsReviewReportResponse",
     "LlmsReviewReprocessResponse",
     "LlmsTxtActivitySchema",
+    "LocalResultBrandMention",
+    "LocalResultCollector",
+    "LocalResultCompetitorMention",
+    "LocalResultDomainMention",
+    "LocalResultEngine",
+    "LocalResultItem",
+    "LocalResultSource",
+    "LocalResultStatus",
     "LogEntryLevel",
     "LogEntryType",
     "LogResponse",
     "LogsSearchRequest",
     "LosingPageOverviewResponse",
     "LosingPagesOverviewResponse",
+    "LostLinkSchema",
+    "LostLinksResponse",
     "MCPCapabilityBinding",
     "MCPConnectorAuthPayload",
     "MCPConnectorCreateRequest",
@@ -1848,10 +2075,14 @@ __all__ = [
     "NGramChannel",
     "NearestRivalSchema",
     "NetDeltaPercent",
+    "NetworkDomainSchema",
+    "NetworkLinkSchema",
     "NewCustomerAcquisitionResponse",
     "NewCustomerCacDayResponse",
     "NewCustomerCacResponse",
     "NewPageCandidateResponse",
+    "NewPageItem",
+    "NewPagesInsight",
     "NodeDetailRequest",
     "NodeUpdateRequest",
     "NonCanonicalWithImpressionsSchema",
@@ -1868,6 +2099,7 @@ __all__ = [
     "OllamaListModelsRequest",
     "OllamaListModelsResponse",
     "OnboardingPrimaryGoal",
+    "OnboardingProfileRequest",
     "OnboardingStateResponse",
     "OpportunityDateRange",
     "OpportunityTypeSummary",
@@ -1892,10 +2124,16 @@ __all__ = [
     "Pagination",
     "PaidBreakdownSort",
     "PaidGapsSort",
+    "PaidHourItem",
+    "PaidInsight",
     "PaidKeywordPagePairSort",
     "PaidKeywordSort",
+    "PaidPoint",
     "PaidSearchTermSort",
     "ParetoBasis",
+    "PartnerNetworkLinkSchema",
+    "PartnerNetworkResponse",
+    "PartnerRefSchema",
     "PausedReason",
     "PaymentFeePct",
     "PaymentMethodKind",
@@ -1904,6 +2142,14 @@ __all__ = [
     "PhotoAIEffectResponse",
     "PhotoAIStyleResponse",
     "PhotoAITemplateResponse",
+    "PlannerConnectionState",
+    "PlannerKeywordMetrics",
+    "PlannerMonth",
+    "PlannerNetwork",
+    "PlannerProvenance",
+    "PlannerStatus",
+    "PlannerTargetingEcho",
+    "PlannerUsage",
     "PointerType",
     "PollImprovedPromptRequest",
     "PositionMoverCauseResponse",
@@ -1960,6 +2206,9 @@ __all__ = [
     "PromptCoverageRecomputeResponse",
     "PromptCoverageResponse",
     "PromptCreateRequest",
+    "PromptKeywordResearch",
+    "PromptKeywordResearchQuery",
+    "PromptKeywordResearchView",
     "PromptOptimizerRequest",
     "PromptOwnerCandidateComparisonPageResponse",
     "PromptOwnerCandidateComparisonResponse",
@@ -1969,10 +2218,12 @@ __all__ = [
     "PromptOwnerKeywordEvidenceResponse",
     "PromptOwnerResponse",
     "PromptRefSchema",
+    "PromptResearchStatus",
     "PromptResponse",
     "PromptSearchRequest",
     "PromptUpdateRequest",
     "ProviderVisibilitySchema",
+    "PublicBrandingResponse",
     "PublicStatusIncidentSchema",
     "PublicStatusMonitorSchema",
     "PublicStatusPageResponse",
@@ -1981,6 +2232,9 @@ __all__ = [
     "QuadrantScope",
     "QuadrantVisibilityAxis",
     "QueryCoverageSort",
+    "QueryDemandRequest",
+    "QueryDemandResult",
+    "QueryDemandRow",
     "QuerySimilarityRequest",
     "QuerySimilarityTaskRequest",
     "QueueCancelledResponse",
@@ -1988,7 +2242,9 @@ __all__ = [
     "QueuedItemResponse",
     "RangeFilter",
     "RankedOpportunity",
+    "RankingSwingItem",
     "RankingsEngineResponse",
+    "RankingsInsight",
     "RankingsLicenseResponse",
     "RankingsMetaResponse",
     "RankingsReportInfoResponse",
@@ -2004,6 +2260,8 @@ __all__ = [
     "ReportScheduleFrequency",
     "RequiredIntegration",
     "ResponseCurvePoint",
+    "ResponseGetGscHourlyInsight",
+    "RevenueShare",
     "RobotsAnalysisSchema",
     "RobotsBotConflictSchema",
     "RobotsBotSchema",
@@ -2079,22 +2337,8 @@ __all__ = [
     "SendSummaryResponse",
     "SequenceStepRequest",
     "SequenceStepResponse",
-    "SerpClusterAddQueryRequest",
-    "SerpClusterAddQueryRequests",
-    "SerpClusterBestGroupsRequest",
-    "SerpClusterGroupIntersectionsRequest",
-    "SerpClusterGroupSearchRequest",
-    "SerpClusterGroupSubClustersRequest",
-    "SerpClusterKeywordIntersectionsRequest",
-    "SerpClusterKeywordResponse",
-    "SerpGroupIntersection",
-    "SerpKeyword",
-    "SerpKeywordRelation",
-    "SerpQueryRequest",
-    "SerpSearchEngineType",
     "SerpSearchRequest",
     "SerpSearchRequests",
-    "SerpSubclusterKeywordsResponse",
     "SerpVolumeRequest",
     "SessionChartsRequest",
     "SessionImprovementAnnotation",
@@ -2122,6 +2366,8 @@ __all__ = [
     "SiteAuditLinkPointSchema",
     "SiteAuditLinkSchema",
     "SiteAuditLinksResponse",
+    "SiteAuditLivePageSchema",
+    "SiteAuditLiveResponse",
     "SiteAuditOutboundDomainSchema",
     "SiteAuditOutboundDomainsResponse",
     "SiteAuditOverviewResponse",
@@ -2163,12 +2409,12 @@ __all__ = [
     "SiteHealthSitemapSchema",
     "SiteHealthSitemapSectionSchema",
     "SiteOperatorPolarity",
+    "SitemapTreeNode",
     "SlaTargetPct",
     "SlackChannelResponse",
     "SlackWorkspaceResponse",
     "SmtpEncryption",
     "SortDirection",
-    "SortOrder",
     "Source",
     "SourceMetricsState",
     "SourceOverviewResponse",
@@ -2187,8 +2433,10 @@ __all__ = [
     "SubscriptionPlan",
     "SuggestionResponse",
     "SuggestionStatus",
+    "SwapShareSchema",
     "SystemMessageMetadata",
     "TagCreateRequest",
+    "TagFilter",
     "TagResponse",
     "TagSearchRequest",
     "TagUpdateRequest",
@@ -2204,24 +2452,8 @@ __all__ = [
     "ToolCallFeedbackResponse",
     "ToolFeedback",
     "TotalFeedback",
-    "TrackingClickIdNames",
-    "TrackingEventCreateRequest",
-    "TrackingEventCreateRequests",
-    "TrackingEventData",
-    "TrackingEventResponse",
-    "TrackingEventSearchRequest",
-    "TrackingEventsResponse",
-    "TrackingLinkCreateRequest",
-    "TrackingLinkResponse",
-    "TrackingLinkSearchRequest",
-    "TrackingLinksCreateRequest",
-    "TrackingLinksResponse",
-    "TrackingSourceCreateRequest",
-    "TrackingSourceResponse",
-    "TrackingSourceSearchRequest",
-    "TrackingSourceTypes",
-    "TrackingSourcesResponse",
     "TradeOutcome",
+    "TrafficPoint",
     "TrailingSlashStyle",
     "TransactionType",
     "TranscriptTaskRequest",
@@ -2299,6 +2531,8 @@ __all__ = [
     "WebMcpToolSchema",
     "WebVitalsSensitivityMetricResponse",
     "WebVitalsSensitivityResponse",
+    "WebhookTriggerRotateRequest",
+    "WebhookTriggerUrlResponse",
     "WindowMeasurementSchema",
     "WindowPreset",
     "WindowStatus",
@@ -2311,6 +2545,9 @@ __all__ = [
     "WorkspaceCreateRequest",
     "WorkspaceCreditAlertThresholdRequest",
     "WorkspaceCreditLimitRequest",
+    "WorkspaceInvitationAcceptResponse",
+    "WorkspaceInvitationKind",
+    "WorkspaceInvitationResponse",
     "WorkspaceModelBulkDeleteRequest",
     "WorkspaceModelConfigEntry",
     "WorkspaceModelCreateRequest",
@@ -2366,8 +2603,10 @@ from flowhunt.api.am_i_cited_chat_gpt_ads_api import AmICitedChatGPTAdsApi as Am
 from flowhunt.api.am_i_cited_competitors_api import AmICitedCompetitorsApi as AmICitedCompetitorsApi
 from flowhunt.api.am_i_cited_content_scores_api import AmICitedContentScoresApi as AmICitedContentScoresApi
 from flowhunt.api.am_i_cited_cr_ux_api import AmICitedCrUXApi as AmICitedCrUXApi
+from flowhunt.api.am_i_cited_dashboard_usage_api import AmICitedDashboardUsageApi as AmICitedDashboardUsageApi
 from flowhunt.api.am_i_cited_data_chat_api import AmICitedDataChatApi as AmICitedDataChatApi
 from flowhunt.api.am_i_cited_decay_api import AmICitedDecayApi as AmICitedDecayApi
+from flowhunt.api.am_i_cited_desktop_api import AmICitedDesktopApi as AmICitedDesktopApi
 from flowhunt.api.am_i_cited_directories_api import AmICitedDirectoriesApi as AmICitedDirectoriesApi
 from flowhunt.api.am_i_cited_domains_api import AmICitedDomainsApi as AmICitedDomainsApi
 from flowhunt.api.am_i_cited_eshop_diagnostics_api import AmICitedEshopDiagnosticsApi as AmICitedEshopDiagnosticsApi
@@ -2381,9 +2620,17 @@ from flowhunt.api.am_i_cited_google_search_console_api import AmICitedGoogleSear
 from flowhunt.api.am_i_cited_images_api import AmICitedImagesApi as AmICitedImagesApi
 from flowhunt.api.am_i_cited_important_events_api import AmICitedImportantEventsApi as AmICitedImportantEventsApi
 from flowhunt.api.am_i_cited_inbox_api import AmICitedInboxApi as AmICitedInboxApi
+from flowhunt.api.am_i_cited_instagram_api import AmICitedInstagramApi as AmICitedInstagramApi
+from flowhunt.api.am_i_cited_issues_api import AmICitedIssuesApi as AmICitedIssuesApi
+from flowhunt.api.am_i_cited_keyword_lists_api import AmICitedKeywordListsApi as AmICitedKeywordListsApi
+from flowhunt.api.am_i_cited_keyword_planner_api import AmICitedKeywordPlannerApi as AmICitedKeywordPlannerApi
+from flowhunt.api.am_i_cited_keyword_research_api import AmICitedKeywordResearchApi as AmICitedKeywordResearchApi
 from flowhunt.api.am_i_cited_keywords_api import AmICitedKeywordsApi as AmICitedKeywordsApi
 from flowhunt.api.am_i_cited_link_building_api import AmICitedLinkBuildingApi as AmICitedLinkBuildingApi
+from flowhunt.api.am_i_cited_link_exchange_api import AmICitedLinkExchangeApi as AmICitedLinkExchangeApi
+from flowhunt.api.am_i_cited_link_research_api import AmICitedLinkResearchApi as AmICitedLinkResearchApi
 from flowhunt.api.am_i_cited_linked_in_api import AmICitedLinkedInApi as AmICitedLinkedInApi
+from flowhunt.api.am_i_cited_local_results_api import AmICitedLocalResultsApi as AmICitedLocalResultsApi
 from flowhunt.api.am_i_cited_mcp_api import AmICitedMCPApi as AmICitedMCPApi
 from flowhunt.api.am_i_cited_marketing_mix_api import AmICitedMarketingMixApi as AmICitedMarketingMixApi
 from flowhunt.api.am_i_cited_meta_api import AmICitedMetaApi as AmICitedMetaApi
@@ -2399,12 +2646,14 @@ from flowhunt.api.am_i_cited_reports_api import AmICitedReportsApi as AmICitedRe
 from flowhunt.api.am_i_cited_scheduled_prompts_api import AmICitedScheduledPromptsApi as AmICitedScheduledPromptsApi
 from flowhunt.api.am_i_cited_sentiment_api import AmICitedSentimentApi as AmICitedSentimentApi
 from flowhunt.api.am_i_cited_site_audit_api import AmICitedSiteAuditApi as AmICitedSiteAuditApi
+from flowhunt.api.am_i_cited_site_audit_anchor_search_api import AmICitedSiteAuditAnchorSearchApi as AmICitedSiteAuditAnchorSearchApi
 from flowhunt.api.am_i_cited_sitemap_freshness_api import AmICitedSitemapFreshnessApi as AmICitedSitemapFreshnessApi
 from flowhunt.api.am_i_cited_sources_api import AmICitedSourcesApi as AmICitedSourcesApi
 from flowhunt.api.am_i_cited_status_pages_api import AmICitedStatusPagesApi as AmICitedStatusPagesApi
 from flowhunt.api.am_i_cited_tags_api import AmICitedTagsApi as AmICitedTagsApi
 from flowhunt.api.am_i_cited_uptime_api import AmICitedUptimeApi as AmICitedUptimeApi
 from flowhunt.api.am_i_cited_usage_api import AmICitedUsageApi as AmICitedUsageApi
+from flowhunt.api.am_i_cited_visitor_behaviour_api import AmICitedVisitorBehaviourApi as AmICitedVisitorBehaviourApi
 from flowhunt.api.am_i_cited_waterfall_api import AmICitedWaterfallApi as AmICitedWaterfallApi
 from flowhunt.api.am_i_cited_workspace_overview_api import AmICitedWorkspaceOverviewApi as AmICitedWorkspaceOverviewApi
 from flowhunt.api.am_i_cited_llms_txt_review_api import AmICitedLlmsTxtReviewApi as AmICitedLlmsTxtReviewApi
@@ -2428,7 +2677,6 @@ from flowhunt.api.gateway_api import GatewayApi as GatewayApi
 from flowhunt.api.git_hub_api import GitHubApi as GitHubApi
 from flowhunt.api.git_lab_api import GitLabApi as GitLabApi
 from flowhunt.api.google_api import GoogleApi as GoogleApi
-from flowhunt.api.google_ads_api import GoogleAdsApi as GoogleAdsApi
 from flowhunt.api.hub_spot_api import HubSpotApi as HubSpotApi
 from flowhunt.api.images_api import ImagesApi as ImagesApi
 from flowhunt.api.instagram_api import InstagramApi as InstagramApi
@@ -2457,7 +2705,6 @@ from flowhunt.api.semantic_search_api import SemanticSearchApi as SemanticSearch
 from flowhunt.api.shopify_api import ShopifyApi as ShopifyApi
 from flowhunt.api.slack_api import SlackApi as SlackApi
 from flowhunt.api.tags_api import TagsApi as TagsApi
-from flowhunt.api.tracking_api import TrackingApi as TrackingApi
 from flowhunt.api.web_auth_api import WebAuthApi as WebAuthApi
 from flowhunt.api.wix_api import WixApi as WixApi
 from flowhunt.api.word_press_api import WordPressApi as WordPressApi
@@ -2497,6 +2744,7 @@ from flowhunt.models.ai_studio_onboarding_setup_request import AIStudioOnboardin
 from flowhunt.models.ai_studio_system_prompt_generate_request import AIStudioSystemPromptGenerateRequest as AIStudioSystemPromptGenerateRequest
 from flowhunt.models.ai_studio_system_prompt_response import AIStudioSystemPromptResponse as AIStudioSystemPromptResponse
 from flowhunt.models.abc_class import AbcClass as AbcClass
+from flowhunt.models.acquisition_channel import AcquisitionChannel as AcquisitionChannel
 from flowhunt.models.ad_delivery_metrics_response import AdDeliveryMetricsResponse as AdDeliveryMetricsResponse
 from flowhunt.models.ad_platform import AdPlatform as AdPlatform
 from flowhunt.models.address_list_request import AddressListRequest as AddressListRequest
@@ -2559,6 +2807,7 @@ from flowhunt.models.am_i_cited_ads_radar_advertiser_day import AmICitedAdsRadar
 from flowhunt.models.am_i_cited_ads_radar_day import AmICitedAdsRadarDay as AmICitedAdsRadarDay
 from flowhunt.models.am_i_cited_ads_radar_response import AmICitedAdsRadarResponse as AmICitedAdsRadarResponse
 from flowhunt.models.am_i_cited_ads_radar_totals import AmICitedAdsRadarTotals as AmICitedAdsRadarTotals
+from flowhunt.models.am_i_cited_agent_run_quota_response import AmICitedAgentRunQuotaResponse as AmICitedAgentRunQuotaResponse
 from flowhunt.models.am_i_cited_ai_keyword_volume_request import AmICitedAiKeywordVolumeRequest as AmICitedAiKeywordVolumeRequest
 from flowhunt.models.am_i_cited_ai_keyword_volume_response import AmICitedAiKeywordVolumeResponse as AmICitedAiKeywordVolumeResponse
 from flowhunt.models.am_i_cited_ai_keyword_volumes_response import AmICitedAiKeywordVolumesResponse as AmICitedAiKeywordVolumesResponse
@@ -2570,6 +2819,7 @@ from flowhunt.models.am_i_cited_answer_feature_table import AmICitedAnswerFeatur
 from flowhunt.models.am_i_cited_answer_features import AmICitedAnswerFeatures as AmICitedAnswerFeatures
 from flowhunt.models.am_i_cited_article_generate_request import AmICitedArticleGenerateRequest as AmICitedArticleGenerateRequest
 from flowhunt.models.am_i_cited_article_list_response import AmICitedArticleListResponse as AmICitedArticleListResponse
+from flowhunt.models.am_i_cited_article_post_type import AmICitedArticlePostType as AmICitedArticlePostType
 from flowhunt.models.am_i_cited_article_prompt_item import AmICitedArticlePromptItem as AmICitedArticlePromptItem
 from flowhunt.models.am_i_cited_article_prompts_response import AmICitedArticlePromptsResponse as AmICitedArticlePromptsResponse
 from flowhunt.models.am_i_cited_article_public_share_request import AmICitedArticlePublicShareRequest as AmICitedArticlePublicShareRequest
@@ -2617,6 +2867,9 @@ from flowhunt.models.am_i_cited_cited_hosts_response import AmICitedCitedHostsRe
 from flowhunt.models.am_i_cited_cited_page_change import AmICitedCitedPageChange as AmICitedCitedPageChange
 from flowhunt.models.am_i_cited_cited_page_changes_response import AmICitedCitedPageChangesResponse as AmICitedCitedPageChangesResponse
 from flowhunt.models.am_i_cited_cited_page_signal_change import AmICitedCitedPageSignalChange as AmICitedCitedPageSignalChange
+from flowhunt.models.am_i_cited_clarity_overview_response import AmICitedClarityOverviewResponse as AmICitedClarityOverviewResponse
+from flowhunt.models.am_i_cited_clarity_page_trend_response import AmICitedClarityPageTrendResponse as AmICitedClarityPageTrendResponse
+from flowhunt.models.am_i_cited_clarity_pages_response import AmICitedClarityPagesResponse as AmICitedClarityPagesResponse
 from flowhunt.models.am_i_cited_click_waterfall_response import AmICitedClickWaterfallResponse as AmICitedClickWaterfallResponse
 from flowhunt.models.am_i_cited_cms_source import AmICitedCmsSource as AmICitedCmsSource
 from flowhunt.models.am_i_cited_comparison_am_i_cited_ad_delivery_point import AmICitedComparisonAmICitedAdDeliveryPoint as AmICitedComparisonAmICitedAdDeliveryPoint
@@ -2677,6 +2930,8 @@ from flowhunt.models.am_i_cited_ctr_gap_response import AmICitedCtrGapResponse a
 from flowhunt.models.am_i_cited_ctr_gap_row_response import AmICitedCtrGapRowResponse as AmICitedCtrGapRowResponse
 from flowhunt.models.am_i_cited_ctr_gap_segment_response import AmICitedCtrGapSegmentResponse as AmICitedCtrGapSegmentResponse
 from flowhunt.models.am_i_cited_daily_cost_mix import AmICitedDailyCostMix as AmICitedDailyCostMix
+from flowhunt.models.am_i_cited_dashboard_area import AmICitedDashboardArea as AmICitedDashboardArea
+from flowhunt.models.am_i_cited_dashboard_event import AmICitedDashboardEvent as AmICitedDashboardEvent
 from flowhunt.models.am_i_cited_dashboard_kpis import AmICitedDashboardKpis as AmICitedDashboardKpis
 from flowhunt.models.am_i_cited_dashboard_metrics_response import AmICitedDashboardMetricsResponse as AmICitedDashboardMetricsResponse
 from flowhunt.models.am_i_cited_data_chat_request import AmICitedDataChatRequest as AmICitedDataChatRequest
@@ -2962,6 +3217,7 @@ from flowhunt.models.am_i_cited_index_bloat_thresholds_response import AmICitedI
 from flowhunt.models.am_i_cited_index_bloat_timeline_point_response import AmICitedIndexBloatTimelinePointResponse as AmICitedIndexBloatTimelinePointResponse
 from flowhunt.models.am_i_cited_index_bloat_timeline_response import AmICitedIndexBloatTimelineResponse as AmICitedIndexBloatTimelineResponse
 from flowhunt.models.am_i_cited_index_bloat_verdict_response import AmICitedIndexBloatVerdictResponse as AmICitedIndexBloatVerdictResponse
+from flowhunt.models.am_i_cited_instagram_report_response import AmICitedInstagramReportResponse as AmICitedInstagramReportResponse
 from flowhunt.models.am_i_cited_intent_band_series import AmICitedIntentBandSeries as AmICitedIntentBandSeries
 from flowhunt.models.am_i_cited_intent_series_point import AmICitedIntentSeriesPoint as AmICitedIntentSeriesPoint
 from flowhunt.models.am_i_cited_intent_series_response import AmICitedIntentSeriesResponse as AmICitedIntentSeriesResponse
@@ -2974,6 +3230,15 @@ from flowhunt.models.am_i_cited_invisible_winner_coverage_response import AmICit
 from flowhunt.models.am_i_cited_invisible_winner_row_response import AmICitedInvisibleWinnerRowResponse as AmICitedInvisibleWinnerRowResponse
 from flowhunt.models.am_i_cited_invisible_winner_thresholds_response import AmICitedInvisibleWinnerThresholdsResponse as AmICitedInvisibleWinnerThresholdsResponse
 from flowhunt.models.am_i_cited_invisible_winners_response import AmICitedInvisibleWinnersResponse as AmICitedInvisibleWinnersResponse
+from flowhunt.models.am_i_cited_issue_response import AmICitedIssueResponse as AmICitedIssueResponse
+from flowhunt.models.am_i_cited_issue_scan_ai_answers_response import AmICitedIssueScanAiAnswersResponse as AmICitedIssueScanAiAnswersResponse
+from flowhunt.models.am_i_cited_issue_scan_answer_cell_response import AmICitedIssueScanAnswerCellResponse as AmICitedIssueScanAnswerCellResponse
+from flowhunt.models.am_i_cited_issue_scan_request import AmICitedIssueScanRequest as AmICitedIssueScanRequest
+from flowhunt.models.am_i_cited_issue_scan_response import AmICitedIssueScanResponse as AmICitedIssueScanResponse
+from flowhunt.models.am_i_cited_issue_scan_stage_response import AmICitedIssueScanStageResponse as AmICitedIssueScanStageResponse
+from flowhunt.models.am_i_cited_issue_status_request import AmICitedIssueStatusRequest as AmICitedIssueStatusRequest
+from flowhunt.models.am_i_cited_issue_weekly_agent_request import AmICitedIssueWeeklyAgentRequest as AmICitedIssueWeeklyAgentRequest
+from flowhunt.models.am_i_cited_issues_response import AmICitedIssuesResponse as AmICitedIssuesResponse
 from flowhunt.models.am_i_cited_item_count_bucket import AmICitedItemCountBucket as AmICitedItemCountBucket
 from flowhunt.models.am_i_cited_keyword_page_pair_response import AmICitedKeywordPagePairResponse as AmICitedKeywordPagePairResponse
 from flowhunt.models.am_i_cited_keyword_page_pairs_date_range_response import AmICitedKeywordPagePairsDateRangeResponse as AmICitedKeywordPagePairsDateRangeResponse
@@ -2983,6 +3248,9 @@ from flowhunt.models.am_i_cited_lag_association import AmICitedLagAssociation as
 from flowhunt.models.am_i_cited_landing_page_row_response import AmICitedLandingPageRowResponse as AmICitedLandingPageRowResponse
 from flowhunt.models.am_i_cited_llms_txt_run_request import AmICitedLlmsTxtRunRequest as AmICitedLlmsTxtRunRequest
 from flowhunt.models.am_i_cited_llms_txt_run_response import AmICitedLlmsTxtRunResponse as AmICitedLlmsTxtRunResponse
+from flowhunt.models.am_i_cited_local_result_outcome_item import AmICitedLocalResultOutcomeItem as AmICitedLocalResultOutcomeItem
+from flowhunt.models.am_i_cited_local_results_submit_request import AmICitedLocalResultsSubmitRequest as AmICitedLocalResultsSubmitRequest
+from flowhunt.models.am_i_cited_local_results_submit_response import AmICitedLocalResultsSubmitResponse as AmICitedLocalResultsSubmitResponse
 from flowhunt.models.am_i_cited_mcp_client_connection import AmICitedMCPClientConnection as AmICitedMCPClientConnection
 from flowhunt.models.am_i_cited_mcp_connection_response import AmICitedMCPConnectionResponse as AmICitedMCPConnectionResponse
 from flowhunt.models.am_i_cited_mcp_connections_response import AmICitedMCPConnectionsResponse as AmICitedMCPConnectionsResponse
@@ -2995,6 +3263,11 @@ from flowhunt.models.am_i_cited_marketing_channel_response import AmICitedMarket
 from flowhunt.models.am_i_cited_marketing_channel_upsert_request import AmICitedMarketingChannelUpsertRequest as AmICitedMarketingChannelUpsertRequest
 from flowhunt.models.am_i_cited_marketing_spend_source_day import AmICitedMarketingSpendSourceDay as AmICitedMarketingSpendSourceDay
 from flowhunt.models.am_i_cited_matched_prompt_response import AmICitedMatchedPromptResponse as AmICitedMatchedPromptResponse
+from flowhunt.models.am_i_cited_meta_campaign_assignment import AmICitedMetaCampaignAssignment as AmICitedMetaCampaignAssignment
+from flowhunt.models.am_i_cited_meta_campaign_assignments_response import AmICitedMetaCampaignAssignmentsResponse as AmICitedMetaCampaignAssignmentsResponse
+from flowhunt.models.am_i_cited_meta_campaign_other_domain import AmICitedMetaCampaignOtherDomain as AmICitedMetaCampaignOtherDomain
+from flowhunt.models.am_i_cited_meta_campaign_scope import AmICitedMetaCampaignScope as AmICitedMetaCampaignScope
+from flowhunt.models.am_i_cited_meta_campaign_scope_request import AmICitedMetaCampaignScopeRequest as AmICitedMetaCampaignScopeRequest
 from flowhunt.models.am_i_cited_meta_scaling_response import AmICitedMetaScalingResponse as AmICitedMetaScalingResponse
 from flowhunt.models.am_i_cited_metrics_range import AmICitedMetricsRange as AmICitedMetricsRange
 from flowhunt.models.am_i_cited_metrics_timeseries import AmICitedMetricsTimeseries as AmICitedMetricsTimeseries
@@ -3058,6 +3331,8 @@ from flowhunt.models.am_i_cited_platform_sync_status_response import AmICitedPla
 from flowhunt.models.am_i_cited_prompt_article_item import AmICitedPromptArticleItem as AmICitedPromptArticleItem
 from flowhunt.models.am_i_cited_prompt_articles_response import AmICitedPromptArticlesResponse as AmICitedPromptArticlesResponse
 from flowhunt.models.am_i_cited_prompt_brand import AmICitedPromptBrand as AmICitedPromptBrand
+from flowhunt.models.am_i_cited_prompt_bulk_country_request import AmICitedPromptBulkCountryRequest as AmICitedPromptBulkCountryRequest
+from flowhunt.models.am_i_cited_prompt_bulk_country_response import AmICitedPromptBulkCountryResponse as AmICitedPromptBulkCountryResponse
 from flowhunt.models.am_i_cited_prompt_bulk_create_request import AmICitedPromptBulkCreateRequest as AmICitedPromptBulkCreateRequest
 from flowhunt.models.am_i_cited_prompt_bulk_delete_request import AmICitedPromptBulkDeleteRequest as AmICitedPromptBulkDeleteRequest
 from flowhunt.models.am_i_cited_prompt_bulk_lookup_request import AmICitedPromptBulkLookupRequest as AmICitedPromptBulkLookupRequest
@@ -3080,6 +3355,8 @@ from flowhunt.models.am_i_cited_prompt_detail_trend import AmICitedPromptDetailT
 from flowhunt.models.am_i_cited_prompt_engine import AmICitedPromptEngine as AmICitedPromptEngine
 from flowhunt.models.am_i_cited_prompt_export_csv_request import AmICitedPromptExportCsvRequest as AmICitedPromptExportCsvRequest
 from flowhunt.models.am_i_cited_prompt_export_response import AmICitedPromptExportResponse as AmICitedPromptExportResponse
+from flowhunt.models.am_i_cited_prompt_fan_out_suggestion import AmICitedPromptFanOutSuggestion as AmICitedPromptFanOutSuggestion
+from flowhunt.models.am_i_cited_prompt_fan_out_suggestions_response import AmICitedPromptFanOutSuggestionsResponse as AmICitedPromptFanOutSuggestionsResponse
 from flowhunt.models.am_i_cited_prompt_generate_request import AmICitedPromptGenerateRequest as AmICitedPromptGenerateRequest
 from flowhunt.models.am_i_cited_prompt_list_response import AmICitedPromptListResponse as AmICitedPromptListResponse
 from flowhunt.models.am_i_cited_prompt_metric_row import AmICitedPromptMetricRow as AmICitedPromptMetricRow
@@ -3183,9 +3460,11 @@ from flowhunt.models.am_i_cited_source_detail_response_row import AmICitedSource
 from flowhunt.models.am_i_cited_source_domain_row import AmICitedSourceDomainRow as AmICitedSourceDomainRow
 from flowhunt.models.am_i_cited_source_domain_series import AmICitedSourceDomainSeries as AmICitedSourceDomainSeries
 from flowhunt.models.am_i_cited_source_freshness import AmICitedSourceFreshness as AmICitedSourceFreshness
+from flowhunt.models.am_i_cited_source_groups_response import AmICitedSourceGroupsResponse as AmICitedSourceGroupsResponse
 from flowhunt.models.am_i_cited_source_list_response import AmICitedSourceListResponse as AmICitedSourceListResponse
 from flowhunt.models.am_i_cited_source_provider_series import AmICitedSourceProviderSeries as AmICitedSourceProviderSeries
 from flowhunt.models.am_i_cited_source_response import AmICitedSourceResponse as AmICitedSourceResponse
+from flowhunt.models.am_i_cited_source_subreddit_row import AmICitedSourceSubredditRow as AmICitedSourceSubredditRow
 from flowhunt.models.am_i_cited_source_url_row import AmICitedSourceUrlRow as AmICitedSourceUrlRow
 from flowhunt.models.am_i_cited_source_url_series import AmICitedSourceUrlSeries as AmICitedSourceUrlSeries
 from flowhunt.models.am_i_cited_source_urls_response import AmICitedSourceUrlsResponse as AmICitedSourceUrlsResponse
@@ -3213,6 +3492,7 @@ from flowhunt.models.am_i_cited_top_domains_response import AmICitedTopDomainsRe
 from flowhunt.models.am_i_cited_top_source import AmICitedTopSource as AmICitedTopSource
 from flowhunt.models.am_i_cited_traffic_channel_row import AmICitedTrafficChannelRow as AmICitedTrafficChannelRow
 from flowhunt.models.am_i_cited_traffic_page_type_row import AmICitedTrafficPageTypeRow as AmICitedTrafficPageTypeRow
+from flowhunt.models.am_i_cited_traffic_scope_series import AmICitedTrafficScopeSeries as AmICitedTrafficScopeSeries
 from flowhunt.models.am_i_cited_traffic_segment_row import AmICitedTrafficSegmentRow as AmICitedTrafficSegmentRow
 from flowhunt.models.am_i_cited_traffic_series_point import AmICitedTrafficSeriesPoint as AmICitedTrafficSeriesPoint
 from flowhunt.models.am_i_cited_traffic_series_response import AmICitedTrafficSeriesResponse as AmICitedTrafficSeriesResponse
@@ -3251,8 +3531,33 @@ from flowhunt.models.am_i_cited_watermark_run_request import AmICitedWatermarkRu
 from flowhunt.models.am_i_cited_web_data_health_check_response import AmICitedWebDataHealthCheckResponse as AmICitedWebDataHealthCheckResponse
 from flowhunt.models.am_i_cited_web_data_health_response import AmICitedWebDataHealthResponse as AmICitedWebDataHealthResponse
 from flowhunt.models.am_i_cited_weekday_effectiveness import AmICitedWeekdayEffectiveness as AmICitedWeekdayEffectiveness
+from flowhunt.models.am_i_cited_weekly_agent_response import AmICitedWeeklyAgentResponse as AmICitedWeeklyAgentResponse
+from flowhunt.models.am_i_cited_weekly_agent_run_response import AmICitedWeeklyAgentRunResponse as AmICitedWeeklyAgentRunResponse
 from flowhunt.models.am_i_cited_weekly_returning_share import AmICitedWeeklyReturningShare as AmICitedWeeklyReturningShare
 from flowhunt.models.am_i_cited_workspace_overview_response import AmICitedWorkspaceOverviewResponse as AmICitedWorkspaceOverviewResponse
+from flowhunt.models.anchor_search_analysis_request import AnchorSearchAnalysisRequest as AnchorSearchAnalysisRequest
+from flowhunt.models.anchor_search_analysis_response import AnchorSearchAnalysisResponse as AnchorSearchAnalysisResponse
+from flowhunt.models.anchor_search_bin import AnchorSearchBin as AnchorSearchBin
+from flowhunt.models.anchor_search_correlations import AnchorSearchCorrelations as AnchorSearchCorrelations
+from flowhunt.models.anchor_search_coverage import AnchorSearchCoverage as AnchorSearchCoverage
+from flowhunt.models.anchor_search_density import AnchorSearchDensity as AnchorSearchDensity
+from flowhunt.models.anchor_search_density_cell import AnchorSearchDensityCell as AnchorSearchDensityCell
+from flowhunt.models.anchor_search_density_series import AnchorSearchDensitySeries as AnchorSearchDensitySeries
+from flowhunt.models.anchor_search_graph_snapshot import AnchorSearchGraphSnapshot as AnchorSearchGraphSnapshot
+from flowhunt.models.anchor_search_link_scope import AnchorSearchLinkScope as AnchorSearchLinkScope
+from flowhunt.models.anchor_search_match_mode import AnchorSearchMatchMode as AnchorSearchMatchMode
+from flowhunt.models.anchor_search_metric_period import AnchorSearchMetricPeriod as AnchorSearchMetricPeriod
+from flowhunt.models.anchor_search_row import AnchorSearchRow as AnchorSearchRow
+from flowhunt.models.anchor_search_rows import AnchorSearchRows as AnchorSearchRows
+from flowhunt.models.anchor_search_scatter import AnchorSearchScatter as AnchorSearchScatter
+from flowhunt.models.anchor_search_scope import AnchorSearchScope as AnchorSearchScope
+from flowhunt.models.anchor_search_sort import AnchorSearchSort as AnchorSearchSort
+from flowhunt.models.anchor_search_summary import AnchorSearchSummary as AnchorSearchSummary
+from flowhunt.models.anchor_type import AnchorType as AnchorType
+from flowhunt.models.anchor_use_schema import AnchorUseSchema as AnchorUseSchema
+from flowhunt.models.annotation_behaviour_daily_response import AnnotationBehaviourDailyResponse as AnnotationBehaviourDailyResponse
+from flowhunt.models.annotation_behaviour_metric_response import AnnotationBehaviourMetricResponse as AnnotationBehaviourMetricResponse
+from flowhunt.models.annotation_behaviour_response import AnnotationBehaviourResponse as AnnotationBehaviourResponse
 from flowhunt.models.annotation_bulk_action import AnnotationBulkAction as AnnotationBulkAction
 from flowhunt.models.annotation_bulk_request import AnnotationBulkRequest as AnnotationBulkRequest
 from flowhunt.models.annotation_bulk_response import AnnotationBulkResponse as AnnotationBulkResponse
@@ -3281,6 +3586,7 @@ from flowhunt.models.annotation_progress_daily_point_response import AnnotationP
 from flowhunt.models.annotation_progress_projection_response import AnnotationProgressProjectionResponse as AnnotationProgressProjectionResponse
 from flowhunt.models.annotation_progress_response import AnnotationProgressResponse as AnnotationProgressResponse
 from flowhunt.models.annotation_progress_row_response import AnnotationProgressRowResponse as AnnotationProgressRowResponse
+from flowhunt.models.annotation_ref import AnnotationRef as AnnotationRef
 from flowhunt.models.annotation_report_daily_point_response import AnnotationReportDailyPointResponse as AnnotationReportDailyPointResponse
 from flowhunt.models.annotation_report_ledger_response import AnnotationReportLedgerResponse as AnnotationReportLedgerResponse
 from flowhunt.models.annotation_report_ledger_row_response import AnnotationReportLedgerRowResponse as AnnotationReportLedgerRowResponse
@@ -3297,6 +3603,9 @@ from flowhunt.models.annotation_sparklines_response import AnnotationSparklinesR
 from flowhunt.models.annotation_status import AnnotationStatus as AnnotationStatus
 from flowhunt.models.annotation_summary_response import AnnotationSummaryResponse as AnnotationSummaryResponse
 from flowhunt.models.annotation_update_request import AnnotationUpdateRequest as AnnotationUpdateRequest
+from flowhunt.models.anomalies_insight import AnomaliesInsight as AnomaliesInsight
+from flowhunt.models.anomaly_incident import AnomalyIncident as AnomalyIncident
+from flowhunt.models.anomaly_point import AnomalyPoint as AnomalyPoint
 from flowhunt.models.api_key_bulk_delete_request import ApiKeyBulkDeleteRequest as ApiKeyBulkDeleteRequest
 from flowhunt.models.api_key_bulk_update_item import ApiKeyBulkUpdateItem as ApiKeyBulkUpdateItem
 from flowhunt.models.api_key_bulk_update_request import ApiKeyBulkUpdateRequest as ApiKeyBulkUpdateRequest
@@ -3304,12 +3613,16 @@ from flowhunt.models.api_key_create_request import ApiKeyCreateRequest as ApiKey
 from flowhunt.models.api_key_response import ApiKeyResponse as ApiKeyResponse
 from flowhunt.models.api_key_search_request import ApiKeySearchRequest as ApiKeySearchRequest
 from flowhunt.models.api_key_update_request import ApiKeyUpdateRequest as ApiKeyUpdateRequest
+from flowhunt.models.app_domain_amicited_anchor_search_models_sort_order import AppDomainAmicitedAnchorSearchModelsSortOrder as AppDomainAmicitedAnchorSearchModelsSortOrder
 from flowhunt.models.app_domain_amicited_annotation_metrics_registry_metric_channel import AppDomainAmicitedAnnotationMetricsRegistryMetricChannel as AppDomainAmicitedAnnotationMetricsRegistryMetricChannel
 from flowhunt.models.app_domain_amicited_annotation_metrics_registry_metric_unit import AppDomainAmicitedAnnotationMetricsRegistryMetricUnit as AppDomainAmicitedAnnotationMetricsRegistryMetricUnit
 from flowhunt.models.app_domain_amicited_annotations_enums_metric_channel import AppDomainAmicitedAnnotationsEnumsMetricChannel as AppDomainAmicitedAnnotationsEnumsMetricChannel
 from flowhunt.models.app_domain_amicited_annotations_enums_metric_unit import AppDomainAmicitedAnnotationsEnumsMetricUnit as AppDomainAmicitedAnnotationsEnumsMetricUnit
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder as AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.app_presentation_schemas_responses_amicited_eshop_assortment_am_i_cited_eshop_product_trend import AppPresentationSchemasResponsesAmicitedEshopAssortmentAmICitedEshopProductTrend as AppPresentationSchemasResponsesAmicitedEshopAssortmentAmICitedEshopProductTrend
 from flowhunt.models.app_presentation_schemas_responses_amicited_eshop_product_trends_am_i_cited_eshop_product_trend import AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend as AppPresentationSchemasResponsesAmicitedEshopProductTrendsAmICitedEshopProductTrend
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_building_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema as AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_exchange_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkExchangeLinkSuggestionSchema as AppPresentationSchemasResponsesAmicitedLinkExchangeLinkSuggestionSchema
 from flowhunt.models.app_presentation_schemas_responses_amicited_traffic_series_am_i_cited_traffic_source_series import AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries as AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries
 from flowhunt.models.app_presentation_schemas_responses_amicited_traffic_sources_am_i_cited_traffic_source_series import AppPresentationSchemasResponsesAmicitedTrafficSourcesAmICitedTrafficSourceSeries as AppPresentationSchemasResponsesAmicitedTrafficSourcesAmICitedTrafficSourceSeries
 from flowhunt.models.app_url_input import AppUrlInput as AppUrlInput
@@ -3326,6 +3639,8 @@ from flowhunt.models.attribution_reality_response import AttributionRealityRespo
 from flowhunt.models.audience import Audience as Audience
 from flowhunt.models.audit_error_pages_overview_response import AuditErrorPagesOverviewResponse as AuditErrorPagesOverviewResponse
 from flowhunt.models.audit_overview_response import AuditOverviewResponse as AuditOverviewResponse
+from flowhunt.models.authority_flow_response import AuthorityFlowResponse as AuthorityFlowResponse
+from flowhunt.models.authority_flow_row_schema import AuthorityFlowRowSchema as AuthorityFlowRowSchema
 from flowhunt.models.authority_scope import AuthorityScope as AuthorityScope
 from flowhunt.models.authority_scope_filter import AuthorityScopeFilter as AuthorityScopeFilter
 from flowhunt.models.authority_sort import AuthoritySort as AuthoritySort
@@ -3333,15 +3648,22 @@ from flowhunt.models.authority_state import AuthorityState as AuthorityState
 from flowhunt.models.auto_recharge_settings_request import AutoRechargeSettingsRequest as AutoRechargeSettingsRequest
 from flowhunt.models.available_models_response import AvailableModelsResponse as AvailableModelsResponse
 from flowhunt.models.avatar_chip import AvatarChip as AvatarChip
+from flowhunt.models.backlink_bulk_action import BacklinkBulkAction as BacklinkBulkAction
+from flowhunt.models.backlink_bulk_action_request import BacklinkBulkActionRequest as BacklinkBulkActionRequest
+from flowhunt.models.backlink_bulk_action_response import BacklinkBulkActionResponse as BacklinkBulkActionResponse
 from flowhunt.models.backlink_bulk_create_request import BacklinkBulkCreateRequest as BacklinkBulkCreateRequest
 from flowhunt.models.backlink_bulk_create_response import BacklinkBulkCreateResponse as BacklinkBulkCreateResponse
 from flowhunt.models.backlink_bulk_failure_schema import BacklinkBulkFailureSchema as BacklinkBulkFailureSchema
+from flowhunt.models.backlink_change import BacklinkChange as BacklinkChange
 from flowhunt.models.backlink_check_schema import BacklinkCheckSchema as BacklinkCheckSchema
 from flowhunt.models.backlink_checks_response import BacklinkChecksResponse as BacklinkChecksResponse
 from flowhunt.models.backlink_create_request import BacklinkCreateRequest as BacklinkCreateRequest
 from flowhunt.models.backlink_daily_status_response import BacklinkDailyStatusResponse as BacklinkDailyStatusResponse
 from flowhunt.models.backlink_day_status_schema import BacklinkDayStatusSchema as BacklinkDayStatusSchema
+from flowhunt.models.backlink_fetch_method import BacklinkFetchMethod as BacklinkFetchMethod
+from flowhunt.models.backlink_ids_response import BacklinkIdsResponse as BacklinkIdsResponse
 from flowhunt.models.backlink_issue import BacklinkIssue as BacklinkIssue
+from flowhunt.models.backlink_link_type_filter import BacklinkLinkTypeFilter as BacklinkLinkTypeFilter
 from flowhunt.models.backlink_list_response import BacklinkListResponse as BacklinkListResponse
 from flowhunt.models.backlink_organic_timeseries_response import BacklinkOrganicTimeseriesResponse as BacklinkOrganicTimeseriesResponse
 from flowhunt.models.backlink_schema import BacklinkSchema as BacklinkSchema
@@ -3351,7 +3673,13 @@ from flowhunt.models.backlink_source_keyword_schema import BacklinkSourceKeyword
 from flowhunt.models.backlink_source_metrics_refresh_response import BacklinkSourceMetricsRefreshResponse as BacklinkSourceMetricsRefreshResponse
 from flowhunt.models.backlink_source_metrics_response import BacklinkSourceMetricsResponse as BacklinkSourceMetricsResponse
 from flowhunt.models.backlink_source_metrics_summary_schema import BacklinkSourceMetricsSummarySchema as BacklinkSourceMetricsSummarySchema
+from flowhunt.models.backlink_statistics_day_schema import BacklinkStatisticsDaySchema as BacklinkStatisticsDaySchema
+from flowhunt.models.backlink_statistics_response import BacklinkStatisticsResponse as BacklinkStatisticsResponse
+from flowhunt.models.backlink_statistics_segment_schema import BacklinkStatisticsSegmentSchema as BacklinkStatisticsSegmentSchema
+from flowhunt.models.backlink_statistics_totals_schema import BacklinkStatisticsTotalsSchema as BacklinkStatisticsTotalsSchema
 from flowhunt.models.backlink_status import BacklinkStatus as BacklinkStatus
+from flowhunt.models.backlink_status_history_day_schema import BacklinkStatusHistoryDaySchema as BacklinkStatusHistoryDaySchema
+from flowhunt.models.backlink_status_history_response import BacklinkStatusHistoryResponse as BacklinkStatusHistoryResponse
 from flowhunt.models.backlink_summary_schema import BacklinkSummarySchema as BacklinkSummarySchema
 from flowhunt.models.backlink_traffic_item_schema import BacklinkTrafficItemSchema as BacklinkTrafficItemSchema
 from flowhunt.models.backlink_traffic_point_schema import BacklinkTrafficPointSchema as BacklinkTrafficPointSchema
@@ -3360,6 +3688,7 @@ from flowhunt.models.backlink_traffic_totals_item_schema import BacklinkTrafficT
 from flowhunt.models.backlink_traffic_totals_response import BacklinkTrafficTotalsResponse as BacklinkTrafficTotalsResponse
 from flowhunt.models.backlink_update_request import BacklinkUpdateRequest as BacklinkUpdateRequest
 from flowhunt.models.base_foundation_model import BaseFoundationModel as BaseFoundationModel
+from flowhunt.models.base_model import BaseModel as BaseModel
 from flowhunt.models.baseline_value import BaselineValue as BaselineValue
 from flowhunt.models.batch_impact_item_schema import BatchImpactItemSchema as BatchImpactItemSchema
 from flowhunt.models.batch_window_result_schema import BatchWindowResultSchema as BatchWindowResultSchema
@@ -3388,13 +3717,21 @@ from flowhunt.models.brand_book_section_create_request import BrandBookSectionCr
 from flowhunt.models.brand_book_section_kind import BrandBookSectionKind as BrandBookSectionKind
 from flowhunt.models.brand_book_section_source import BrandBookSectionSource as BrandBookSectionSource
 from flowhunt.models.brand_book_section_update_request import BrandBookSectionUpdateRequest as BrandBookSectionUpdateRequest
+from flowhunt.models.brand_book_section_version import BrandBookSectionVersion as BrandBookSectionVersion
+from flowhunt.models.brand_book_section_version_summary import BrandBookSectionVersionSummary as BrandBookSectionVersionSummary
 from flowhunt.models.brand_book_skill_response import BrandBookSkillResponse as BrandBookSkillResponse
 from flowhunt.models.brand_book_source_response import BrandBookSourceResponse as BrandBookSourceResponse
+from flowhunt.models.brand_book_versions_response import BrandBookVersionsResponse as BrandBookVersionsResponse
 from flowhunt.models.brand_competitor_schema import BrandCompetitorSchema as BrandCompetitorSchema
+from flowhunt.models.brand_insight import BrandInsight as BrandInsight
 from flowhunt.models.brand_override_action import BrandOverrideAction as BrandOverrideAction
+from flowhunt.models.brand_point import BrandPoint as BrandPoint
+from flowhunt.models.brand_pulse import BrandPulse as BrandPulse
 from flowhunt.models.brand_segment import BrandSegment as BrandSegment
 from flowhunt.models.branding_response import BrandingResponse as BrandingResponse
 from flowhunt.models.branding_update_request import BrandingUpdateRequest as BrandingUpdateRequest
+from flowhunt.models.broken_page_schema import BrokenPageSchema as BrokenPageSchema
+from flowhunt.models.broken_pages_response import BrokenPagesResponse as BrokenPagesResponse
 from flowhunt.models.buyer_type import BuyerType as BuyerType
 from flowhunt.models.campaign_block import CampaignBlock as CampaignBlock
 from flowhunt.models.campaign_diagnostic_response import CampaignDiagnosticResponse as CampaignDiagnosticResponse
@@ -3403,6 +3740,7 @@ from flowhunt.models.campaign_diagnostics_capability_response import CampaignDia
 from flowhunt.models.campaign_diagnostics_counts_response import CampaignDiagnosticsCountsResponse as CampaignDiagnosticsCountsResponse
 from flowhunt.models.campaign_diagnostics_method_response import CampaignDiagnosticsMethodResponse as CampaignDiagnosticsMethodResponse
 from flowhunt.models.campaign_diagnostics_reach_response import CampaignDiagnosticsReachResponse as CampaignDiagnosticsReachResponse
+from flowhunt.models.campaign_match import CampaignMatch as CampaignMatch
 from flowhunt.models.campaign_render_request import CampaignRenderRequest as CampaignRenderRequest
 from flowhunt.models.campaign_render_response import CampaignRenderResponse as CampaignRenderResponse
 from flowhunt.models.cannibalization_daily_response import CannibalizationDailyResponse as CannibalizationDailyResponse
@@ -3465,6 +3803,7 @@ from flowhunt.models.chatbot_bulk_delete_request import ChatbotBulkDeleteRequest
 from flowhunt.models.chatbot_bulk_update_item import ChatbotBulkUpdateItem as ChatbotBulkUpdateItem
 from flowhunt.models.chatbot_bulk_update_request import ChatbotBulkUpdateRequest as ChatbotBulkUpdateRequest
 from flowhunt.models.chatbot_create_request import ChatbotCreateRequest as ChatbotCreateRequest
+from flowhunt.models.chatbot_embed_response import ChatbotEmbedResponse as ChatbotEmbedResponse
 from flowhunt.models.chatbot_response import ChatbotResponse as ChatbotResponse
 from flowhunt.models.chatbot_search_request import ChatbotSearchRequest as ChatbotSearchRequest
 from flowhunt.models.chatbot_status import ChatbotStatus as ChatbotStatus
@@ -3474,8 +3813,17 @@ from flowhunt.models.citation_analysis_response import CitationAnalysisResponse 
 from flowhunt.models.citation_report_list_response import CitationReportListResponse as CitationReportListResponse
 from flowhunt.models.citation_report_summary import CitationReportSummary as CitationReportSummary
 from flowhunt.models.citation_segment import CitationSegment as CitationSegment
+from flowhunt.models.cited_prospect_schema import CitedProspectSchema as CitedProspectSchema
+from flowhunt.models.cited_prospects_response import CitedProspectsResponse as CitedProspectsResponse
+from flowhunt.models.clarity_coverage_response import ClarityCoverageResponse as ClarityCoverageResponse
+from flowhunt.models.clarity_page_response import ClarityPageResponse as ClarityPageResponse
+from flowhunt.models.clarity_segment_response import ClaritySegmentResponse as ClaritySegmentResponse
+from flowhunt.models.clarity_signal_response import ClaritySignalResponse as ClaritySignalResponse
+from flowhunt.models.clarity_summary_response import ClaritySummaryResponse as ClaritySummaryResponse
+from flowhunt.models.clarity_trend_point_response import ClarityTrendPointResponse as ClarityTrendPointResponse
 from flowhunt.models.click_up_space_response import ClickUpSpaceResponse as ClickUpSpaceResponse
 from flowhunt.models.click_up_workspace_response import ClickUpWorkspaceResponse as ClickUpWorkspaceResponse
+from flowhunt.models.client_error_report import ClientErrorReport as ClientErrorReport
 from flowhunt.models.cms_connection_response import CmsConnectionResponse as CmsConnectionResponse
 from flowhunt.models.cms_content_create_request import CmsContentCreateRequest as CmsContentCreateRequest
 from flowhunt.models.cms_content_get_request import CmsContentGetRequest as CmsContentGetRequest
@@ -3508,7 +3856,16 @@ from flowhunt.models.comparison_response_linked_in_performance_day_response impo
 from flowhunt.models.comparison_response_meta_performance_day_response import ComparisonResponseMetaPerformanceDayResponse as ComparisonResponseMetaPerformanceDayResponse
 from flowhunt.models.comparison_response_profit_true_day_response import ComparisonResponseProfitTrueDayResponse as ComparisonResponseProfitTrueDayResponse
 from flowhunt.models.comparison_response_saturation_day_response import ComparisonResponseSaturationDayResponse as ComparisonResponseSaturationDayResponse
+from flowhunt.models.competitor_backlink_lookup_schema import CompetitorBacklinkLookupSchema as CompetitorBacklinkLookupSchema
+from flowhunt.models.competitor_backlink_lookups_response import CompetitorBacklinkLookupsResponse as CompetitorBacklinkLookupsResponse
+from flowhunt.models.competitor_backlink_summary_schema import CompetitorBacklinkSummarySchema as CompetitorBacklinkSummarySchema
+from flowhunt.models.competitor_backlinks_response import CompetitorBacklinksResponse as CompetitorBacklinksResponse
+from flowhunt.models.competitor_gap_pages_response import CompetitorGapPagesResponse as CompetitorGapPagesResponse
+from flowhunt.models.competitor_gap_response import CompetitorGapResponse as CompetitorGapResponse
+from flowhunt.models.competitor_gap_row_schema import CompetitorGapRowSchema as CompetitorGapRowSchema
+from flowhunt.models.competitor_link_schema import CompetitorLinkSchema as CompetitorLinkSchema
 from flowhunt.models.competitor_mention_schema import CompetitorMentionSchema as CompetitorMentionSchema
+from flowhunt.models.competitor_referring_site_schema import CompetitorReferringSiteSchema as CompetitorReferringSiteSchema
 from flowhunt.models.competitor_structure_gap_schema import CompetitorStructureGapSchema as CompetitorStructureGapSchema
 from flowhunt.models.competitor_structure_host_schema import CompetitorStructureHostSchema as CompetitorStructureHostSchema
 from flowhunt.models.competitor_velocity_host_schema import CompetitorVelocityHostSchema as CompetitorVelocityHostSchema
@@ -3563,6 +3920,7 @@ from flowhunt.models.contested_url_schema import ContestedUrlSchema as Contested
 from flowhunt.models.core_web_vitals_overview_response import CoreWebVitalsOverviewResponse as CoreWebVitalsOverviewResponse
 from flowhunt.models.cost_recurrence import CostRecurrence as CostRecurrence
 from flowhunt.models.cost_source import CostSource as CostSource
+from flowhunt.models.country_hour_item import CountryHourItem as CountryHourItem
 from flowhunt.models.coverage_row_schema import CoverageRowSchema as CoverageRowSchema
 from flowhunt.models.coverage_thresholds_response import CoverageThresholdsResponse as CoverageThresholdsResponse
 from flowhunt.models.credible_interval import CredibleInterval as CredibleInterval
@@ -3606,6 +3964,11 @@ from flowhunt.models.custom_model_update_request import CustomModelUpdateRequest
 from flowhunt.models.customer_data_request_payload import CustomerDataRequestPayload as CustomerDataRequestPayload
 from flowhunt.models.customer_redact_payload import CustomerRedactPayload as CustomerRedactPayload
 from flowhunt.models.daily_value_response import DailyValueResponse as DailyValueResponse
+from flowhunt.models.dashboard_page_view import DashboardPageView as DashboardPageView
+from flowhunt.models.dashboard_ui_event import DashboardUIEvent as DashboardUIEvent
+from flowhunt.models.dashboard_usage_request import DashboardUsageRequest as DashboardUsageRequest
+from flowhunt.models.dashboard_usage_request_events_inner import DashboardUsageRequestEventsInner as DashboardUsageRequestEventsInner
+from flowhunt.models.dashboard_usage_response import DashboardUsageResponse as DashboardUsageResponse
 from flowhunt.models.data import Data as Data
 from flowhunt.models.dayparting_day_of_month_response import DaypartingDayOfMonthResponse as DaypartingDayOfMonthResponse
 from flowhunt.models.dayparting_hour_response import DaypartingHourResponse as DaypartingHourResponse
@@ -3621,7 +3984,12 @@ from flowhunt.models.delivery_daily_count_response import DeliveryDailyCountResp
 from flowhunt.models.delivery_history_response import DeliveryHistoryResponse as DeliveryHistoryResponse
 from flowhunt.models.delta_absolute import DeltaAbsolute as DeltaAbsolute
 from flowhunt.models.delta_percent import DeltaPercent as DeltaPercent
+from flowhunt.models.demand_cell_item import DemandCellItem as DemandCellItem
+from flowhunt.models.demand_insight import DemandInsight as DemandInsight
 from flowhunt.models.demand_keyword_sort import DemandKeywordSort as DemandKeywordSort
+from flowhunt.models.demand_status import DemandStatus as DemandStatus
+from flowhunt.models.desktop_usage_event_request import DesktopUsageEventRequest as DesktopUsageEventRequest
+from flowhunt.models.desktop_usage_event_response import DesktopUsageEventResponse as DesktopUsageEventResponse
 from flowhunt.models.detrend_reference import DetrendReference as DetrendReference
 from flowhunt.models.directory_tree_sort import DirectoryTreeSort as DirectoryTreeSort
 from flowhunt.models.distance_to_citation_schema import DistanceToCitationSchema as DistanceToCitationSchema
@@ -3642,6 +4010,7 @@ from flowhunt.models.document_similarity_task_request import DocumentSimilarityT
 from flowhunt.models.document_status import DocumentStatus as DocumentStatus
 from flowhunt.models.document_type import DocumentType as DocumentType
 from flowhunt.models.document_update_request import DocumentUpdateRequest as DocumentUpdateRequest
+from flowhunt.models.domain_profile_schema import DomainProfileSchema as DomainProfileSchema
 from flowhunt.models.domain_registration_schema import DomainRegistrationSchema as DomainRegistrationSchema
 from flowhunt.models.domain_semantic_map_meta import DomainSemanticMapMeta as DomainSemanticMapMeta
 from flowhunt.models.domain_semantic_map_response import DomainSemanticMapResponse as DomainSemanticMapResponse
@@ -3656,6 +4025,9 @@ from flowhunt.models.email_mode import EmailMode as EmailMode
 from flowhunt.models.email_preview_response import EmailPreviewResponse as EmailPreviewResponse
 from flowhunt.models.eshop_platform import EshopPlatform as EshopPlatform
 from flowhunt.models.eshop_revenue_overview_response import EshopRevenueOverviewResponse as EshopRevenueOverviewResponse
+from flowhunt.models.event_impact import EventImpact as EventImpact
+from flowhunt.models.event_window import EventWindow as EventWindow
+from flowhunt.models.events_insight import EventsInsight as EventsInsight
 from flowhunt.models.expectation_operator import ExpectationOperator as ExpectationOperator
 from flowhunt.models.expectation_target_type import ExpectationTargetType as ExpectationTargetType
 from flowhunt.models.ft_type import FTType as FTType
@@ -3714,6 +4086,7 @@ from flowhunt.models.flow_commit_request import FlowCommitRequest as FlowCommitR
 from flowhunt.models.flow_commit_response import FlowCommitResponse as FlowCommitResponse
 from flowhunt.models.flow_config import FlowConfig as FlowConfig
 from flowhunt.models.flow_create import FlowCreate as FlowCreate
+from flowhunt.models.flow_credit_usage import FlowCreditUsage as FlowCreditUsage
 from flowhunt.models.flow_cron_create_request import FlowCronCreateRequest as FlowCronCreateRequest
 from flowhunt.models.flow_cron_response import FlowCronResponse as FlowCronResponse
 from flowhunt.models.flow_cron_search_request import FlowCronSearchRequest as FlowCronSearchRequest
@@ -3727,10 +4100,14 @@ from flowhunt.models.flow_events_search_response import FlowEventsSearchResponse
 from flowhunt.models.flow_hunt_accounts_audience_request import FlowHuntAccountsAudienceRequest as FlowHuntAccountsAudienceRequest
 from flowhunt.models.flow_hunt_product_slug import FlowHuntProductSlug as FlowHuntProductSlug
 from flowhunt.models.flow_invoke_request import FlowInvokeRequest as FlowInvokeRequest
+from flowhunt.models.flow_invoke_response import FlowInvokeResponse as FlowInvokeResponse
+from flowhunt.models.flow_invoke_status import FlowInvokeStatus as FlowInvokeStatus
+from flowhunt.models.flow_invoke_sync_request import FlowInvokeSyncRequest as FlowInvokeSyncRequest
 from flowhunt.models.flow_message_feedback_request import FlowMessageFeedbackRequest as FlowMessageFeedbackRequest
 from flowhunt.models.flow_message_feedback_response import FlowMessageFeedbackResponse as FlowMessageFeedbackResponse
 from flowhunt.models.flow_node import FlowNode as FlowNode
 from flowhunt.models.flow_node_data import FlowNodeData as FlowNodeData
+from flowhunt.models.flow_prompt_change import FlowPromptChange as FlowPromptChange
 from flowhunt.models.flow_response import FlowResponse as FlowResponse
 from flowhunt.models.flow_search_request import FlowSearchRequest as FlowSearchRequest
 from flowhunt.models.flow_session_agent_cot_metadata import FlowSessionAgentCotMetadata as FlowSessionAgentCotMetadata
@@ -3774,12 +4151,14 @@ from flowhunt.models.flow_session_view_export_request import FlowSessionViewExpo
 from flowhunt.models.flow_session_view_response import FlowSessionViewResponse as FlowSessionViewResponse
 from flowhunt.models.flow_session_view_search_request import FlowSessionViewSearchRequest as FlowSessionViewSearchRequest
 from flowhunt.models.flow_session_view_update_request import FlowSessionViewUpdateRequest as FlowSessionViewUpdateRequest
+from flowhunt.models.flow_target_schema import FlowTargetSchema as FlowTargetSchema
 from flowhunt.models.flow_type import FlowType as FlowType
 from flowhunt.models.flow_update import FlowUpdate as FlowUpdate
 from flowhunt.models.flow_validate_request import FlowValidateRequest as FlowValidateRequest
 from flowhunt.models.flow_validation_error import FlowValidationError as FlowValidationError
 from flowhunt.models.flow_validation_response import FlowValidationResponse as FlowValidationResponse
 from flowhunt.models.flow_version_history_response import FlowVersionHistoryResponse as FlowVersionHistoryResponse
+from flowhunt.models.flow_version_prompt_changes_response import FlowVersionPromptChangesResponse as FlowVersionPromptChangesResponse
 from flowhunt.models.freshness_changes_response import FreshnessChangesResponse as FreshnessChangesResponse
 from flowhunt.models.freshness_coverage_reasons_schema import FreshnessCoverageReasonsSchema as FreshnessCoverageReasonsSchema
 from flowhunt.models.freshness_day_schema import FreshnessDaySchema as FreshnessDaySchema
@@ -3796,6 +4175,9 @@ from flowhunt.models.freshness_recheck_response import FreshnessRecheckResponse 
 from flowhunt.models.freshness_sensitivity_evidence_response import FreshnessSensitivityEvidenceResponse as FreshnessSensitivityEvidenceResponse
 from flowhunt.models.freshness_timeline_response import FreshnessTimelineResponse as FreshnessTimelineResponse
 from flowhunt.models.freshness_url_event_schema import FreshnessUrlEventSchema as FreshnessUrlEventSchema
+from flowhunt.models.gsc_advanced_page_response import GSCAdvancedPageResponse as GSCAdvancedPageResponse
+from flowhunt.models.gsc_advanced_point_response import GSCAdvancedPointResponse as GSCAdvancedPointResponse
+from flowhunt.models.gsc_advanced_report_response import GSCAdvancedReportResponse as GSCAdvancedReportResponse
 from flowhunt.models.gsc_batch_indexing_request import GSCBatchIndexingRequest as GSCBatchIndexingRequest
 from flowhunt.models.gsc_batch_indexing_response import GSCBatchIndexingResponse as GSCBatchIndexingResponse
 from flowhunt.models.gsc_country_device_row_response import GSCCountryDeviceRowResponse as GSCCountryDeviceRowResponse
@@ -3817,6 +4199,9 @@ from flowhunt.models.gsc_sitemap_request import GSCSitemapRequest as GSCSitemapR
 from flowhunt.models.gsc_sitemaps_response import GSCSitemapsResponse as GSCSitemapsResponse
 from flowhunt.models.gsc_surface import GSCSurface as GSCSurface
 from flowhunt.models.gscurl_inspection_request import GSCURLInspectionRequest as GSCURLInspectionRequest
+from flowhunt.models.gap_competitor_schema import GapCompetitorSchema as GapCompetitorSchema
+from flowhunt.models.gap_link_schema import GapLinkSchema as GapLinkSchema
+from flowhunt.models.gap_page_schema import GapPageSchema as GapPageSchema
 from flowhunt.models.general_mcp_subserver_capabilities_response import GeneralMCPSubserverCapabilitiesResponse as GeneralMCPSubserverCapabilitiesResponse
 from flowhunt.models.general_mcp_subserver_response import GeneralMCPSubserverResponse as GeneralMCPSubserverResponse
 from flowhunt.models.generate_agent_config_request import GenerateAgentConfigRequest as GenerateAgentConfigRequest
@@ -3828,31 +4213,6 @@ from flowhunt.models.git_lab_branch_response import GitLabBranchResponse as GitL
 from flowhunt.models.git_lab_branches_response import GitLabBranchesResponse as GitLabBranchesResponse
 from flowhunt.models.git_lab_project_response import GitLabProjectResponse as GitLabProjectResponse
 from flowhunt.models.git_lab_projects_response import GitLabProjectsResponse as GitLabProjectsResponse
-from flowhunt.models.google_ads_action_type import GoogleAdsActionType as GoogleAdsActionType
-from flowhunt.models.google_ads_analyze_keywords_request import GoogleAdsAnalyzeKeywordsRequest as GoogleAdsAnalyzeKeywordsRequest
-from flowhunt.models.google_ads_campaign_response import GoogleAdsCampaignResponse as GoogleAdsCampaignResponse
-from flowhunt.models.google_ads_campaign_status import GoogleAdsCampaignStatus as GoogleAdsCampaignStatus
-from flowhunt.models.google_ads_campaign_update_request import GoogleAdsCampaignUpdateRequest as GoogleAdsCampaignUpdateRequest
-from flowhunt.models.google_ads_campaigns_response import GoogleAdsCampaignsResponse as GoogleAdsCampaignsResponse
-from flowhunt.models.google_ads_campaigns_search_request import GoogleAdsCampaignsSearchRequest as GoogleAdsCampaignsSearchRequest
-from flowhunt.models.google_ads_customer_response import GoogleAdsCustomerResponse as GoogleAdsCustomerResponse
-from flowhunt.models.google_ads_customer_update_request import GoogleAdsCustomerUpdateRequest as GoogleAdsCustomerUpdateRequest
-from flowhunt.models.google_ads_customers_response import GoogleAdsCustomersResponse as GoogleAdsCustomersResponse
-from flowhunt.models.google_ads_customers_search_request import GoogleAdsCustomersSearchRequest as GoogleAdsCustomersSearchRequest
-from flowhunt.models.google_ads_group_response import GoogleAdsGroupResponse as GoogleAdsGroupResponse
-from flowhunt.models.google_ads_group_status import GoogleAdsGroupStatus as GoogleAdsGroupStatus
-from flowhunt.models.google_ads_group_update_request import GoogleAdsGroupUpdateRequest as GoogleAdsGroupUpdateRequest
-from flowhunt.models.google_ads_groups_response import GoogleAdsGroupsResponse as GoogleAdsGroupsResponse
-from flowhunt.models.google_ads_groups_search_request import GoogleAdsGroupsSearchRequest as GoogleAdsGroupsSearchRequest
-from flowhunt.models.google_ads_keyword_add_request import GoogleAdsKeywordAddRequest as GoogleAdsKeywordAddRequest
-from flowhunt.models.google_ads_keyword_recommendation import GoogleAdsKeywordRecommendation as GoogleAdsKeywordRecommendation
-from flowhunt.models.google_ads_keyword_remove_request import GoogleAdsKeywordRemoveRequest as GoogleAdsKeywordRemoveRequest
-from flowhunt.models.google_ads_match_type import GoogleAdsMatchType as GoogleAdsMatchType
-from flowhunt.models.google_ads_recommendation import GoogleAdsRecommendation as GoogleAdsRecommendation
-from flowhunt.models.google_ads_recommendation_confidence import GoogleAdsRecommendationConfidence as GoogleAdsRecommendationConfidence
-from flowhunt.models.google_ads_recommendation_status import GoogleAdsRecommendationStatus as GoogleAdsRecommendationStatus
-from flowhunt.models.google_ads_recommendation_type import GoogleAdsRecommendationType as GoogleAdsRecommendationType
-from flowhunt.models.google_ads_recommendations_request import GoogleAdsRecommendationsRequest as GoogleAdsRecommendationsRequest
 from flowhunt.models.google_allowed_directories_request import GoogleAllowedDirectoriesRequest as GoogleAllowedDirectoriesRequest
 from flowhunt.models.google_allowed_directories_response import GoogleAllowedDirectoriesResponse as GoogleAllowedDirectoriesResponse
 from flowhunt.models.google_calendar_response import GoogleCalendarResponse as GoogleCalendarResponse
@@ -3877,11 +4237,13 @@ from flowhunt.models.google_picker_token_response import GooglePickerTokenRespon
 from flowhunt.models.google_sheet_response import GoogleSheetResponse as GoogleSheetResponse
 from flowhunt.models.google_sheets_response import GoogleSheetsResponse as GoogleSheetsResponse
 from flowhunt.models.grouping_period import GroupingPeriod as GroupingPeriod
+from flowhunt.models.gsc_hourly_insight import GscHourlyInsight as GscHourlyInsight
 from flowhunt.models.hitl_respond_request import HITLRespondRequest as HITLRespondRequest
 from flowhunt.models.http_validation_error import HTTPValidationError as HTTPValidationError
 from flowhunt.models.hub_spot_actor_id_response import HubSpotActorIdResponse as HubSpotActorIdResponse
 from flowhunt.models.hub_spot_actors_response import HubSpotActorsResponse as HubSpotActorsResponse
 from flowhunt.models.human_agent_sender import HumanAgentSender as HumanAgentSender
+from flowhunt.models.idea_sort import IdeaSort as IdeaSort
 from flowhunt.models.image_convert_request import ImageConvertRequest as ImageConvertRequest
 from flowhunt.models.image_inference_request import ImageInferenceRequest as ImageInferenceRequest
 from flowhunt.models.image_inference_response import ImageInferenceResponse as ImageInferenceResponse
@@ -3930,7 +4292,10 @@ from flowhunt.models.inference_history_search_request_search_after_inner import 
 from flowhunt.models.inference_user_response import InferenceUserResponse as InferenceUserResponse
 from flowhunt.models.inhouse_attachment import InhouseAttachment as InhouseAttachment
 from flowhunt.models.initial_issue_seed import InitialIssueSeed as InitialIssueSeed
+from flowhunt.models.instagram_day_response import InstagramDayResponse as InstagramDayResponse
+from flowhunt.models.instagram_period_response import InstagramPeriodResponse as InstagramPeriodResponse
 from flowhunt.models.instagram_profile_information_response import InstagramProfileInformationResponse as InstagramProfileInformationResponse
+from flowhunt.models.integration_callback_complete_request import IntegrationCallbackCompleteRequest as IntegrationCallbackCompleteRequest
 from flowhunt.models.integration_category import IntegrationCategory as IntegrationCategory
 from flowhunt.models.integration_detail_response import IntegrationDetailResponse as IntegrationDetailResponse
 from flowhunt.models.integration_flow_response import IntegrationFlowResponse as IntegrationFlowResponse
@@ -3938,8 +4303,34 @@ from flowhunt.models.integration_gateway_response import IntegrationGatewayRespo
 from flowhunt.models.integration_response import IntegrationResponse as IntegrationResponse
 from flowhunt.models.integration_search_request import IntegrationSearchRequest as IntegrationSearchRequest
 from flowhunt.models.integration_slug import IntegrationSlug as IntegrationSlug
+from flowhunt.models.intent_hour_item import IntentHourItem as IntentHourItem
+from flowhunt.models.intent_insight import IntentInsight as IntentInsight
+from flowhunt.models.intent_total import IntentTotal as IntentTotal
 from flowhunt.models.inverse_gap_sort import InverseGapSort as InverseGapSort
 from flowhunt.models.invisible_winner_sort import InvisibleWinnerSort as InvisibleWinnerSort
+from flowhunt.models.issue import Issue as Issue
+from flowhunt.models.issue1 import Issue1 as Issue1
+from flowhunt.models.issue_effort import IssueEffort as IssueEffort
+from flowhunt.models.issue_kind import IssueKind as IssueKind
+from flowhunt.models.issue_priority import IssuePriority as IssuePriority
+from flowhunt.models.issue_resolution import IssueResolution as IssueResolution
+from flowhunt.models.issue_scan_agent import IssueScanAgent as IssueScanAgent
+from flowhunt.models.issue_scan_agent_access import IssueScanAgentAccess as IssueScanAgentAccess
+from flowhunt.models.issue_scan_bot import IssueScanBot as IssueScanBot
+from flowhunt.models.issue_scan_check import IssueScanCheck as IssueScanCheck
+from flowhunt.models.issue_scan_crux import IssueScanCrux as IssueScanCrux
+from flowhunt.models.issue_scan_discover import IssueScanDiscover as IssueScanDiscover
+from flowhunt.models.issue_scan_google import IssueScanGoogle as IssueScanGoogle
+from flowhunt.models.issue_scan_google_result import IssueScanGoogleResult as IssueScanGoogleResult
+from flowhunt.models.issue_scan_lab_page import IssueScanLabPage as IssueScanLabPage
+from flowhunt.models.issue_scan_organic_result import IssueScanOrganicResult as IssueScanOrganicResult
+from flowhunt.models.issue_scan_page import IssueScanPage as IssueScanPage
+from flowhunt.models.issue_scan_pages import IssueScanPages as IssueScanPages
+from flowhunt.models.issue_scan_prompt import IssueScanPrompt as IssueScanPrompt
+from flowhunt.models.issue_scan_score import IssueScanScore as IssueScanScore
+from flowhunt.models.issue_scan_score_parts import IssueScanScoreParts as IssueScanScoreParts
+from flowhunt.models.issue_scan_speed import IssueScanSpeed as IssueScanSpeed
+from flowhunt.models.issue_status import IssueStatus as IssueStatus
 from flowhunt.models.jira_assignee_response import JiraAssigneeResponse as JiraAssigneeResponse
 from flowhunt.models.jira_assignees_response import JiraAssigneesResponse as JiraAssigneesResponse
 from flowhunt.models.jira_issue_response import JiraIssueResponse as JiraIssueResponse
@@ -3950,7 +4341,29 @@ from flowhunt.models.jira_transition_response import JiraTransitionResponse as J
 from flowhunt.models.jira_transitions_response import JiraTransitionsResponse as JiraTransitionsResponse
 from flowhunt.models.jira_webhook_response import JiraWebhookResponse as JiraWebhookResponse
 from flowhunt.models.jira_webhooks_response import JiraWebhooksResponse as JiraWebhooksResponse
+from flowhunt.models.keyword_idea_row import KeywordIdeaRow as KeywordIdeaRow
+from flowhunt.models.keyword_ideas_page import KeywordIdeasPage as KeywordIdeasPage
+from flowhunt.models.keyword_ideas_request import KeywordIdeasRequest as KeywordIdeasRequest
+from flowhunt.models.keyword_list_add_request import KeywordListAddRequest as KeywordListAddRequest
+from flowhunt.models.keyword_list_create_request import KeywordListCreateRequest as KeywordListCreateRequest
+from flowhunt.models.keyword_list_detail_response import KeywordListDetailResponse as KeywordListDetailResponse
+from flowhunt.models.keyword_list_remove_request import KeywordListRemoveRequest as KeywordListRemoveRequest
+from flowhunt.models.keyword_list_summary_response import KeywordListSummaryResponse as KeywordListSummaryResponse
+from flowhunt.models.keyword_list_update_request import KeywordListUpdateRequest as KeywordListUpdateRequest
+from flowhunt.models.keyword_lists_response import KeywordListsResponse as KeywordListsResponse
+from flowhunt.models.keyword_monthly_search import KeywordMonthlySearch as KeywordMonthlySearch
 from flowhunt.models.keyword_page_pair_sort import KeywordPagePairSort as KeywordPagePairSort
+from flowhunt.models.keyword_research_history_response import KeywordResearchHistoryResponse as KeywordResearchHistoryResponse
+from flowhunt.models.keyword_research_result_response import KeywordResearchResultResponse as KeywordResearchResultResponse
+from flowhunt.models.keyword_research_row import KeywordResearchRow as KeywordResearchRow
+from flowhunt.models.keyword_research_search_request import KeywordResearchSearchRequest as KeywordResearchSearchRequest
+from flowhunt.models.keyword_research_search_summary_response import KeywordResearchSearchSummaryResponse as KeywordResearchSearchSummaryResponse
+from flowhunt.models.keyword_research_source import KeywordResearchSource as KeywordResearchSource
+from flowhunt.models.keyword_revenue_insight import KeywordRevenueInsight as KeywordRevenueInsight
+from flowhunt.models.keyword_revenue_item import KeywordRevenueItem as KeywordRevenueItem
+from flowhunt.models.keyword_seed_suggestions import KeywordSeedSuggestions as KeywordSeedSuggestions
+from flowhunt.models.keyword_seed_suggestions_request import KeywordSeedSuggestionsRequest as KeywordSeedSuggestionsRequest
+from flowhunt.models.lag_bucket_item import LagBucketItem as LagBucketItem
 from flowhunt.models.langfuse_request import LangfuseRequest as LangfuseRequest
 from flowhunt.models.lighthouse_audit import LighthouseAudit as LighthouseAudit
 from flowhunt.models.lighthouse_audit_evidence_inner_value import LighthouseAuditEvidenceInnerValue as LighthouseAuditEvidenceInnerValue
@@ -3965,17 +4378,48 @@ from flowhunt.models.lighthouse_report_response import LighthouseReportResponse 
 from flowhunt.models.lighthouse_report_summary_response import LighthouseReportSummaryResponse as LighthouseReportSummaryResponse
 from flowhunt.models.lighthouse_resource_type import LighthouseResourceType as LighthouseResourceType
 from flowhunt.models.lighthouse_resources import LighthouseResources as LighthouseResources
+from flowhunt.models.link_ai_citations_schema import LinkAiCitationsSchema as LinkAiCitationsSchema
 from flowhunt.models.link_building_settings_response import LinkBuildingSettingsResponse as LinkBuildingSettingsResponse
 from flowhunt.models.link_building_settings_update_request import LinkBuildingSettingsUpdateRequest as LinkBuildingSettingsUpdateRequest
+from flowhunt.models.link_cluster_schema import LinkClusterSchema as LinkClusterSchema
+from flowhunt.models.link_content_match_schema import LinkContentMatchSchema as LinkContentMatchSchema
+from flowhunt.models.link_demand_evidence import LinkDemandEvidence as LinkDemandEvidence
+from flowhunt.models.link_demand_planner_provenance import LinkDemandPlannerProvenance as LinkDemandPlannerProvenance
+from flowhunt.models.link_domain_price_input import LinkDomainPriceInput as LinkDomainPriceInput
+from flowhunt.models.link_impact_link_schema import LinkImpactLinkSchema as LinkImpactLinkSchema
+from flowhunt.models.link_impact_point_schema import LinkImpactPointSchema as LinkImpactPointSchema
 from flowhunt.models.link_keyword_match import LinkKeywordMatch as LinkKeywordMatch
 from flowhunt.models.link_locales_response import LinkLocalesResponse as LinkLocalesResponse
+from flowhunt.models.link_offer_analysis_response import LinkOfferAnalysisResponse as LinkOfferAnalysisResponse
+from flowhunt.models.link_offer_evaluation_response import LinkOfferEvaluationResponse as LinkOfferEvaluationResponse
+from flowhunt.models.link_offer_request import LinkOfferRequest as LinkOfferRequest
+from flowhunt.models.link_page_labels_schema import LinkPageLabelsSchema as LinkPageLabelsSchema
+from flowhunt.models.link_page_refresh_request import LinkPageRefreshRequest as LinkPageRefreshRequest
+from flowhunt.models.link_page_refresh_response import LinkPageRefreshResponse as LinkPageRefreshResponse
+from flowhunt.models.link_partner_create_request import LinkPartnerCreateRequest as LinkPartnerCreateRequest
+from flowhunt.models.link_partner_currencies_response import LinkPartnerCurrenciesResponse as LinkPartnerCurrenciesResponse
+from flowhunt.models.link_partner_domains_append_request import LinkPartnerDomainsAppendRequest as LinkPartnerDomainsAppendRequest
+from flowhunt.models.link_partner_economics_schema import LinkPartnerEconomicsSchema as LinkPartnerEconomicsSchema
+from flowhunt.models.link_partner_list_response import LinkPartnerListResponse as LinkPartnerListResponse
+from flowhunt.models.link_partner_offered_domain_schema import LinkPartnerOfferedDomainSchema as LinkPartnerOfferedDomainSchema
+from flowhunt.models.link_partner_schema import LinkPartnerSchema as LinkPartnerSchema
+from flowhunt.models.link_partner_spend_schema import LinkPartnerSpendSchema as LinkPartnerSpendSchema
+from flowhunt.models.link_partner_stage import LinkPartnerStage as LinkPartnerStage
+from flowhunt.models.link_partner_update_request import LinkPartnerUpdateRequest as LinkPartnerUpdateRequest
 from flowhunt.models.link_placement_list_response import LinkPlacementListResponse as LinkPlacementListResponse
 from flowhunt.models.link_placement_schema import LinkPlacementSchema as LinkPlacementSchema
+from flowhunt.models.link_placement_sort import LinkPlacementSort as LinkPlacementSort
 from flowhunt.models.link_policy_schema import LinkPolicySchema as LinkPolicySchema
 from flowhunt.models.link_preview_match_schema import LinkPreviewMatchSchema as LinkPreviewMatchSchema
 from flowhunt.models.link_preview_response import LinkPreviewResponse as LinkPreviewResponse
+from flowhunt.models.link_prospect_add_request import LinkProspectAddRequest as LinkProspectAddRequest
+from flowhunt.models.link_prospect_add_response import LinkProspectAddResponse as LinkProspectAddResponse
+from flowhunt.models.link_public_profile_create_request import LinkPublicProfileCreateRequest as LinkPublicProfileCreateRequest
+from flowhunt.models.link_public_profile_response import LinkPublicProfileResponse as LinkPublicProfileResponse
 from flowhunt.models.link_relevance import LinkRelevance as LinkRelevance
 from flowhunt.models.link_resource_type import LinkResourceType as LinkResourceType
+from flowhunt.models.link_risk_reason_schema import LinkRiskReasonSchema as LinkRiskReasonSchema
+from flowhunt.models.link_risk_schema import LinkRiskSchema as LinkRiskSchema
 from flowhunt.models.link_rule_bulk_filter import LinkRuleBulkFilter as LinkRuleBulkFilter
 from flowhunt.models.link_rule_bulk_ids_request import LinkRuleBulkIdsRequest as LinkRuleBulkIdsRequest
 from flowhunt.models.link_rule_bulk_locale_request import LinkRuleBulkLocaleRequest as LinkRuleBulkLocaleRequest
@@ -3994,11 +4438,21 @@ from flowhunt.models.link_rule_update_request import LinkRuleUpdateRequest as Li
 from flowhunt.models.link_run_list_response import LinkRunListResponse as LinkRunListResponse
 from flowhunt.models.link_run_schema import LinkRunSchema as LinkRunSchema
 from flowhunt.models.link_run_sort import LinkRunSort as LinkRunSort
+from flowhunt.models.link_site_summary_schema import LinkSiteSummarySchema as LinkSiteSummarySchema
 from flowhunt.models.link_suggestion_bulk_enabled_request import LinkSuggestionBulkEnabledRequest as LinkSuggestionBulkEnabledRequest
 from flowhunt.models.link_suggestion_bulk_filter import LinkSuggestionBulkFilter as LinkSuggestionBulkFilter
 from flowhunt.models.link_suggestion_bulk_result_response import LinkSuggestionBulkResultResponse as LinkSuggestionBulkResultResponse
 from flowhunt.models.link_suggestion_list_response import LinkSuggestionListResponse as LinkSuggestionListResponse
-from flowhunt.models.link_suggestion_schema import LinkSuggestionSchema as LinkSuggestionSchema
+from flowhunt.models.link_suggestion_sort import LinkSuggestionSort as LinkSuggestionSort
+from flowhunt.models.link_target_anchor_mix_response import LinkTargetAnchorMixResponse as LinkTargetAnchorMixResponse
+from flowhunt.models.link_target_candidate_schema import LinkTargetCandidateSchema as LinkTargetCandidateSchema
+from flowhunt.models.link_target_candidates_response import LinkTargetCandidatesResponse as LinkTargetCandidatesResponse
+from flowhunt.models.link_target_create_request import LinkTargetCreateRequest as LinkTargetCreateRequest
+from flowhunt.models.link_target_impact_response import LinkTargetImpactResponse as LinkTargetImpactResponse
+from flowhunt.models.link_target_list_response import LinkTargetListResponse as LinkTargetListResponse
+from flowhunt.models.link_target_priority import LinkTargetPriority as LinkTargetPriority
+from flowhunt.models.link_target_schema import LinkTargetSchema as LinkTargetSchema
+from flowhunt.models.link_target_update_request import LinkTargetUpdateRequest as LinkTargetUpdateRequest
 from flowhunt.models.linked_in_audience_response import LinkedInAudienceResponse as LinkedInAudienceResponse
 from flowhunt.models.linked_in_audience_row_response import LinkedInAudienceRowResponse as LinkedInAudienceRowResponse
 from flowhunt.models.linked_in_audience_totals_response import LinkedInAudienceTotalsResponse as LinkedInAudienceTotalsResponse
@@ -4048,12 +4502,22 @@ from flowhunt.models.llms_review_comparison_row import LlmsReviewComparisonRow a
 from flowhunt.models.llms_review_report_response import LlmsReviewReportResponse as LlmsReviewReportResponse
 from flowhunt.models.llms_review_reprocess_response import LlmsReviewReprocessResponse as LlmsReviewReprocessResponse
 from flowhunt.models.llms_txt_activity_schema import LlmsTxtActivitySchema as LlmsTxtActivitySchema
+from flowhunt.models.local_result_brand_mention import LocalResultBrandMention as LocalResultBrandMention
+from flowhunt.models.local_result_collector import LocalResultCollector as LocalResultCollector
+from flowhunt.models.local_result_competitor_mention import LocalResultCompetitorMention as LocalResultCompetitorMention
+from flowhunt.models.local_result_domain_mention import LocalResultDomainMention as LocalResultDomainMention
+from flowhunt.models.local_result_engine import LocalResultEngine as LocalResultEngine
+from flowhunt.models.local_result_item import LocalResultItem as LocalResultItem
+from flowhunt.models.local_result_source import LocalResultSource as LocalResultSource
+from flowhunt.models.local_result_status import LocalResultStatus as LocalResultStatus
 from flowhunt.models.log_entry_level import LogEntryLevel as LogEntryLevel
 from flowhunt.models.log_entry_type import LogEntryType as LogEntryType
 from flowhunt.models.log_response import LogResponse as LogResponse
 from flowhunt.models.logs_search_request import LogsSearchRequest as LogsSearchRequest
 from flowhunt.models.losing_page_overview_response import LosingPageOverviewResponse as LosingPageOverviewResponse
 from flowhunt.models.losing_pages_overview_response import LosingPagesOverviewResponse as LosingPagesOverviewResponse
+from flowhunt.models.lost_link_schema import LostLinkSchema as LostLinkSchema
+from flowhunt.models.lost_links_response import LostLinksResponse as LostLinksResponse
 from flowhunt.models.mcp_capability_binding import MCPCapabilityBinding as MCPCapabilityBinding
 from flowhunt.models.mcp_connector_auth_payload import MCPConnectorAuthPayload as MCPConnectorAuthPayload
 from flowhunt.models.mcp_connector_create_request import MCPConnectorCreateRequest as MCPConnectorCreateRequest
@@ -4176,10 +4640,14 @@ from flowhunt.models.mover_context_kind import MoverContextKind as MoverContextK
 from flowhunt.models.n_gram_channel import NGramChannel as NGramChannel
 from flowhunt.models.nearest_rival_schema import NearestRivalSchema as NearestRivalSchema
 from flowhunt.models.net_delta_percent import NetDeltaPercent as NetDeltaPercent
+from flowhunt.models.network_domain_schema import NetworkDomainSchema as NetworkDomainSchema
+from flowhunt.models.network_link_schema import NetworkLinkSchema as NetworkLinkSchema
 from flowhunt.models.new_customer_acquisition_response import NewCustomerAcquisitionResponse as NewCustomerAcquisitionResponse
 from flowhunt.models.new_customer_cac_day_response import NewCustomerCacDayResponse as NewCustomerCacDayResponse
 from flowhunt.models.new_customer_cac_response import NewCustomerCacResponse as NewCustomerCacResponse
 from flowhunt.models.new_page_candidate_response import NewPageCandidateResponse as NewPageCandidateResponse
+from flowhunt.models.new_page_item import NewPageItem as NewPageItem
+from flowhunt.models.new_pages_insight import NewPagesInsight as NewPagesInsight
 from flowhunt.models.node_detail_request import NodeDetailRequest as NodeDetailRequest
 from flowhunt.models.node_update_request import NodeUpdateRequest as NodeUpdateRequest
 from flowhunt.models.non_canonical_with_impressions_schema import NonCanonicalWithImpressionsSchema as NonCanonicalWithImpressionsSchema
@@ -4196,6 +4664,7 @@ from flowhunt.models.observed_value import ObservedValue as ObservedValue
 from flowhunt.models.ollama_list_models_request import OllamaListModelsRequest as OllamaListModelsRequest
 from flowhunt.models.ollama_list_models_response import OllamaListModelsResponse as OllamaListModelsResponse
 from flowhunt.models.onboarding_primary_goal import OnboardingPrimaryGoal as OnboardingPrimaryGoal
+from flowhunt.models.onboarding_profile_request import OnboardingProfileRequest as OnboardingProfileRequest
 from flowhunt.models.onboarding_state_response import OnboardingStateResponse as OnboardingStateResponse
 from flowhunt.models.opportunity_date_range import OpportunityDateRange as OpportunityDateRange
 from flowhunt.models.opportunity_type_summary import OpportunityTypeSummary as OpportunityTypeSummary
@@ -4220,10 +4689,16 @@ from flowhunt.models.page_traffic_totals_schema import PageTrafficTotalsSchema a
 from flowhunt.models.pagination import Pagination as Pagination
 from flowhunt.models.paid_breakdown_sort import PaidBreakdownSort as PaidBreakdownSort
 from flowhunt.models.paid_gaps_sort import PaidGapsSort as PaidGapsSort
+from flowhunt.models.paid_hour_item import PaidHourItem as PaidHourItem
+from flowhunt.models.paid_insight import PaidInsight as PaidInsight
 from flowhunt.models.paid_keyword_page_pair_sort import PaidKeywordPagePairSort as PaidKeywordPagePairSort
 from flowhunt.models.paid_keyword_sort import PaidKeywordSort as PaidKeywordSort
+from flowhunt.models.paid_point import PaidPoint as PaidPoint
 from flowhunt.models.paid_search_term_sort import PaidSearchTermSort as PaidSearchTermSort
 from flowhunt.models.pareto_basis import ParetoBasis as ParetoBasis
+from flowhunt.models.partner_network_link_schema import PartnerNetworkLinkSchema as PartnerNetworkLinkSchema
+from flowhunt.models.partner_network_response import PartnerNetworkResponse as PartnerNetworkResponse
+from flowhunt.models.partner_ref_schema import PartnerRefSchema as PartnerRefSchema
 from flowhunt.models.paused_reason import PausedReason as PausedReason
 from flowhunt.models.payment_fee_pct import PaymentFeePct as PaymentFeePct
 from flowhunt.models.payment_method_kind import PaymentMethodKind as PaymentMethodKind
@@ -4232,6 +4707,14 @@ from flowhunt.models.per_day_session_duration_response import PerDaySessionDurat
 from flowhunt.models.photo_ai_effect_response import PhotoAIEffectResponse as PhotoAIEffectResponse
 from flowhunt.models.photo_ai_style_response import PhotoAIStyleResponse as PhotoAIStyleResponse
 from flowhunt.models.photo_ai_template_response import PhotoAITemplateResponse as PhotoAITemplateResponse
+from flowhunt.models.planner_connection_state import PlannerConnectionState as PlannerConnectionState
+from flowhunt.models.planner_keyword_metrics import PlannerKeywordMetrics as PlannerKeywordMetrics
+from flowhunt.models.planner_month import PlannerMonth as PlannerMonth
+from flowhunt.models.planner_network import PlannerNetwork as PlannerNetwork
+from flowhunt.models.planner_provenance import PlannerProvenance as PlannerProvenance
+from flowhunt.models.planner_status import PlannerStatus as PlannerStatus
+from flowhunt.models.planner_targeting_echo import PlannerTargetingEcho as PlannerTargetingEcho
+from flowhunt.models.planner_usage import PlannerUsage as PlannerUsage
 from flowhunt.models.pointer_type import PointerType as PointerType
 from flowhunt.models.poll_improved_prompt_request import PollImprovedPromptRequest as PollImprovedPromptRequest
 from flowhunt.models.position_mover_cause_response import PositionMoverCauseResponse as PositionMoverCauseResponse
@@ -4288,6 +4771,9 @@ from flowhunt.models.prompt_coverage_owner_request import PromptCoverageOwnerReq
 from flowhunt.models.prompt_coverage_recompute_response import PromptCoverageRecomputeResponse as PromptCoverageRecomputeResponse
 from flowhunt.models.prompt_coverage_response import PromptCoverageResponse as PromptCoverageResponse
 from flowhunt.models.prompt_create_request import PromptCreateRequest as PromptCreateRequest
+from flowhunt.models.prompt_keyword_research import PromptKeywordResearch as PromptKeywordResearch
+from flowhunt.models.prompt_keyword_research_query import PromptKeywordResearchQuery as PromptKeywordResearchQuery
+from flowhunt.models.prompt_keyword_research_view import PromptKeywordResearchView as PromptKeywordResearchView
 from flowhunt.models.prompt_optimizer_request import PromptOptimizerRequest as PromptOptimizerRequest
 from flowhunt.models.prompt_owner_candidate_comparison_page_response import PromptOwnerCandidateComparisonPageResponse as PromptOwnerCandidateComparisonPageResponse
 from flowhunt.models.prompt_owner_candidate_comparison_response import PromptOwnerCandidateComparisonResponse as PromptOwnerCandidateComparisonResponse
@@ -4297,10 +4783,12 @@ from flowhunt.models.prompt_owner_candidate_response import PromptOwnerCandidate
 from flowhunt.models.prompt_owner_keyword_evidence_response import PromptOwnerKeywordEvidenceResponse as PromptOwnerKeywordEvidenceResponse
 from flowhunt.models.prompt_owner_response import PromptOwnerResponse as PromptOwnerResponse
 from flowhunt.models.prompt_ref_schema import PromptRefSchema as PromptRefSchema
+from flowhunt.models.prompt_research_status import PromptResearchStatus as PromptResearchStatus
 from flowhunt.models.prompt_response import PromptResponse as PromptResponse
 from flowhunt.models.prompt_search_request import PromptSearchRequest as PromptSearchRequest
 from flowhunt.models.prompt_update_request import PromptUpdateRequest as PromptUpdateRequest
 from flowhunt.models.provider_visibility_schema import ProviderVisibilitySchema as ProviderVisibilitySchema
+from flowhunt.models.public_branding_response import PublicBrandingResponse as PublicBrandingResponse
 from flowhunt.models.public_status_incident_schema import PublicStatusIncidentSchema as PublicStatusIncidentSchema
 from flowhunt.models.public_status_monitor_schema import PublicStatusMonitorSchema as PublicStatusMonitorSchema
 from flowhunt.models.public_status_page_response import PublicStatusPageResponse as PublicStatusPageResponse
@@ -4309,6 +4797,9 @@ from flowhunt.models.public_status_subscribe_response import PublicStatusSubscri
 from flowhunt.models.quadrant_scope import QuadrantScope as QuadrantScope
 from flowhunt.models.quadrant_visibility_axis import QuadrantVisibilityAxis as QuadrantVisibilityAxis
 from flowhunt.models.query_coverage_sort import QueryCoverageSort as QueryCoverageSort
+from flowhunt.models.query_demand_request import QueryDemandRequest as QueryDemandRequest
+from flowhunt.models.query_demand_result import QueryDemandResult as QueryDemandResult
+from flowhunt.models.query_demand_row import QueryDemandRow as QueryDemandRow
 from flowhunt.models.query_similarity_request import QuerySimilarityRequest as QuerySimilarityRequest
 from flowhunt.models.query_similarity_task_request import QuerySimilarityTaskRequest as QuerySimilarityTaskRequest
 from flowhunt.models.queue_cancelled_response import QueueCancelledResponse as QueueCancelledResponse
@@ -4316,7 +4807,9 @@ from flowhunt.models.queue_recipient_response import QueueRecipientResponse as Q
 from flowhunt.models.queued_item_response import QueuedItemResponse as QueuedItemResponse
 from flowhunt.models.range_filter import RangeFilter as RangeFilter
 from flowhunt.models.ranked_opportunity import RankedOpportunity as RankedOpportunity
+from flowhunt.models.ranking_swing_item import RankingSwingItem as RankingSwingItem
 from flowhunt.models.rankings_engine_response import RankingsEngineResponse as RankingsEngineResponse
+from flowhunt.models.rankings_insight import RankingsInsight as RankingsInsight
 from flowhunt.models.rankings_license_response import RankingsLicenseResponse as RankingsLicenseResponse
 from flowhunt.models.rankings_meta_response import RankingsMetaResponse as RankingsMetaResponse
 from flowhunt.models.rankings_report_info_response import RankingsReportInfoResponse as RankingsReportInfoResponse
@@ -4332,6 +4825,8 @@ from flowhunt.models.relation_timeline_response import RelationTimelineResponse 
 from flowhunt.models.report_schedule_frequency import ReportScheduleFrequency as ReportScheduleFrequency
 from flowhunt.models.required_integration import RequiredIntegration as RequiredIntegration
 from flowhunt.models.response_curve_point import ResponseCurvePoint as ResponseCurvePoint
+from flowhunt.models.response_get_gsc_hourly_insight import ResponseGetGscHourlyInsight as ResponseGetGscHourlyInsight
+from flowhunt.models.revenue_share import RevenueShare as RevenueShare
 from flowhunt.models.robots_analysis_schema import RobotsAnalysisSchema as RobotsAnalysisSchema
 from flowhunt.models.robots_bot_conflict_schema import RobotsBotConflictSchema as RobotsBotConflictSchema
 from flowhunt.models.robots_bot_schema import RobotsBotSchema as RobotsBotSchema
@@ -4407,22 +4902,8 @@ from flowhunt.models.send_skipped_response import SendSkippedResponse as SendSki
 from flowhunt.models.send_summary_response import SendSummaryResponse as SendSummaryResponse
 from flowhunt.models.sequence_step_request import SequenceStepRequest as SequenceStepRequest
 from flowhunt.models.sequence_step_response import SequenceStepResponse as SequenceStepResponse
-from flowhunt.models.serp_cluster_add_query_request import SerpClusterAddQueryRequest as SerpClusterAddQueryRequest
-from flowhunt.models.serp_cluster_add_query_requests import SerpClusterAddQueryRequests as SerpClusterAddQueryRequests
-from flowhunt.models.serp_cluster_best_groups_request import SerpClusterBestGroupsRequest as SerpClusterBestGroupsRequest
-from flowhunt.models.serp_cluster_group_intersections_request import SerpClusterGroupIntersectionsRequest as SerpClusterGroupIntersectionsRequest
-from flowhunt.models.serp_cluster_group_search_request import SerpClusterGroupSearchRequest as SerpClusterGroupSearchRequest
-from flowhunt.models.serp_cluster_group_sub_clusters_request import SerpClusterGroupSubClustersRequest as SerpClusterGroupSubClustersRequest
-from flowhunt.models.serp_cluster_keyword_intersections_request import SerpClusterKeywordIntersectionsRequest as SerpClusterKeywordIntersectionsRequest
-from flowhunt.models.serp_cluster_keyword_response import SerpClusterKeywordResponse as SerpClusterKeywordResponse
-from flowhunt.models.serp_group_intersection import SerpGroupIntersection as SerpGroupIntersection
-from flowhunt.models.serp_keyword import SerpKeyword as SerpKeyword
-from flowhunt.models.serp_keyword_relation import SerpKeywordRelation as SerpKeywordRelation
-from flowhunt.models.serp_query_request import SerpQueryRequest as SerpQueryRequest
-from flowhunt.models.serp_search_engine_type import SerpSearchEngineType as SerpSearchEngineType
 from flowhunt.models.serp_search_request import SerpSearchRequest as SerpSearchRequest
 from flowhunt.models.serp_search_requests import SerpSearchRequests as SerpSearchRequests
-from flowhunt.models.serp_subcluster_keywords_response import SerpSubclusterKeywordsResponse as SerpSubclusterKeywordsResponse
 from flowhunt.models.serp_volume_request import SerpVolumeRequest as SerpVolumeRequest
 from flowhunt.models.session_charts_request import SessionChartsRequest as SessionChartsRequest
 from flowhunt.models.session_improvement_annotation import SessionImprovementAnnotation as SessionImprovementAnnotation
@@ -4450,6 +4931,8 @@ from flowhunt.models.site_audit_link_opportunity_schema import SiteAuditLinkOppo
 from flowhunt.models.site_audit_link_point_schema import SiteAuditLinkPointSchema as SiteAuditLinkPointSchema
 from flowhunt.models.site_audit_link_schema import SiteAuditLinkSchema as SiteAuditLinkSchema
 from flowhunt.models.site_audit_links_response import SiteAuditLinksResponse as SiteAuditLinksResponse
+from flowhunt.models.site_audit_live_page_schema import SiteAuditLivePageSchema as SiteAuditLivePageSchema
+from flowhunt.models.site_audit_live_response import SiteAuditLiveResponse as SiteAuditLiveResponse
 from flowhunt.models.site_audit_outbound_domain_schema import SiteAuditOutboundDomainSchema as SiteAuditOutboundDomainSchema
 from flowhunt.models.site_audit_outbound_domains_response import SiteAuditOutboundDomainsResponse as SiteAuditOutboundDomainsResponse
 from flowhunt.models.site_audit_overview_response import SiteAuditOverviewResponse as SiteAuditOverviewResponse
@@ -4491,12 +4974,12 @@ from flowhunt.models.site_health_robots_schema import SiteHealthRobotsSchema as 
 from flowhunt.models.site_health_sitemap_schema import SiteHealthSitemapSchema as SiteHealthSitemapSchema
 from flowhunt.models.site_health_sitemap_section_schema import SiteHealthSitemapSectionSchema as SiteHealthSitemapSectionSchema
 from flowhunt.models.site_operator_polarity import SiteOperatorPolarity as SiteOperatorPolarity
+from flowhunt.models.sitemap_tree_node import SitemapTreeNode as SitemapTreeNode
 from flowhunt.models.sla_target_pct import SlaTargetPct as SlaTargetPct
 from flowhunt.models.slack_channel_response import SlackChannelResponse as SlackChannelResponse
 from flowhunt.models.slack_workspace_response import SlackWorkspaceResponse as SlackWorkspaceResponse
 from flowhunt.models.smtp_encryption import SmtpEncryption as SmtpEncryption
 from flowhunt.models.sort_direction import SortDirection as SortDirection
-from flowhunt.models.sort_order import SortOrder as SortOrder
 from flowhunt.models.source import Source as Source
 from flowhunt.models.source_metrics_state import SourceMetricsState as SourceMetricsState
 from flowhunt.models.source_overview_response import SourceOverviewResponse as SourceOverviewResponse
@@ -4515,8 +4998,10 @@ from flowhunt.models.striking_distance_value_source import StrikingDistanceValue
 from flowhunt.models.subscription_plan import SubscriptionPlan as SubscriptionPlan
 from flowhunt.models.suggestion_response import SuggestionResponse as SuggestionResponse
 from flowhunt.models.suggestion_status import SuggestionStatus as SuggestionStatus
+from flowhunt.models.swap_share_schema import SwapShareSchema as SwapShareSchema
 from flowhunt.models.system_message_metadata import SystemMessageMetadata as SystemMessageMetadata
 from flowhunt.models.tag_create_request import TagCreateRequest as TagCreateRequest
+from flowhunt.models.tag_filter import TagFilter as TagFilter
 from flowhunt.models.tag_response import TagResponse as TagResponse
 from flowhunt.models.tag_search_request import TagSearchRequest as TagSearchRequest
 from flowhunt.models.tag_update_request import TagUpdateRequest as TagUpdateRequest
@@ -4532,24 +5017,8 @@ from flowhunt.models.todo_item import TodoItem as TodoItem
 from flowhunt.models.tool_call_feedback_response import ToolCallFeedbackResponse as ToolCallFeedbackResponse
 from flowhunt.models.tool_feedback import ToolFeedback as ToolFeedback
 from flowhunt.models.total_feedback import TotalFeedback as TotalFeedback
-from flowhunt.models.tracking_click_id_names import TrackingClickIdNames as TrackingClickIdNames
-from flowhunt.models.tracking_event_create_request import TrackingEventCreateRequest as TrackingEventCreateRequest
-from flowhunt.models.tracking_event_create_requests import TrackingEventCreateRequests as TrackingEventCreateRequests
-from flowhunt.models.tracking_event_data import TrackingEventData as TrackingEventData
-from flowhunt.models.tracking_event_response import TrackingEventResponse as TrackingEventResponse
-from flowhunt.models.tracking_event_search_request import TrackingEventSearchRequest as TrackingEventSearchRequest
-from flowhunt.models.tracking_events_response import TrackingEventsResponse as TrackingEventsResponse
-from flowhunt.models.tracking_link_create_request import TrackingLinkCreateRequest as TrackingLinkCreateRequest
-from flowhunt.models.tracking_link_response import TrackingLinkResponse as TrackingLinkResponse
-from flowhunt.models.tracking_link_search_request import TrackingLinkSearchRequest as TrackingLinkSearchRequest
-from flowhunt.models.tracking_links_create_request import TrackingLinksCreateRequest as TrackingLinksCreateRequest
-from flowhunt.models.tracking_links_response import TrackingLinksResponse as TrackingLinksResponse
-from flowhunt.models.tracking_source_create_request import TrackingSourceCreateRequest as TrackingSourceCreateRequest
-from flowhunt.models.tracking_source_response import TrackingSourceResponse as TrackingSourceResponse
-from flowhunt.models.tracking_source_search_request import TrackingSourceSearchRequest as TrackingSourceSearchRequest
-from flowhunt.models.tracking_source_types import TrackingSourceTypes as TrackingSourceTypes
-from flowhunt.models.tracking_sources_response import TrackingSourcesResponse as TrackingSourcesResponse
 from flowhunt.models.trade_outcome import TradeOutcome as TradeOutcome
+from flowhunt.models.traffic_point import TrafficPoint as TrafficPoint
 from flowhunt.models.trailing_slash_style import TrailingSlashStyle as TrailingSlashStyle
 from flowhunt.models.transaction_type import TransactionType as TransactionType
 from flowhunt.models.transcript_task_request import TranscriptTaskRequest as TranscriptTaskRequest
@@ -4627,6 +5096,8 @@ from flowhunt.models.weather_bucket import WeatherBucket as WeatherBucket
 from flowhunt.models.web_mcp_tool_schema import WebMcpToolSchema as WebMcpToolSchema
 from flowhunt.models.web_vitals_sensitivity_metric_response import WebVitalsSensitivityMetricResponse as WebVitalsSensitivityMetricResponse
 from flowhunt.models.web_vitals_sensitivity_response import WebVitalsSensitivityResponse as WebVitalsSensitivityResponse
+from flowhunt.models.webhook_trigger_rotate_request import WebhookTriggerRotateRequest as WebhookTriggerRotateRequest
+from flowhunt.models.webhook_trigger_url_response import WebhookTriggerUrlResponse as WebhookTriggerUrlResponse
 from flowhunt.models.window_measurement_schema import WindowMeasurementSchema as WindowMeasurementSchema
 from flowhunt.models.window_preset import WindowPreset as WindowPreset
 from flowhunt.models.window_status import WindowStatus as WindowStatus
@@ -4639,6 +5110,9 @@ from flowhunt.models.word_press_tags_response import WordPressTagsResponse as Wo
 from flowhunt.models.workspace_create_request import WorkspaceCreateRequest as WorkspaceCreateRequest
 from flowhunt.models.workspace_credit_alert_threshold_request import WorkspaceCreditAlertThresholdRequest as WorkspaceCreditAlertThresholdRequest
 from flowhunt.models.workspace_credit_limit_request import WorkspaceCreditLimitRequest as WorkspaceCreditLimitRequest
+from flowhunt.models.workspace_invitation_accept_response import WorkspaceInvitationAcceptResponse as WorkspaceInvitationAcceptResponse
+from flowhunt.models.workspace_invitation_kind import WorkspaceInvitationKind as WorkspaceInvitationKind
+from flowhunt.models.workspace_invitation_response import WorkspaceInvitationResponse as WorkspaceInvitationResponse
 from flowhunt.models.workspace_model_bulk_delete_request import WorkspaceModelBulkDeleteRequest as WorkspaceModelBulkDeleteRequest
 from flowhunt.models.workspace_model_config_entry import WorkspaceModelConfigEntry as WorkspaceModelConfigEntry
 from flowhunt.models.workspace_model_create_request import WorkspaceModelCreateRequest as WorkspaceModelCreateRequest

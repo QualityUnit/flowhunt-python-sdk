@@ -38,6 +38,12 @@ External platforms that an AmICited domain can map to.
 
 * `WIX` (value: `'wix'`)
 
+* `UPGATES` (value: `'upgates'`)
+
+* `CLARITY` (value: `'clarity'`)
+
+* `INSTAGRAM` (value: `'instagram'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

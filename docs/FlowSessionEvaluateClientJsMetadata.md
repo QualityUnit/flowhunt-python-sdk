@@ -1,6 +1,6 @@
 # FlowSessionEvaluateClientJsMetadata
 
-Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via ``POST /flows/sessions/{id}/resume-hook``.
+Metadata for evaluate-client-js hook events.  The widget receives this metadata, runs the script in a sandboxed iframe, and posts the result back via ``POST /v3/flows/sessions/resume-hook``.
 
 ## Properties
 

@@ -54,9 +54,9 @@ class TestSiteAuditSitemapDiscoveryResponse(unittest.TestCase):
                 files_checked = 56,
                 files_failed = 56,
                 current_sitemap_url = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
+                expires_at = '',
                 error = '',
                 truncated = True
             )
@@ -80,9 +80,9 @@ class TestSiteAuditSitemapDiscoveryResponse(unittest.TestCase):
                 files_total = 56,
                 files_checked = 56,
                 files_failed = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
+                expires_at = '',
         )
         """
 

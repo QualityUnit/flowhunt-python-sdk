@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **tool_description** | **str** | Tool description for AI agents | 
 **display_name** | **str** | Display name for UI | 
 **category** | **str** | Tool category (e.g., &#39;data_processing&#39;, &#39;airtable&#39;) | 
+**subcategory** | **str** | Group inside the category, e.g. &#39;shop&#39; under &#39;amicited&#39; | [optional] 
 **icon** | **str** | Icon identifier | 
 **beta** | **bool** | Whether this tool is in beta | [optional] [default to False]
 **available_plans** | **List[str]** | List of subscription plans this tool is available on | [optional] [default to [T, S, P, A, E]]

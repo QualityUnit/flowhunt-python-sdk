@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from flowhunt.models.annotation_progress_checkpoint_response import AnnotationProgressCheckpointResponse
 from flowhunt.models.annotation_progress_daily_point_response import AnnotationProgressDailyPointResponse
 from flowhunt.models.annotation_progress_projection_response import AnnotationProgressProjectionResponse
@@ -43,7 +42,7 @@ class AnnotationProgressRowResponse(BaseModel):
     channel: AppDomainAmicitedAnnotationsEnumsMetricChannel
     operator: ExpectationOperator
     target_type: ExpectationTargetType
-    target_value: Annotated[str, Field(strict=True)]
+    target_value: StrictStr
     condition: StrictStr
     event_date: date
     evaluate_on: date
@@ -55,116 +54,19 @@ class AnnotationProgressRowResponse(BaseModel):
     baseline_end: date
     series_start: date
     checkpoints: List[AnnotationProgressCheckpointResponse]
-    baseline_value: Optional[Annotated[str, Field(strict=True)]] = None
-    current_value: Optional[Annotated[str, Field(strict=True)]] = None
-    current_delta_absolute: Optional[Annotated[str, Field(strict=True)]] = None
-    current_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    reference_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    net_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    required_delta_percent: Optional[Annotated[str, Field(strict=True)]] = None
-    pace_ratio: Optional[Annotated[str, Field(strict=True)]] = None
-    target_value_absolute: Optional[Annotated[str, Field(strict=True)]] = None
+    baseline_value: Optional[StrictStr] = None
+    current_value: Optional[StrictStr] = None
+    current_delta_absolute: Optional[StrictStr] = None
+    current_delta_percent: Optional[StrictStr] = None
+    reference_delta_percent: Optional[StrictStr] = None
+    net_delta_percent: Optional[StrictStr] = None
+    required_delta_percent: Optional[StrictStr] = None
+    pace_ratio: Optional[StrictStr] = None
+    target_value_absolute: Optional[StrictStr] = None
     projection: Optional[AnnotationProgressProjectionResponse] = None
     projection_unavailable_reason: Optional[StrictStr] = None
     daily_series: Optional[List[AnnotationProgressDailyPointResponse]] = None
     __properties: ClassVar[List[str]] = ["expectation_id", "checkpoint_id", "metric_key", "metric_label", "unit", "channel", "operator", "target_type", "target_value", "condition", "event_date", "evaluate_on", "days_elapsed", "days_total", "days_remaining", "data_complete_to", "baseline_start", "baseline_end", "series_start", "checkpoints", "baseline_value", "current_value", "current_delta_absolute", "current_delta_percent", "reference_delta_percent", "net_delta_percent", "required_delta_percent", "pace_ratio", "target_value_absolute", "projection", "projection_unavailable_reason", "daily_series"]
-
-    @field_validator('target_value')
-    def target_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('baseline_value')
-    def baseline_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('current_value')
-    def current_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('current_delta_absolute')
-    def current_delta_absolute_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('current_delta_percent')
-    def current_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('reference_delta_percent')
-    def reference_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('net_delta_percent')
-    def net_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('required_delta_percent')
-    def required_delta_percent_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('pace_ratio')
-    def pace_ratio_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('target_value_absolute')
-    def target_value_absolute_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

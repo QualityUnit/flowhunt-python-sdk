@@ -44,6 +44,7 @@ class TestAmICitedArticleGenerateRequest(unittest.TestCase):
                 tag_id = '',
                 custom_instructions = '',
                 flow_id = '',
+                post_type_id = '',
                 content_score_id = ''
             )
         else:

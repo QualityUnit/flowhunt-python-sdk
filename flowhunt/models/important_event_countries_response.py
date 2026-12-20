@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.important_event_country_schema import ImportantEventCountrySchema
 from flowhunt.models.important_events_coverage_status import ImportantEventsCoverageStatus
@@ -31,7 +30,7 @@ class ImportantEventCountriesResponse(BaseModel):
     """ # noqa: E501
     countries: List[ImportantEventCountrySchema]
     status: ImportantEventsCoverageStatus
-    fetched_at: datetime
+    fetched_at: StrictStr
     stale_age_seconds: StrictInt
     __properties: ClassVar[List[str]] = ["countries", "status", "fetched_at", "stale_age_seconds"]
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **rationale** | **str** | Short explanation of what the suggestion addresses | [optional] 
 **status** | [**SuggestionStatus**](SuggestionStatus.md) | PENDING while the suggester flow runs (poll &#x60;job_id&#x60;), SUCCESS once a usable rewrite is ready, FAILED when the run produced none. Absent when the response only offers agent &#x60;candidates&#x60;. | [optional] 
 **job_id** | **str** | Run id to poll via &#x60;improve_prompt/status&#x60; while &#x60;status&#x60; is PENDING | [optional] 
+**run_failed** | **bool** | True when &#x60;status&#x60; is FAILED because the run itself failed or timed out, so retrying is the answer and rewording the annotation is not | [optional] [default to False]
 
 ## Example
 

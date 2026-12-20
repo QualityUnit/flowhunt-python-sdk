@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **owner_name** | **str** |  | [optional] 
 **pending_count** | **int** |  | [optional] [default to 0]
 **unsubscribed** | **bool** |  | [optional] [default to False]
-**earliest_next_send_at** | **datetime** |  | [optional] 
+**earliest_next_send_at** | **str** |  | [optional] 
 **queued_items** | [**List[QueuedItemResponse]**](QueuedItemResponse.md) |  | [optional] [default to []]
 
 ## Example

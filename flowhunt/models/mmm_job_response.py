@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.mmm_job_progress import MmmJobProgress
@@ -33,9 +32,9 @@ class MmmJobResponse(BaseModel):
     kind: StrictStr
     status: StrictStr
     model_version_id: StrictStr
-    created_at: datetime
-    started_at: datetime
-    finished_at: datetime
+    created_at: StrictStr
+    started_at: StrictStr
+    finished_at: StrictStr
     error_code: StrictStr
     error_message: StrictStr
     progress: Optional[MmmJobProgress] = None

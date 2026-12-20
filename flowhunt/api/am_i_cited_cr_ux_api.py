@@ -16,7 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from datetime import date
 from pydantic import Field, StrictStr
+from typing import Optional
 from typing_extensions import Annotated
 from flowhunt.models.crux_dashboard_summary_response import CruxDashboardSummaryResponse
 from flowhunt.models.crux_history_response import CruxHistoryResponse
@@ -1179,6 +1181,9 @@ class AmICitedCrUXApi:
         prompt_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC); omitted, the latest citations.")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1194,7 +1199,7 @@ class AmICitedCrUXApi:
     ) -> CruxPerformanceImpactResponse:
         """Get Prompt Performance Impact
 
-        Heatmap rows for a prompt's cited URLs with stored CrUX data.
+        Heatmap rows for a prompt's cited URLs with stored CrUX data, over the prompt detail's window when one is given.
 
         :param prompt_id: (required)
         :type prompt_id: str
@@ -1202,6 +1207,12 @@ class AmICitedCrUXApi:
         :type workspace_id: str
         :param domain_id: AmICited domain the prompt belongs to (required)
         :type domain_id: str
+        :param days: Window size ending today (UTC); omitted, the latest citations.
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1228,6 +1239,9 @@ class AmICitedCrUXApi:
             prompt_id=prompt_id,
             workspace_id=workspace_id,
             domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1255,6 +1269,9 @@ class AmICitedCrUXApi:
         prompt_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC); omitted, the latest citations.")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1270,7 +1287,7 @@ class AmICitedCrUXApi:
     ) -> ApiResponse[CruxPerformanceImpactResponse]:
         """Get Prompt Performance Impact
 
-        Heatmap rows for a prompt's cited URLs with stored CrUX data.
+        Heatmap rows for a prompt's cited URLs with stored CrUX data, over the prompt detail's window when one is given.
 
         :param prompt_id: (required)
         :type prompt_id: str
@@ -1278,6 +1295,12 @@ class AmICitedCrUXApi:
         :type workspace_id: str
         :param domain_id: AmICited domain the prompt belongs to (required)
         :type domain_id: str
+        :param days: Window size ending today (UTC); omitted, the latest citations.
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1304,6 +1327,9 @@ class AmICitedCrUXApi:
             prompt_id=prompt_id,
             workspace_id=workspace_id,
             domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1331,6 +1357,9 @@ class AmICitedCrUXApi:
         prompt_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
         domain_id: Annotated[StrictStr, Field(description="AmICited domain the prompt belongs to")],
+        days: Annotated[Optional[Annotated[int, Field(le=3660, strict=True, ge=1)]], Field(description="Window size ending today (UTC); omitted, the latest citations.")] = None,
+        start_date: Annotated[Optional[date], Field(description="First day of a custom range (UTC). With end_date, overrides days.")] = None,
+        end_date: Annotated[Optional[date], Field(description="Last day of a custom range, inclusive (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1346,7 +1375,7 @@ class AmICitedCrUXApi:
     ) -> RESTResponseType:
         """Get Prompt Performance Impact
 
-        Heatmap rows for a prompt's cited URLs with stored CrUX data.
+        Heatmap rows for a prompt's cited URLs with stored CrUX data, over the prompt detail's window when one is given.
 
         :param prompt_id: (required)
         :type prompt_id: str
@@ -1354,6 +1383,12 @@ class AmICitedCrUXApi:
         :type workspace_id: str
         :param domain_id: AmICited domain the prompt belongs to (required)
         :type domain_id: str
+        :param days: Window size ending today (UTC); omitted, the latest citations.
+        :type days: int
+        :param start_date: First day of a custom range (UTC). With end_date, overrides days.
+        :type start_date: date
+        :param end_date: Last day of a custom range, inclusive (UTC).
+        :type end_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1380,6 +1415,9 @@ class AmICitedCrUXApi:
             prompt_id=prompt_id,
             workspace_id=workspace_id,
             domain_id=domain_id,
+            days=days,
+            start_date=start_date,
+            end_date=end_date,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1402,6 +1440,9 @@ class AmICitedCrUXApi:
         prompt_id,
         workspace_id,
         domain_id,
+        days,
+        start_date,
+        end_date,
         _request_auth,
         _content_type,
         _headers,
@@ -1433,6 +1474,36 @@ class AmICitedCrUXApi:
         if domain_id is not None:
             
             _query_params.append(('domain_id', domain_id))
+            
+        if days is not None:
+            
+            _query_params.append(('days', days))
+            
+        if start_date is not None:
+            if isinstance(start_date, date):
+                _query_params.append(
+                    (
+                        'start_date',
+                        start_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('start_date', start_date))
+            
+        if end_date is not None:
+            if isinstance(end_date, date):
+                _query_params.append(
+                    (
+                        'end_date',
+                        end_date.strftime(
+                            self.api_client.configuration.date_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('end_date', end_date))
             
         # process the header parameters
         # process the form parameters

@@ -5,10 +5,12 @@ All URIs are relative to *https://api.flowhunt.io*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**delete_gsc_sitemap**](AmICitedGoogleSearchConsoleApi.md#delete_gsc_sitemap) | **DELETE** /v2/amicited/google-search-platform/sitemaps | Delete Gsc Sitemap
+[**get_gsc_advanced_report**](AmICitedGoogleSearchConsoleApi.md#get_gsc_advanced_report) | **GET** /v2/amicited/google-search-platform/advanced | Get Gsc Advanced Report
 [**get_gsc_countries**](AmICitedGoogleSearchConsoleApi.md#get_gsc_countries) | **GET** /v2/amicited/google-search-platform/countries | Get Gsc Countries
 [**get_gsc_country_insights**](AmICitedGoogleSearchConsoleApi.md#get_gsc_country_insights) | **GET** /v2/amicited/google-search-platform/countries/insights | Get Gsc Country Insights
 [**get_gsc_devices**](AmICitedGoogleSearchConsoleApi.md#get_gsc_devices) | **GET** /v2/amicited/google-search-platform/devices | Get Gsc Devices
 [**get_gsc_directories**](AmICitedGoogleSearchConsoleApi.md#get_gsc_directories) | **GET** /v2/amicited/google-search-platform/directories | Get Gsc Directories
+[**get_gsc_hourly_insight**](AmICitedGoogleSearchConsoleApi.md#get_gsc_hourly_insight) | **GET** /v2/amicited/google-search-platform/hourly-insights | Get Gsc Hourly Insight
 [**get_gsc_index_coverage**](AmICitedGoogleSearchConsoleApi.md#get_gsc_index_coverage) | **GET** /v2/amicited/google-search-platform/index-coverage | Get Gsc Index Coverage
 [**get_gsc_overview**](AmICitedGoogleSearchConsoleApi.md#get_gsc_overview) | **GET** /v2/amicited/google-search-platform/overview | Get Gsc Overview
 [**get_gsc_pages**](AmICitedGoogleSearchConsoleApi.md#get_gsc_pages) | **GET** /v2/amicited/google-search-platform/pages | Get Gsc Pages
@@ -108,6 +110,102 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_gsc_advanced_report**
+> GSCAdvancedReportResponse get_gsc_advanced_report(domain_id, start_date, end_date, mode, workspace_id, countries=countries, devices=devices)
+
+Get Gsc Advanced Report
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.gsc_advanced_report_response import GSCAdvancedReportResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedGoogleSearchConsoleApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    start_date = '2013-10-20' # date | 
+    end_date = '2013-10-20' # date | 
+    mode = 'mode_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+    countries = ['countries_example'] # List[str] |  (optional)
+    devices = ['devices_example'] # List[str] |  (optional)
+
+    try:
+        # Get Gsc Advanced Report
+        api_response = api_instance.get_gsc_advanced_report(domain_id, start_date, end_date, mode, workspace_id, countries=countries, devices=devices)
+        print("The response of AmICitedGoogleSearchConsoleApi->get_gsc_advanced_report:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedGoogleSearchConsoleApi->get_gsc_advanced_report: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **start_date** | **date**|  | 
+ **end_date** | **date**|  | 
+ **mode** | **str**|  | 
+ **workspace_id** | **str**|  | 
+ **countries** | [**List[str]**](str.md)|  | [optional] 
+ **devices** | [**List[str]**](str.md)|  | [optional] 
+
+### Return type
+
+[**GSCAdvancedReportResponse**](GSCAdvancedReportResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_gsc_countries**
 > GSCGroupedResponse get_gsc_countries(workspace_id, domain_id, start_date, end_date, filter=filter, comparison_start_date=comparison_start_date, comparison_end_date=comparison_end_date, surface=surface, group=group, search=search, page=page, query=query, country=country, directory=directory, min_impressions=min_impressions, position_min=position_min, position_max=position_max, sort_by=sort_by, sort_order=sort_order, offset=offset, limit=limit)
 
@@ -122,11 +220,11 @@ Return a filtered and sorted country-grain GSC report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_grouped_response import GSCGroupedResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -174,7 +272,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -212,7 +310,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -344,11 +442,11 @@ Return a filtered and sorted device-grain GSC report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_grouped_response import GSCGroupedResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -396,7 +494,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -434,7 +532,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -474,11 +572,11 @@ Return the immediate child directories of `directory`, with their totals.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_grouped_response import GSCGroupedResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -526,7 +624,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -564,13 +662,116 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
 ### Return type
 
 [**GSCGroupedResponse**](GSCGroupedResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_gsc_hourly_insight**
+> ResponseGetGscHourlyInsight get_gsc_hourly_insight(domain_id, start_date, end_date, report, workspace_id, countries=countries, devices=devices, timezone=timezone, model=model, window_hours=window_hours)
+
+Get Gsc Hourly Insight
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.gsc_hourly_insight import GscHourlyInsight
+from flowhunt.models.response_get_gsc_hourly_insight import ResponseGetGscHourlyInsight
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedGoogleSearchConsoleApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    start_date = '2013-10-20' # date | 
+    end_date = '2013-10-20' # date | 
+    report = flowhunt.GscHourlyInsight() # GscHourlyInsight | 
+    workspace_id = 'workspace_id_example' # str | 
+    countries = ['countries_example'] # List[str] |  (optional)
+    devices = ['devices_example'] # List[str] |  (optional)
+    timezone = 'UTC' # str |  (optional) (default to 'UTC')
+    model = last_touch # str |  (optional) (default to last_touch)
+    window_hours = 24 # int |  (optional) (default to 24)
+
+    try:
+        # Get Gsc Hourly Insight
+        api_response = api_instance.get_gsc_hourly_insight(domain_id, start_date, end_date, report, workspace_id, countries=countries, devices=devices, timezone=timezone, model=model, window_hours=window_hours)
+        print("The response of AmICitedGoogleSearchConsoleApi->get_gsc_hourly_insight:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedGoogleSearchConsoleApi->get_gsc_hourly_insight: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **start_date** | **date**|  | 
+ **end_date** | **date**|  | 
+ **report** | [**GscHourlyInsight**](.md)|  | 
+ **workspace_id** | **str**|  | 
+ **countries** | [**List[str]**](str.md)|  | [optional] 
+ **devices** | [**List[str]**](str.md)|  | [optional] 
+ **timezone** | **str**|  | [optional] [default to &#39;UTC&#39;]
+ **model** | **str**|  | [optional] [default to last_touch]
+ **window_hours** | **int**|  | [optional] [default to 24]
+
+### Return type
+
+[**ResponseGetGscHourlyInsight**](ResponseGetGscHourlyInsight.md)
 
 ### Authorization
 
@@ -604,11 +805,11 @@ Return Google's index verdict for the property's busiest pages.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_index_coverage_response import GSCIndexCoverageResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -656,7 +857,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -694,7 +895,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -734,11 +935,11 @@ Return GSC totals and daily trends for current and comparison periods.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_overview_response import GSCOverviewResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -786,7 +987,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -824,7 +1025,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -864,11 +1065,11 @@ Return a filtered and sorted page-grain GSC report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_grouped_response import GSCGroupedResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -916,7 +1117,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -954,7 +1155,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -994,11 +1195,11 @@ Return a filtered and sorted query-grain GSC report page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.gsc_grouped_response import GSCGroupedResponse
 from flowhunt.models.gsc_surface import GSCSurface
 from flowhunt.models.organic_search_group import OrganicSearchGroup
 from flowhunt.models.organic_search_sort import OrganicSearchSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1046,7 +1247,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     position_min = 3.4 # float |  (optional)
     position_max = 3.4 # float |  (optional)
     sort_by = flowhunt.OrganicSearchSort() # OrganicSearchSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1084,7 +1285,7 @@ Name | Type | Description  | Notes
  **position_min** | **float**|  | [optional] 
  **position_max** | **float**|  | [optional] 
  **sort_by** | [**OrganicSearchSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

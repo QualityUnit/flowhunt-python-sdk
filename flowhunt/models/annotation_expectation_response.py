@@ -17,10 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from flowhunt.models.annotation_checkpoint_response import AnnotationCheckpointResponse
 from flowhunt.models.app_domain_amicited_annotations_enums_metric_channel import AppDomainAmicitedAnnotationsEnumsMetricChannel
 from flowhunt.models.detrend_reference import DetrendReference
@@ -38,22 +36,15 @@ class AnnotationExpectationResponse(BaseModel):
     channel: AppDomainAmicitedAnnotationsEnumsMetricChannel
     operator: ExpectationOperator
     target_type: ExpectationTargetType
-    target_value: Annotated[str, Field(strict=True)]
+    target_value: StrictStr
     currency_code: Optional[StrictStr] = None
     dimensions: Optional[Dict[str, Any]] = None
     baseline_days: StrictInt
     detrend: DetrendReference
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     checkpoints: Optional[List[AnnotationCheckpointResponse]] = None
     __properties: ClassVar[List[str]] = ["expectation_id", "metric_key", "channel", "operator", "target_type", "target_value", "currency_code", "dimensions", "baseline_days", "detrend", "created_at", "updated_at", "checkpoints"]
-
-    @field_validator('target_value')
-    def target_value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

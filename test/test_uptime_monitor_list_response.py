@@ -35,7 +35,56 @@ class TestUptimeMonitorListResponse(unittest.TestCase):
         model = UptimeMonitorListResponse()
         if include_optional:
             return UptimeMonitorListResponse(
-                monitors = ERROR_TO_EXAMPLE_VALUE
+                monitors = [
+                    flowhunt.models.uptime_monitor_schema.UptimeMonitorSchema(
+                        monitor_id = '', 
+                        domain_id = '', 
+                        url = '', 
+                        check_interval_seconds = 56, 
+                        enabled = True, 
+                        is_homepage = True, 
+                        expected_status_codes = '', 
+                        keyword = '', 
+                        keyword_must_be_absent = True, 
+                        degraded_threshold_ms = 56, 
+                        http_method = 'GET', 
+                        request_headers = {
+                            'key' : ''
+                            }, 
+                        request_body = '', 
+                        alert_user_ids = [
+                            ''
+                            ], 
+                        alert_channels = [
+                            flowhunt.models.uptime_alert_channel_schema.UptimeAlertChannelSchema(
+                                type = 'slack', 
+                                webhook_url = '', 
+                                url = '', 
+                                has_secret = True, )
+                            ], 
+                        alert_on_degraded = True, 
+                        realert_interval_seconds = 56, 
+                        monitor_type = 'http', 
+                        tcp_host = '', 
+                        tcp_port = 56, 
+                        dns_hostname = '', 
+                        dns_record_type = '', 
+                        dns_expected_values = [
+                            ''
+                            ], 
+                        transaction_steps = [
+                            { }
+                            ], 
+                        current_status = '', 
+                        consecutive_failures = 56, 
+                        current_incident_id = '', 
+                        last_checked_at = '', 
+                        next_check_at = '', 
+                        sla_target_pct = '', 
+                        badge_token = '', 
+                        created_at = '', 
+                        updated_at = '', )
+                    ]
             )
         else:
             return UptimeMonitorListResponse(

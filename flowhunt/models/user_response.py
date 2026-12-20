@@ -42,8 +42,9 @@ class UserResponse(BaseModel):
     sudoer: Optional[StrictBool] = Field(default=False, description="Whether the user has superuser privileges")
     onboarding: Optional[OnboardingStateResponse] = Field(default=None, description="Current onboarding state from user settings; frontend redirects to /welcome when completed is false.")
     account_just_created: Optional[StrictBool] = Field(default=False, description="True on the FIRST /v2/auth/me response after account creation, false thereafter. The frontend uses this one-shot flag to fire the Trial_sign_up GTM dataLayer event exactly once per account across concurrent tabs, reloads and devices (issue #6983). Always false for internal email domains configured via TRIAL_SIGN_UP_INTERNAL_EMAIL_DOMAINS.")
+    white_label_end_user: Optional[StrictBool] = Field(default=False, description="True when the user has no workspace of their own and only belongs to white label workspaces as a maintainer or guest. They cannot create workspaces; the frontend hides the create-workspace controls.")
     affiliate_referral_eligible: Optional[StrictBool] = Field(default=False, description="Short-lived hint that signup referral attribution may still be submitted. The referral endpoint independently enforces the window.")
-    __properties: ClassVar[List[str]] = ["user_id", "email", "username", "is_active", "avatar_url", "api_key_workspace_id", "product_plans", "billing_provider", "billing_business_id", "billing_tax_id", "sudoer", "onboarding", "account_just_created", "affiliate_referral_eligible"]
+    __properties: ClassVar[List[str]] = ["user_id", "email", "username", "is_active", "avatar_url", "api_key_workspace_id", "product_plans", "billing_provider", "billing_business_id", "billing_tax_id", "sudoer", "onboarding", "account_just_created", "white_label_end_user", "affiliate_referral_eligible"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -112,6 +113,7 @@ class UserResponse(BaseModel):
             "sudoer": obj.get("sudoer") if obj.get("sudoer") is not None else False,
             "onboarding": OnboardingStateResponse.from_dict(obj["onboarding"]) if obj.get("onboarding") is not None else None,
             "account_just_created": obj.get("account_just_created") if obj.get("account_just_created") is not None else False,
+            "white_label_end_user": obj.get("white_label_end_user") if obj.get("white_label_end_user") is not None else False,
             "affiliate_referral_eligible": obj.get("affiliate_referral_eligible") if obj.get("affiliate_referral_eligible") is not None else False
         })
         return _obj

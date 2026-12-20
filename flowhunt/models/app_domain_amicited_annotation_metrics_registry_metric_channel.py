@@ -31,6 +31,7 @@ class AppDomainAmicitedAnnotationMetricsRegistryMetricChannel(str, Enum):
     AI_VISIBILITY = 'ai_visibility'
     ECOMMERCE = 'ecommerce'
     TECHNICAL = 'technical'
+    BEHAVIOUR = 'behaviour'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

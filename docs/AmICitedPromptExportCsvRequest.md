@@ -7,7 +7,7 @@ Request body to start an async CSV export of a domain's tracked prompts.  The op
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **domain_id** | **str** | AmICited domain ID | 
-**tag_id** | **str** | Optional tag filter | [optional] 
+**tag_id** | **str** | Any of 1–100 comma-separated tag UUIDs. | [optional] 
 **country** | **str** | Optional ISO alpha-2 tracking-country filter | [optional] 
 **search** | **str** | Case-insensitive substring match on prompt text | [optional] 
 

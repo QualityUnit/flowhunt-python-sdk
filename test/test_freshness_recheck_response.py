@@ -37,13 +37,13 @@ class TestFreshnessRecheckResponse(unittest.TestCase):
             return FreshnessRecheckResponse(
                 host = '',
                 scheduled = True,
-                requested_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                requested_at = ''
             )
         else:
             return FreshnessRecheckResponse(
                 host = '',
                 scheduled = True,
-                requested_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                requested_at = '',
         )
         """
 

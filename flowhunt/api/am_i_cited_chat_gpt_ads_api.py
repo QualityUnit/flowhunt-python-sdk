@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Any, Dict, List, Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from flowhunt.models.ads_semantic_map_response import AdsSemanticMapResponse
 from flowhunt.models.chat_gpt_ads_ad_create_request import ChatGPTAdsAdCreateRequest
@@ -11845,7 +11845,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_creative(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Creative image: PNG, JPEG or WEBP")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Creative image: PNG, JPEG or WEBP")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11866,7 +11866,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Creative image: PNG, JPEG or WEBP (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -11917,7 +11917,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_creative_with_http_info(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Creative image: PNG, JPEG or WEBP")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Creative image: PNG, JPEG or WEBP")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11938,7 +11938,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Creative image: PNG, JPEG or WEBP (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -11989,7 +11989,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_creative_without_preload_content(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Creative image: PNG, JPEG or WEBP")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Creative image: PNG, JPEG or WEBP")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12010,7 +12010,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Creative image: PNG, JPEG or WEBP (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -12086,7 +12086,7 @@ class AmICitedChatGPTAdsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -12140,7 +12140,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_custom_audience_file(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Audience identifier file")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Audience identifier file")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12161,7 +12161,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Audience identifier file (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -12212,7 +12212,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_custom_audience_file_with_http_info(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Audience identifier file")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Audience identifier file")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12233,7 +12233,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Audience identifier file (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -12284,7 +12284,7 @@ class AmICitedChatGPTAdsApi:
     def upload_chatgpt_ads_custom_audience_file_without_preload_content(
         self,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: Annotated[StrictStr, Field(description="Audience identifier file")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="Audience identifier file")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12305,7 +12305,7 @@ class AmICitedChatGPTAdsApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: Audience identifier file (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -12381,7 +12381,7 @@ class AmICitedChatGPTAdsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

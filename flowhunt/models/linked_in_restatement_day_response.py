@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from datetime import date
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,8 @@ class LinkedInRestatementDayResponse(BaseModel):
     Carry import growth for one LinkedIn report date.
     """ # noqa: E501
     var_date: date = Field(alias="date")
-    first_import_at: datetime
-    latest_import_at: datetime
+    first_import_at: StrictStr
+    latest_import_at: StrictStr
     imports: StrictInt
     first_conversions: Union[StrictFloat, StrictInt]
     latest_conversions: Union[StrictFloat, StrictInt]

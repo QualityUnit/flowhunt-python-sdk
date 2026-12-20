@@ -47,6 +47,13 @@ class TestMeApi(unittest.TestCase):
         """
         pass
 
+    def test_report_client_error(self) -> None:
+        """Test case for report_client_error
+
+        Report Client Error
+        """
+        pass
+
     def test_save_aistudio_onboarding_setup(self) -> None:
         """Test case for save_aistudio_onboarding_setup
 
@@ -58,6 +65,13 @@ class TestMeApi(unittest.TestCase):
         """Test case for save_amicited_onboarding_integrations
 
         Save Amicited Onboarding Integrations
+        """
+        pass
+
+    def test_save_onboarding_profile(self) -> None:
+        """Test case for save_onboarding_profile
+
+        Save Onboarding Profile
         """
         pass
 

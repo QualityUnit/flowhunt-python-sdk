@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**create_annotation**](AmICitedAnnotationsApi.md#create_annotation) | **POST** /v2/amicited/annotations | Create Annotation
 [**delete_annotation**](AmICitedAnnotationsApi.md#delete_annotation) | **DELETE** /v2/amicited/annotations/{annotation_id} | Delete Annotation
 [**get_annotation**](AmICitedAnnotationsApi.md#get_annotation) | **GET** /v2/amicited/annotations/{annotation_id} | Get Annotation
+[**get_annotation_behaviour**](AmICitedAnnotationsApi.md#get_annotation_behaviour) | **GET** /v2/amicited/annotations/{annotation_id}/behaviour | Get Annotation Behaviour
 [**get_annotation_metric_registry**](AmICitedAnnotationsApi.md#get_annotation_metric_registry) | **GET** /v2/amicited/annotations/metric-registry | Get Annotation Metric Registry
 [**get_annotation_overlay**](AmICitedAnnotationsApi.md#get_annotation_overlay) | **GET** /v2/amicited/annotations/overlay | Get Annotation Overlay
 [**get_annotation_progress**](AmICitedAnnotationsApi.md#get_annotation_progress) | **GET** /v2/amicited/annotations/{annotation_id}/progress | Get Annotation Progress
@@ -455,6 +456,96 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AnnotationDetailResponse**](AnnotationDetailResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_annotation_behaviour**
+> AnnotationBehaviourResponse get_annotation_behaviour(annotation_id, workspace_id, domain_id)
+
+Get Annotation Behaviour
+
+Return Clarity visitor behaviour before and after the annotated change.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.annotation_behaviour_response import AnnotationBehaviourResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedAnnotationsApi(api_client)
+    annotation_id = 'annotation_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+    domain_id = 'domain_id_example' # str | Domain scope
+
+    try:
+        # Get Annotation Behaviour
+        api_response = api_instance.get_annotation_behaviour(annotation_id, workspace_id, domain_id)
+        print("The response of AmICitedAnnotationsApi->get_annotation_behaviour:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedAnnotationsApi->get_annotation_behaviour: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **annotation_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+ **domain_id** | **str**| Domain scope | 
+
+### Return type
+
+[**AnnotationBehaviourResponse**](AnnotationBehaviourResponse.md)
 
 ### Authorization
 

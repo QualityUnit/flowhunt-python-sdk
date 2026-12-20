@@ -7,8 +7,8 @@ Carry import growth for one LinkedIn report date.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_date** | **date** |  | 
-**first_import_at** | **datetime** |  | 
-**latest_import_at** | **datetime** |  | 
+**first_import_at** | **str** |  | 
+**latest_import_at** | **str** |  | 
 **imports** | **int** |  | 
 **first_conversions** | **float** |  | 
 **latest_conversions** | **float** |  | 

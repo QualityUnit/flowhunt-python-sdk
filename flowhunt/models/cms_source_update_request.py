@@ -28,7 +28,7 @@ class CmsSourceUpdateRequest(BaseModel):
     """
     Choose the one system that is the domain's CMS.
     """ # noqa: E501
-    source: Optional[AmICitedCmsSource] = Field(default=None, description="wordpress, shopify, woocommerce, magento2, shoptet or biznisweb (needs that platform connected to the domain), or wix, github or mcp (needs `mcp_connector_ids`). Null clears the choice.")
+    source: Optional[AmICitedCmsSource] = Field(default=None, description="wordpress, shopify, woocommerce, magento2, shoptet, biznisweb or upgates (needs that platform connected to the domain), or wix, github or mcp (needs `mcp_connector_ids`). Null clears the choice.")
     mcp_connector_ids: Optional[Annotated[List[StrictStr], Field(max_length=10)]] = Field(default=None, description="MCP Connector ids of the CMS; required for wix, github, mcp.")
     __properties: ClassVar[List[str]] = ["source", "mcp_connector_ids"]
 

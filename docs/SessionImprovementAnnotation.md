@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **annotation** | **str** |  | 
 **user_id** | **str** |  | 
 **created_at** | **datetime** |  | 
+**applied_version_nr** | **int** |  | [optional] 
+**applied_agent_id** | **str** |  | [optional] 
 
 ## Example
 

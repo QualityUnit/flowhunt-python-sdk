@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **slug** | **str** | The type of the integration. | 
 **integration_id** | **str** |  | [optional] 
 **integration_name** | **str** | The name of the integration. | 
-**created_at** | **datetime** | The creation date of the integration. | 
+**created_at** | **str** | The creation date of the integration. | 
 **metadata** | **object** |  | [optional] 
 
 ## Example

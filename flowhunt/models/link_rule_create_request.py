@@ -31,9 +31,10 @@ class LinkRuleCreateRequest(BaseModel):
     destination_url: Annotated[str, Field(min_length=1, strict=True, max_length=2048)]
     priority: Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]] = None
     locale: Optional[Annotated[str, Field(strict=True, max_length=16)]] = None
+    url_pattern: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Optional regular expression; when set, this rule only links on pages whose full URL matches it (e.g. '/blog/'). Empty means every page.")
     case_sensitive: Optional[StrictBool] = False
     tag_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["keyword", "destination_url", "priority", "locale", "case_sensitive", "tag_id"]
+    __properties: ClassVar[List[str]] = ["keyword", "destination_url", "priority", "locale", "url_pattern", "case_sensitive", "tag_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,6 +91,7 @@ class LinkRuleCreateRequest(BaseModel):
             "destination_url": obj.get("destination_url"),
             "priority": obj.get("priority"),
             "locale": obj.get("locale"),
+            "url_pattern": obj.get("url_pattern"),
             "case_sensitive": obj.get("case_sensitive") if obj.get("case_sensitive") is not None else False,
             "tag_id": obj.get("tag_id")
         })

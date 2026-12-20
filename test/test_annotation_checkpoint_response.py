@@ -43,11 +43,29 @@ class TestAnnotationCheckpointResponse(unittest.TestCase):
                 final_verdict = 'met',
                 resolved_by_user_id = '',
                 resolved_reason = '',
-                resolved_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                resolved_at = '',
                 resolved_evaluation_id = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                latest_evaluation = ERROR_TO_EXAMPLE_VALUE
+                created_at = '',
+                updated_at = '',
+                latest_evaluation = flowhunt.models.annotation_evaluation_response.AnnotationEvaluationResponse(
+                    evaluation_id = '', 
+                    method_version = 56, 
+                    baseline_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    baseline_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    post_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    post_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    baseline_value = '', 
+                    post_value = '', 
+                    delta_absolute = '', 
+                    delta_percent = '', 
+                    reference_delta_percent = '', 
+                    net_delta_percent = '', 
+                    automatic_verdict = 'met', 
+                    inconclusive_reason = 'no_baseline_data', 
+                    sample_size = 56, 
+                    currency_code = '', 
+                    superseded_by_evaluation_id = '', 
+                    evaluated_at = '', )
             )
         else:
             return AnnotationCheckpointResponse(
@@ -55,8 +73,8 @@ class TestAnnotationCheckpointResponse(unittest.TestCase):
                 expectation_id = '',
                 evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 status = 'pending',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

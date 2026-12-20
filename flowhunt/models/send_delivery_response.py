@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -33,7 +32,7 @@ class SendDeliveryResponse(BaseModel):
     status: StrictStr
     skip_reason: Optional[StrictStr] = None
     error: Optional[StrictStr] = None
-    sent_at: Optional[datetime] = None
+    sent_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["delivery_id", "email", "name", "status", "skip_reason", "error", "sent_at"]
 
     model_config = ConfigDict(

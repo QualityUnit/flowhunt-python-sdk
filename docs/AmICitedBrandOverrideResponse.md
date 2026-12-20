@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **action** | **str** |  | 
 **target_name** | **str** |  | [optional] 
 **target_normalized** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
+**created_at** | **str** |  | 
 
 ## Example
 

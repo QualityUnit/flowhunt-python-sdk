@@ -38,7 +38,22 @@ class TestUptimeSlaReportResponse(unittest.TestCase):
                 workspace_id = '',
                 domain_id = '',
                 month = '',
-                monitors = ERROR_TO_EXAMPLE_VALUE
+                monitors = [
+                    flowhunt.models.uptime_sla_report_monitor_schema.UptimeSlaReportMonitorSchema(
+                        monitor_id = '', 
+                        domain_id = '', 
+                        url = '', 
+                        kind = 'monitor', 
+                        uptime_pct = 1.337, 
+                        target_pct = '', 
+                        met = True, 
+                        downtime_minutes = 1.337, 
+                        error_budget_minutes_total = 1.337, 
+                        error_budget_minutes_consumed = 1.337, 
+                        error_budget_minutes_remaining = 1.337, 
+                        incident_count = 56, 
+                        longest_incident_minutes = 1.337, )
+                    ]
             )
         else:
             return UptimeSlaReportResponse(

@@ -20,6 +20,7 @@ Method | HTTP request | Description
 [**get_amicited_prompt_monitoring_forecast**](AmICitedPromptsApi.md#get_amicited_prompt_monitoring_forecast) | **GET** /v2/amicited/prompts/monitoring/forecast | Get Amicited Prompt Monitoring Forecast
 [**get_amicited_prompts_csv_export_status**](AmICitedPromptsApi.md#get_amicited_prompts_csv_export_status) | **GET** /v2/amicited/prompts/export-csv/{task_id} | Get Amicited Prompts Csv Export Status
 [**list_amicited_prompt_articles**](AmICitedPromptsApi.md#list_amicited_prompt_articles) | **GET** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/articles | List Amicited Prompt Articles
+[**list_amicited_prompt_fanout_suggestions**](AmICitedPromptsApi.md#list_amicited_prompt_fanout_suggestions) | **GET** /v2/amicited/domains/{domain_id}/prompts/fan-out-suggestions | List Amicited Prompt Fanout Suggestions
 [**list_amicited_prompts**](AmICitedPromptsApi.md#list_amicited_prompts) | **GET** /v2/amicited/prompts/ | List Amicited Prompts
 [**list_amicited_providers**](AmICitedPromptsApi.md#list_amicited_providers) | **GET** /v2/amicited/prompts/providers | List Amicited Providers
 [**lookup_amicited_prompts**](AmICitedPromptsApi.md#lookup_amicited_prompts) | **POST** /v2/amicited/prompts/bulk-lookup | Lookup Amicited Prompts
@@ -28,6 +29,7 @@ Method | HTTP request | Description
 [**reprocess_amicited_prompt**](AmICitedPromptsApi.md#reprocess_amicited_prompt) | **POST** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/reprocess | Reprocess Amicited Prompt
 [**reprocess_amicited_prompts_bulk**](AmICitedPromptsApi.md#reprocess_amicited_prompts_bulk) | **POST** /v2/amicited/prompts/bulk-reprocess | Reprocess Amicited Prompts Bulk
 [**set_amicited_prompt_coverage_owner**](AmICitedPromptsApi.md#set_amicited_prompt_coverage_owner) | **PUT** /v2/amicited/domains/{domain_id}/prompts/{prompt_id}/coverage/owner | Set Amicited Prompt Coverage Owner
+[**set_amicited_prompts_country_bulk**](AmICitedPromptsApi.md#set_amicited_prompts_country_bulk) | **POST** /v2/amicited/prompts/bulk-country | Set Amicited Prompts Country Bulk
 [**set_amicited_prompts_providers_bulk**](AmICitedPromptsApi.md#set_amicited_prompts_providers_bulk) | **POST** /v2/amicited/prompts/bulk-providers | Set Amicited Prompts Providers Bulk
 [**set_amicited_prompts_schedule_bulk**](AmICitedPromptsApi.md#set_amicited_prompts_schedule_bulk) | **POST** /v2/amicited/prompts/bulk-schedule | Set Amicited Prompts Schedule Bulk
 [**set_amicited_prompts_tag_bulk**](AmICitedPromptsApi.md#set_amicited_prompts_tag_bulk) | **POST** /v2/amicited/prompts/bulk-tag | Set Amicited Prompts Tag Bulk
@@ -1202,7 +1204,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | 
     days = 30 # int | Window length in days; ignored when start_date and end_date are given (optional) (default to 30)
     start_date = '2013-10-20' # date | First day (UTC) of a custom range; needs end_date (optional)
-    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
 
     try:
         # Get Amicited Prompt Fanout History
@@ -1225,7 +1227,7 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**|  | 
  **days** | **int**| Window length in days; ignored when start_date and end_date are given | [optional] [default to 30]
  **start_date** | **date**| First day (UTC) of a custom range; needs end_date | [optional] 
- **end_date** | **date**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] 
+ **end_date** | **date**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] 
 
 ### Return type
 
@@ -1528,8 +1530,94 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_amicited_prompt_fanout_suggestions**
+> AmICitedPromptFanOutSuggestionsResponse list_amicited_prompt_fanout_suggestions(domain_id, workspace_id)
+
+List Amicited Prompt Fanout Suggestions
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_prompt_fan_out_suggestions_response import AmICitedPromptFanOutSuggestionsResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedPromptsApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | 
+
+    try:
+        # List Amicited Prompt Fanout Suggestions
+        api_response = api_instance.list_amicited_prompt_fanout_suggestions(domain_id, workspace_id)
+        print("The response of AmICitedPromptsApi->list_amicited_prompt_fanout_suggestions:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedPromptsApi->list_amicited_prompt_fanout_suggestions: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **workspace_id** | **str**|  | 
+
+### Return type
+
+[**AmICitedPromptFanOutSuggestionsResponse**](AmICitedPromptFanOutSuggestionsResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_amicited_prompts**
-> AmICitedPromptListResponse list_amicited_prompts(workspace_id, domain_id, tag_id=tag_id, search=search, limit=limit, offset=offset)
+> AmICitedPromptListResponse list_amicited_prompts(workspace_id, domain_id, tag_id=tag_id, search=search, collector=collector, limit=limit, offset=offset)
 
 List Amicited Prompts
 
@@ -1580,12 +1668,13 @@ with flowhunt.ApiClient(configuration) as api_client:
     domain_id = 'domain_id_example' # str | AmICited domain ID
     tag_id = 'tag_id_example' # str | Optional tag filter (optional)
     search = 'search_example' # str | Case-insensitive substring match on prompt text (optional)
+    collector = 'collector_example' # str | Only prompts AmICited Desktop checks ('desktop') or the cloud checks ('cloud'). Omit for both. On prompts-metrics it narrows the rows, not the header stats. (optional)
     limit = 50 # int |  (optional) (default to 50)
     offset = 0 # int |  (optional) (default to 0)
 
     try:
         # List Amicited Prompts
-        api_response = api_instance.list_amicited_prompts(workspace_id, domain_id, tag_id=tag_id, search=search, limit=limit, offset=offset)
+        api_response = api_instance.list_amicited_prompts(workspace_id, domain_id, tag_id=tag_id, search=search, collector=collector, limit=limit, offset=offset)
         print("The response of AmICitedPromptsApi->list_amicited_prompts:\n")
         pprint(api_response)
     except Exception as e:
@@ -1603,6 +1692,7 @@ Name | Type | Description  | Notes
  **domain_id** | **str**| AmICited domain ID | 
  **tag_id** | **str**| Optional tag filter | [optional] 
  **search** | **str**| Case-insensitive substring match on prompt text | [optional] 
+ **collector** | **str**| Only prompts AmICited Desktop checks (&#39;desktop&#39;) or the cloud checks (&#39;cloud&#39;). Omit for both. On prompts-metrics it narrows the rows, not the header stats. | [optional] 
  **limit** | **int**|  | [optional] [default to 50]
  **offset** | **int**|  | [optional] [default to 0]
 
@@ -2261,6 +2351,96 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PromptOwnerResponse**](PromptOwnerResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_amicited_prompts_country_bulk**
+> AmICitedPromptBulkCountryResponse set_amicited_prompts_country_bulk(workspace_id, am_i_cited_prompt_bulk_country_request)
+
+Set Amicited Prompts Country Bulk
+
+Move many AmICited prompts to another tracking country. Prompts that
+already exist in that country are left in place and returned as skipped.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.am_i_cited_prompt_bulk_country_request import AmICitedPromptBulkCountryRequest
+from flowhunt.models.am_i_cited_prompt_bulk_country_response import AmICitedPromptBulkCountryResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedPromptsApi(api_client)
+    workspace_id = 'workspace_id_example' # str | 
+    am_i_cited_prompt_bulk_country_request = flowhunt.AmICitedPromptBulkCountryRequest() # AmICitedPromptBulkCountryRequest | 
+
+    try:
+        # Set Amicited Prompts Country Bulk
+        api_response = api_instance.set_amicited_prompts_country_bulk(workspace_id, am_i_cited_prompt_bulk_country_request)
+        print("The response of AmICitedPromptsApi->set_amicited_prompts_country_bulk:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedPromptsApi->set_amicited_prompts_country_bulk: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace_id** | **str**|  | 
+ **am_i_cited_prompt_bulk_country_request** | [**AmICitedPromptBulkCountryRequest**](AmICitedPromptBulkCountryRequest.md)|  | 
+
+### Return type
+
+[**AmICitedPromptBulkCountryResponse**](AmICitedPromptBulkCountryResponse.md)
 
 ### Authorization
 

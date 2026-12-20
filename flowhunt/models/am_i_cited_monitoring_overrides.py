@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class AmICitedMonitoringOverrides(BaseModel):
     """
-    Prospective monitoring fields; omitted fields retain stored values.
+    Proposed monitoring settings.
     """ # noqa: E501
     schedule: Optional[AmICitedPromptSchedule] = None
     providers: Optional[List[StrictStr]] = None

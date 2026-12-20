@@ -44,13 +44,16 @@ class TestAmICitedPlatformConnectionsResponse(unittest.TestCase):
                         integration_id = '', 
                         account_name = '', 
                         external_account_id = '', 
+                        external_account_ids = [
+                            ''
+                            ], 
                         external_property = '', 
                         brand_terms = [
                             ''
                             ], 
                         auto_indexing_enabled = True, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', 
+                        updated_at = '', )
                     ]
             )
         else:
@@ -64,13 +67,16 @@ class TestAmICitedPlatformConnectionsResponse(unittest.TestCase):
                         integration_id = '', 
                         account_name = '', 
                         external_account_id = '', 
+                        external_account_ids = [
+                            ''
+                            ], 
                         external_property = '', 
                         brand_terms = [
                             ''
                             ], 
                         auto_indexing_enabled = True, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', 
+                        updated_at = '', )
                     ],
         )
         """

@@ -43,7 +43,7 @@ class TestAnnotationOverlayItemResponse(unittest.TestCase):
                 scope_label = '',
                 created_by_name = '',
                 outcome = 'due',
-                net_delta_percent = ERROR_TO_EXAMPLE_VALUE,
+                net_delta_percent = '',
                 next_evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 checkpoint_count = 56,
                 checkpoints = [

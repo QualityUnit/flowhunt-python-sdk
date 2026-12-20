@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **competitor_domain** | **str** |  | [optional] 
 **competitor_domain_id** | **str** |  | [optional] 
 **is_active** | **bool** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **web_vitals** | [**AmICitedSourceWebVitals**](AmICitedSourceWebVitals.md) |  | [optional] 
 
 ## Example

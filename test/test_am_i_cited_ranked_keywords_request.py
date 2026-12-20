@@ -37,7 +37,8 @@ class TestAmICitedRankedKeywordsRequest(unittest.TestCase):
             return AmICitedRankedKeywordsRequest(
                 url = '0',
                 country = 'US',
-                limit = 1.0
+                limit = 1.0,
+                transactional_domain = True
             )
         else:
             return AmICitedRankedKeywordsRequest(

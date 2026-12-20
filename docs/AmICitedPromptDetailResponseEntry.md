@@ -11,13 +11,14 @@ Name | Type | Description | Notes
 **ran** | **bool** |  | 
 **cited** | **bool** |  | 
 **position** | **int** |  | [optional] 
-**run_at** | **datetime** |  | [optional] 
+**run_at** | **str** |  | [optional] 
 **answer** | **str** |  | 
 **brands** | [**List[AmICitedPromptDetailBrand]**](AmICitedPromptDetailBrand.md) |  | 
 **sources** | [**List[AmICitedPromptDetailSource]**](AmICitedPromptDetailSource.md) |  | 
 **ads** | [**List[AmICitedResponseAd]**](AmICitedResponseAd.md) |  | [optional] 
 **products** | [**List[AmICitedResponseProduct]**](AmICitedResponseProduct.md) |  | [optional] 
 **serp_features** | [**AmICitedSerpFeatures**](AmICitedSerpFeatures.md) |  | [optional] 
+**collector** | **str** | Who collected this answer: &#39;desktop&#39; for AmICited Desktop on the user&#39;s computer, null for AmICited&#39;s own scrapers. | [optional] 
 
 ## Example
 

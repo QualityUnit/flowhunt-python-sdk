@@ -116,6 +116,7 @@ class TestMetadata(unittest.TestCase):
                 file_name = '',
                 file_type = '',
                 document_type = '',
+                private = True,
                 slug = '',
                 integration_url = '',
                 document_id = '',

@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **brand_avatar_url** | **str** |  | [optional] 
 **dashboard_primary_color** | **str** |  | [optional] 
 **dashboard_secondary_color** | **str** |  | [optional] 
-**show_ads_ai** | **bool** |  | [optional] [default to True]
 **show_photomatic_ai** | **bool** |  | [optional] [default to True]
 **show_ai_factory** | **bool** |  | [optional] [default to True]
 **show_amicited** | **bool** |  | [optional] [default to True]

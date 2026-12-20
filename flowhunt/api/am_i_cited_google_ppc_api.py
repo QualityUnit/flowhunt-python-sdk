@@ -20,6 +20,7 @@ from datetime import date
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.google_ppc_breakdown_page_response import GooglePPCBreakdownPageResponse
 from flowhunt.models.google_ppc_campaigns_response import GooglePPCCampaignsResponse
 from flowhunt.models.google_ppc_keyword_graph_response import GooglePPCKeywordGraphResponse
@@ -29,7 +30,6 @@ from flowhunt.models.google_ppc_search_term_page_response import GooglePPCSearch
 from flowhunt.models.paid_breakdown_sort import PaidBreakdownSort
 from flowhunt.models.paid_keyword_sort import PaidKeywordSort
 from flowhunt.models.paid_search_term_sort import PaidSearchTermSort
-from flowhunt.models.sort_order import SortOrder
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -471,7 +471,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -518,7 +518,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -599,7 +599,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -646,7 +646,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -727,7 +727,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -774,7 +774,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1030,7 +1030,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1077,7 +1077,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1158,7 +1158,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1205,7 +1205,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -1286,7 +1286,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidBreakdownSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1333,7 +1333,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidBreakdownSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2029,7 +2029,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2076,7 +2076,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2157,7 +2157,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2204,7 +2204,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2285,7 +2285,7 @@ class AmICitedGooglePPCApi:
         min_spend_micros: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidKeywordSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2332,7 +2332,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidKeywordSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -2990,7 +2990,7 @@ class AmICitedGooglePPCApi:
         comparison_end_date: Optional[date] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidSearchTermSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3029,7 +3029,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidSearchTermSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -3102,7 +3102,7 @@ class AmICitedGooglePPCApi:
         comparison_end_date: Optional[date] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidSearchTermSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3141,7 +3141,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidSearchTermSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:
@@ -3214,7 +3214,7 @@ class AmICitedGooglePPCApi:
         comparison_end_date: Optional[date] = None,
         search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
         sort_by: Optional[PaidSearchTermSort] = None,
-        sort_order: Optional[SortOrder] = None,
+        sort_order: Optional[AppDomainAmicitedKeywordWarehouseModelsSortOrder] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         limit: Optional[Annotated[int, Field(le=250, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3253,7 +3253,7 @@ class AmICitedGooglePPCApi:
         :param sort_by:
         :type sort_by: PaidSearchTermSort
         :param sort_order:
-        :type sort_order: SortOrder
+        :type sort_order: AppDomainAmicitedKeywordWarehouseModelsSortOrder
         :param offset:
         :type offset: int
         :param limit:

@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_monitoring_delta_response import AmICitedMonitoringDeltaResponse
 from flowhunt.models.am_i_cited_monitoring_projected_allowance_response import AmICitedMonitoringProjectedAllowanceResponse
@@ -37,7 +36,7 @@ class AmICitedMonitoringPreviewResponse(BaseModel):
     delta: AmICitedMonitoringDeltaResponse
     allowance_after: AmICitedMonitoringProjectedAllowanceResponse
     deduplicated_count: StrictInt
-    period_end: Optional[datetime] = None
+    period_end: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["before", "after", "owner_before", "owner_after", "delta", "allowance_after", "deduplicated_count", "period_end"]
 
     model_config = ConfigDict(

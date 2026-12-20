@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_sentiment_answer_brand import AmICitedSentimentAnswerBrand
@@ -32,7 +31,7 @@ class AmICitedSentimentAnswerResponse(BaseModel):
     prompt_id: StrictStr
     prompt: Optional[StrictStr] = None
     provider: StrictStr
-    observed_at: datetime
+    observed_at: StrictStr
     response: StrictStr
     brands: List[AmICitedSentimentAnswerBrand]
     __properties: ClassVar[List[str]] = ["response_id", "prompt_id", "prompt", "provider", "observed_at", "response", "brands"]

@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **check_interval_seconds** | **int** |  | [optional] 
 **link_created_at** | **datetime** | When the link went live, if known | [optional] 
 **render_with_browser** | **bool** | Whether to render the source page in a browser | [optional] 
+**partner_id** | **str** | Link partner who supplied the link; send null to clear | [optional] 
+**owner_user_id** | **str** | Teammate responsible for the link; send null to clear | [optional] 
+**cost_amount** | **float** | What the link cost; 0 for free or exchanged, send null to clear | [optional] 
+**cost_currency** | **str** | ISO 4217 code of the cost, required with cost_amount | [optional] 
 
 ## Example
 

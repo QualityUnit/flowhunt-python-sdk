@@ -36,8 +36,8 @@ class TestLinkedInRestatementDayResponse(unittest.TestCase):
         if include_optional:
             return LinkedInRestatementDayResponse(
                 var_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                first_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                latest_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                first_import_at = '',
+                latest_import_at = '',
                 imports = 56,
                 first_conversions = 1.337,
                 latest_conversions = 1.337,
@@ -50,8 +50,8 @@ class TestLinkedInRestatementDayResponse(unittest.TestCase):
         else:
             return LinkedInRestatementDayResponse(
                 var_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                first_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                latest_import_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                first_import_at = '',
+                latest_import_at = '',
                 imports = 56,
                 first_conversions = 1.337,
                 latest_conversions = 1.337,

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **annotation_id** | **str** |  | 
 **title** | **str** |  | 
-**event_at** | **datetime** |  | 
+**event_at** | **str** |  | 
 **category** | **str** |  | 
 
 ## Example

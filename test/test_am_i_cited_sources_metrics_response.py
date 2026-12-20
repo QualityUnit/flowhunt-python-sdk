@@ -118,6 +118,7 @@ class TestAmICitedSourcesMetricsResponse(unittest.TestCase):
                     flowhunt.models.am_i_cited_source_url_row.AmICitedSourceUrlRow(
                         url = '', 
                         path = '', 
+                        title = '', 
                         host = '', 
                         is_you = True, 
                         source_type = 'ugc', 
@@ -133,7 +134,7 @@ class TestAmICitedSourcesMetricsResponse(unittest.TestCase):
                         by_provider = {
                             'key' : 56
                             }, 
-                        last = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last = '', 
                         trend = [
                             56
                             ], 
@@ -246,6 +247,7 @@ class TestAmICitedSourcesMetricsResponse(unittest.TestCase):
                     flowhunt.models.am_i_cited_source_url_row.AmICitedSourceUrlRow(
                         url = '', 
                         path = '', 
+                        title = '', 
                         host = '', 
                         is_you = True, 
                         source_type = 'ugc', 
@@ -261,7 +263,7 @@ class TestAmICitedSourcesMetricsResponse(unittest.TestCase):
                         by_provider = {
                             'key' : 56
                             }, 
-                        last = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last = '', 
                         trend = [
                             56
                             ], 

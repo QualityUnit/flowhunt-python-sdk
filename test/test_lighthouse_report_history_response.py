@@ -43,8 +43,8 @@ class TestLighthouseReportHistoryResponse(unittest.TestCase):
                         status = 'queued', 
                         source = 'single_url', 
                         run_id = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         urls_planned = 56, 
                         urls_completed = 56, 
                         urls_failed = 56, 
@@ -88,7 +88,7 @@ class TestLighthouseReportHistoryResponse(unittest.TestCase):
                                     null
                                     ], 
                                 overall = 'FAST', ), ), 
-                        archived_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        archived_at = '', )
                     ],
                 next_cursor = ''
             )
@@ -102,8 +102,8 @@ class TestLighthouseReportHistoryResponse(unittest.TestCase):
                         status = 'queued', 
                         source = 'single_url', 
                         run_id = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        created_at = '', 
+                        updated_at = '', 
                         urls_planned = 56, 
                         urls_completed = 56, 
                         urls_failed = 56, 
@@ -147,7 +147,7 @@ class TestLighthouseReportHistoryResponse(unittest.TestCase):
                                     null
                                     ], 
                                 overall = 'FAST', ), ), 
-                        archived_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        archived_at = '', )
                     ],
         )
         """

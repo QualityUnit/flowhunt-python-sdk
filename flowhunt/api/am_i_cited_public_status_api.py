@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr, field_validator
+from typing_extensions import Annotated
 from flowhunt.models.public_status_page_response import PublicStatusPageResponse
 from flowhunt.models.public_status_subscribe_request import PublicStatusSubscribeRequest
 from flowhunt.models.public_status_subscribe_response import PublicStatusSubscribeResponse
@@ -42,7 +43,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def confirm_status_page_subscription(
         self,
-        confirm_token: StrictStr,
+        confirm_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -110,7 +111,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def confirm_status_page_subscription_with_http_info(
         self,
-        confirm_token: StrictStr,
+        confirm_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -178,7 +179,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def confirm_status_page_subscription_without_preload_content(
         self,
-        confirm_token: StrictStr,
+        confirm_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -306,7 +307,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def get_public_status_page(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -374,7 +375,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def get_public_status_page_with_http_info(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -442,7 +443,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def get_public_status_page_without_preload_content(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -569,7 +570,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def subscribe_public_status_page(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         public_status_subscribe_request: PublicStatusSubscribeRequest,
         _request_timeout: Union[
             None,
@@ -641,7 +642,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def subscribe_public_status_page_with_http_info(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         public_status_subscribe_request: PublicStatusSubscribeRequest,
         _request_timeout: Union[
             None,
@@ -713,7 +714,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def subscribe_public_status_page_without_preload_content(
         self,
-        slug: StrictStr,
+        slug: Annotated[str, Field(strict=True)],
         public_status_subscribe_request: PublicStatusSubscribeRequest,
         _request_timeout: Union[
             None,
@@ -1124,7 +1125,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def unsubscribe_status_page_subscription(
         self,
-        unsubscribe_token: StrictStr,
+        unsubscribe_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1192,7 +1193,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def unsubscribe_status_page_subscription_with_http_info(
         self,
-        unsubscribe_token: StrictStr,
+        unsubscribe_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1260,7 +1261,7 @@ class AmICitedPublicStatusApi:
     @validate_call
     def unsubscribe_status_page_subscription_without_preload_content(
         self,
-        unsubscribe_token: StrictStr,
+        unsubscribe_token: Annotated[str, Field(strict=True)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

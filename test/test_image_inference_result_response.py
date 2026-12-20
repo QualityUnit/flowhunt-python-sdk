@@ -40,7 +40,7 @@ class TestImageInferenceResultResponse(unittest.TestCase):
                     image_url_outputs = [
                         ''
                         ], 
-                    date_created = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    date_created = '', 
                     prompt = '', 
                     styles = [
                         ''

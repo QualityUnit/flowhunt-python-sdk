@@ -65,7 +65,9 @@ class TestFlowSessionViewResponse(unittest.TestCase):
                     flowhunt.models.session_improvement_annotation.SessionImprovementAnnotation(
                         annotation = '', 
                         user_id = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        applied_version_nr = 56, 
+                        applied_agent_id = '', )
                     ],
                 escalated = True
             )

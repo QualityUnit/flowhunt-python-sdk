@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **country_code** | **str** |  | 
 **year** | **int** |  | 
 **status** | [**ImportantEventsCoverageStatus**](ImportantEventsCoverageStatus.md) |  | 
-**fetched_at** | **datetime** |  | 
+**fetched_at** | **str** |  | 
 **stale_age_seconds** | **int** |  | 
 **error_code** | **str** |  | 
 

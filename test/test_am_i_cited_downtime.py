@@ -37,8 +37,8 @@ class TestAmICitedDowntime(unittest.TestCase):
             return AmICitedDowntime(
                 windows = [
                     flowhunt.models.am_i_cited_downtime_window.AmICitedDowntimeWindow(
-                        started_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        ended_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        started_at = '', 
+                        ended_at = '', 
                         ongoing = True, )
                     ],
                 down_minutes = 56,

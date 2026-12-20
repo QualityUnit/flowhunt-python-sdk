@@ -61,7 +61,7 @@ class TestAmICitedObservedAdsResponse(unittest.TestCase):
                         prompt_id = '', 
                         prompt_content = '', 
                         provider = '', 
-                        seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        seen_at = '', )
                     ]
             )
         else:

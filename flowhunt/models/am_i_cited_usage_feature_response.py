@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -31,7 +30,7 @@ class AmICitedUsageFeatureResponse(BaseModel):
     label: StrictStr
     used: StrictInt
     limit: StrictInt
-    resets_at: datetime
+    resets_at: StrictStr
     unit: StrictStr
     __properties: ClassVar[List[str]] = ["key", "label", "used", "limit", "resets_at", "unit"]
 

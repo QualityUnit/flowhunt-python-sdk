@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **prompt_id** | **str** |  | 
 **workspace_id** | **str** |  | 
 **domain_id** | **str** |  | 
-**generated_at** | **datetime** |  | [optional] 
+**generated_at** | **str** |  | [optional] 
 **count** | **int** |  | 
 **queries** | [**List[AmICitedFanOutQueryItem]**](AmICitedFanOutQueryItem.md) |  | 
 

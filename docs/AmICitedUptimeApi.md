@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**delete_heartbeat_monitor**](AmICitedUptimeApi.md#delete_heartbeat_monitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id} | Delete Heartbeat Monitor
 [**delete_maintenance_window**](AmICitedUptimeApi.md#delete_maintenance_window) | **DELETE** /v2/amicited/uptime/maintenance-windows/{window_id} | Delete Maintenance Window
 [**delete_uptime_monitor**](AmICitedUptimeApi.md#delete_uptime_monitor) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id} | Delete Uptime Monitor
+[**enable_heartbeat_badge**](AmICitedUptimeApi.md#enable_heartbeat_badge) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Enable Heartbeat Badge
 [**enable_uptime_badge**](AmICitedUptimeApi.md#enable_uptime_badge) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Enable Uptime Badge
 [**get_domain_uptime_incidents**](AmICitedUptimeApi.md#get_domain_uptime_incidents) | **GET** /v2/amicited/domains/{domain_id}/uptime/incidents | Get Domain Uptime Incidents
 [**get_heartbeat_daily**](AmICitedUptimeApi.md#get_heartbeat_daily) | **GET** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/daily | Get Heartbeat Daily
@@ -30,6 +31,9 @@ Method | HTTP request | Description
 [**get_uptime_summary**](AmICitedUptimeApi.md#get_uptime_summary) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/summary | Get Uptime Summary
 [**get_uptime_technical_health**](AmICitedUptimeApi.md#get_uptime_technical_health) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/health | Get Uptime Technical Health
 [**get_uptime_timeseries**](AmICitedUptimeApi.md#get_uptime_timeseries) | **GET** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/timeseries | Get Uptime Timeseries
+[**heartbeat_badge_chart24h**](AmICitedUptimeApi.md#heartbeat_badge_chart24h) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-24h.svg | Heartbeat Badge Chart 24H
+[**heartbeat_badge_chart90d**](AmICitedUptimeApi.md#heartbeat_badge_chart90d) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/chart-90d.svg | Heartbeat Badge Chart 90D
+[**heartbeat_badge_widget**](AmICitedUptimeApi.md#heartbeat_badge_widget) | **GET** /v2/amicited/heartbeat/badge/{badge_token}/widget.svg | Heartbeat Badge Widget
 [**heartbeat_chart24h**](AmICitedUptimeApi.md#heartbeat_chart24h) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-24h.svg | Heartbeat Chart 24H
 [**heartbeat_chart90d**](AmICitedUptimeApi.md#heartbeat_chart90d) | **GET** /v2/amicited/heartbeat/{ping_token}/chart-90d.svg | Heartbeat Chart 90D
 [**heartbeat_pixel**](AmICitedUptimeApi.md#heartbeat_pixel) | **GET** /v2/amicited/heartbeat/{ping_token}/pixel.gif | Heartbeat Pixel
@@ -42,6 +46,7 @@ Method | HTTP request | Description
 [**ping_heartbeat_post**](AmICitedUptimeApi.md#ping_heartbeat_post) | **POST** /v2/amicited/heartbeat/{ping_token} | Ping Heartbeat Post
 [**reset_heartbeat_token**](AmICitedUptimeApi.md#reset_heartbeat_token) | **POST** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/reset-token | Reset Heartbeat Token
 [**resume_uptime_monitor**](AmICitedUptimeApi.md#resume_uptime_monitor) | **POST** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/resume | Resume Uptime Monitor
+[**revoke_heartbeat_badge**](AmICitedUptimeApi.md#revoke_heartbeat_badge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/badge | Revoke Heartbeat Badge
 [**revoke_uptime_badge**](AmICitedUptimeApi.md#revoke_uptime_badge) | **DELETE** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/badge | Revoke Uptime Badge
 [**set_heartbeat_incident_comment**](AmICitedUptimeApi.md#set_heartbeat_incident_comment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/heartbeats/{heartbeat_id}/incidents/{incident_id} | Set Heartbeat Incident Comment
 [**set_uptime_incident_comment**](AmICitedUptimeApi.md#set_uptime_incident_comment) | **PATCH** /v2/amicited/domains/{domain_id}/uptime/monitors/{monitor_id}/incidents/{incident_id} | Set Uptime Incident Comment
@@ -756,6 +761,96 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Completed**](Completed.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **enable_heartbeat_badge**
+> UptimeHeartbeatSchema enable_heartbeat_badge(domain_id, heartbeat_id, workspace_id)
+
+Enable Heartbeat Badge
+
+Enable the read-only public badge token for a heartbeat monitor.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.uptime_heartbeat_schema import UptimeHeartbeatSchema
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedUptimeApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    heartbeat_id = 'heartbeat_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+
+    try:
+        # Enable Heartbeat Badge
+        api_response = api_instance.enable_heartbeat_badge(domain_id, heartbeat_id, workspace_id)
+        print("The response of AmICitedUptimeApi->enable_heartbeat_badge:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedUptimeApi->enable_heartbeat_badge: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **heartbeat_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+
+### Return type
+
+[**UptimeHeartbeatSchema**](UptimeHeartbeatSchema.md)
 
 ### Authorization
 
@@ -1936,7 +2031,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     workspace_id = 'workspace_id_example' # str | Workspace scope
     limit = 20 # int |  (optional) (default to 20)
     offset = 0 # int |  (optional) (default to 0)
-    status = 'status_example' # str | up / degraded / down (optional)
+    status = 'status_example' # str | up / degraded / down / blocked (optional)
     min_response_bytes = 56 # int |  (optional)
     since = '2013-10-20T19:20:30+01:00' # datetime | ISO lower bound (optional)
     until = '2013-10-20T19:20:30+01:00' # datetime | ISO upper bound (optional)
@@ -1962,7 +2057,7 @@ Name | Type | Description  | Notes
  **workspace_id** | **str**| Workspace scope | 
  **limit** | **int**|  | [optional] [default to 20]
  **offset** | **int**|  | [optional] [default to 0]
- **status** | **str**| up / degraded / down | [optional] 
+ **status** | **str**| up / degraded / down / blocked | [optional] 
  **min_response_bytes** | **int**|  | [optional] 
  **since** | **datetime**| ISO lower bound | [optional] 
  **until** | **datetime**| ISO upper bound | [optional] 
@@ -2336,6 +2431,204 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeat_badge_chart24h**
+> heartbeat_badge_chart24h(badge_token)
+
+Heartbeat Badge Chart 24H
+
+Return a cacheable 24h availability bar SVG resolved by the badge token.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedUptimeApi(api_client)
+    badge_token = 'badge_token_example' # str | 
+
+    try:
+        # Heartbeat Badge Chart 24H
+        api_instance.heartbeat_badge_chart24h(badge_token)
+    except Exception as e:
+        print("Exception when calling AmICitedUptimeApi->heartbeat_badge_chart24h: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **badge_token** | **str**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeat_badge_chart90d**
+> heartbeat_badge_chart90d(badge_token)
+
+Heartbeat Badge Chart 90D
+
+Return a cacheable 90-day availability bar SVG resolved by the badge token.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedUptimeApi(api_client)
+    badge_token = 'badge_token_example' # str | 
+
+    try:
+        # Heartbeat Badge Chart 90D
+        api_instance.heartbeat_badge_chart90d(badge_token)
+    except Exception as e:
+        print("Exception when calling AmICitedUptimeApi->heartbeat_badge_chart90d: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **badge_token** | **str**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **heartbeat_badge_widget**
+> heartbeat_badge_widget(badge_token)
+
+Heartbeat Badge Widget
+
+Return a cacheable public SVG status badge resolved by the read-only badge token.
+
+### Example
+
+
+```python
+import flowhunt
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedUptimeApi(api_client)
+    badge_token = 'badge_token_example' # str | 
+
+    try:
+        # Heartbeat Badge Widget
+        api_instance.heartbeat_badge_widget(badge_token)
+    except Exception as e:
+        print("Exception when calling AmICitedUptimeApi->heartbeat_badge_widget: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **badge_token** | **str**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -3264,6 +3557,96 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UptimeMonitorSchema**](UptimeMonitorSchema.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revoke_heartbeat_badge**
+> UptimeHeartbeatSchema revoke_heartbeat_badge(domain_id, heartbeat_id, workspace_id)
+
+Revoke Heartbeat Badge
+
+Revoke the public badge token of a heartbeat monitor.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.uptime_heartbeat_schema import UptimeHeartbeatSchema
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.AmICitedUptimeApi(api_client)
+    domain_id = 'domain_id_example' # str | 
+    heartbeat_id = 'heartbeat_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | Workspace scope
+
+    try:
+        # Revoke Heartbeat Badge
+        api_response = api_instance.revoke_heartbeat_badge(domain_id, heartbeat_id, workspace_id)
+        print("The response of AmICitedUptimeApi->revoke_heartbeat_badge:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AmICitedUptimeApi->revoke_heartbeat_badge: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain_id** | **str**|  | 
+ **heartbeat_id** | **str**|  | 
+ **workspace_id** | **str**| Workspace scope | 
+
+### Return type
+
+[**UptimeHeartbeatSchema**](UptimeHeartbeatSchema.md)
 
 ### Authorization
 

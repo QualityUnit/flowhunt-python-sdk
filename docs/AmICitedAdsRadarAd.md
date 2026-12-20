@@ -18,8 +18,8 @@ Name | Type | Description | Notes
 **avg_position** | **float** |  | [optional] 
 **providers** | **Dict[str, int]** |  | 
 **prompts** | [**List[AmICitedAdsRadarAdPrompt]**](AmICitedAdsRadarAdPrompt.md) |  | [optional] [default to []]
-**first_seen** | **datetime** |  | [optional] 
-**last_seen** | **datetime** |  | [optional] 
+**first_seen** | **str** |  | [optional] 
+**last_seen** | **str** |  | [optional] 
 **own** | **bool** |  | [optional] [default to False]
 
 ## Example

@@ -47,7 +47,7 @@ class TestAmICitedPromptResponseHistoryResponse(unittest.TestCase):
                     flowhunt.models.am_i_cited_prompt_response_run.AmICitedPromptResponseRun(
                         response_id = '', 
                         provider = '', 
-                        run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        run_at = '', 
                         answer = '', 
                         sources = [
                             flowhunt.models.am_i_cited_prompt_detail_source.AmICitedPromptDetailSource(
@@ -158,7 +158,8 @@ class TestAmICitedPromptResponseHistoryResponse(unittest.TestCase):
                                 counts = {
                                     'key' : 56
                                     }, 
-                                truncated = True, ), ), )
+                                truncated = True, ), ), 
+                        collector = '', )
                     ]
             )
         else:
@@ -175,7 +176,7 @@ class TestAmICitedPromptResponseHistoryResponse(unittest.TestCase):
                     flowhunt.models.am_i_cited_prompt_response_run.AmICitedPromptResponseRun(
                         response_id = '', 
                         provider = '', 
-                        run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        run_at = '', 
                         answer = '', 
                         sources = [
                             flowhunt.models.am_i_cited_prompt_detail_source.AmICitedPromptDetailSource(
@@ -286,7 +287,8 @@ class TestAmICitedPromptResponseHistoryResponse(unittest.TestCase):
                                 counts = {
                                     'key' : 56
                                     }, 
-                                truncated = True, ), ), )
+                                truncated = True, ), ), 
+                        collector = '', )
                     ],
         )
         """

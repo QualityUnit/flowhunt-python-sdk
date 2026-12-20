@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.site_audit_sitemap_file_schema import SiteAuditSitemapFileSchema
@@ -37,9 +36,9 @@ class SiteAuditSitemapDiscoveryResponse(BaseModel):
     files_checked: StrictInt
     files_failed: StrictInt
     current_sitemap_url: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
-    expires_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
+    expires_at: StrictStr
     error: Optional[StrictStr] = None
     truncated: Optional[StrictBool] = False
     __properties: ClassVar[List[str]] = ["discovery_id", "status", "source_urls", "files", "url_total", "files_total", "files_checked", "files_failed", "current_sitemap_url", "created_at", "updated_at", "expires_at", "error", "truncated"]

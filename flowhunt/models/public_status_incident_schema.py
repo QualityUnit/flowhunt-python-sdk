@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -27,8 +26,8 @@ class PublicStatusIncidentSchema(BaseModel):
     """
     One public incident timeline entry without internals.
     """ # noqa: E501
-    started_at: datetime
-    resolved_at: Optional[datetime] = None
+    started_at: StrictStr
+    resolved_at: Optional[StrictStr] = None
     duration_seconds: StrictInt
     affected_monitor_label: StrictStr
     __properties: ClassVar[List[str]] = ["started_at", "resolved_at", "duration_seconds", "affected_monitor_label"]

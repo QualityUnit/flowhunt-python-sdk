@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **homepage_url** | **str** |  | [optional] 
 **brand_name** | **str** |  | [optional] 
-**is_active** | **bool** |  | [optional] 
 **sitemap_annotations_enabled** | **bool** |  | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] 

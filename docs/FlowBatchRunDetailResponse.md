@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **failed_rows** | **int** |  | 
 **created_at** | **datetime** |  | [optional] 
 **updated_at** | **datetime** |  | [optional] 
+**running_rows** | **int** | Number of rows in the whole batch that are running now | [optional] [default to 0]
 **rows** | [**List[FlowBatchRowResponse]**](FlowBatchRowResponse.md) |  | [optional] 
 **next_cursor** | **int** | row_index of the last returned row when more pages exist, or null on the final page | [optional] 
 

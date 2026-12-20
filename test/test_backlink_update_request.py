@@ -38,7 +38,11 @@ class TestBacklinkUpdateRequest(unittest.TestCase):
                 note = '',
                 check_interval_seconds = 86400.0,
                 link_created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                render_with_browser = True
+                render_with_browser = True,
+                partner_id = '',
+                owner_user_id = '',
+                cost_amount = 0.0,
+                cost_currency = 'AEi'
             )
         else:
             return BacklinkUpdateRequest(

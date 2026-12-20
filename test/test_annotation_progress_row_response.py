@@ -43,7 +43,7 @@ class TestAnnotationProgressRowResponse(unittest.TestCase):
                 channel = 'organic',
                 operator = 'increase',
                 target_type = 'absolute',
-                target_value = ERROR_TO_EXAMPLE_VALUE,
+                target_value = '',
                 condition = '',
                 event_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
@@ -63,18 +63,29 @@ class TestAnnotationProgressRowResponse(unittest.TestCase):
                         final_verdict = 'met', 
                         is_measured_here = True, )
                     ],
-                baseline_value = ERROR_TO_EXAMPLE_VALUE,
-                current_value = ERROR_TO_EXAMPLE_VALUE,
-                current_delta_absolute = ERROR_TO_EXAMPLE_VALUE,
-                current_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                reference_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                net_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                required_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                pace_ratio = ERROR_TO_EXAMPLE_VALUE,
-                target_value_absolute = ERROR_TO_EXAMPLE_VALUE,
-                projection = ERROR_TO_EXAMPLE_VALUE,
+                baseline_value = '',
+                current_value = '',
+                current_delta_absolute = '',
+                current_delta_percent = '',
+                reference_delta_percent = '',
+                net_delta_percent = '',
+                required_delta_percent = '',
+                pace_ratio = '',
+                target_value_absolute = '',
+                projection = flowhunt.models.annotation_progress_projection_response.AnnotationProgressProjectionResponse(
+                    method = 'linear_trend_v1', 
+                    projected_delta_percent = '', 
+                    confidence_low = '', 
+                    confidence_high = '', 
+                    probability_meets_target = '', 
+                    sample_days = 56, ),
                 projection_unavailable_reason = '',
-                daily_series = ERROR_TO_EXAMPLE_VALUE
+                daily_series = [
+                    flowhunt.models.annotation_progress_daily_point_response.AnnotationProgressDailyPointResponse(
+                        date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        value = '', 
+                        reference_value = '', )
+                    ]
             )
         else:
             return AnnotationProgressRowResponse(
@@ -86,7 +97,7 @@ class TestAnnotationProgressRowResponse(unittest.TestCase):
                 channel = 'organic',
                 operator = 'increase',
                 target_type = 'absolute',
-                target_value = ERROR_TO_EXAMPLE_VALUE,
+                target_value = '',
                 condition = '',
                 event_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 evaluate_on = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),

@@ -5,7 +5,6 @@ All URIs are relative to *https://api.flowhunt.io*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel_flow_session_v3**](V3Api.md#cancel_flow_session_v3) | **POST** /v3/flows/sessions/cancel | Cancel Flow Session V3
-[**check_migration_readiness**](V3Api.md#check_migration_readiness) | **GET** /v3/flows/{flow_id}/migration-readiness | Check Migration Readiness
 [**create_chatbot_session_v3**](V3Api.md#create_chatbot_session_v3) | **POST** /v3/flows/sessions/create | Create Chatbot Session V3
 [**create_flow_session_v3**](V3Api.md#create_flow_session_v3) | **POST** /v3/flows/sessions/from_flow/create | Create Flow Session V3
 [**create_message_feedback_v3**](V3Api.md#create_message_feedback_v3) | **POST** /v3/flows/sessions/feedback | Create Message Feedback V3
@@ -23,7 +22,6 @@ Method | HTTP request | Description
 [**invoke_search_v3**](V3Api.md#invoke_search_v3) | **POST** /v3/flows/sessions/search | Invoke Search V3
 [**invoke_v3_flow_assistant_response**](V3Api.md#invoke_v3_flow_assistant_response) | **POST** /v3/flow-assistants/{session_id}/invoke | Invoke V3 Flow Assistant Response
 [**list_tools**](V3Api.md#list_tools) | **GET** /v3/tools | List Tools
-[**migrate_flow_to_v3**](V3Api.md#migrate_flow_to_v3) | **POST** /v3/flows/{flow_id}/migrate-to-v3 | Migrate Flow To V3
 [**poll_flow_response_v3**](V3Api.md#poll_flow_response_v3) | **POST** /v3/flows/sessions/invocation_response/{from_timestamp} | Poll Flow Response V3
 [**poll_ui_element_assistant**](V3Api.md#poll_ui_element_assistant) | **POST** /v3/flow-assistants/ui-element/{session_id}/events/{from_timestamp} | Poll Ui Element Assistant
 [**poll_v3_flow_assistant_response**](V3Api.md#poll_v3_flow_assistant_response) | **POST** /v3/flow-assistants/{session_id}/invocation_response/{from_timestamp} | Poll V3 Flow Assistant Response
@@ -85,91 +83,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Completed**](Completed.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **check_migration_readiness**
-> Dict[str, object] check_migration_readiness(flow_id, workspace_id)
-
-Check Migration Readiness
-
-Check if a flow is ready to be migrated to v3.
-
-Returns information about:
-- Whether the flow can be migrated
-- Current engine version
-- Incompatible components (if any)
-- List of available v3 components
-
-Args:
-    workspace_id: The workspace ID
-    flow_id: The flow ID to check
-    flow_v3_controller: Injected controller
-    user: Current authenticated user
-
-Returns:
-    Dict with migration readiness information
-
-### Example
-
-
-```python
-import flowhunt
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.V3Api(api_client)
-    flow_id = 'flow_id_example' # str | 
-    workspace_id = 'workspace_id_example' # str | 
-
-    try:
-        # Check Migration Readiness
-        api_response = api_instance.check_migration_readiness(flow_id, workspace_id)
-        print("The response of V3Api->check_migration_readiness:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling V3Api->check_migration_readiness: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **flow_id** | **str**|  | 
- **workspace_id** | **str**|  | 
-
-### Return type
-
-**Dict[str, object]**
 
 ### Authorization
 
@@ -1511,97 +1424,6 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **migrate_flow_to_v3**
-> FlowDetailResponse migrate_flow_to_v3(flow_id, workspace_id, force=force, remove_incompatible=remove_incompatible)
-
-Migrate Flow To V3
-
-Migrate a v2 flow to v3 engine.
-
-This endpoint:
-1. Validates that all components in the flow are v3-compatible
-2. Creates a new draft version of the flow with engine_version='v3'
-3. Returns the migrated flow details
-
-Args:
-    workspace_id: The workspace ID
-    flow_id: The flow ID to migrate
-    force: If True, skip compatibility check (dangerous!)
-    remove_incompatible: If True, remove incompatible components instead of failing
-    flow_v3_controller: Injected controller
-    user: Current authenticated user
-
-Returns:
-    FlowDetailResponse with the migrated flow
-
-### Example
-
-
-```python
-import flowhunt
-from flowhunt.models.flow_detail_response import FlowDetailResponse
-from flowhunt.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.flowhunt.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = flowhunt.Configuration(
-    host = "https://api.flowhunt.io"
-)
-
-
-# Enter a context with an instance of the API client
-with flowhunt.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = flowhunt.V3Api(api_client)
-    flow_id = 'flow_id_example' # str | 
-    workspace_id = 'workspace_id_example' # str | 
-    force = False # bool | Skip compatibility check if True (optional) (default to False)
-    remove_incompatible = False # bool | Remove incompatible components instead of failing (optional) (default to False)
-
-    try:
-        # Migrate Flow To V3
-        api_response = api_instance.migrate_flow_to_v3(flow_id, workspace_id, force=force, remove_incompatible=remove_incompatible)
-        print("The response of V3Api->migrate_flow_to_v3:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling V3Api->migrate_flow_to_v3: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **flow_id** | **str**|  | 
- **workspace_id** | **str**|  | 
- **force** | **bool**| Skip compatibility check if True | [optional] [default to False]
- **remove_incompatible** | **bool**| Remove incompatible components instead of failing | [optional] [default to False]
-
-### Return type
-
-[**FlowDetailResponse**](FlowDetailResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **poll_flow_response_v3**
 > List[FlowSessionEvent] poll_flow_response_v3(from_timestamp, x_fh_session_id)
 
@@ -2095,7 +1917,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.V3Api(api_client)
     x_fh_session_id = 'x_fh_session_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Upload Attachments V3
@@ -2114,7 +1936,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **x_fh_session_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 

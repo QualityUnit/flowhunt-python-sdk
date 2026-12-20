@@ -6,7 +6,7 @@ How the site answered during one slice of the scan.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**start** | **datetime** |  | 
+**start** | **str** |  | 
 **requests** | **int** |  | 
 **failures** | **int** |  | 
 **median_ms** | **int** |  | [optional] 

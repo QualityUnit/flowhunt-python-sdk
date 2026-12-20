@@ -51,9 +51,9 @@ class TestImportantEventSchema(unittest.TestCase):
                     ''
                     ],
                 national_holiday = True,
-                source_begin_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                source_end_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                provider_modified_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                source_begin_at = '',
+                source_end_at = '',
+                provider_modified_at = '',
                 owner = ''
             )
         else:
@@ -74,9 +74,9 @@ class TestImportantEventSchema(unittest.TestCase):
                     ''
                     ],
                 national_holiday = True,
-                source_begin_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                source_end_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                provider_modified_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                source_begin_at = '',
+                source_end_at = '',
+                provider_modified_at = '',
                 owner = '',
         )
         """

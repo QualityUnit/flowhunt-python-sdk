@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.brand_book_load_mode import BrandBookLoadMode
@@ -41,8 +40,8 @@ class BrandBookSection(BaseModel):
     position: StrictInt
     source: BrandBookSectionSource
     created_by_user_id: StrictStr
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["section_id", "domain_id", "kind", "title", "slug", "description", "body", "load_mode", "position", "source", "created_by_user_id", "created_at", "updated_at"]
 
     model_config = ConfigDict(

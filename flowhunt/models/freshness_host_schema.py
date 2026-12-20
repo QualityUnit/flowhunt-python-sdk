@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -50,7 +50,7 @@ class FreshnessHostSchema(BaseModel):
     truncated: Optional[StrictBool] = False
     sitemaps_failed: Optional[StrictInt] = 0
     fetch_error: Optional[StrictStr] = None
-    next_recheck_at: Optional[datetime] = None
+    next_recheck_at: Optional[StrictStr] = None
     can_recheck: Optional[StrictBool] = True
     __properties: ClassVar[List[str]] = ["host", "is_own_domain", "url_total", "delta_7d", "delta_30d", "added_per_day", "removed_per_day", "freshness_index", "freshness_subscores", "freshness_confidence", "index_version", "lastmod_coverage", "lastmod_buckets", "sparkline", "last_run_day", "data_age_days", "status", "has_data", "suspect_drop", "is_baseline", "truncated", "sitemaps_failed", "fetch_error", "next_recheck_at", "can_recheck"]
 

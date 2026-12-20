@@ -71,9 +71,9 @@ whose values were measured before the day it is filed under says so with
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_authority_response import AmICitedAuthorityResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.authority_scope_filter import AuthorityScopeFilter
 from flowhunt.models.authority_sort import AuthoritySort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -111,7 +111,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     scope = flowhunt.AuthorityScopeFilter() # AuthorityScopeFilter |  (optional)
     sort_by = flowhunt.AuthoritySort() # AuthoritySort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -139,7 +139,7 @@ Name | Type | Description  | Notes
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **scope** | [**AuthorityScopeFilter**](.md)|  | [optional] 
  **sort_by** | [**AuthoritySort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -790,7 +790,7 @@ Get Competitor Sitemap Velocity
 
 Return host and section publishing velocity over a preset or custom window.
 
-``start_date`` and ``end_date`` (ISO dates, both required, at most 365 days)
+``start_date`` and ``end_date`` (ISO dates, both required, at most 3660 days)
 override the ``days`` preset.
 
 ### Example
@@ -836,7 +836,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     limit = 100 # int |  (optional) (default to 100)
     days = 30 # int |  (optional) (default to 30)
     start_date = '2013-10-20' # date | First day (UTC) of a custom range; needs end_date (optional)
-    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
     depth = 1 # int |  (optional) (default to 1)
     include_restamped = False # bool |  (optional) (default to False)
 
@@ -862,7 +862,7 @@ Name | Type | Description  | Notes
  **limit** | **int**|  | [optional] [default to 100]
  **days** | **int**|  | [optional] [default to 30]
  **start_date** | **date**| First day (UTC) of a custom range; needs end_date | [optional] 
- **end_date** | **date**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] 
+ **end_date** | **date**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] 
  **depth** | **int**|  | [optional] [default to 1]
  **include_restamped** | **bool**|  | [optional] [default to False]
 
@@ -1105,9 +1105,9 @@ month's pages is a third thing again.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_content_changes_response import AmICitedContentChangesResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.content_change_sort import ContentChangeSort
 from flowhunt.models.content_change_type import ContentChangeType
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1149,7 +1149,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     directory = '/' # str |  (optional) (default to '/')
     include_restamped = False # bool |  (optional) (default to False)
     sort_by = flowhunt.ContentChangeSort() # ContentChangeSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1181,7 +1181,7 @@ Name | Type | Description  | Notes
  **directory** | **str**|  | [optional] [default to &#39;/&#39;]
  **include_restamped** | **bool**|  | [optional] [default to False]
  **sort_by** | [**ContentChangeSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -1229,8 +1229,8 @@ with the reason rather than answered empty.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_content_keyword_page_pairs_response import AmICitedContentKeywordPagePairsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.content_keyword_page_pair_sort import ContentKeywordPagePairSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1272,7 +1272,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_occurrences = 3 # int |  (optional) (default to 3)
     keyword_contains = 'keyword_contains_example' # str |  (optional)
     sort_by = flowhunt.ContentKeywordPagePairSort() # ContentKeywordPagePairSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1304,7 +1304,7 @@ Name | Type | Description  | Notes
  **min_occurrences** | **int**|  | [optional] [default to 3]
  **keyword_contains** | **str**|  | [optional] 
  **sort_by** | [**ContentKeywordPagePairSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -1352,9 +1352,9 @@ a click-through rate independently of the listing's copy.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_ctr_gap_response import AmICitedCtrGapResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.ctr_gap_altitude import CtrGapAltitude
 from flowhunt.models.ctr_gap_sort import CtrGapSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1397,7 +1397,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_impressions = 100 # int |  (optional) (default to 100)
     min_gap_ratio = 0.2 # float |  (optional) (default to 0.2)
     sort_by = flowhunt.CtrGapSort() # CtrGapSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1430,7 +1430,7 @@ Name | Type | Description  | Notes
  **min_impressions** | **int**|  | [optional] [default to 100]
  **min_gap_ratio** | **float**|  | [optional] [default to 0.2]
  **sort_by** | [**CtrGapSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -1479,8 +1479,8 @@ best place to start.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_index_bloat_response import AmICitedIndexBloatResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.index_bloat_sort import IndexBloatSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1524,7 +1524,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     last_impression_before = '2013-10-20' # date |  (optional)
     refresh_verdicts = False # bool |  (optional) (default to False)
     sort_by = flowhunt.IndexBloatSort() # IndexBloatSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1558,7 +1558,7 @@ Name | Type | Description  | Notes
  **last_impression_before** | **date**|  | [optional] 
  **refresh_verdicts** | **bool**|  | [optional] [default to False]
  **sort_by** | [**IndexBloatSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -1804,8 +1804,8 @@ the finding, and 0 would read as "ranked first".
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_inverse_gap_response import AmICitedInverseGapResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.inverse_gap_sort import InverseGapSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -1844,7 +1844,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_position = 20.0 # float |  (optional) (default to 20.0)
     min_citations = 1 # int |  (optional) (default to 1)
     sort_by = flowhunt.InverseGapSort() # InverseGapSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -1873,7 +1873,7 @@ Name | Type | Description  | Notes
  **min_position** | **float**|  | [optional] [default to 20.0]
  **min_citations** | **int**|  | [optional] [default to 1]
  **sort_by** | [**InverseGapSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -2023,8 +2023,8 @@ that rank and citation are near-independent signals.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_invisible_winners_response import AmICitedInvisibleWinnersResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.invisible_winner_sort import InvisibleWinnerSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -2065,7 +2065,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     max_citation_rate = 0.2 # float |  (optional) (default to 0.2)
     include_low_confidence = True # bool |  (optional) (default to True)
     sort_by = flowhunt.InvisibleWinnerSort() # InvisibleWinnerSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
     intent = 'intent_example' # str |  (optional)
@@ -2097,7 +2097,7 @@ Name | Type | Description  | Notes
  **max_citation_rate** | **float**|  | [optional] [default to 0.2]
  **include_low_confidence** | **bool**|  | [optional] [default to True]
  **sort_by** | [**InvisibleWinnerSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
  **intent** | **str**|  | [optional] 
@@ -2144,8 +2144,8 @@ existing bulk-create path.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_keyword_page_pairs_response import AmICitedKeywordPagePairsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.keyword_page_pair_sort import KeywordPagePairSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -2184,7 +2184,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_start_date = '2013-10-20' # date | First day of the comparison window (optional)
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     sort_by = flowhunt.KeywordPagePairSort() # KeywordPagePairSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -2213,7 +2213,7 @@ Name | Type | Description  | Notes
  **comparison_start_date** | **date**| First day of the comparison window | [optional] 
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **sort_by** | [**KeywordPagePairSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -3001,8 +3001,8 @@ visible term accounts for.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_paid_gaps_response import AmICitedPaidGapsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.paid_gaps_sort import PaidGapsSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -3045,7 +3045,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     search = 'search_example' # str |  (optional)
     intent = 'intent_example' # str |  (optional)
     sort_by = flowhunt.PaidGapsSort() # PaidGapsSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -3078,7 +3078,7 @@ Name | Type | Description  | Notes
  **search** | **str**|  | [optional] 
  **intent** | **str**|  | [optional] 
  **sort_by** | [**PaidGapsSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -3124,8 +3124,8 @@ dialog's paid tab, the same way the organic report feeds its organic one.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_paid_keyword_page_pairs_response import AmICitedPaidKeywordPagePairsResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.paid_keyword_page_pair_sort import PaidKeywordPagePairSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -3164,7 +3164,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_start_date = '2013-10-20' # date | First day of the comparison window (optional)
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     sort_by = flowhunt.PaidKeywordPagePairSort() # PaidKeywordPagePairSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -3193,7 +3193,7 @@ Name | Type | Description  | Notes
  **comparison_start_date** | **date**| First day of the comparison window | [optional] 
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **sort_by** | [**PaidKeywordPagePairSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -4107,8 +4107,8 @@ pass reports its coverage as unknown rather than as complete.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_query_coverage_response import AmICitedQueryCoverageResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.query_coverage_sort import QueryCoverageSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -4147,7 +4147,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     directory = 'directory_example' # str |  (optional)
     sort_by = flowhunt.QueryCoverageSort() # QueryCoverageSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -4176,7 +4176,7 @@ Name | Type | Description  | Notes
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **directory** | **str**|  | [optional] 
  **sort_by** | [**QueryCoverageSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -4520,7 +4520,7 @@ query.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_striking_distance_response import AmICitedStrikingDistanceResponse
-from flowhunt.models.sort_order import SortOrder
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.striking_distance_sort import StrikingDistanceSort
 from flowhunt.rest import ApiException
 from pprint import pprint
@@ -4563,7 +4563,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_impressions = 100 # int |  (optional) (default to 100)
     target_position = 3.0 # float |  (optional) (default to 3.0)
     sort_by = flowhunt.StrikingDistanceSort() # StrikingDistanceSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -4595,7 +4595,7 @@ Name | Type | Description  | Notes
  **min_impressions** | **int**|  | [optional] [default to 100]
  **target_position** | **float**|  | [optional] [default to 3.0]
  **sort_by** | [**StrikingDistanceSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -4622,7 +4622,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_traffic_series**
-> AmICitedTrafficSeriesResponse get_traffic_series(workspace_id, domain_id, start_date, end_date, filter=filter, scope_type=scope_type, scope_value=scope_value)
+> AmICitedTrafficSeriesResponse get_traffic_series(workspace_id, domain_id, start_date, end_date, filter=filter, scope_type=scope_type, scope_value=scope_value, scope_values=scope_values)
 
 Get Traffic Series
 
@@ -4682,10 +4682,11 @@ with flowhunt.ApiClient(configuration) as api_client:
     filter = ['filter_example'] # List[str] |  (optional)
     scope_type = flowhunt.AnnotationScopeType() # AnnotationScopeType |  (optional)
     scope_value = 'scope_value_example' # str |  (optional)
+    scope_values = ['scope_values_example'] # List[str] | Several page URLs read in one call, each answered separately in `scopes`. Needs `scope_type=url` and no `scope_value`. (optional)
 
     try:
         # Get Traffic Series
-        api_response = api_instance.get_traffic_series(workspace_id, domain_id, start_date, end_date, filter=filter, scope_type=scope_type, scope_value=scope_value)
+        api_response = api_instance.get_traffic_series(workspace_id, domain_id, start_date, end_date, filter=filter, scope_type=scope_type, scope_value=scope_value, scope_values=scope_values)
         print("The response of AmICitedReportsApi->get_traffic_series:\n")
         pprint(api_response)
     except Exception as e:
@@ -4706,6 +4707,7 @@ Name | Type | Description  | Notes
  **filter** | [**List[str]**](str.md)|  | [optional] 
  **scope_type** | [**AnnotationScopeType**](.md)|  | [optional] 
  **scope_value** | **str**|  | [optional] 
+ **scope_values** | [**List[str]**](str.md)| Several page URLs read in one call, each answered separately in &#x60;scopes&#x60;. Needs &#x60;scope_type&#x3D;url&#x60; and no &#x60;scope_value&#x60;. | [optional] 
 
 ### Return type
 
@@ -4849,7 +4851,7 @@ Return one page of cross-channel organic and paid landing-page metrics.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_unified_pages_response import AmICitedUnifiedPagesResponse
-from flowhunt.models.sort_order import SortOrder
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -4887,7 +4889,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_start_date = '2013-10-20' # date | First day of the comparison window (optional)
     comparison_end_date = '2013-10-20' # date | Last day of the comparison window, inclusive (optional)
     sort_by = organic_clicks # str |  (optional) (default to organic_clicks)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -4915,7 +4917,7 @@ Name | Type | Description  | Notes
  **comparison_start_date** | **date**| First day of the comparison window | [optional] 
  **comparison_end_date** | **date**| Last day of the comparison window, inclusive | [optional] 
  **sort_by** | **str**|  | [optional] [default to organic_clicks]
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

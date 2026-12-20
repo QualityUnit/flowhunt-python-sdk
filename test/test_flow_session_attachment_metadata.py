@@ -38,7 +38,8 @@ class TestFlowSessionAttachmentMetadata(unittest.TestCase):
                 file_id = '',
                 file_name = '',
                 file_type = '',
-                document_type = 'PDF'
+                document_type = 'PDF',
+                private = True
             )
         else:
             return FlowSessionAttachmentMetadata(

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **citations** | **int** |  | 
 **engines** | **List[str]** |  | 
 **prompt_ids** | **List[str]** |  | [optional] [default to []]
-**last** | **datetime** |  | [optional] 
+**last** | **str** |  | [optional] 
 
 ## Example
 

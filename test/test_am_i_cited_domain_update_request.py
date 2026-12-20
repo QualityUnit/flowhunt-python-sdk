@@ -37,7 +37,6 @@ class TestAmICitedDomainUpdateRequest(unittest.TestCase):
             return AmICitedDomainUpdateRequest(
                 homepage_url = '0',
                 brand_name = '',
-                is_active = True,
                 sitemap_annotations_enabled = True,
                 tags = [
                     'o0'
@@ -55,6 +54,9 @@ class TestAmICitedDomainUpdateRequest(unittest.TestCase):
                     keyword_top10_enabled = True, 
                     keyword_min_impressions = 0.0, 
                     keyword_tracked_only = True, 
+                    ai_clicks_drop_enabled = True, 
+                    min_previous_ai_clicks = 0.0, 
+                    hourly_drop_enabled = True, 
                     data_health_enabled = True, 
                     channels = flowhunt.models.am_i_cited_alert_channels.AmICitedAlertChannels(
                         in_app = True, 

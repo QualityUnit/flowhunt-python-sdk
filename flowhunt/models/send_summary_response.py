@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -30,7 +29,7 @@ class SendSummaryResponse(BaseModel):
     send_id: StrictStr
     title: StrictStr
     audience: Dict[str, Any]
-    created_at: datetime
+    created_at: StrictStr
     counts: Optional[Dict[str, StrictInt]] = None
     __properties: ClassVar[List[str]] = ["send_id", "title", "audience", "created_at", "counts"]
 

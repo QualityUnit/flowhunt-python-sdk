@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **brand** | **str** |  | [optional] 
 **homepage_url** | **str** |  | 
 **setup_status** | **str** |  | 
-**credit_blocked_at** | **datetime** |  | [optional] 
+**credit_blocked_at** | **str** |  | [optional] 
 **organic** | [**OrganicOverviewResponse**](OrganicOverviewResponse.md) |  | 
 **audit** | [**AuditOverviewResponse**](AuditOverviewResponse.md) |  | 
 **uptime** | [**UptimeOverviewResponse**](UptimeOverviewResponse.md) |  | 

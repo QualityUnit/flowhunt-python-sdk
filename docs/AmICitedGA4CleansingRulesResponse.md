@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **generation_id** | **str** |  | [optional] 
 **fingerprint** | **str** |  | [optional] 
-**published_at** | **datetime** |  | [optional] 
+**published_at** | **str** |  | [optional] 
 **event_name_mapping** | [**List[AmICitedGA4CleansingRuleRequestOutput]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional] 
 **conversion_events** | [**List[AmICitedGA4CleansingRuleRequestOutput]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional] 
 **internal_traffic** | [**List[AmICitedGA4CleansingRuleRequestOutput]**](AmICitedGA4CleansingRuleRequestOutput.md) |  | [optional] 

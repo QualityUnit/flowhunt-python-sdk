@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.inbox_kind import InboxKind
@@ -37,7 +36,7 @@ class AmICitedInboxEntryResponse(BaseModel):
     title: StrictStr
     body: StrictStr
     deep_link: StrictStr
-    created_at: datetime
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["entry_id", "domain_id", "domain_name", "kind", "status", "title", "body", "deep_link", "created_at"]
 
     model_config = ConfigDict(

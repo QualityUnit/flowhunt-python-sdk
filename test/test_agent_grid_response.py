@@ -47,8 +47,8 @@ class TestAgentGridResponse(unittest.TestCase):
                         unique = False, )
                     ],
                 semantic_search_enabled = False,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
                 row_count = 12345,
                 free_row_allowance = 10000,
                 projected_monthly_overage_credits = 234500
@@ -66,8 +66,8 @@ class TestAgentGridResponse(unittest.TestCase):
                         unique = False, )
                     ],
                 semantic_search_enabled = False,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

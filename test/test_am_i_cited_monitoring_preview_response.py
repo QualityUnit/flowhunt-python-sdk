@@ -86,7 +86,7 @@ class TestAmICitedMonitoringPreviewResponse(unittest.TestCase):
                         projected_total = 56, 
                         exceeds = True, ), ),
                 deduplicated_count = 56,
-                period_end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                period_end = ''
             )
         else:
             return AmICitedMonitoringPreviewResponse(

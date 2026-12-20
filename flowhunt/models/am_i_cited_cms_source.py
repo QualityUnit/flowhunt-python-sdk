@@ -33,6 +33,7 @@ class AmICitedCmsSource(str, Enum):
     SHOPTET = 'shoptet'
     BIZNISWEB = 'biznisweb'
     WIX = 'wix'
+    UPGATES = 'upgates'
     GITHUB = 'github'
     MCP = 'mcp'
 

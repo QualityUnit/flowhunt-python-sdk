@@ -26,13 +26,6 @@ class TestAmICitedDomainsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_activate_amicited_domain(self) -> None:
-        """Test case for activate_amicited_domain
-
-        Activate Amicited Domain
-        """
-        pass
-
     def test_create_amicited_domain(self) -> None:
         """Test case for create_amicited_domain
 
@@ -44,13 +37,6 @@ class TestAmICitedDomainsApi(unittest.TestCase):
         """Test case for delete_amicited_domain
 
         Delete Amicited Domain
-        """
-        pass
-
-    def test_get_active_amicited_domain(self) -> None:
-        """Test case for get_active_amicited_domain
-
-        Get Active Amicited Domain
         """
         pass
 

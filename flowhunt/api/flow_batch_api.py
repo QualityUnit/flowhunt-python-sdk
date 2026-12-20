@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
-from typing import Any, List, Optional
+from pydantic import Field, StrictBytes, StrictInt, StrictStr
+from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from flowhunt.models.completed import Completed
 from flowhunt.models.flow_batch_csv_export_request import FlowBatchCsvExportRequest
@@ -7046,7 +7046,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7071,7 +7071,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7126,7 +7126,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7151,7 +7151,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7206,7 +7206,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7231,7 +7231,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7315,7 +7315,7 @@ class FlowBatchApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -7371,7 +7371,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7396,7 +7396,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7451,7 +7451,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7476,7 +7476,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7531,7 +7531,7 @@ class FlowBatchApi:
         flow_id: StrictStr,
         batch_run_id: StrictStr,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7556,7 +7556,7 @@ class FlowBatchApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7640,7 +7640,7 @@ class FlowBatchApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

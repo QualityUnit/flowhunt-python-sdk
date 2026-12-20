@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **monitor_ids** | **List[str]** |  | [optional] [default to []]
 **is_published** | **bool** |  | 
 **show_history_days** | **int** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

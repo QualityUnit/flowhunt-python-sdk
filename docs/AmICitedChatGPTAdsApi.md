@@ -3617,7 +3617,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.AmICitedChatGPTAdsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
-    file = 'file_example' # str | Creative image: PNG, JPEG or WEBP
+    file = None # bytearray | Creative image: PNG, JPEG or WEBP
 
     try:
         # Upload Chatgpt Ads Creative
@@ -3636,7 +3636,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
- **file** | **str**| Creative image: PNG, JPEG or WEBP | 
+ **file** | **bytearray**| Creative image: PNG, JPEG or WEBP | 
 
 ### Return type
 
@@ -3705,7 +3705,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.AmICitedChatGPTAdsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
-    file = 'file_example' # str | Audience identifier file
+    file = None # bytearray | Audience identifier file
 
     try:
         # Upload Chatgpt Ads Custom Audience File
@@ -3724,7 +3724,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
- **file** | **str**| Audience identifier file | 
+ **file** | **bytearray**| Audience identifier file | 
 
 ### Return type
 

@@ -38,13 +38,14 @@ class V3ToolParameterResponse(BaseModel):
     input_type: Optional[StrictStr] = Field(default=None, description="Input type class name (e.g., 'V3MultiselectInput')")
     advanced: Optional[StrictBool] = Field(default=None, description="Whether this is an advanced parameter")
     user_specified_param: Optional[StrictBool] = Field(default=False, description="If True, parameter must be set by user, not AI agent")
+    available_plans: Optional[List[StrictStr]] = Field(default=None, description="Plan codes allowed to set this parameter to anything but its default; absent means every plan")
     loading_options_api: Optional[StrictStr] = Field(default=None, description="API endpoint for dynamic dropdown options")
     grouped_options: Optional[Dict[str, List[StrictStr]]] = Field(default=None, description="Grouped options for AI model dropdown fields")
     exclusive_group: Optional[StrictStr] = Field(default=None, description="Name of exclusive group this parameter belongs to")
     exclusive_label: Optional[StrictStr] = Field(default=None, description="Label shown in exclusive group selector")
     exclusive_order: Optional[StrictInt] = Field(default=None, description="Order within exclusive group")
     exclusive_default: Optional[StrictBool] = Field(default=None, description="Whether this is the default option in exclusive group")
-    __properties: ClassVar[List[str]] = ["name", "display_name", "description", "field_type", "required", "default", "options", "range_spec", "multiline", "input_type", "advanced", "user_specified_param", "loading_options_api", "grouped_options", "exclusive_group", "exclusive_label", "exclusive_order", "exclusive_default"]
+    __properties: ClassVar[List[str]] = ["name", "display_name", "description", "field_type", "required", "default", "options", "range_spec", "multiline", "input_type", "advanced", "user_specified_param", "available_plans", "loading_options_api", "grouped_options", "exclusive_group", "exclusive_label", "exclusive_order", "exclusive_default"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,6 +115,7 @@ class V3ToolParameterResponse(BaseModel):
             "input_type": obj.get("input_type"),
             "advanced": obj.get("advanced"),
             "user_specified_param": obj.get("user_specified_param") if obj.get("user_specified_param") is not None else False,
+            "available_plans": obj.get("available_plans"),
             "loading_options_api": obj.get("loading_options_api"),
             "grouped_options": obj.get("grouped_options"),
             "exclusive_group": obj.get("exclusive_group"),

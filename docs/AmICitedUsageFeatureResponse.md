@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **label** | **str** |  | 
 **used** | **int** |  | 
 **limit** | **int** |  | 
-**resets_at** | **datetime** |  | 
+**resets_at** | **str** |  | 
 **unit** | **str** |  | 
 
 ## Example

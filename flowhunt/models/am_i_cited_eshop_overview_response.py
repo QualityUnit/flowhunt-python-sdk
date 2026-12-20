@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -30,7 +30,7 @@ class AmICitedEshopOverviewResponse(BaseModel):
     is_connected: StrictBool
     platform: StrictStr
     sync_state: StrictStr
-    last_success_at: datetime
+    last_success_at: StrictStr
     last_error: StrictStr
     covered_from: date
     covered_to: date

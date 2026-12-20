@@ -63,6 +63,8 @@ class TestGSCGroupedResponse(unittest.TestCase):
                         comparison_average_position = 1.337, 
                         intent = '', 
                         intent_confidence = 1.337, 
+                        search_demand = 56, 
+                        search_demand_status = '', 
                         page_type = '', 
                         content_format = '', 
                         content_angle = '', )
@@ -87,6 +89,8 @@ class TestGSCGroupedResponse(unittest.TestCase):
                         comparison_average_position = 1.337, 
                         intent = '', 
                         intent_confidence = 1.337, 
+                        search_demand = 56, 
+                        search_demand_status = '', 
                         page_type = '', 
                         content_format = '', 
                         content_angle = '', )

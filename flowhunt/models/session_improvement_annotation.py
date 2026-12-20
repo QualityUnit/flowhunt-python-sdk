@@ -18,8 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +30,9 @@ class SessionImprovementAnnotation(BaseModel):
     annotation: StrictStr
     user_id: StrictStr
     created_at: datetime
-    __properties: ClassVar[List[str]] = ["annotation", "user_id", "created_at"]
+    applied_version_nr: Optional[StrictInt] = None
+    applied_agent_id: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["annotation", "user_id", "created_at", "applied_version_nr", "applied_agent_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +87,9 @@ class SessionImprovementAnnotation(BaseModel):
         _obj = cls.model_validate({
             "annotation": obj.get("annotation"),
             "user_id": obj.get("user_id"),
-            "created_at": obj.get("created_at")
+            "created_at": obj.get("created_at"),
+            "applied_version_nr": obj.get("applied_version_nr"),
+            "applied_agent_id": obj.get("applied_agent_id")
         })
         return _obj
 

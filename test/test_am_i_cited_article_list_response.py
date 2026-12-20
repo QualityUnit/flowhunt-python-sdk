@@ -52,10 +52,14 @@ class TestAmICitedArticleListResponse(unittest.TestCase):
                         word_count = 56, 
                         tag_id = '', 
                         generation_settings = { }, 
+                        post_type = flowhunt.models.am_i_cited_article_post_type.AmICitedArticlePostType(
+                            id = '', 
+                            title = '', 
+                            brand_book_as_of = '', ), 
                         public_share_id = '', 
-                        public_share_consent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        public_share_consent_at = '', 
+                        created_at = '', 
+                        updated_at = '', )
                     ],
                 total = 56,
                 monthly_count = 56
@@ -79,10 +83,14 @@ class TestAmICitedArticleListResponse(unittest.TestCase):
                         word_count = 56, 
                         tag_id = '', 
                         generation_settings = { }, 
+                        post_type = flowhunt.models.am_i_cited_article_post_type.AmICitedArticlePostType(
+                            id = '', 
+                            title = '', 
+                            brand_book_as_of = '', ), 
                         public_share_id = '', 
-                        public_share_consent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        public_share_consent_at = '', 
+                        created_at = '', 
+                        updated_at = '', )
                     ],
                 total = 56,
                 monthly_count = 56,

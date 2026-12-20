@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **week_start** | **date** |  | 
 **label** | **str** | ISO week, as in the dated API URLs: 2026-W42. | 
 **data_to** | **date** | The last day the numbers cover. | 
-**published_at** | **datetime** |  | 
+**published_at** | **str** |  | 
 
 ## Example
 

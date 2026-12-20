@@ -7,7 +7,7 @@ RDAP registration details for the reviewed homepage's domain.  ``registration_da
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **host** | **str** |  | [optional] 
-**expires_at** | **datetime** |  | [optional] 
+**expires_at** | **str** |  | [optional] 
 **days_remaining** | **int** |  | [optional] 
 **registrar** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 

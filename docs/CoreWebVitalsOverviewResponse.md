@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **availability** | [**MetricAvailability**](MetricAvailability.md) |  | 
 **passes** | **bool** |  | [optional] 
-**fetched_at** | **datetime** |  | [optional] 
+**fetched_at** | **str** |  | [optional] 
 **lcp_p75_ms** | **int** |  | [optional] 
 **inp_p75_ms** | **int** |  | [optional] 
 **cls_p75** | **float** |  | [optional] 

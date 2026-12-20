@@ -32,7 +32,7 @@ class DocumentContent(BaseModel):
     url: Optional[StrictStr] = Field(default=None, description="URL of the document")
     img_url: Optional[StrictStr] = Field(default=None, description="Image URL or Thumbnail URL")
     status_code: Optional[StrictInt] = Field(default=None, description="HTTP Status Code")
-    created_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=1.793947468570699E9, description="Creation date of the document (timestamp)")
+    created_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=1.797765832079036E9, description="Creation date of the document (timestamp)")
     published_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Publication date of the document (timestamp)")
     title: Optional[StrictStr] = Field(default=None, description="Title of the document")
     doc_name: Optional[StrictStr] = Field(default=None, description="Original file name of the document")
@@ -50,6 +50,7 @@ class DocumentContent(BaseModel):
     channel_id: Optional[StrictStr] = Field(default=None, description="Youtube Channel ID")
     channel_url: Optional[StrictStr] = Field(default=None, description="Youtube Channel URL")
     channel_title: Optional[StrictStr] = Field(default=None, description="Youtube Channel Title")
+    transcript_unavailable_reason: Optional[StrictStr] = Field(default=None, description="Why a YouTube video has no transcript, when YouTube confirmed it")
     duration: Optional[StrictInt] = Field(default=None, description="Duration of the video in seconds")
     keywords: Optional[List[StrictStr]] = Field(default=None, description="Keywords of the document")
     doc_type: Optional[DocumentType] = Field(default=None, description="Document Type")
@@ -60,8 +61,9 @@ class DocumentContent(BaseModel):
     merchant_metadata: Optional[MerchantMetadata] = Field(default=None, description="Metadata associated with the document")
     etag: Optional[StrictStr] = Field(default=None, description="ETag validator from the origin")
     http_last_modified: Optional[StrictStr] = Field(default=None, description="Last-Modified validator from the origin")
+    retry_after: Optional[StrictInt] = Field(default=None, description="Seconds the origin asked the caller to wait")
     variant_key: Optional[StrictStr] = Field(default=None, description="Request-variant key the validators were captured under")
-    __properties: ClassVar[List[str]] = ["url", "img_url", "status_code", "created_at", "published_at", "title", "doc_name", "lang", "content_type", "encoding", "apparent_encoding", "description", "content", "page_numbers", "metadata", "alt_content", "content_hash", "author", "channel_id", "channel_url", "channel_title", "duration", "keywords", "doc_type", "credits", "llm_credits", "llm_credits_multiplier", "url_content", "merchant_metadata", "etag", "http_last_modified", "variant_key"]
+    __properties: ClassVar[List[str]] = ["url", "img_url", "status_code", "created_at", "published_at", "title", "doc_name", "lang", "content_type", "encoding", "apparent_encoding", "description", "content", "page_numbers", "metadata", "alt_content", "content_hash", "author", "channel_id", "channel_url", "channel_title", "transcript_unavailable_reason", "duration", "keywords", "doc_type", "credits", "llm_credits", "llm_credits_multiplier", "url_content", "merchant_metadata", "etag", "http_last_modified", "retry_after", "variant_key"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -120,7 +122,7 @@ class DocumentContent(BaseModel):
             "url": obj.get("url"),
             "img_url": obj.get("img_url"),
             "status_code": obj.get("status_code"),
-            "created_at": obj.get("created_at") if obj.get("created_at") is not None else 1.793947468570699E9,
+            "created_at": obj.get("created_at") if obj.get("created_at") is not None else 1.797765832079036E9,
             "published_at": obj.get("published_at"),
             "title": obj.get("title"),
             "doc_name": obj.get("doc_name"),
@@ -138,6 +140,7 @@ class DocumentContent(BaseModel):
             "channel_id": obj.get("channel_id"),
             "channel_url": obj.get("channel_url"),
             "channel_title": obj.get("channel_title"),
+            "transcript_unavailable_reason": obj.get("transcript_unavailable_reason"),
             "duration": obj.get("duration"),
             "keywords": obj.get("keywords"),
             "doc_type": obj.get("doc_type"),
@@ -148,6 +151,7 @@ class DocumentContent(BaseModel):
             "merchant_metadata": MerchantMetadata.from_dict(obj["merchant_metadata"]) if obj.get("merchant_metadata") is not None else None,
             "etag": obj.get("etag"),
             "http_last_modified": obj.get("http_last_modified"),
+            "retry_after": obj.get("retry_after"),
             "variant_key": obj.get("variant_key")
         })
         return _obj

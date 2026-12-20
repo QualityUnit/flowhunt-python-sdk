@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_source_web_vitals import AmICitedSourceWebVitals
@@ -35,8 +34,8 @@ class AmICitedCompetitorResponse(BaseModel):
     competitor_domain: Optional[StrictStr] = None
     competitor_domain_id: Optional[StrictStr] = None
     is_active: StrictBool
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     web_vitals: Optional[AmICitedSourceWebVitals] = None
     __properties: ClassVar[List[str]] = ["competitor_id", "workspace_id", "domain_id", "competitor_name", "competitor_domain", "competitor_domain_id", "is_active", "created_at", "updated_at", "web_vitals"]
 

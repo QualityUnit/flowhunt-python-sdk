@@ -29,7 +29,7 @@ class CmsContentCreateRequest(BaseModel):
     """ # noqa: E501
     post_type: Annotated[str, Field(min_length=1, strict=True, max_length=64)] = Field(description="A post type slug from `cms_list_post_types`, e.g. post or page.")
     title: Annotated[str, Field(min_length=1, strict=True, max_length=500)] = Field(description="The title.")
-    body_markdown: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The body in markdown; images in it are uploaded to the CMS.")
+    body_markdown: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The body in markdown. Image uploads depend on the CMS.")
     slug: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="The URL slug.")
     excerpt: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="A summary.")
     cover_image_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="A public image URL for the cover.")

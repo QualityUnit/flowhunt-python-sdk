@@ -29,10 +29,11 @@ class AmICitedPlatformConnectionUpsertRequest(BaseModel):
     """ # noqa: E501
     integration_id: StrictStr
     external_account_id: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
+    external_account_ids: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=255)]], Field(max_length=25)]] = None
     external_property: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None
     brand_terms: Optional[List[StrictStr]] = None
     host_export: Optional[StrictBool] = False
-    __properties: ClassVar[List[str]] = ["integration_id", "external_account_id", "external_property", "brand_terms", "host_export"]
+    __properties: ClassVar[List[str]] = ["integration_id", "external_account_id", "external_account_ids", "external_property", "brand_terms", "host_export"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +88,7 @@ class AmICitedPlatformConnectionUpsertRequest(BaseModel):
         _obj = cls.model_validate({
             "integration_id": obj.get("integration_id"),
             "external_account_id": obj.get("external_account_id"),
+            "external_account_ids": obj.get("external_account_ids"),
             "external_property": obj.get("external_property"),
             "brand_terms": obj.get("brand_terms"),
             "host_export": obj.get("host_export") if obj.get("host_export") is not None else False

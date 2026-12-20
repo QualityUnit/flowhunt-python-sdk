@@ -42,8 +42,8 @@ class TestAmICitedPlatformSyncStatusResponse(unittest.TestCase):
                 eligible_cutoff = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 expected_delay_days = 56,
                 published_through = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                last_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_success_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_run_at = '',
+                last_success_at = '',
                 rows_imported_last_run = 56,
                 covered_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 covered_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
@@ -51,7 +51,8 @@ class TestAmICitedPlatformSyncStatusResponse(unittest.TestCase):
                 pending_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 last_error = '',
                 last_note = '',
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                resumes_after_reconnect = True,
+                updated_at = ''
             )
         else:
             return AmICitedPlatformSyncStatusResponse(
@@ -60,7 +61,7 @@ class TestAmICitedPlatformSyncStatusResponse(unittest.TestCase):
                 platform = 'gsc',
                 state = 'never_run',
                 rows_imported_last_run = 56,
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = '',
         )
         """
 

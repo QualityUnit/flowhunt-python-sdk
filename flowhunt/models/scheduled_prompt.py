@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.email_mode import EmailMode
@@ -34,6 +34,7 @@ class ScheduledPrompt(BaseModel):
     """ # noqa: E501
     scheduled_prompt_id: StrictStr
     domain_id: StrictStr
+    system_key: Optional[StrictStr] = None
     name: StrictStr
     prompt: StrictStr
     prompt_version: StrictInt
@@ -46,16 +47,16 @@ class ScheduledPrompt(BaseModel):
     status: ScheduledPromptStatus
     paused_reason: PausedReason
     paused_by_user_id: StrictStr
-    paused_at: datetime
-    next_run_at: datetime
-    last_run_at: datetime
+    paused_at: StrictStr
+    next_run_at: StrictStr
+    last_run_at: StrictStr
     created_by_user_id: StrictStr
     updated_by_user_id: StrictStr
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     active_run: Optional[ScheduledPromptRun] = None
     last_run: Optional[ScheduledPromptRun] = None
-    __properties: ClassVar[List[str]] = ["scheduled_prompt_id", "domain_id", "name", "prompt", "prompt_version", "cron_expr", "timezone", "starts_on", "window_preset", "model", "email_mode", "status", "paused_reason", "paused_by_user_id", "paused_at", "next_run_at", "last_run_at", "created_by_user_id", "updated_by_user_id", "created_at", "updated_at", "active_run", "last_run"]
+    __properties: ClassVar[List[str]] = ["scheduled_prompt_id", "domain_id", "system_key", "name", "prompt", "prompt_version", "cron_expr", "timezone", "starts_on", "window_preset", "model", "email_mode", "status", "paused_reason", "paused_by_user_id", "paused_at", "next_run_at", "last_run_at", "created_by_user_id", "updated_by_user_id", "created_at", "updated_at", "active_run", "last_run"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -116,6 +117,7 @@ class ScheduledPrompt(BaseModel):
         _obj = cls.model_validate({
             "scheduled_prompt_id": obj.get("scheduled_prompt_id"),
             "domain_id": obj.get("domain_id"),
+            "system_key": obj.get("system_key"),
             "name": obj.get("name"),
             "prompt": obj.get("prompt"),
             "prompt_version": obj.get("prompt_version"),

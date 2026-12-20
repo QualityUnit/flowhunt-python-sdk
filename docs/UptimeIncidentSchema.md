@@ -9,14 +9,14 @@ Name | Type | Description | Notes
 **incident_id** | **str** |  | 
 **monitor_id** | **str** |  | 
 **url** | **str** |  | 
-**started_at** | **datetime** |  | 
-**resolved_at** | **datetime** |  | [optional] 
+**started_at** | **str** |  | 
+**resolved_at** | **str** |  | [optional] 
 **duration_seconds** | **int** |  | 
 **is_open** | **bool** |  | 
 **cause** | **str** |  | [optional] 
 **status_code_at_open** | **int** |  | [optional] 
 **comment** | **str** |  | [optional] 
-**acknowledged_at** | **datetime** |  | [optional] 
+**acknowledged_at** | **str** |  | [optional] 
 **acknowledged_by_email** | **str** |  | [optional] 
 
 ## Example

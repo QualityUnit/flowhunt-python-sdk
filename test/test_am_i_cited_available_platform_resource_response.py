@@ -41,11 +41,17 @@ class TestAmICitedAvailablePlatformResourceResponse(unittest.TestCase):
                 external_account_id = '',
                 external_property = '',
                 status = '',
+                group = '',
                 spend_micros_30d = 56,
                 currency_code = '',
                 export_available = True,
                 export_error = '',
-                hosting_available = True
+                hosting_available = True,
+                hosting_service_account = '',
+                ga4_account_id = '',
+                connected_domains = [
+                    ''
+                    ]
             )
         else:
             return AmICitedAvailablePlatformResourceResponse(

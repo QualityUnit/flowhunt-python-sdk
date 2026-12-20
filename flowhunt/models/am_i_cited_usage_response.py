@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_credit_spend_response import AmICitedCreditSpendResponse
@@ -32,8 +31,8 @@ class AmICitedUsageResponse(BaseModel):
     """ # noqa: E501
     plan: SubscriptionPlan
     billing_mode: StrictStr
-    period_start: datetime
-    period_end: datetime
+    period_start: StrictStr
+    period_end: StrictStr
     features: List[AmICitedUsageFeatureResponse]
     credit_spend: Optional[AmICitedCreditSpendResponse] = None
     __properties: ClassVar[List[str]] = ["plan", "billing_mode", "period_start", "period_end", "features", "credit_spend"]

@@ -37,14 +37,14 @@ class TestAnnotationOverviewResponse(unittest.TestCase):
             return AnnotationOverviewResponse(
                 annotation_id = '',
                 title = '',
-                event_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                event_at = '',
                 category = ''
             )
         else:
             return AnnotationOverviewResponse(
                 annotation_id = '',
                 title = '',
-                event_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                event_at = '',
                 category = '',
         )
         """

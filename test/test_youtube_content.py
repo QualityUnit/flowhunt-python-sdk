@@ -38,7 +38,7 @@ class TestYoutubeContent(unittest.TestCase):
                 url = '',
                 img_url = '',
                 status_code = 200,
-                created_at = 1.793947468570706E9,
+                created_at = 1.797765832079041E9,
                 published_at = 1.337,
                 title = '',
                 doc_name = '',
@@ -60,6 +60,7 @@ class TestYoutubeContent(unittest.TestCase):
                 channel_id = '',
                 channel_url = '',
                 channel_title = '',
+                transcript_unavailable_reason = '',
                 duration = 56,
                 keywords = [
                     ''
@@ -72,6 +73,7 @@ class TestYoutubeContent(unittest.TestCase):
                 merchant_metadata = { },
                 etag = '',
                 http_last_modified = '',
+                retry_after = 56,
                 variant_key = ''
             )
         else:

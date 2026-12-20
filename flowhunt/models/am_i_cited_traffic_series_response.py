@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.am_i_cited_traffic_scope_series import AmICitedTrafficScopeSeries
 from flowhunt.models.am_i_cited_traffic_series_point import AmICitedTrafficSeriesPoint
 from flowhunt.models.app_presentation_schemas_responses_amicited_traffic_series_am_i_cited_traffic_source_series import AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries
 from typing import Optional, Set
@@ -45,7 +46,8 @@ class AmICitedTrafficSeriesResponse(BaseModel):
     paid_keywords: List[AmICitedTrafficSeriesPoint]
     paid_clicks: List[AmICitedTrafficSeriesPoint]
     sources: List[AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries] = Field(description="What each connected source reported, figure by figure, so the report directory can give every one of a source's cards the figure its own report is about. A keyword the site both ranks for and bids on counts once per source, which is what the question means.")
-    __properties: ClassVar[List[str]] = ["keywords", "striking_distance", "top_3", "top_10", "top_20", "top_100", "clicks", "impressions", "ai_search_impressions", "pages", "click_pages", "directories", "paid_pages", "paid_click_pages", "paid_keywords", "paid_clicks", "sources"]
+    scopes: Optional[List[AmICitedTrafficScopeSeries]] = Field(default=None, description="One entry per URL in `scope_values`, in the order asked; the figures above are empty on such a read.")
+    __properties: ClassVar[List[str]] = ["keywords", "striking_distance", "top_3", "top_10", "top_20", "top_100", "clicks", "impressions", "ai_search_impressions", "pages", "click_pages", "directories", "paid_pages", "paid_click_pages", "paid_keywords", "paid_clicks", "sources", "scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -205,6 +207,13 @@ class AmICitedTrafficSeriesResponse(BaseModel):
                 if _item_sources:
                     _items.append(_item_sources.to_dict())
             _dict['sources'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in scopes (list)
+        _items = []
+        if self.scopes:
+            for _item_scopes in self.scopes:
+                if _item_scopes:
+                    _items.append(_item_scopes.to_dict())
+            _dict['scopes'] = _items
         return _dict
 
     @classmethod
@@ -233,7 +242,8 @@ class AmICitedTrafficSeriesResponse(BaseModel):
             "paid_click_pages": [AmICitedTrafficSeriesPoint.from_dict(_item) for _item in obj["paid_click_pages"]] if obj.get("paid_click_pages") is not None else None,
             "paid_keywords": [AmICitedTrafficSeriesPoint.from_dict(_item) for _item in obj["paid_keywords"]] if obj.get("paid_keywords") is not None else None,
             "paid_clicks": [AmICitedTrafficSeriesPoint.from_dict(_item) for _item in obj["paid_clicks"]] if obj.get("paid_clicks") is not None else None,
-            "sources": [AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None
+            "sources": [AppPresentationSchemasResponsesAmicitedTrafficSeriesAmICitedTrafficSourceSeries.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
+            "scopes": [AmICitedTrafficScopeSeries.from_dict(_item) for _item in obj["scopes"]] if obj.get("scopes") is not None else None
         })
         return _obj
 

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,7 +33,7 @@ class AmICitedSourceDetailResponseRow(BaseModel):
     url: Optional[StrictStr] = None
     path: StrictStr
     title: Optional[StrictStr] = None
-    created_at: Optional[datetime] = None
+    created_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["prompt_id", "prompt_content", "provider", "position", "url", "path", "title", "created_at"]
 
     model_config = ConfigDict(

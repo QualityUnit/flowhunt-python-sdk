@@ -42,12 +42,13 @@ class TestAmICitedPromptResponse(unittest.TestCase):
                 content = '',
                 country = '',
                 status = 'new',
-                status_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                status_timestamp = '',
                 schedule = 'hourly',
                 semantic_map_enabled = True,
                 providers = [
                     ''
                     ],
+                collector = 'desktop',
                 search_volume = 56,
                 freshness_sensitivity = 56,
                 freshness_sensitivity_evidence = flowhunt.models.freshness_sensitivity_evidence_response.FreshnessSensitivityEvidenceResponse(
@@ -57,8 +58,8 @@ class TestAmICitedPromptResponse(unittest.TestCase):
                     old_urls = 56, 
                     unknown_urls = 56, 
                     coverage = 1.337, 
-                    source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    source_at = '', 
+                    computed_at = '', 
                     algorithm_version = 56, ),
                 web_vitals_sensitivity = flowhunt.models.web_vitals_sensitivity_response.WebVitalsSensitivityResponse(
                     lcp = flowhunt.models.web_vitals_sensitivity_metric_response.WebVitalsSensitivityMetricResponse(
@@ -73,14 +74,14 @@ class TestAmICitedPromptResponse(unittest.TestCase):
                     fcp = , 
                     ttfb = , 
                     top_urls = 56, 
-                    source_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    computed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    source_at = '', 
+                    computed_at = '', 
                     algorithm_version = 56, ),
                 cpc = 1.337,
                 competition = 1.337,
-                volume_fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                volume_fetched_at = '',
+                created_at = '',
+                updated_at = ''
             )
         else:
             return AmICitedPromptResponse(
@@ -89,10 +90,10 @@ class TestAmICitedPromptResponse(unittest.TestCase):
                 domain_id = '',
                 content = '',
                 status = 'new',
-                status_timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                status_timestamp = '',
                 schedule = 'hourly',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

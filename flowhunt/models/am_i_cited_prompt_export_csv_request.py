@@ -28,7 +28,7 @@ class AmICitedPromptExportCsvRequest(BaseModel):
     Request body to start an async CSV export of a domain's tracked prompts.  The optional filters mirror the dashboard's Tracked Prompts view so the export contains exactly the rows the user is looking at (no filter = the whole domain, capped server-side). ``search`` is bounded like the list route to keep the DB ``ILIKE`` cheap.
     """ # noqa: E501
     domain_id: StrictStr = Field(description="AmICited domain ID")
-    tag_id: Optional[StrictStr] = Field(default=None, description="Optional tag filter")
+    tag_id: Optional[Annotated[str, Field(strict=True, max_length=5000)]] = Field(default=None, description="Any of 1–100 comma-separated tag UUIDs.")
     country: Optional[StrictStr] = Field(default=None, description="Optional ISO alpha-2 tracking-country filter")
     search: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Case-insensitive substring match on prompt text")
     __properties: ClassVar[List[str]] = ["domain_id", "tag_id", "country", "search"]

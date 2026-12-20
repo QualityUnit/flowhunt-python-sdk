@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **version** | **int** |  | 
 **status** | **str** |  | 
 **dataset_fingerprint** | **str** |  | 
-**trained_at** | **datetime** |  | 
+**trained_at** | **str** |  | 
 **result** | [**MmmModelResult**](MmmModelResult.md) |  | 
 **diagnostics** | [**MmmDiagnostics**](MmmDiagnostics.md) |  | 
 **comparable_to_previous** | **bool** |  | 

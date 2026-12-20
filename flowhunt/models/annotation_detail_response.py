@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.annotation_category import AnnotationCategory
@@ -36,20 +35,20 @@ class AnnotationDetailResponse(BaseModel):
     note: StrictStr
     category: AnnotationCategory
     source_key: Optional[StrictStr] = None
-    event_at: datetime
+    event_at: StrictStr
     scope_type: AnnotationScopeType
     scope_value: StrictStr
     production_cost_micros: Optional[StrictInt] = None
     cost_currency_code: Optional[StrictStr] = None
     created_by_user_id: Optional[StrictStr] = None
     created_by_name: Optional[StrictStr] = None
-    closed_at: Optional[datetime] = None
+    closed_at: Optional[StrictStr] = None
     closed_verdict: Optional[AnnotationClosureVerdict] = None
     closed_reason: Optional[StrictStr] = None
     closed_by_name: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    deleted_at: Optional[StrictStr] = None
     expectations: Optional[List[AnnotationExpectationResponse]] = None
     __properties: ClassVar[List[str]] = ["annotation_id", "title", "note", "category", "source_key", "event_at", "scope_type", "scope_value", "production_cost_micros", "cost_currency_code", "created_by_user_id", "created_by_name", "closed_at", "closed_verdict", "closed_reason", "closed_by_name", "created_at", "updated_at", "deleted_at", "expectations"]
 

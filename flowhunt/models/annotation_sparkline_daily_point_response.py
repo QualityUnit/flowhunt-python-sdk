@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,18 +28,8 @@ class AnnotationSparklineDailyPointResponse(BaseModel):
     One nullable daily value in a compact table sparkline.
     """ # noqa: E501
     var_date: date = Field(alias="date")
-    value: Optional[Annotated[str, Field(strict=True)]] = None
+    value: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["date", "value"]
-
-    @field_validator('value')
-    def value_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

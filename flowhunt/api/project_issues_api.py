@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
 from flowhunt.models.completed import Completed
 from flowhunt.models.project_issue_bulk_delete_response import ProjectIssueBulkDeleteResponse
@@ -3364,7 +3364,7 @@ class ProjectIssuesApi:
         project_id: StrictStr,
         issue_id: StrictStr,
         workspace_id: StrictStr,
-        file: Annotated[StrictStr, Field(description="The file to attach")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="The file to attach")],
         caption: Annotated[Optional[StrictStr], Field(description="Optional caption shown alongside the artefact in the issue timeline.")] = None,
         _request_timeout: Union[
             None,
@@ -3390,7 +3390,7 @@ class ProjectIssuesApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: The file to attach (required)
-        :type file: str
+        :type file: bytearray
         :param caption: Optional caption shown alongside the artefact in the issue timeline.
         :type caption: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3448,7 +3448,7 @@ class ProjectIssuesApi:
         project_id: StrictStr,
         issue_id: StrictStr,
         workspace_id: StrictStr,
-        file: Annotated[StrictStr, Field(description="The file to attach")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="The file to attach")],
         caption: Annotated[Optional[StrictStr], Field(description="Optional caption shown alongside the artefact in the issue timeline.")] = None,
         _request_timeout: Union[
             None,
@@ -3474,7 +3474,7 @@ class ProjectIssuesApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: The file to attach (required)
-        :type file: str
+        :type file: bytearray
         :param caption: Optional caption shown alongside the artefact in the issue timeline.
         :type caption: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3532,7 +3532,7 @@ class ProjectIssuesApi:
         project_id: StrictStr,
         issue_id: StrictStr,
         workspace_id: StrictStr,
-        file: Annotated[StrictStr, Field(description="The file to attach")],
+        file: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="The file to attach")],
         caption: Annotated[Optional[StrictStr], Field(description="Optional caption shown alongside the artefact in the issue timeline.")] = None,
         _request_timeout: Union[
             None,
@@ -3558,7 +3558,7 @@ class ProjectIssuesApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: The file to attach (required)
-        :type file: str
+        :type file: bytearray
         :param caption: Optional caption shown alongside the artefact in the issue timeline.
         :type caption: str
         :param _request_timeout: timeout setting for this request. If one
@@ -3646,7 +3646,7 @@ class ProjectIssuesApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         if caption is not None:
             _form_params.append(('caption', caption))
         # process the body parameter

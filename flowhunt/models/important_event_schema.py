@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.important_event_kind import ImportantEventKind
@@ -41,9 +41,9 @@ class ImportantEventSchema(BaseModel):
     subdivision_codes: List[StrictStr]
     holiday_types: List[StrictStr]
     national_holiday: StrictBool
-    source_begin_at: datetime
-    source_end_at: datetime
-    provider_modified_at: datetime
+    source_begin_at: StrictStr
+    source_end_at: StrictStr
+    provider_modified_at: StrictStr
     owner: StrictStr
     __properties: ClassVar[List[str]] = ["event_key", "revision_key", "source", "source_url", "kind", "name", "start_date", "end_date", "country_code", "subdivision_codes", "holiday_types", "national_holiday", "source_begin_at", "source_end_at", "provider_modified_at", "owner"]
 

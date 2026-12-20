@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **prompt_id** | **str** |  | 
 **prompt** | **str** |  | [optional] 
 **provider** | **str** |  | 
-**observed_at** | **datetime** |  | 
+**observed_at** | **str** |  | 
 **response** | **str** |  | 
 **brands** | [**List[AmICitedSentimentAnswerBrand]**](AmICitedSentimentAnswerBrand.md) |  | 
 

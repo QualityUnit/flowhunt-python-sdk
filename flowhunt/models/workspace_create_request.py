@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,7 +27,8 @@ class WorkspaceCreateRequest(BaseModel):
     WorkspaceCreateRequest
     """ # noqa: E501
     name: StrictStr = Field(description="Name of the workspace")
-    __properties: ClassVar[List[str]] = ["name"]
+    owner_workspace_id: Optional[StrictStr] = Field(default=None, description="Create the workspace for the owner of this workspace instead of yourself. You must be an owner or admin of this workspace and its owner must have an active white label, otherwise the request is refused with 403. Omit it to own the new workspace yourself.")
+    __properties: ClassVar[List[str]] = ["name", "owner_workspace_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,7 +81,8 @@ class WorkspaceCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "owner_workspace_id": obj.get("owner_workspace_id")
         })
         return _obj
 

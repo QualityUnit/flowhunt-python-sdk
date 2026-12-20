@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **ads** | **int** |  | 
 **prompts** | **int** |  | 
 **avg_position** | **float** |  | [optional] 
-**first_seen** | **datetime** |  | [optional] 
-**last_seen** | **datetime** |  | [optional] 
+**first_seen** | **str** |  | [optional] 
+**last_seen** | **str** |  | [optional] 
 **own** | **bool** |  | [optional] [default to False]
 
 ## Example

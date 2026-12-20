@@ -6,12 +6,13 @@ One 15-minute cell of the 24h availability bar.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bucket_start** | **datetime** |  | 
+**bucket_start** | **str** |  | 
 **checks** | **int** |  | 
 **up_checks** | **int** |  | 
 **degraded_checks** | **int** |  | 
 **down_checks** | **int** |  | 
 **maintenance_checks** | **int** |  | 
+**blocked_checks** | **int** |  | [optional] [default to 0]
 **uptime_ratio** | **float** |  | [optional] 
 
 ## Example

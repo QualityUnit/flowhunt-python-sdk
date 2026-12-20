@@ -18,9 +18,9 @@ Name | Type | Description | Notes
 **subdivision_codes** | **List[str]** |  | 
 **holiday_types** | **List[str]** |  | 
 **national_holiday** | **bool** |  | 
-**source_begin_at** | **datetime** |  | 
-**source_end_at** | **datetime** |  | 
-**provider_modified_at** | **datetime** |  | 
+**source_begin_at** | **str** |  | 
+**source_end_at** | **str** |  | 
+**provider_modified_at** | **str** |  | 
 **owner** | **str** |  | 
 
 ## Example

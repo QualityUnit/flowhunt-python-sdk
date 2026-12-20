@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **url** | **str** | Homepage URL to analyze | 
 **brand_name** | **str** | Optional brand name hint | [optional] 
 **max_suggestions** | **int** | How many prompts to generate | [optional] [default to 5]
+**include_preview** | **bool** | Generate a sample answer | [optional] [default to True]
 **country** | **str** | ISO alpha-2 tracking country the prompts will be asked from; omit to write them in the homepage&#39;s language | [optional] 
 
 ## Example

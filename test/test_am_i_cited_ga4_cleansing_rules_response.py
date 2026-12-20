@@ -37,7 +37,7 @@ class TestAmICitedGA4CleansingRulesResponse(unittest.TestCase):
             return AmICitedGA4CleansingRulesResponse(
                 generation_id = '',
                 fingerprint = '',
-                published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                published_at = '',
                 event_name_mapping = [
                     flowhunt.models.am_i_cited_ga4_cleansing_rule_request.AmICitedGA4CleansingRuleRequest(
                         rule_id = '', 

@@ -27,7 +27,7 @@ class FlowBulkDeleteRequest(BaseModel):
     """
     FlowBulkDeleteRequest
     """ # noqa: E501
-    items: Annotated[List[StrictStr], Field(max_length=30)]
+    items: Annotated[List[StrictStr], Field(max_length=50)]
     __properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(

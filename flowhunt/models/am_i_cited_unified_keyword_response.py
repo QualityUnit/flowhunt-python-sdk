@@ -45,7 +45,9 @@ class AmICitedUnifiedKeywordResponse(BaseModel):
     conversions: Optional[Union[StrictFloat, StrictInt]] = None
     intent: Optional[StrictStr] = None
     intent_confidence: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["keyword_norm", "keyword_raw", "is_brand", "organic", "paid", "previous_organic_clicks", "previous_organic_impressions", "previous_paid_clicks", "previous_paid_impressions", "previous_paid_spend", "previous_organic_position", "organic_clicks_change", "revenue", "conversions", "intent", "intent_confidence"]
+    search_demand: Optional[StrictInt] = None
+    search_demand_status: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["keyword_norm", "keyword_raw", "is_brand", "organic", "paid", "previous_organic_clicks", "previous_organic_impressions", "previous_paid_clicks", "previous_paid_impressions", "previous_paid_spend", "previous_organic_position", "organic_clicks_change", "revenue", "conversions", "intent", "intent_confidence", "search_demand", "search_demand_status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -141,7 +143,9 @@ class AmICitedUnifiedKeywordResponse(BaseModel):
             "revenue": [AmICitedUnifiedKeywordMoneyResponse.from_dict(_item) for _item in obj["revenue"]] if obj.get("revenue") is not None else None,
             "conversions": obj.get("conversions"),
             "intent": obj.get("intent"),
-            "intent_confidence": obj.get("intent_confidence")
+            "intent_confidence": obj.get("intent_confidence"),
+            "search_demand": obj.get("search_demand"),
+            "search_demand_status": obj.get("search_demand_status")
         })
         return _obj
 

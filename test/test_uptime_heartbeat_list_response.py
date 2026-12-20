@@ -41,6 +41,7 @@ class TestUptimeHeartbeatListResponse(unittest.TestCase):
                         domain_id = '', 
                         name = '', 
                         ping_url = '', 
+                        badge_url = '', 
                         expected_interval_seconds = 56, 
                         grace_seconds = 56, 
                         enabled = True, 
@@ -49,10 +50,10 @@ class TestUptimeHeartbeatListResponse(unittest.TestCase):
                             ], 
                         current_status = '', 
                         current_incident_id = '', 
-                        last_ping_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        next_due_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        last_ping_at = '', 
+                        next_due_at = '', 
+                        created_at = '', 
+                        updated_at = '', )
                     ]
             )
         else:

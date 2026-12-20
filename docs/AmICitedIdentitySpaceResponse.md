@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **space_id** | **str** |  | 
 **name** | **str** |  | 
 **domain_ids** | **List[str]** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **generation** | [**AmICitedIdentitySpaceGenerationResponse**](AmICitedIdentitySpaceGenerationResponse.md) |  | [optional] 
 
 ## Example

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -27,7 +26,7 @@ class BacklinkCheckSchema(BaseModel):
     """
     One recorded backlink check.
     """ # noqa: E501
-    checked_at: datetime
+    checked_at: StrictStr
     status: StrictStr
     fetch_method: Optional[StrictStr] = None
     transition: Optional[StrictStr] = None

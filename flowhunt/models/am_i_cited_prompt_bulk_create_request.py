@@ -36,7 +36,8 @@ class AmICitedPromptBulkCreateRequest(BaseModel):
     priority: Optional[StrictBool] = Field(default=False, description="Use DataForSEO's high-priority queue (results in ~5 min instead of ~45, billed double per result page). Newly created prompts on active domains are dispatched immediately; omit this for the standard provider queue.")
     country: Optional[StrictStr] = Field(default='US', description="ISO alpha-2 tracking country")
     providers: Optional[List[StrictStr]] = Field(default=None, description="Optional scraper-provider allow-list applied to every created prompt. Omit (or null) to run against every currently enabled provider; an empty list is invalid.")
-    __properties: ClassVar[List[str]] = ["domain_id", "contents", "tag_id", "schedule", "semantic_map_enabled", "priority", "country", "providers"]
+    update_duplicates: Optional[StrictBool] = Field(default=False, description="Also apply schedule, providers, tag and semantic map to prompts that already exist with the same text and country.")
+    __properties: ClassVar[List[str]] = ["domain_id", "contents", "tag_id", "schedule", "semantic_map_enabled", "priority", "country", "providers", "update_duplicates"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,7 +97,8 @@ class AmICitedPromptBulkCreateRequest(BaseModel):
             "semantic_map_enabled": obj.get("semantic_map_enabled") if obj.get("semantic_map_enabled") is not None else False,
             "priority": obj.get("priority") if obj.get("priority") is not None else False,
             "country": obj.get("country") if obj.get("country") is not None else 'US',
-            "providers": obj.get("providers")
+            "providers": obj.get("providers"),
+            "update_duplicates": obj.get("update_duplicates") if obj.get("update_duplicates") is not None else False
         })
         return _obj
 

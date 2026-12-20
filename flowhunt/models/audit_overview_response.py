@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.metric_availability import MetricAvailability
@@ -32,12 +32,12 @@ class AuditOverviewResponse(BaseModel):
     run_id: Optional[StrictStr] = None
     status: Optional[StrictStr] = None
     stop_reason: Optional[StrictStr] = None
-    created_at: Optional[datetime] = None
-    finished_at: Optional[datetime] = None
+    created_at: Optional[StrictStr] = None
+    finished_at: Optional[StrictStr] = None
     scan_date: Optional[date] = None
     active_run_id: Optional[StrictStr] = None
     active_status: Optional[StrictStr] = None
-    active_created_at: Optional[datetime] = None
+    active_created_at: Optional[StrictStr] = None
     report_run_id: Optional[StrictStr] = None
     report_scan_date: Optional[date] = None
     __properties: ClassVar[List[str]] = ["availability", "run_id", "status", "stop_reason", "created_at", "finished_at", "scan_date", "active_run_id", "active_status", "active_created_at", "report_run_id", "report_scan_date"]

@@ -42,10 +42,10 @@ class TestAmICitedPromptSuggestionResponse(unittest.TestCase):
                 title = '',
                 source_type = '',
                 occurrence_count = 56,
-                first_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                first_seen = '',
+                last_seen = '',
+                created_at = '',
+                updated_at = ''
             )
         else:
             return AmICitedPromptSuggestionResponse(
@@ -55,10 +55,10 @@ class TestAmICitedPromptSuggestionResponse(unittest.TestCase):
                 title = '',
                 source_type = '',
                 occurrence_count = 56,
-                first_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_seen = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                first_seen = '',
+                last_seen = '',
+                created_at = '',
+                updated_at = '',
         )
         """
 

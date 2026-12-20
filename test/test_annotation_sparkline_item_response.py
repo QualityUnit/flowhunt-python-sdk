@@ -39,7 +39,11 @@ class TestAnnotationSparklineItemResponse(unittest.TestCase):
                 metric_key = '',
                 metric_label = '',
                 verdict = 'on_track',
-                daily_series = ERROR_TO_EXAMPLE_VALUE
+                daily_series = [
+                    flowhunt.models.annotation_sparkline_daily_point_response.AnnotationSparklineDailyPointResponse(
+                        date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        value = '', )
+                    ]
             )
         else:
             return AnnotationSparklineItemResponse(
@@ -47,7 +51,11 @@ class TestAnnotationSparklineItemResponse(unittest.TestCase):
                 metric_key = '',
                 metric_label = '',
                 verdict = 'on_track',
-                daily_series = ERROR_TO_EXAMPLE_VALUE,
+                daily_series = [
+                    flowhunt.models.annotation_sparkline_daily_point_response.AnnotationSparklineDailyPointResponse(
+                        date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        value = '', )
+                    ],
         )
         """
 

@@ -366,11 +366,12 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_prompt_performance_impact**
-> CruxPerformanceImpactResponse get_prompt_performance_impact(prompt_id, workspace_id, domain_id)
+> CruxPerformanceImpactResponse get_prompt_performance_impact(prompt_id, workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date)
 
 Get Prompt Performance Impact
 
-Heatmap rows for a prompt's cited URLs with stored CrUX data.
+Heatmap rows for a prompt's cited URLs with stored CrUX data, over the
+prompt detail's window when one is given.
 
 ### Example
 
@@ -412,10 +413,13 @@ with flowhunt.ApiClient(configuration) as api_client:
     prompt_id = 'prompt_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | AmICited domain the prompt belongs to
+    days = 56 # int | Window size ending today (UTC); omitted, the latest citations. (optional)
+    start_date = '2013-10-20' # date | First day of a custom range (UTC). With end_date, overrides days. (optional)
+    end_date = '2013-10-20' # date | Last day of a custom range, inclusive (UTC). (optional)
 
     try:
         # Get Prompt Performance Impact
-        api_response = api_instance.get_prompt_performance_impact(prompt_id, workspace_id, domain_id)
+        api_response = api_instance.get_prompt_performance_impact(prompt_id, workspace_id, domain_id, days=days, start_date=start_date, end_date=end_date)
         print("The response of AmICitedCrUXApi->get_prompt_performance_impact:\n")
         pprint(api_response)
     except Exception as e:
@@ -432,6 +436,9 @@ Name | Type | Description  | Notes
  **prompt_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| AmICited domain the prompt belongs to | 
+ **days** | **int**| Window size ending today (UTC); omitted, the latest citations. | [optional] 
+ **start_date** | **date**| First day of a custom range (UTC). With end_date, overrides days. | [optional] 
+ **end_date** | **date**| Last day of a custom range, inclusive (UTC). | [optional] 
 
 ### Return type
 

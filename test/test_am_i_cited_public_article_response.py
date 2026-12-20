@@ -41,7 +41,7 @@ class TestAmICitedPublicArticleResponse(unittest.TestCase):
                 meta_description = '',
                 featured_image_url = '',
                 domain = '',
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = '',
                 prompts = [
                     flowhunt.models.am_i_cited_public_article_prompt.AmICitedPublicArticlePrompt(
                         query = '', 
@@ -55,7 +55,7 @@ class TestAmICitedPublicArticleResponse(unittest.TestCase):
             return AmICitedPublicArticleResponse(
                 title = '',
                 language = '',
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = '',
         )
         """
 

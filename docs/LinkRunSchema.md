@@ -15,10 +15,15 @@ Name | Type | Description | Notes
 **links_added** | **int** |  | 
 **links_removed** | **int** |  | 
 **failed** | **int** |  | 
+**snapshot_id** | **str** |  | [optional] 
+**processed** | **int** |  | [optional] [default to 0]
+**skipped** | **int** |  | [optional] [default to 0]
+**zero_matches** | **int** |  | [optional] [default to 0]
+**truncated** | **int** |  | [optional] [default to 0]
 **error** | **str** |  | [optional] 
 **page_source** | **str** |  | [optional] 
-**started_at** | **datetime** |  | 
-**finished_at** | **datetime** |  | [optional] 
+**started_at** | **str** |  | 
+**finished_at** | **str** |  | [optional] 
 
 ## Example
 

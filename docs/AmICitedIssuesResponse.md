@@ -1,0 +1,33 @@
+# AmICitedIssuesResponse
+
+A domain's sorted issues with its scan and weekly-agent state.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**issues** | [**List[AmICitedIssueResponse]**](AmICitedIssueResponse.md) |  | 
+**scan** | [**AmICitedIssueScanResponse**](AmICitedIssueScanResponse.md) |  | [optional] 
+**weekly_agent** | [**AmICitedWeeklyAgentResponse**](AmICitedWeeklyAgentResponse.md) |  | [optional] 
+**cms_connected** | **bool** |  | 
+
+## Example
+
+```python
+from flowhunt.models.am_i_cited_issues_response import AmICitedIssuesResponse
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of AmICitedIssuesResponse from a JSON string
+am_i_cited_issues_response_instance = AmICitedIssuesResponse.from_json(json)
+# print the JSON string representation of the object
+print(AmICitedIssuesResponse.to_json())
+
+# convert the object into a dict
+am_i_cited_issues_response_dict = am_i_cited_issues_response_instance.to_dict()
+# create an instance of AmICitedIssuesResponse from a dict
+am_i_cited_issues_response_from_dict = AmICitedIssuesResponse.from_dict(am_i_cited_issues_response_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -38,6 +38,12 @@ Ad-blocker-safe platform identifiers used only in REST paths.
 
 * `CMS_MINUS_WIX` (value: `'cms-wix'`)
 
+* `CMS_MINUS_UPGATES` (value: `'cms-upgates'`)
+
+* `UX_MINUS_ANALYTICS` (value: `'ux-analytics'`)
+
+* `SOCIAL_MINUS_INSIGHTS` (value: `'social-insights'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

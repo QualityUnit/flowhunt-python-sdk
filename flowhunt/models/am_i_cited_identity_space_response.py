@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_identity_space_generation_response import AmICitedIdentitySpaceGenerationResponse
@@ -31,8 +30,8 @@ class AmICitedIdentitySpaceResponse(BaseModel):
     space_id: StrictStr
     name: StrictStr
     domain_ids: List[StrictStr]
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     generation: Optional[AmICitedIdentitySpaceGenerationResponse] = None
     __properties: ClassVar[List[str]] = ["space_id", "name", "domain_ids", "created_at", "updated_at", "generation"]
 

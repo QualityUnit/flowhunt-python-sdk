@@ -43,8 +43,8 @@ class TestCustomModelResponse(unittest.TestCase):
                 provider = 'openai_compatible',
                 model_family = 'openai',
                 reasoning_effort = 'none',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = '',
+                updated_at = ''
             )
         else:
             return CustomModelResponse(
@@ -54,8 +54,8 @@ class TestCustomModelResponse(unittest.TestCase):
                 model_id = '',
                 compatibility = 'O',
                 provider = 'openai_compatible',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
         )
         """
 

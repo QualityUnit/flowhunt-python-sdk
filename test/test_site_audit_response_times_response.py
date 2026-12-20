@@ -39,7 +39,7 @@ class TestSiteAuditResponseTimesResponse(unittest.TestCase):
                 bucket_seconds = 56,
                 buckets = [
                     flowhunt.models.site_audit_response_bucket_schema.SiteAuditResponseBucketSchema(
-                        start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        start = '', 
                         requests = 56, 
                         failures = 56, 
                         median_ms = 56, 
@@ -57,7 +57,7 @@ class TestSiteAuditResponseTimesResponse(unittest.TestCase):
                 bucket_seconds = 56,
                 buckets = [
                     flowhunt.models.site_audit_response_bucket_schema.SiteAuditResponseBucketSchema(
-                        start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        start = '', 
                         requests = 56, 
                         failures = 56, 
                         median_ms = 56, 

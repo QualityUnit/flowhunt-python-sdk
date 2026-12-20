@@ -45,7 +45,8 @@ class TestImprovedPromptFromHistoryResponse(unittest.TestCase):
                 suggested_prompt = '',
                 rationale = '',
                 status = 'PENDING',
-                job_id = ''
+                job_id = '',
+                run_failed = True
             )
         else:
             return ImprovedPromptFromHistoryResponse(

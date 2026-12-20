@@ -35,7 +35,8 @@ class TestWorkspaceCreateRequest(unittest.TestCase):
         model = WorkspaceCreateRequest()
         if include_optional:
             return WorkspaceCreateRequest(
-                name = ''
+                name = '',
+                owner_workspace_id = ''
             )
         else:
             return WorkspaceCreateRequest(

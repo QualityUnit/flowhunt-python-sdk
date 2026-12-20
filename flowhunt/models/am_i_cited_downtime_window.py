@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,8 +26,8 @@ class AmICitedDowntimeWindow(BaseModel):
     """
     One merged stretch of site downtime inside the report window.
     """ # noqa: E501
-    started_at: datetime
-    ended_at: datetime
+    started_at: StrictStr
+    ended_at: StrictStr
     ongoing: StrictBool = Field(description="True while the site is still down.")
     __properties: ClassVar[List[str]] = ["started_at", "ended_at", "ongoing"]
 

@@ -38,6 +38,7 @@ class InboxKind(str, Enum):
     UPTIME_RECOVERED = 'uptime_recovered'
     UPTIME_DEGRADED = 'uptime_degraded'
     UPTIME_DEGRADED_RECOVERED = 'uptime_degraded_recovered'
+    UPTIME_PROBE_BLOCKED = 'uptime_probe_blocked'
     HEARTBEAT_MISSED = 'heartbeat_missed'
     HEARTBEAT_RECOVERED = 'heartbeat_recovered'
     UPTIME_TLS_EXPIRING = 'uptime_tls_expiring'

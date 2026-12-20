@@ -40,7 +40,7 @@ class TestQueueRecipientResponse(unittest.TestCase):
                 name = '',
                 pending_count = 56,
                 frequency = '',
-                next_send_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                next_send_at = ''
             )
         else:
             return QueueRecipientResponse(

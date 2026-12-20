@@ -18,6 +18,8 @@ Report-grain mart tables derived from the raw warehouse tables.
 
 * `MART_PAID_PAGE_DAILY` (value: `'mart_paid_page_daily'`)
 
+* `MART_PAID_GEO_DAILY` (value: `'mart_paid_geo_daily'`)
+
 * `MART_DEMAND_DAILY` (value: `'mart_demand_daily'`)
 
 * `MART_ORGANIC_KEYWORD_PRESENCE` (value: `'mart_organic_keyword_presence'`)
@@ -69,6 +71,8 @@ Report-grain mart tables derived from the raw warehouse tables.
 * `MART_ESHOP_AD_CAMPAIGN_DAILY` (value: `'mart_eshop_ad_campaign_daily'`)
 
 * `MART_ESHOP_COHORT_MONTHLY` (value: `'mart_eshop_cohort_monthly'`)
+
+* `MART_GSC_HOURLY` (value: `'mart_gsc_hourly'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

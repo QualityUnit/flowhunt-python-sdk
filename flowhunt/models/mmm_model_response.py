@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -47,9 +47,9 @@ class MmmModelResponse(BaseModel):
     history_start: date
     history_end: date
     channel_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = 0
-    created_at: datetime
-    last_trained_at: Optional[datetime] = None
-    updated_at: datetime
+    created_at: StrictStr
+    last_trained_at: Optional[StrictStr] = None
+    updated_at: StrictStr
     channel_mapping: List[MmmChannelMapping]
     readiness: MmmReadinessResponse
     current_version: MmmModelVersionResponse

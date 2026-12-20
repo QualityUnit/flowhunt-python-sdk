@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **host** | **str** |  | 
 **scheduled** | **bool** |  | 
-**requested_at** | **datetime** |  | 
+**requested_at** | **str** |  | 
 
 ## Example
 

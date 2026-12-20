@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.ai_share_of_voice_overview_response import AiShareOfVoiceOverviewResponse
@@ -43,7 +42,7 @@ class WorkspaceOverviewItemResponse(BaseModel):
     brand: Optional[StrictStr] = None
     homepage_url: StrictStr
     setup_status: StrictStr
-    credit_blocked_at: Optional[datetime] = None
+    credit_blocked_at: Optional[StrictStr] = None
     organic: OrganicOverviewResponse
     audit: AuditOverviewResponse
     uptime: UptimeOverviewResponse

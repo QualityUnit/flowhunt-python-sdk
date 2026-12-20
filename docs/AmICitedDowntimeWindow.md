@@ -6,8 +6,8 @@ One merged stretch of site downtime inside the report window.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**started_at** | **datetime** |  | 
-**ended_at** | **datetime** |  | 
+**started_at** | **str** |  | 
+**ended_at** | **str** |  | 
 **ongoing** | **bool** | True while the site is still down. | 
 
 ## Example

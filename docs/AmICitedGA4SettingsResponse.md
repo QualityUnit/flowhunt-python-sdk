@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **default_direct_unattributed_share_move_threshold** | **float** |  | [optional] [default to 0.15]
 **default_attribution_lookback_days** | **int** |  | [optional] [default to 90]
 **stored_row_count** | **int** | Null when the warehouse cannot measure it | [optional] 
-**estimated_logical_bytes** | **int** | Estimated bytes of tenant rows serialized as compact JSON | [optional] 
+**estimated_logical_bytes** | **int** | Tenant row count times each table&#39;s average logical row size | [optional] 
 **retained_fields** | **List[str]** |  | 
 **personal_data_fields** | [**List[AmICitedGA4PersonalDataField]**](AmICitedGA4PersonalDataField.md) |  | 
 **leftover_event_params** | **str** |  | 

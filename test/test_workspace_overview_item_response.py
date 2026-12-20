@@ -40,7 +40,7 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                 brand = '',
                 homepage_url = '',
                 setup_status = '',
-                credit_blocked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                credit_blocked_at = '',
                 organic = flowhunt.models.organic_overview_response.OrganicOverviewResponse(
                     availability = 'available', 
                     current = 56, 
@@ -62,12 +62,12 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                     run_id = '', 
                     status = '', 
                     stop_reason = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    finished_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    created_at = '', 
+                    finished_at = '', 
                     scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     active_run_id = '', 
                     active_status = '', 
-                    active_created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    active_created_at = '', 
                     report_run_id = '', 
                     report_scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
                 uptime = flowhunt.models.uptime_overview_response.UptimeOverviewResponse(
@@ -101,8 +101,8 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                         covered_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                         pending_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                         pending_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
-                        last_run_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        last_success_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        last_run_at = '', 
+                        last_success_at = '', )
                     ],
                 flags = [
                     flowhunt.models.overview_flag_response.OverviewFlagResponse(
@@ -156,7 +156,7 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                 core_web_vitals = flowhunt.models.core_web_vitals_overview_response.CoreWebVitalsOverviewResponse(
                     availability = 'available', 
                     passes = True, 
-                    fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fetched_at = '', 
                     lcp_p75_ms = 56, 
                     inp_p75_ms = 56, 
                     cls_p75 = 1.337, 
@@ -213,7 +213,7 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                                 flowhunt.models.annotation_overview_response.AnnotationOverviewResponse(
                                     annotation_id = '', 
                                     title = '', 
-                                    event_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                                    event_at = '', 
                                     category = '', )
                                 ], )
                         ], ),
@@ -248,12 +248,12 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                     run_id = '', 
                     status = '', 
                     stop_reason = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    finished_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    created_at = '', 
+                    finished_at = '', 
                     scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     active_run_id = '', 
                     active_status = '', 
-                    active_created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    active_created_at = '', 
                     report_run_id = '', 
                     report_scan_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
                 uptime = flowhunt.models.uptime_overview_response.UptimeOverviewResponse(
@@ -311,7 +311,7 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                 core_web_vitals = flowhunt.models.core_web_vitals_overview_response.CoreWebVitalsOverviewResponse(
                     availability = 'available', 
                     passes = True, 
-                    fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fetched_at = '', 
                     lcp_p75_ms = 56, 
                     inp_p75_ms = 56, 
                     cls_p75 = 1.337, 
@@ -368,7 +368,7 @@ class TestWorkspaceOverviewItemResponse(unittest.TestCase):
                                 flowhunt.models.annotation_overview_response.AnnotationOverviewResponse(
                                     annotation_id = '', 
                                     title = '', 
-                                    event_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                                    event_at = '', 
                                     category = '', )
                                 ], )
                         ], ),

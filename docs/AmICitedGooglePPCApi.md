@@ -125,9 +125,9 @@ Return paid metrics rolled up by country.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.google_ppc_breakdown_page_response import GooglePPCBreakdownPageResponse
 from flowhunt.models.paid_breakdown_sort import PaidBreakdownSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -170,7 +170,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_spend_micros = 0 # int |  (optional) (default to 0)
     search = 'search_example' # str |  (optional)
     sort_by = flowhunt.PaidBreakdownSort() # PaidBreakdownSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -203,7 +203,7 @@ Name | Type | Description  | Notes
  **min_spend_micros** | **int**|  | [optional] [default to 0]
  **search** | **str**|  | [optional] 
  **sort_by** | [**PaidBreakdownSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -243,9 +243,9 @@ Return paid metrics rolled up by device.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.google_ppc_breakdown_page_response import GooglePPCBreakdownPageResponse
 from flowhunt.models.paid_breakdown_sort import PaidBreakdownSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -288,7 +288,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_spend_micros = 0 # int |  (optional) (default to 0)
     search = 'search_example' # str |  (optional)
     sort_by = flowhunt.PaidBreakdownSort() # PaidBreakdownSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -321,7 +321,7 @@ Name | Type | Description  | Notes
  **min_spend_micros** | **int**|  | [optional] [default to 0]
  **search** | **str**|  | [optional] 
  **sort_by** | [**PaidBreakdownSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -463,9 +463,9 @@ Return a server-filtered and sorted paid-keyword page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.google_ppc_keyword_page_response import GooglePPCKeywordPageResponse
 from flowhunt.models.paid_keyword_sort import PaidKeywordSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -508,7 +508,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     min_spend_micros = 0 # int |  (optional) (default to 0)
     search = 'search_example' # str |  (optional)
     sort_by = flowhunt.PaidKeywordSort() # PaidKeywordSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -541,7 +541,7 @@ Name | Type | Description  | Notes
  **min_spend_micros** | **int**|  | [optional] [default to 0]
  **search** | **str**|  | [optional] 
  **sort_by** | [**PaidKeywordSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 
@@ -679,9 +679,9 @@ Return a server-filtered and sorted paid search-term page.
 
 ```python
 import flowhunt
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.google_ppc_search_term_page_response import GooglePPCSearchTermPageResponse
 from flowhunt.models.paid_search_term_sort import PaidSearchTermSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -720,7 +720,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     comparison_end_date = '2013-10-20' # date |  (optional)
     search = 'search_example' # str |  (optional)
     sort_by = flowhunt.PaidSearchTermSort() # PaidSearchTermSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -749,7 +749,7 @@ Name | Type | Description  | Notes
  **comparison_end_date** | **date**|  | [optional] 
  **search** | **str**|  | [optional] 
  **sort_by** | [**PaidSearchTermSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

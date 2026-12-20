@@ -16,17 +16,16 @@ Name | Type | Description | Notes
 **alert_settings** | [**AmICitedAlertSettings**](AmICitedAlertSettings.md) |  | [optional] 
 **cms_source** | **str** |  | [optional] 
 **cms_mcp_connector_ids** | **List[str]** |  | [optional] [default to []]
-**is_active** | **bool** |  | 
 **sitemap_annotations_enabled** | **bool** |  | 
 **page_query_mode** | [**PageQueryMode**](PageQueryMode.md) |  | 
 **page_query_parameters** | **List[str]** |  | 
 **trailing_slash_style** | [**TrailingSlashStyle**](TrailingSlashStyle.md) |  | 
 **trailing_slash_resolved** | [**TrailingSlashStyle**](TrailingSlashStyle.md) |  | [optional] 
-**credit_blocked_at** | **datetime** |  | [optional] 
+**credit_blocked_at** | **str** |  | [optional] 
 **crawl_header_names** | **List[str]** |  | [optional] [default to []]
 **crawl_headers** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

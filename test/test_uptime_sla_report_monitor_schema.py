@@ -40,7 +40,7 @@ class TestUptimeSlaReportMonitorSchema(unittest.TestCase):
                 url = '',
                 kind = 'monitor',
                 uptime_pct = 1.337,
-                target_pct = ERROR_TO_EXAMPLE_VALUE,
+                target_pct = '',
                 met = True,
                 downtime_minutes = 1.337,
                 error_budget_minutes_total = 1.337,

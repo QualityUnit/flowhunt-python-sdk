@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **meta_description** | **str** |  | [optional] 
 **featured_image_url** | **str** |  | [optional] 
 **domain** | **str** |  | [optional] 
-**updated_at** | **datetime** |  | 
+**updated_at** | **str** |  | 
 **prompts** | [**List[AmICitedPublicArticlePrompt]**](AmICitedPublicArticlePrompt.md) |  | [optional] 
 
 ## Example

@@ -52,7 +52,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.MediaApi(api_client)
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
     postback_url = 'postback_url_example' # str | The post back URL where to send the response in body (optional)
 
     try:
@@ -72,7 +72,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
  **postback_url** | **str**| The post back URL where to send the response in body | [optional] 
 
 ### Return type

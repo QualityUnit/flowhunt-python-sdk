@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scheduled_prompt_id** | **str** |  | 
 **domain_id** | **str** |  | 
+**system_key** | **str** |  | [optional] 
 **name** | **str** |  | 
 **prompt** | **str** |  | 
 **prompt_version** | **int** |  | 
@@ -20,13 +21,13 @@ Name | Type | Description | Notes
 **status** | [**ScheduledPromptStatus**](ScheduledPromptStatus.md) |  | 
 **paused_reason** | [**PausedReason**](PausedReason.md) |  | 
 **paused_by_user_id** | **str** |  | 
-**paused_at** | **datetime** |  | 
-**next_run_at** | **datetime** |  | 
-**last_run_at** | **datetime** |  | 
+**paused_at** | **str** |  | 
+**next_run_at** | **str** |  | 
+**last_run_at** | **str** |  | 
 **created_by_user_id** | **str** |  | 
 **updated_by_user_id** | **str** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **active_run** | [**ScheduledPromptRun**](ScheduledPromptRun.md) |  | [optional] 
 **last_run** | [**ScheduledPromptRun**](ScheduledPromptRun.md) |  | [optional] 
 

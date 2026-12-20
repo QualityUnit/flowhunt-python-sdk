@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
@@ -29,7 +28,7 @@ class ContactListResponse(BaseModel):
     """ # noqa: E501
     list_id: StrictStr
     name: StrictStr
-    created_at: datetime
+    created_at: StrictStr
     member_count: StrictInt
     unsubscribed_count: StrictInt
     __properties: ClassVar[List[str]] = ["list_id", "name", "created_at", "member_count", "unsubscribed_count"]

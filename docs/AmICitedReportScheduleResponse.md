@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **send_hour_utc** | **int** |  | 
 **recipient_user_ids** | **List[str]** |  | 
 **enabled** | **bool** |  | 
-**last_sent_at** | **datetime** |  | [optional] 
+**last_sent_at** | **str** |  | [optional] 
 **created_by** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

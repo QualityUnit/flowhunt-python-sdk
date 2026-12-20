@@ -7,16 +7,16 @@ Latest SSL / DNS / domain-registration snapshot for a monitor.  An empty ``domai
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **host** | **str** |  | 
-**checked_at** | **datetime** |  | 
+**checked_at** | **str** |  | 
 **ssl_ok** | **bool** |  | [optional] 
-**ssl_expires_at** | **datetime** |  | [optional] 
+**ssl_expires_at** | **str** |  | [optional] 
 **ssl_days_remaining** | **int** |  | [optional] 
 **ssl_issuer** | **str** |  | [optional] 
 **ssl_error** | **str** |  | [optional] 
 **dns_ok** | **bool** |  | [optional] 
 **dns_addresses** | **List[str]** |  | [optional] 
 **dns_error** | **str** |  | [optional] 
-**domain_expires_at** | **datetime** |  | [optional] 
+**domain_expires_at** | **str** |  | [optional] 
 **domain_days_remaining** | **int** |  | [optional] 
 **domain_registrar** | **str** |  | [optional] 
 **domain_error** | **str** |  | [optional] 

@@ -1065,7 +1065,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     project_id = 'project_id_example' # str | 
     issue_id = 'issue_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | The file to attach
+    file = None # bytearray | The file to attach
     caption = 'caption_example' # str | Optional caption shown alongside the artefact in the issue timeline. (optional)
 
     try:
@@ -1087,7 +1087,7 @@ Name | Type | Description  | Notes
  **project_id** | **str**|  | 
  **issue_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**| The file to attach | 
+ **file** | **bytearray**| The file to attach | 
  **caption** | **str**| Optional caption shown alongside the artefact in the issue timeline. | [optional] 
 
 ### Return type

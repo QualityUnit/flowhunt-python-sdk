@@ -7,8 +7,10 @@ Method | HTTP request | Description
 [**complete_user_onboarding**](MeApi.md#complete_user_onboarding) | **PATCH** /v2/users/me/onboarding | Complete User Onboarding
 [**get_user_onboarding**](MeApi.md#get_user_onboarding) | **GET** /v2/users/me/onboarding | Get User Onboarding
 [**record_affiliate_referral**](MeApi.md#record_affiliate_referral) | **POST** /v2/users/me/signup-source | Record Affiliate Referral
+[**report_client_error**](MeApi.md#report_client_error) | **POST** /v2/users/me/client-errors | Report Client Error
 [**save_aistudio_onboarding_setup**](MeApi.md#save_aistudio_onboarding_setup) | **PATCH** /v2/users/me/onboarding/aistudio-setup | Save Aistudio Onboarding Setup
 [**save_amicited_onboarding_integrations**](MeApi.md#save_amicited_onboarding_integrations) | **PATCH** /v2/users/me/onboarding/amicited-integrations | Save Amicited Onboarding Integrations
+[**save_onboarding_profile**](MeApi.md#save_onboarding_profile) | **PATCH** /v2/users/me/onboarding/profile | Save Onboarding Profile
 
 
 # **complete_user_onboarding**
@@ -184,22 +186,10 @@ This endpoint does not need any parameter.
 
 Record Affiliate Referral
 
-Record the affiliate that referred the caller.
+Record the caller's signup source and any affiliate referral.
 
-Posted once by the frontend when `/auth/me` first reports
-`account_just_created`, carrying what the browser held when the visitor
-arrived from an affiliate link.
-
-Self-scoped, write-once, and time-boxed — all three enforced on the server,
-not inferred from the frontend calling it at the right moment. The caller can
-only attribute their own account; only while it has no referral yet; and only
-within minutes of the `/auth/me` response that claimed the account's one-shot
-`account_just_created` flag. Without that last check any credential for any
-unattributed account could attach an affiliate to years of existing revenue.
-
-Returns 204 for an absent, existing, or expired referral. An expected-user
-mismatch returns 409 so a browser with a changed session retains the pending
-referral for its intended account rather than clearing it.
+The first report within the signup window claims the source, even if it is
+empty. An expected-user mismatch returns 409 without recording either.
 
 ### Example
 
@@ -255,6 +245,90 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliate_referral_request** | [**AffiliateReferralRequest**](AffiliateReferralRequest.md)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **report_client_error**
+> report_client_error(client_error_report)
+
+Report Client Error
+
+Record a frontend crash for diagnosis; nothing is stored.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.client_error_report import ClientErrorReport
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.MeApi(api_client)
+    client_error_report = flowhunt.ClientErrorReport() # ClientErrorReport | 
+
+    try:
+        # Report Client Error
+        api_instance.report_client_error(client_error_report)
+    except Exception as e:
+        print("Exception when calling MeApi->report_client_error: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **client_error_report** | [**ClientErrorReport**](ClientErrorReport.md)|  | 
 
 ### Return type
 
@@ -429,6 +503,93 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **am_i_cited_onboarding_integrations_request** | [**AmICitedOnboardingIntegrationsRequest**](AmICitedOnboardingIntegrationsRequest.md)|  | 
+
+### Return type
+
+[**OnboardingStateResponse**](OnboardingStateResponse.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **save_onboarding_profile**
+> OnboardingStateResponse save_onboarding_profile(onboarding_profile_request)
+
+Save Onboarding Profile
+
+Record the optional phone number and "how did you find us" answer.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+* Bearer Authentication (HTTPBearer):
+
+```python
+import flowhunt
+from flowhunt.models.onboarding_profile_request import OnboardingProfileRequest
+from flowhunt.models.onboarding_state_response import OnboardingStateResponse
+from flowhunt.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.flowhunt.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = flowhunt.Configuration(
+    host = "https://api.flowhunt.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+# Configure Bearer authorization: HTTPBearer
+configuration = flowhunt.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with flowhunt.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = flowhunt.MeApi(api_client)
+    onboarding_profile_request = flowhunt.OnboardingProfileRequest() # OnboardingProfileRequest | 
+
+    try:
+        # Save Onboarding Profile
+        api_response = api_instance.save_onboarding_profile(onboarding_profile_request)
+        print("The response of MeApi->save_onboarding_profile:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MeApi->save_onboarding_profile: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **onboarding_profile_request** | [**OnboardingProfileRequest**](OnboardingProfileRequest.md)|  | 
 
 ### Return type
 

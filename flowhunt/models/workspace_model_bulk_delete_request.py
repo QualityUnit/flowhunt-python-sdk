@@ -25,9 +25,9 @@ from typing_extensions import Self
 
 class WorkspaceModelBulkDeleteRequest(BaseModel):
     """
-    Batch delete payload: up to 30 workspace model IDs.
+    Batch delete payload: workspace model IDs, capped at MAX_BULK_ITEMS.
     """ # noqa: E501
-    items: Annotated[List[StrictStr], Field(min_length=1, max_length=30)]
+    items: Annotated[List[StrictStr], Field(min_length=1, max_length=50)]
     __properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(

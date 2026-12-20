@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.workspace_model_config_entry import WorkspaceModelConfigEntry
@@ -32,8 +31,8 @@ class WorkspaceModelResponse(BaseModel):
     name: StrictStr
     config: Optional[List[WorkspaceModelConfigEntry]] = None
     is_default: Optional[StrictBool] = False
-    created_at: datetime
-    updated_at: datetime
+    created_at: StrictStr
+    updated_at: StrictStr
     __properties: ClassVar[List[str]] = ["workspace_model_id", "name", "config", "is_default", "created_at", "updated_at"]
 
     model_config = ConfigDict(

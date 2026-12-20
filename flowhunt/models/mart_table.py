@@ -33,6 +33,7 @@ class MartTable(str, Enum):
     MART_PAID_KEYWORD_DAILY = 'mart_paid_keyword_daily'
     MART_PAID_SEARCH_TERM_DAILY = 'mart_paid_search_term_daily'
     MART_PAID_PAGE_DAILY = 'mart_paid_page_daily'
+    MART_PAID_GEO_DAILY = 'mart_paid_geo_daily'
     MART_DEMAND_DAILY = 'mart_demand_daily'
     MART_ORGANIC_KEYWORD_PRESENCE = 'mart_organic_keyword_presence'
     MART_ORGANIC_PAGE_PRESENCE = 'mart_organic_page_presence'
@@ -59,6 +60,7 @@ class MartTable(str, Enum):
     MART_LANDING_PAGES_DAILY = 'mart_landing_pages_daily'
     MART_ESHOP_AD_CAMPAIGN_DAILY = 'mart_eshop_ad_campaign_daily'
     MART_ESHOP_COHORT_MONTHLY = 'mart_eshop_cohort_monthly'
+    MART_GSC_HOURLY = 'mart_gsc_hourly'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

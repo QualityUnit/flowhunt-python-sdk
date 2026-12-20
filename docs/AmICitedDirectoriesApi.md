@@ -28,8 +28,8 @@ a deep node costs what that node holds rather than what the site does.
 ```python
 import flowhunt
 from flowhunt.models.am_i_cited_directory_tree_response import AmICitedDirectoryTreeResponse
+from flowhunt.models.app_domain_amicited_keyword_warehouse_models_sort_order import AppDomainAmicitedKeywordWarehouseModelsSortOrder
 from flowhunt.models.directory_tree_sort import DirectoryTreeSort
-from flowhunt.models.sort_order import SortOrder
 from flowhunt.rest import ApiException
 from pprint import pprint
 
@@ -69,7 +69,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     directory = '/' # str |  (optional) (default to '/')
     depth = 56 # int |  (optional)
     sort_by = flowhunt.DirectoryTreeSort() # DirectoryTreeSort |  (optional)
-    sort_order = flowhunt.SortOrder() # SortOrder |  (optional)
+    sort_order = flowhunt.AppDomainAmicitedKeywordWarehouseModelsSortOrder() # AppDomainAmicitedKeywordWarehouseModelsSortOrder |  (optional)
     offset = 0 # int |  (optional) (default to 0)
     limit = 50 # int |  (optional) (default to 50)
 
@@ -99,7 +99,7 @@ Name | Type | Description  | Notes
  **directory** | **str**|  | [optional] [default to &#39;/&#39;]
  **depth** | **int**|  | [optional] 
  **sort_by** | [**DirectoryTreeSort**](.md)|  | [optional] 
- **sort_order** | [**SortOrder**](.md)|  | [optional] 
+ **sort_order** | [**AppDomainAmicitedKeywordWarehouseModelsSortOrder**](.md)|  | [optional] 
  **offset** | **int**|  | [optional] [default to 0]
  **limit** | **int**|  | [optional] [default to 50]
 

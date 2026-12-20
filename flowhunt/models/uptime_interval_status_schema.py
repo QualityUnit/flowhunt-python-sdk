@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,14 +26,15 @@ class UptimeIntervalStatusSchema(BaseModel):
     """
     One 15-minute cell of the 24h availability bar.
     """ # noqa: E501
-    bucket_start: datetime
+    bucket_start: StrictStr
     checks: StrictInt
     up_checks: StrictInt
     degraded_checks: StrictInt
     down_checks: StrictInt
     maintenance_checks: StrictInt
+    blocked_checks: Optional[StrictInt] = 0
     uptime_ratio: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["bucket_start", "checks", "up_checks", "degraded_checks", "down_checks", "maintenance_checks", "uptime_ratio"]
+    __properties: ClassVar[List[str]] = ["bucket_start", "checks", "up_checks", "degraded_checks", "down_checks", "maintenance_checks", "blocked_checks", "uptime_ratio"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +93,7 @@ class UptimeIntervalStatusSchema(BaseModel):
             "degraded_checks": obj.get("degraded_checks"),
             "down_checks": obj.get("down_checks"),
             "maintenance_checks": obj.get("maintenance_checks"),
+            "blocked_checks": obj.get("blocked_checks") if obj.get("blocked_checks") is not None else 0,
             "uptime_ratio": obj.get("uptime_ratio")
         })
         return _obj

@@ -40,9 +40,12 @@ class TestAmICitedMCPClientConnection(unittest.TestCase):
                 client_name = '',
                 dynamically_registered = True,
                 scope = '',
-                connected_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_refreshed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                connected_at = '',
+                last_refreshed_at = '',
+                expires_at = '',
+                all_workspaces = True,
+                user_email = '',
+                is_own = True
             )
         else:
             return AmICitedMCPClientConnection(
@@ -51,9 +54,9 @@ class TestAmICitedMCPClientConnection(unittest.TestCase):
                 client_name = '',
                 dynamically_registered = True,
                 scope = '',
-                connected_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_refreshed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                connected_at = '',
+                last_refreshed_at = '',
+                expires_at = '',
         )
         """
 

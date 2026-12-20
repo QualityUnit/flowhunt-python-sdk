@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **delta** | **float** |  | 
 **tolerance** | **float** |  | 
 **detail** | **str** |  | 
-**checked_at** | **datetime** |  | 
+**checked_at** | **str** |  | 
 **stale** | **bool** |  | [optional] [default to False]
 
 ## Example

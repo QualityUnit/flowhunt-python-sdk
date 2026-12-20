@@ -41,7 +41,7 @@ class TestImportantEventCountriesResponse(unittest.TestCase):
                         name = '', )
                     ],
                 status = 'complete',
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 stale_age_seconds = 56
             )
         else:
@@ -52,7 +52,7 @@ class TestImportantEventCountriesResponse(unittest.TestCase):
                         name = '', )
                     ],
                 status = 'complete',
-                fetched_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                fetched_at = '',
                 stale_age_seconds = 56,
         )
         """

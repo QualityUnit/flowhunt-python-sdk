@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class CustomCostType(str, Enum):
     """
-    What kind of cost a custom entry is.  A closed vocabulary rather than free text, because these roll up into the cost-mix report: a category anyone can invent produces a chart with one bar per spelling. ``OTHER`` is the deliberate escape hatch, and a shop that finds itself using it constantly is telling us a category is missing.
+    What kind of cost a custom entry is.  A closed vocabulary rather than free text, because these roll up into the cost-mix report: a category anyone can invent produces a chart with one bar per spelling. ``other`` is the deliberate escape hatch, and a shop that finds itself using it constantly is telling us a category is missing.
     """
 
     """

@@ -38,11 +38,14 @@ class AmICitedAlertSettings(BaseModel):
     keyword_top10_enabled: Optional[StrictBool] = True
     keyword_min_impressions: Optional[Annotated[int, Field(le=1000000000, strict=True, ge=0)]] = 100
     keyword_tracked_only: Optional[StrictBool] = False
+    ai_clicks_drop_enabled: Optional[StrictBool] = True
+    min_previous_ai_clicks: Optional[Annotated[int, Field(le=1000000000, strict=True, ge=0)]] = 50
+    hourly_drop_enabled: Optional[StrictBool] = True
     data_health_enabled: Optional[StrictBool] = True
     channels: Optional[AmICitedAlertChannels] = None
     slack_integration_id: Optional[StrictStr] = None
     slack_channel_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = None
-    __properties: ClassVar[List[str]] = ["enabled", "clicks_drop_percent", "min_previous_clicks", "clicks_drop_scopes", "revenue_drop_percent", "revenue_comparison", "revenue_same_weekday_weeks", "keyword_top10_enabled", "keyword_min_impressions", "keyword_tracked_only", "data_health_enabled", "channels", "slack_integration_id", "slack_channel_id"]
+    __properties: ClassVar[List[str]] = ["enabled", "clicks_drop_percent", "min_previous_clicks", "clicks_drop_scopes", "revenue_drop_percent", "revenue_comparison", "revenue_same_weekday_weeks", "keyword_top10_enabled", "keyword_min_impressions", "keyword_tracked_only", "ai_clicks_drop_enabled", "min_previous_ai_clicks", "hourly_drop_enabled", "data_health_enabled", "channels", "slack_integration_id", "slack_channel_id"]
 
     @field_validator('clicks_drop_scopes')
     def clicks_drop_scopes_validate_enum(cls, value):
@@ -129,6 +132,9 @@ class AmICitedAlertSettings(BaseModel):
             "keyword_top10_enabled": obj.get("keyword_top10_enabled") if obj.get("keyword_top10_enabled") is not None else True,
             "keyword_min_impressions": obj.get("keyword_min_impressions") if obj.get("keyword_min_impressions") is not None else 100,
             "keyword_tracked_only": obj.get("keyword_tracked_only") if obj.get("keyword_tracked_only") is not None else False,
+            "ai_clicks_drop_enabled": obj.get("ai_clicks_drop_enabled") if obj.get("ai_clicks_drop_enabled") is not None else True,
+            "min_previous_ai_clicks": obj.get("min_previous_ai_clicks") if obj.get("min_previous_ai_clicks") is not None else 50,
+            "hourly_drop_enabled": obj.get("hourly_drop_enabled") if obj.get("hourly_drop_enabled") is not None else True,
             "data_health_enabled": obj.get("data_health_enabled") if obj.get("data_health_enabled") is not None else True,
             "channels": AmICitedAlertChannels.from_dict(obj["channels"]) if obj.get("channels") is not None else None,
             "slack_integration_id": obj.get("slack_integration_id"),

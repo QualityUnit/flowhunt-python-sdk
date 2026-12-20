@@ -694,7 +694,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AgentGridsApi(api_client)
     agent_grid_id = 'agent_grid_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | CSV file to import
+    file = None # bytearray | CSV file to import
 
     try:
         # Import CSV
@@ -714,7 +714,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **agent_grid_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**| CSV file to import | 
+ **file** | **bytearray**| CSV file to import | 
 
 ### Return type
 

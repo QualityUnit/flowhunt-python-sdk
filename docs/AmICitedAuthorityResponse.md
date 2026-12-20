@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **date_range** | [**AmICitedAuthorityDateRangeResponse**](AmICitedAuthorityDateRangeResponse.md) |  | 
 **comparison_date_range** | [**AmICitedAuthorityDateRangeResponse**](AmICitedAuthorityDateRangeResponse.md) |  | [optional] 
 **state** | [**AuthorityState**](AuthorityState.md) |  | 
-**last_refreshed_at** | **datetime** |  | [optional] 
+**last_refreshed_at** | **str** |  | [optional] 
 **items** | [**List[AmICitedAuthorityRowResponse]**](AmICitedAuthorityRowResponse.md) |  | [optional] 
 **total** | **int** |  | 
 **history** | [**List[AmICitedAuthorityHistoryPointResponse]**](AmICitedAuthorityHistoryPointResponse.md) |  | [optional] 

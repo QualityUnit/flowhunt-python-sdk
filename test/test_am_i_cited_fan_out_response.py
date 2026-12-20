@@ -38,7 +38,7 @@ class TestAmICitedFanOutResponse(unittest.TestCase):
                 prompt_id = '',
                 workspace_id = '',
                 domain_id = '',
-                generated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                generated_at = '',
                 count = 56,
                 queries = [
                     flowhunt.models.am_i_cited_fan_out_query_item.AmICitedFanOutQueryItem(

@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **final_verdict** | [**FinalVerdict**](FinalVerdict.md) |  | [optional] 
 **resolved_by_user_id** | **str** |  | [optional] 
 **resolved_reason** | **str** |  | [optional] 
-**resolved_at** | **datetime** |  | [optional] 
+**resolved_at** | **str** |  | [optional] 
 **resolved_evaluation_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 **latest_evaluation** | [**AnnotationEvaluationResponse**](AnnotationEvaluationResponse.md) |  | [optional] 
 
 ## Example

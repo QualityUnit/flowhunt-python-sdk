@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **truncated** | **bool** |  | [optional] [default to False]
 **sitemaps_failed** | **int** |  | [optional] [default to 0]
 **fetch_error** | **str** |  | [optional] 
-**next_recheck_at** | **datetime** |  | [optional] 
+**next_recheck_at** | **str** |  | [optional] 
 **can_recheck** | **bool** |  | [optional] [default to True]
 
 ## Example

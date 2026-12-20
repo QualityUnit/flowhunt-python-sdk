@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -29,9 +29,10 @@ class AmICitedPromptGenerateRequest(BaseModel):
     """ # noqa: E501
     url: Annotated[str, Field(min_length=1, strict=True, max_length=500)] = Field(description="Homepage URL to analyze")
     brand_name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional brand name hint")
-    max_suggestions: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = Field(default=5, description="How many prompts to generate")
+    max_suggestions: Optional[Annotated[int, Field(le=20, strict=True, ge=1)]] = Field(default=5, description="How many prompts to generate")
+    include_preview: Optional[StrictBool] = Field(default=True, description="Generate a sample answer")
     country: Optional[StrictStr] = Field(default=None, description="ISO alpha-2 tracking country the prompts will be asked from; omit to write them in the homepage's language")
-    __properties: ClassVar[List[str]] = ["url", "brand_name", "max_suggestions", "country"]
+    __properties: ClassVar[List[str]] = ["url", "brand_name", "max_suggestions", "include_preview", "country"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +88,7 @@ class AmICitedPromptGenerateRequest(BaseModel):
             "url": obj.get("url"),
             "brand_name": obj.get("brand_name"),
             "max_suggestions": obj.get("max_suggestions") if obj.get("max_suggestions") is not None else 5,
+            "include_preview": obj.get("include_preview") if obj.get("include_preview") is not None else True,
             "country": obj.get("country")
         })
         return _obj

@@ -42,7 +42,7 @@ class TestAmICitedRecentMention(unittest.TestCase):
                 domain_name = '',
                 title = '',
                 position = 56,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created_at = ''
             )
         else:
             return AmICitedRecentMention(
@@ -51,7 +51,7 @@ class TestAmICitedRecentMention(unittest.TestCase):
                 provider = '',
                 url = '',
                 domain_name = '',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
         )
         """
 

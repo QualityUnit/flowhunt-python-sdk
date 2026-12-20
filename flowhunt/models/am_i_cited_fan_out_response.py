@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_fan_out_query_item import AmICitedFanOutQueryItem
@@ -31,7 +30,7 @@ class AmICitedFanOutResponse(BaseModel):
     prompt_id: StrictStr
     workspace_id: StrictStr
     domain_id: StrictStr
-    generated_at: Optional[datetime] = None
+    generated_at: Optional[StrictStr] = None
     count: StrictInt
     queries: List[AmICitedFanOutQueryItem]
     __properties: ClassVar[List[str]] = ["prompt_id", "workspace_id", "domain_id", "generated_at", "count", "queries"]

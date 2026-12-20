@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **citations** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | 
 **tracked_prompts** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | 
 **missing_prompts** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | 
+**brand_mentions** | [**AmICitedKpiMetric**](AmICitedKpiMetric.md) |  | [optional] 
 
 ## Example
 

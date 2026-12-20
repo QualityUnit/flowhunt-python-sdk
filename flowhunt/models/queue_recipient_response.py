@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -32,7 +31,7 @@ class QueueRecipientResponse(BaseModel):
     name: Optional[StrictStr] = None
     pending_count: Optional[StrictInt] = 0
     frequency: Optional[StrictStr] = None
-    next_send_at: Optional[datetime] = None
+    next_send_at: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["user_id", "email", "name", "pending_count", "frequency", "next_send_at"]
 
     model_config = ConfigDict(

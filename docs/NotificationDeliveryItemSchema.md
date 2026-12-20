@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **event_types** | **List[str]** |  | 
 **title** | **str** |  | [optional] 
 **items** | **List[str]** |  | 
-**sent_at** | **datetime** |  | 
+**sent_at** | **str** |  | 
 
 ## Example
 

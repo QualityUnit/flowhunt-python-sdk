@@ -249,9 +249,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedSitemapFreshnessApi(api_client)
     domain_id = 'domain_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
-    days = 30 # int | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional) (default to 30)
+    days = 30 # int | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional) (default to 30)
     start_date = '2013-10-20' # date | First day (UTC) of a custom range; needs end_date (optional)
-    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
 
     try:
         # Get Freshness Hosts
@@ -271,9 +271,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domain_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
- **days** | **int**| Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | [optional] [default to 30]
+ **days** | **int**| Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | [optional] [default to 30]
  **start_date** | **date**| First day (UTC) of a custom range; needs end_date | [optional] 
- **end_date** | **date**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] 
+ **end_date** | **date**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] 
 
 ### Return type
 
@@ -519,9 +519,9 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedSitemapFreshnessApi(api_client)
     domain_id = 'domain_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
-    days = 30 # int | Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given (optional) (default to 30)
+    days = 30 # int | Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given (optional) (default to 30)
     start_date = '2013-10-20' # date | First day (UTC) of a custom range; needs end_date (optional)
-    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 365 days; overrides days (optional)
+    end_date = '2013-10-20' # date | Last day (UTC) of a custom range of at most 3660 days; overrides days (optional)
 
     try:
         # Get Freshness Timeline
@@ -541,9 +541,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domain_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
- **days** | **int**| Preset day range: one of 7, 30, 90; ignored when start_date and end_date are given | [optional] [default to 30]
+ **days** | **int**| Preset day range: one of 7, 30, 90, 365, 730; ignored when start_date and end_date are given | [optional] [default to 30]
  **start_date** | **date**| First day (UTC) of a custom range; needs end_date | [optional] 
- **end_date** | **date**| Last day (UTC) of a custom range of at most 365 days; overrides days | [optional] 
+ **end_date** | **date**| Last day (UTC) of a custom range of at most 3660 days; overrides days | [optional] 
 
 ### Return type
 

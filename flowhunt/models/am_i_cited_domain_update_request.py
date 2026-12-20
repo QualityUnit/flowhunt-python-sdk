@@ -32,7 +32,6 @@ class AmICitedDomainUpdateRequest(BaseModel):
     """ # noqa: E501
     homepage_url: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=500)]] = None
     brand_name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
-    is_active: Optional[StrictBool] = None
     sitemap_annotations_enabled: Optional[StrictBool] = None
     tags: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=40)]], Field(max_length=20)]] = None
     alert_settings: Optional[AmICitedAlertSettings] = None
@@ -40,7 +39,7 @@ class AmICitedDomainUpdateRequest(BaseModel):
     page_query_parameters: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=64)]], Field(max_length=200)]] = Field(default=None, description="This domain's own query-parameter names, on top of the built-in tracking list. Lower-cased and deduplicated on save.")
     trailing_slash_style: Optional[TrailingSlashStyle] = Field(default=None, description="Which of `/path` and `/path/` this domain's pages fold to. `auto` uses whichever form its own pages mostly take.")
     crawl_headers: Optional[Annotated[str, Field(strict=True, max_length=24000)]] = Field(default=None, description="Extra request headers every crawl of this domain sends, one `Name: value` per line — a Cloudflare (or other WAF) bypass header, or a custom `User-Agent` the WAF is configured to allow. Values are stored encrypted and returned only to callers allowed to update the domain; an empty string clears them.")
-    __properties: ClassVar[List[str]] = ["homepage_url", "brand_name", "is_active", "sitemap_annotations_enabled", "tags", "alert_settings", "page_query_mode", "page_query_parameters", "trailing_slash_style", "crawl_headers"]
+    __properties: ClassVar[List[str]] = ["homepage_url", "brand_name", "sitemap_annotations_enabled", "tags", "alert_settings", "page_query_mode", "page_query_parameters", "trailing_slash_style", "crawl_headers"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,7 +97,6 @@ class AmICitedDomainUpdateRequest(BaseModel):
         _obj = cls.model_validate({
             "homepage_url": obj.get("homepage_url"),
             "brand_name": obj.get("brand_name"),
-            "is_active": obj.get("is_active"),
             "sitemap_annotations_enabled": obj.get("sitemap_annotations_enabled"),
             "tags": obj.get("tags"),
             "alert_settings": AmICitedAlertSettings.from_dict(obj["alert_settings"]) if obj.get("alert_settings") is not None else None,

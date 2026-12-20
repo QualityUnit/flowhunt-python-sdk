@@ -82,6 +82,13 @@ class TestAmICitedUptimeApi(unittest.TestCase):
         """
         pass
 
+    def test_enable_heartbeat_badge(self) -> None:
+        """Test case for enable_heartbeat_badge
+
+        Enable Heartbeat Badge
+        """
+        pass
+
     def test_enable_uptime_badge(self) -> None:
         """Test case for enable_uptime_badge
 
@@ -208,6 +215,27 @@ class TestAmICitedUptimeApi(unittest.TestCase):
         """
         pass
 
+    def test_heartbeat_badge_chart24h(self) -> None:
+        """Test case for heartbeat_badge_chart24h
+
+        Heartbeat Badge Chart 24H
+        """
+        pass
+
+    def test_heartbeat_badge_chart90d(self) -> None:
+        """Test case for heartbeat_badge_chart90d
+
+        Heartbeat Badge Chart 90D
+        """
+        pass
+
+    def test_heartbeat_badge_widget(self) -> None:
+        """Test case for heartbeat_badge_widget
+
+        Heartbeat Badge Widget
+        """
+        pass
+
     def test_heartbeat_chart24h(self) -> None:
         """Test case for heartbeat_chart24h
 
@@ -289,6 +317,13 @@ class TestAmICitedUptimeApi(unittest.TestCase):
         """Test case for resume_uptime_monitor
 
         Resume Uptime Monitor
+        """
+        pass
+
+    def test_revoke_heartbeat_badge(self) -> None:
+        """Test case for revoke_heartbeat_badge
+
+        Revoke Heartbeat Badge
         """
         pass
 

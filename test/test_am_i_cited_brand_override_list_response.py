@@ -44,7 +44,7 @@ class TestAmICitedBrandOverrideListResponse(unittest.TestCase):
                         action = 'merge', 
                         target_name = '', 
                         target_normalized = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
                 total = 56
             )
@@ -59,7 +59,7 @@ class TestAmICitedBrandOverrideListResponse(unittest.TestCase):
                         action = 'merge', 
                         target_name = '', 
                         target_normalized = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
                 total = 56,
         )

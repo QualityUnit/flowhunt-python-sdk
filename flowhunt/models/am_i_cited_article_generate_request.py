@@ -34,8 +34,9 @@ class AmICitedArticleGenerateRequest(BaseModel):
     tag_id: Optional[StrictStr] = Field(default=None, description="Optional workspace tag (category) for the article")
     custom_instructions: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="Free-text instruction prepended to the AI agent flow input (max 1000 chars)")
     flow_id: Optional[StrictStr] = Field(default=None, description="Workspace flow ID to use as the generation flow. Required when content_type == 'custom'; ignored otherwise.")
+    post_type_id: Optional[StrictStr] = Field(default=None, description="Brand Book section id (kind post_types) to write. Required when content_type == 'post_type'; ignored otherwise.")
     content_score_id: Optional[StrictStr] = Field(default=None, description="A finished content score on this domain whose report the AI agent writes from: its fixes, missing terms and sections, and questions.")
-    __properties: ClassVar[List[str]] = ["domain_id", "content_type", "language", "prompt_ids", "tag_id", "custom_instructions", "flow_id", "content_score_id"]
+    __properties: ClassVar[List[str]] = ["domain_id", "content_type", "language", "prompt_ids", "tag_id", "custom_instructions", "flow_id", "post_type_id", "content_score_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,6 +96,7 @@ class AmICitedArticleGenerateRequest(BaseModel):
             "tag_id": obj.get("tag_id"),
             "custom_instructions": obj.get("custom_instructions"),
             "flow_id": obj.get("flow_id"),
+            "post_type_id": obj.get("post_type_id"),
             "content_score_id": obj.get("content_score_id")
         })
         return _obj

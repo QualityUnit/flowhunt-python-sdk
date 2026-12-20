@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **covered_to** | **date** |  | [optional] 
 **pending_from** | **date** |  | [optional] 
 **pending_to** | **date** |  | [optional] 
-**last_run_at** | **datetime** |  | [optional] 
-**last_success_at** | **datetime** |  | [optional] 
+**last_run_at** | **str** |  | [optional] 
+**last_success_at** | **str** |  | [optional] 
 
 ## Example
 

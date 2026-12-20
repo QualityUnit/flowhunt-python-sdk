@@ -1108,7 +1108,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = flowhunt.DocumentsApi(api_client)
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
     cat_id = 'cat_id_example' # str |  (optional)
 
     try:
@@ -1128,7 +1128,7 @@ with flowhunt.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
  **cat_id** | **str**|  | [optional] 
 
 ### Return type
@@ -1814,7 +1814,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.DocumentsApi(api_client)
     cat_id = 'cat_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | 
-    file = 'file_example' # str | 
+    file = None # bytearray | 
 
     try:
         # Upload Memory Document
@@ -1834,7 +1834,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cat_id** | **str**|  | 
  **workspace_id** | **str**|  | 
- **file** | **str**|  | 
+ **file** | **bytearray**|  | 
 
 ### Return type
 

@@ -20,6 +20,7 @@ from pydantic import Field, StrictStr
 from typing_extensions import Annotated
 from flowhunt.models.branding_response import BrandingResponse
 from flowhunt.models.branding_update_request import BrandingUpdateRequest
+from flowhunt.models.public_branding_response import PublicBrandingResponse
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -589,7 +590,7 @@ class DefaultApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> BrandingResponse:
+    ) -> PublicBrandingResponse:
         """Get Public Branding
 
         Get branding by custom domain (public, no auth required).
@@ -627,7 +628,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BrandingResponse",
+            '200': "PublicBrandingResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -657,7 +658,7 @@ class DefaultApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[BrandingResponse]:
+    ) -> ApiResponse[PublicBrandingResponse]:
         """Get Public Branding
 
         Get branding by custom domain (public, no auth required).
@@ -695,7 +696,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BrandingResponse",
+            '200': "PublicBrandingResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -763,7 +764,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BrandingResponse",
+            '200': "PublicBrandingResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

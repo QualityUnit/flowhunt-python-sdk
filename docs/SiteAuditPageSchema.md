@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **in_sitemap** | **str** |  | [optional] [default to 'yes']
 **organic_rank** | **int** |  | [optional] 
 **link_equity_gap** | **int** |  | [optional] 
-**fetched_at** | **datetime** |  | 
+**fetched_at** | **str** |  | 
 **response_ms** | **int** |  | [optional] 
 **bytes** | **int** |  | [optional] 
 **content_type** | **str** |  | [optional] 

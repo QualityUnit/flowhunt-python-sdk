@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_alert_settings import AmICitedAlertSettings
@@ -40,18 +39,17 @@ class AmICitedDomainResponse(BaseModel):
     alert_settings: Optional[AmICitedAlertSettings] = None
     cms_source: Optional[StrictStr] = None
     cms_mcp_connector_ids: Optional[List[StrictStr]] = None
-    is_active: StrictBool
     sitemap_annotations_enabled: StrictBool
     page_query_mode: PageQueryMode
     page_query_parameters: List[StrictStr]
     trailing_slash_style: TrailingSlashStyle
     trailing_slash_resolved: Optional[TrailingSlashStyle] = None
-    credit_blocked_at: Optional[datetime] = None
+    credit_blocked_at: Optional[StrictStr] = None
     crawl_header_names: Optional[List[StrictStr]] = None
     crawl_headers: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["domain_id", "workspace_id", "domain_hash", "domain_name", "homepage_url", "brand_name", "tags", "alert_settings", "cms_source", "cms_mcp_connector_ids", "is_active", "sitemap_annotations_enabled", "page_query_mode", "page_query_parameters", "trailing_slash_style", "trailing_slash_resolved", "credit_blocked_at", "crawl_header_names", "crawl_headers", "created_at", "updated_at"]
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["domain_id", "workspace_id", "domain_hash", "domain_name", "homepage_url", "brand_name", "tags", "alert_settings", "cms_source", "cms_mcp_connector_ids", "sitemap_annotations_enabled", "page_query_mode", "page_query_parameters", "trailing_slash_style", "trailing_slash_resolved", "credit_blocked_at", "crawl_header_names", "crawl_headers", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -117,7 +115,6 @@ class AmICitedDomainResponse(BaseModel):
             "alert_settings": AmICitedAlertSettings.from_dict(obj["alert_settings"]) if obj.get("alert_settings") is not None else None,
             "cms_source": obj.get("cms_source"),
             "cms_mcp_connector_ids": obj.get("cms_mcp_connector_ids"),
-            "is_active": obj.get("is_active"),
             "sitemap_annotations_enabled": obj.get("sitemap_annotations_enabled"),
             "page_query_mode": obj.get("page_query_mode"),
             "page_query_parameters": obj.get("page_query_parameters"),

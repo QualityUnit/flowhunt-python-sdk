@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import date, datetime
+from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.annotation_category import AnnotationCategory
@@ -36,20 +36,20 @@ class AnnotationSummaryResponse(BaseModel):
     note: StrictStr
     category: AnnotationCategory
     source_key: Optional[StrictStr] = None
-    event_at: datetime
+    event_at: StrictStr
     scope_type: AnnotationScopeType
     scope_value: StrictStr
     production_cost_micros: Optional[StrictInt] = None
     cost_currency_code: Optional[StrictStr] = None
     created_by_user_id: Optional[StrictStr] = None
     created_by_name: Optional[StrictStr] = None
-    closed_at: Optional[datetime] = None
+    closed_at: Optional[StrictStr] = None
     closed_verdict: Optional[AnnotationClosureVerdict] = None
     closed_reason: Optional[StrictStr] = None
     closed_by_name: Optional[StrictStr] = None
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    deleted_at: Optional[StrictStr] = None
     outcome: AnnotationOutcome
     next_evaluate_on: Optional[date] = None
     checkpoint_count: Optional[StrictInt] = 0

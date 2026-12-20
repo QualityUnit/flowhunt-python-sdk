@@ -54,7 +54,7 @@ class TestAmICitedSourceDetailResponse(unittest.TestCase):
                         prompt_ids = [
                             ''
                             ], 
-                        last = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        last = '', )
                     ],
                 responses = [
                     flowhunt.models.am_i_cited_source_detail_response_row.AmICitedSourceDetailResponseRow(
@@ -65,7 +65,7 @@ class TestAmICitedSourceDetailResponse(unittest.TestCase):
                         url = '', 
                         path = '', 
                         title = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
                 prompt_ids = [
                     ''
@@ -92,7 +92,7 @@ class TestAmICitedSourceDetailResponse(unittest.TestCase):
                         prompt_ids = [
                             ''
                             ], 
-                        last = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        last = '', )
                     ],
                 responses = [
                     flowhunt.models.am_i_cited_source_detail_response_row.AmICitedSourceDetailResponseRow(
@@ -103,7 +103,7 @@ class TestAmICitedSourceDetailResponse(unittest.TestCase):
                         url = '', 
                         path = '', 
                         title = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', )
                     ],
         )
         """

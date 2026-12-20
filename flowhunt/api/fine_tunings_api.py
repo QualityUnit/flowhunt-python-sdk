@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
-from typing import Any
+from pydantic import StrictBytes, StrictStr
+from typing import Any, Tuple, Union
 from flowhunt.models.completed import Completed
 from flowhunt.models.ft_type import FTType
 from flowhunt.models.file_upload_response import FileUploadResponse
@@ -2379,7 +2379,7 @@ class FineTuningsApi:
         self,
         ft_type: FTType,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2401,7 +2401,7 @@ class FineTuningsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2454,7 +2454,7 @@ class FineTuningsApi:
         self,
         ft_type: FTType,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2476,7 +2476,7 @@ class FineTuningsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2529,7 +2529,7 @@ class FineTuningsApi:
         self,
         ft_type: FTType,
         workspace_id: StrictStr,
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2551,7 +2551,7 @@ class FineTuningsApi:
         :param workspace_id: (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2631,7 +2631,7 @@ class FineTuningsApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 

@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **amicited_integrations** | [**List[AmICitedOnboardingIntegration]**](AmICitedOnboardingIntegration.md) | Integrations the user asked for in the AmICited wizard. | [optional] 
 **aistudio_integrations** | [**List[AIStudioOnboardingIntegration]**](AIStudioOnboardingIntegration.md) | Systems the user asked their chatbot to reach in the AI Studio wizard. | [optional] 
 **aistudio_completed** | **bool** | Whether the user finished the AI Studio chatbot wizard. | [optional] [default to False]
+**phone_number** | **str** | Phone number the user gave during onboarding, if any. | [optional] 
+**acquisition_channel** | [**AcquisitionChannel**](AcquisitionChannel.md) | The user&#39;s answer to \&quot;How did you find us?\&quot; as a code (X, I, G, A, R or O), if any. | [optional] 
+**acquisition_channel_other** | **str** | Free-text \&quot;How did you find us?\&quot; answer given with code O. | [optional] 
 
 ## Example
 

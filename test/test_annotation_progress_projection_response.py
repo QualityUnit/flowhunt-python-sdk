@@ -36,19 +36,19 @@ class TestAnnotationProgressProjectionResponse(unittest.TestCase):
         if include_optional:
             return AnnotationProgressProjectionResponse(
                 method = 'linear_trend_v1',
-                projected_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                confidence_low = ERROR_TO_EXAMPLE_VALUE,
-                confidence_high = ERROR_TO_EXAMPLE_VALUE,
-                probability_meets_target = ERROR_TO_EXAMPLE_VALUE,
+                projected_delta_percent = '',
+                confidence_low = '',
+                confidence_high = '',
+                probability_meets_target = '',
                 sample_days = 56
             )
         else:
             return AnnotationProgressProjectionResponse(
                 method = 'linear_trend_v1',
-                projected_delta_percent = ERROR_TO_EXAMPLE_VALUE,
-                confidence_low = ERROR_TO_EXAMPLE_VALUE,
-                confidence_high = ERROR_TO_EXAMPLE_VALUE,
-                probability_meets_target = ERROR_TO_EXAMPLE_VALUE,
+                projected_delta_percent = '',
+                confidence_low = '',
+                confidence_high = '',
+                probability_meets_target = '',
                 sample_days = 56,
         )
         """

@@ -59,9 +59,9 @@ class TestMmmModelResponse(unittest.TestCase):
                 history_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 history_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 channel_count = 0.0,
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                last_trained_at = '',
+                updated_at = '',
                 channel_mapping = [
                     flowhunt.models.mmm_channel_mapping.MmmChannelMapping(
                         channel = '0', 
@@ -87,7 +87,7 @@ class TestMmmModelResponse(unittest.TestCase):
                     ],
                 readiness = flowhunt.models.mmm_readiness_response.MmmReadinessResponse(
                     status = '', 
-                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    checked_at = '', 
                     dataset_fingerprint = '', 
                     weeks = 56, 
                     issues = [
@@ -111,7 +111,7 @@ class TestMmmModelResponse(unittest.TestCase):
                     version = 56, 
                     status = '', 
                     dataset_fingerprint = '', 
-                    trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    trained_at = '', 
                     result = flowhunt.models.mmm_model_result.MmmModelResult(
                         schema_version = 56, 
                         engine = 'google-meridian', 
@@ -249,8 +249,8 @@ class TestMmmModelResponse(unittest.TestCase):
                 current_version_id = '',
                 history_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 history_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                created_at = '',
+                updated_at = '',
                 channel_mapping = [
                     flowhunt.models.mmm_channel_mapping.MmmChannelMapping(
                         channel = '0', 
@@ -276,7 +276,7 @@ class TestMmmModelResponse(unittest.TestCase):
                     ],
                 readiness = flowhunt.models.mmm_readiness_response.MmmReadinessResponse(
                     status = '', 
-                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    checked_at = '', 
                     dataset_fingerprint = '', 
                     weeks = 56, 
                     issues = [
@@ -300,7 +300,7 @@ class TestMmmModelResponse(unittest.TestCase):
                     version = 56, 
                     status = '', 
                     dataset_fingerprint = '', 
-                    trained_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    trained_at = '', 
                     result = flowhunt.models.mmm_model_result.MmmModelResult(
                         schema_version = 56, 
                         engine = 'google-meridian', 

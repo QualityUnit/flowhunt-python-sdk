@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.acquisition_channel import AcquisitionChannel
 from flowhunt.models.ai_studio_onboarding_integration import AIStudioOnboardingIntegration
 from flowhunt.models.am_i_cited_onboarding_integration import AmICitedOnboardingIntegration
 from flowhunt.models.onboarding_primary_goal import OnboardingPrimaryGoal
@@ -35,7 +36,10 @@ class OnboardingStateResponse(BaseModel):
     amicited_integrations: Optional[List[AmICitedOnboardingIntegration]] = Field(default=None, description="Integrations the user asked for in the AmICited wizard.")
     aistudio_integrations: Optional[List[AIStudioOnboardingIntegration]] = Field(default=None, description="Systems the user asked their chatbot to reach in the AI Studio wizard.")
     aistudio_completed: Optional[StrictBool] = Field(default=False, description="Whether the user finished the AI Studio chatbot wizard.")
-    __properties: ClassVar[List[str]] = ["completed", "primary_goal", "completed_at", "amicited_integrations", "aistudio_integrations", "aistudio_completed"]
+    phone_number: Optional[StrictStr] = Field(default=None, description="Phone number the user gave during onboarding, if any.")
+    acquisition_channel: Optional[AcquisitionChannel] = Field(default=None, description="The user's answer to \"How did you find us?\" as a code (X, I, G, A, R or O), if any.")
+    acquisition_channel_other: Optional[StrictStr] = Field(default=None, description="Free-text \"How did you find us?\" answer given with code O.")
+    __properties: ClassVar[List[str]] = ["completed", "primary_goal", "completed_at", "amicited_integrations", "aistudio_integrations", "aistudio_completed", "phone_number", "acquisition_channel", "acquisition_channel_other"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +97,10 @@ class OnboardingStateResponse(BaseModel):
             "completed_at": obj.get("completed_at"),
             "amicited_integrations": obj.get("amicited_integrations"),
             "aistudio_integrations": obj.get("aistudio_integrations"),
-            "aistudio_completed": obj.get("aistudio_completed") if obj.get("aistudio_completed") is not None else False
+            "aistudio_completed": obj.get("aistudio_completed") if obj.get("aistudio_completed") is not None else False,
+            "phone_number": obj.get("phone_number"),
+            "acquisition_channel": obj.get("acquisition_channel"),
+            "acquisition_channel_other": obj.get("acquisition_channel_other")
         })
         return _obj
 

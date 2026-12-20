@@ -7,6 +7,7 @@ A single host's value series for the prompt trend chart.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **label** | **str** |  | 
+**domain** | **str** |  | [optional] 
 **is_you** | **bool** |  | 
 **data** | **List[float]** |  | 
 

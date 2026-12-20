@@ -12,9 +12,9 @@ Name | Type | Description | Notes
 **run_id** | **str** |  | [optional] 
 **strategy** | **str** |  | 
 **status** | **str** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
-**expires_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
+**expires_at** | **str** |  | 
 **urls_available** | **int** |  | 
 **directories_available** | **int** |  | 
 **directories_sampled** | **int** |  | 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **urls_completed** | **int** |  | 
 **urls_failed** | **int** |  | 
 **error** | **str** |  | [optional] 
-**archived_at** | **datetime** |  | [optional] 
+**archived_at** | **str** |  | [optional] 
 **archive_error** | **str** |  | [optional] 
 **pages** | [**List[LighthousePageReport]**](LighthousePageReport.md) |  | 
 

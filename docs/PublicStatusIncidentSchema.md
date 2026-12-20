@@ -6,8 +6,8 @@ One public incident timeline entry without internals.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**started_at** | **datetime** |  | 
-**resolved_at** | **datetime** |  | [optional] 
+**started_at** | **str** |  | 
+**resolved_at** | **str** |  | [optional] 
 **duration_seconds** | **int** |  | 
 **affected_monitor_label** | **str** |  | 
 

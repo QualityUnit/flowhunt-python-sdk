@@ -17,9 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from flowhunt.models.am_i_cited_article_post_type import AmICitedArticlePostType
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -42,11 +42,12 @@ class AmICitedArticleResponse(BaseModel):
     word_count: Optional[StrictInt] = None
     tag_id: Optional[StrictStr] = None
     generation_settings: Optional[Dict[str, Any]] = None
+    post_type: Optional[AmICitedArticlePostType] = None
     public_share_id: Optional[StrictStr] = None
-    public_share_consent_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["article_id", "domain_id", "title", "language", "content_type", "status", "content_md", "meta_description", "featured_image_url", "custom_instructions", "error_message", "geo_score", "word_count", "tag_id", "generation_settings", "public_share_id", "public_share_consent_at", "created_at", "updated_at"]
+    public_share_consent_at: Optional[StrictStr] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["article_id", "domain_id", "title", "language", "content_type", "status", "content_md", "meta_description", "featured_image_url", "custom_instructions", "error_message", "geo_score", "word_count", "tag_id", "generation_settings", "post_type", "public_share_id", "public_share_consent_at", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +88,9 @@ class AmICitedArticleResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of post_type
+        if self.post_type:
+            _dict['post_type'] = self.post_type.to_dict()
         return _dict
 
     @classmethod
@@ -114,6 +118,7 @@ class AmICitedArticleResponse(BaseModel):
             "word_count": obj.get("word_count"),
             "tag_id": obj.get("tag_id"),
             "generation_settings": obj.get("generation_settings"),
+            "post_type": AmICitedArticlePostType.from_dict(obj["post_type"]) if obj.get("post_type") is not None else None,
             "public_share_id": obj.get("public_share_id"),
             "public_share_consent_at": obj.get("public_share_consent_at"),
             "created_at": obj.get("created_at"),

@@ -11,9 +11,11 @@ Name | Type | Description | Notes
 **client_name** | **str** |  | 
 **dynamically_registered** | **bool** |  | 
 **scope** | **str** |  | 
-**connected_at** | **datetime** |  | 
-**last_refreshed_at** | **datetime** |  | 
-**expires_at** | **datetime** |  | 
+**connected_at** | **str** |  | 
+**last_refreshed_at** | **str** |  | 
+**expires_at** | **str** |  | 
+**shared_with_other_workspaces** | **bool** |  | 
+**revoke_ends_connection** | **bool** |  | 
 
 ## Example
 

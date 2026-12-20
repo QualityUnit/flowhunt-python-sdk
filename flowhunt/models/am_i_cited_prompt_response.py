@@ -17,8 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from flowhunt.models.am_i_cited_prompt_schedule import AmICitedPromptSchedule
 from flowhunt.models.am_i_cited_prompt_status import AmICitedPromptStatus
@@ -38,20 +37,31 @@ class AmICitedPromptResponse(BaseModel):
     content: StrictStr
     country: Optional[StrictStr] = None
     status: AmICitedPromptStatus
-    status_timestamp: datetime
+    status_timestamp: StrictStr
     schedule: AmICitedPromptSchedule
     semantic_map_enabled: Optional[StrictBool] = False
     providers: Optional[List[StrictStr]] = None
+    collector: Optional[StrictStr] = Field(default=None, description="'desktop' when AmICited Desktop checks this prompt on the user's computer and the cloud never runs it; null for a cloud prompt.")
     search_volume: Optional[StrictInt] = None
     freshness_sensitivity: Optional[StrictInt] = None
     freshness_sensitivity_evidence: Optional[FreshnessSensitivityEvidenceResponse] = None
     web_vitals_sensitivity: Optional[WebVitalsSensitivityResponse] = None
     cpc: Optional[Union[StrictFloat, StrictInt]] = None
     competition: Optional[Union[StrictFloat, StrictInt]] = None
-    volume_fetched_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["prompt_id", "workspace_id", "domain_id", "tag_id", "content", "country", "status", "status_timestamp", "schedule", "semantic_map_enabled", "providers", "search_volume", "freshness_sensitivity", "freshness_sensitivity_evidence", "web_vitals_sensitivity", "cpc", "competition", "volume_fetched_at", "created_at", "updated_at"]
+    volume_fetched_at: Optional[StrictStr] = None
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["prompt_id", "workspace_id", "domain_id", "tag_id", "content", "country", "status", "status_timestamp", "schedule", "semantic_map_enabled", "providers", "collector", "search_volume", "freshness_sensitivity", "freshness_sensitivity_evidence", "web_vitals_sensitivity", "cpc", "competition", "volume_fetched_at", "created_at", "updated_at"]
+
+    @field_validator('collector')
+    def collector_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['desktop']):
+            raise ValueError("must be one of enum values ('desktop')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -121,6 +131,7 @@ class AmICitedPromptResponse(BaseModel):
             "schedule": obj.get("schedule"),
             "semantic_map_enabled": obj.get("semantic_map_enabled") if obj.get("semantic_map_enabled") is not None else False,
             "providers": obj.get("providers"),
+            "collector": obj.get("collector"),
             "search_volume": obj.get("search_volume"),
             "freshness_sensitivity": obj.get("freshness_sensitivity"),
             "freshness_sensitivity_evidence": FreshnessSensitivityEvidenceResponse.from_dict(obj["freshness_sensitivity_evidence"]) if obj.get("freshness_sensitivity_evidence") is not None else None,

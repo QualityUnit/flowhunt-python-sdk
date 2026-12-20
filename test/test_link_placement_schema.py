@@ -44,8 +44,8 @@ class TestLinkPlacementSchema(unittest.TestCase):
                 rule_ids = [
                     ''
                     ],
-                last_applied_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                last_removed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                last_applied_at = '',
+                last_removed_at = '',
                 last_error = ''
             )
         else:

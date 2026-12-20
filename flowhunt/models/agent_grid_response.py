@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.agent_grid_field_response import AgentGridFieldResponse
@@ -34,8 +33,8 @@ class AgentGridResponse(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Description of the Flow Table")
     schema_fields: List[AgentGridFieldResponse] = Field(description="List of fields defining the table schema")
     semantic_search_enabled: StrictBool = Field(description="Whether semantic search is enabled")
-    created_at: datetime = Field(description="Creation timestamp")
-    updated_at: datetime = Field(description="Last update timestamp")
+    created_at: StrictStr = Field(description="Creation timestamp")
+    updated_at: StrictStr = Field(description="Last update timestamp")
     row_count: Optional[StrictInt] = Field(default=None, description="Live row count in the grid's index. Populated on the single-grid detail response; ``None`` on list responses where the extra ES count-per-grid would be too expensive.")
     free_row_allowance: Optional[StrictInt] = Field(default=None, description="Rows included with the grid at no cost. Every row above this incurs the monthly per-row overage rate.")
     projected_monthly_overage_credits: Optional[StrictInt] = Field(default=None, description="Credits the current row count would cost in a full billing month at the current per-row overage rate. Zero for grids at or below the free allowance.")

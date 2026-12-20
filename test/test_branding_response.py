@@ -39,7 +39,6 @@ class TestBrandingResponse(unittest.TestCase):
                 brand_avatar_url = '',
                 dashboard_primary_color = '',
                 dashboard_secondary_color = '',
-                show_ads_ai = True,
                 show_photomatic_ai = True,
                 show_ai_factory = True,
                 show_amicited = True,

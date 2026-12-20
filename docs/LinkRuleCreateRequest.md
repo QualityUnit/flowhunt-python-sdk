@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **destination_url** | **str** |  | 
 **priority** | **int** |  | [optional] 
 **locale** | **str** |  | [optional] 
+**url_pattern** | **str** | Optional regular expression; when set, this rule only links on pages whose full URL matches it (e.g. &#39;/blog/&#39;). Empty means every page. | [optional] 
 **case_sensitive** | **bool** |  | [optional] [default to False]
 **tag_id** | **str** |  | [optional] 
 

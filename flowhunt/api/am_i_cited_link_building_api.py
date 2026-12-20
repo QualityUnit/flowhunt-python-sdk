@@ -17,14 +17,18 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import date
-from pydantic import Field, StrictStr
-from typing import List, Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
+from flowhunt.models.app_presentation_schemas_responses_amicited_link_building_link_suggestion_schema import AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema
 from flowhunt.models.completed import Completed
 from flowhunt.models.link_building_settings_response import LinkBuildingSettingsResponse
 from flowhunt.models.link_building_settings_update_request import LinkBuildingSettingsUpdateRequest
 from flowhunt.models.link_locales_response import LinkLocalesResponse
+from flowhunt.models.link_page_refresh_request import LinkPageRefreshRequest
+from flowhunt.models.link_page_refresh_response import LinkPageRefreshResponse
 from flowhunt.models.link_placement_list_response import LinkPlacementListResponse
+from flowhunt.models.link_placement_sort import LinkPlacementSort
 from flowhunt.models.link_preview_response import LinkPreviewResponse
 from flowhunt.models.link_rule_bulk_ids_request import LinkRuleBulkIdsRequest
 from flowhunt.models.link_rule_bulk_locale_request import LinkRuleBulkLocaleRequest
@@ -44,7 +48,7 @@ from flowhunt.models.link_run_sort import LinkRunSort
 from flowhunt.models.link_suggestion_bulk_enabled_request import LinkSuggestionBulkEnabledRequest
 from flowhunt.models.link_suggestion_bulk_result_response import LinkSuggestionBulkResultResponse
 from flowhunt.models.link_suggestion_list_response import LinkSuggestionListResponse
-from flowhunt.models.link_suggestion_schema import LinkSuggestionSchema
+from flowhunt.models.link_suggestion_sort import LinkSuggestionSort
 
 from flowhunt.api_client import ApiClient, RequestSerialized
 from flowhunt.api_response import ApiResponse
@@ -1281,7 +1285,7 @@ class AmICitedLinkBuildingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> LinkSuggestionSchema:
+    ) -> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema:
         """Disable Suggestion
 
         Take one suggestion out of the next apply run without deleting it.
@@ -1325,7 +1329,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1357,7 +1361,7 @@ class AmICitedLinkBuildingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[LinkSuggestionSchema]:
+    ) -> ApiResponse[AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema]:
         """Disable Suggestion
 
         Take one suggestion out of the next apply run without deleting it.
@@ -1401,7 +1405,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1477,7 +1481,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1578,7 +1582,7 @@ class AmICitedLinkBuildingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> LinkSuggestionSchema:
+    ) -> AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema:
         """Enable Suggestion
 
         Turn one suggestion back on before the next apply run.
@@ -1622,7 +1626,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1654,7 +1658,7 @@ class AmICitedLinkBuildingApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[LinkSuggestionSchema]:
+    ) -> ApiResponse[AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema]:
         """Enable Suggestion
 
         Turn one suggestion back on before the next apply run.
@@ -1698,7 +1702,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1774,7 +1778,7 @@ class AmICitedLinkBuildingApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LinkSuggestionSchema",
+            '200': "AppPresentationSchemasResponsesAmicitedLinkBuildingLinkSuggestionSchema",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1864,6 +1868,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1891,6 +1897,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -1922,6 +1932,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -1952,6 +1964,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -1979,6 +1993,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -2010,6 +2028,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -2040,6 +2060,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -2067,6 +2089,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -2098,6 +2124,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -2123,6 +2151,8 @@ class AmICitedLinkBuildingApi:
         workspace_id,
         filter,
         rule_id,
+        sort,
+        sort_order,
         page,
         page_size,
         _request_auth,
@@ -2161,6 +2191,14 @@ class AmICitedLinkBuildingApi:
         if rule_id is not None:
             
             _query_params.append(('rule_id', rule_id))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort.value))
+            
+        if sort_order is not None:
+            
+            _query_params.append(('sort_order', sort_order.value))
             
         if page is not None:
             
@@ -3003,6 +3041,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3030,6 +3070,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -3061,6 +3105,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -3091,6 +3137,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3118,6 +3166,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -3149,6 +3201,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -3179,6 +3233,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -3206,6 +3262,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -3237,6 +3297,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -3262,6 +3324,8 @@ class AmICitedLinkBuildingApi:
         workspace_id,
         filter,
         rule_id,
+        sort,
+        sort_order,
         page,
         page_size,
         _request_auth,
@@ -3300,6 +3364,14 @@ class AmICitedLinkBuildingApi:
         if rule_id is not None:
             
             _query_params.append(('rule_id', rule_id))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort.value))
+            
+        if sort_order is not None:
+            
+            _query_params.append(('sort_order', sort_order.value))
             
         if page is not None:
             
@@ -4495,7 +4567,7 @@ class AmICitedLinkBuildingApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4518,7 +4590,7 @@ class AmICitedLinkBuildingApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4571,7 +4643,7 @@ class AmICitedLinkBuildingApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4594,7 +4666,7 @@ class AmICitedLinkBuildingApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4647,7 +4719,7 @@ class AmICitedLinkBuildingApi:
         self,
         domain_id: StrictStr,
         workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
-        file: StrictStr,
+        file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4670,7 +4742,7 @@ class AmICitedLinkBuildingApi:
         :param workspace_id: Workspace scope (required)
         :type workspace_id: str
         :param file: (required)
-        :type file: str
+        :type file: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4750,7 +4822,7 @@ class AmICitedLinkBuildingApi:
         # process the header parameters
         # process the form parameters
         if file is not None:
-            _form_params.append(('file', file))
+            _files['file'] = file
         # process the body parameter
 
 
@@ -5089,6 +5161,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5116,6 +5190,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -5147,6 +5225,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -5177,6 +5257,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5204,6 +5286,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -5235,6 +5321,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -5265,6 +5353,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkPlacementSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -5292,6 +5382,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkPlacementSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -5323,6 +5417,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -5348,6 +5444,8 @@ class AmICitedLinkBuildingApi:
         workspace_id,
         filter,
         rule_id,
+        sort,
+        sort_order,
         page,
         page_size,
         _request_auth,
@@ -5386,6 +5484,14 @@ class AmICitedLinkBuildingApi:
         if rule_id is not None:
             
             _query_params.append(('rule_id', rule_id))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort.value))
+            
+        if sort_order is not None:
+            
+            _query_params.append(('sort_order', sort_order.value))
             
         if page is not None:
             
@@ -6228,6 +6334,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -6255,6 +6363,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -6286,6 +6398,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -6316,6 +6430,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -6343,6 +6459,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -6374,6 +6494,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -6404,6 +6526,8 @@ class AmICitedLinkBuildingApi:
         workspace_id: StrictStr,
         filter: Optional[Annotated[List[StrictStr], Field(max_length=500)]] = None,
         rule_id: Optional[StrictStr] = None,
+        sort: Optional[LinkSuggestionSort] = None,
+        sort_order: Optional[LinkRuleSortOrder] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -6431,6 +6555,10 @@ class AmICitedLinkBuildingApi:
         :type filter: List[str]
         :param rule_id:
         :type rule_id: str
+        :param sort:
+        :type sort: LinkSuggestionSort
+        :param sort_order:
+        :type sort_order: LinkRuleSortOrder
         :param page:
         :type page: int
         :param page_size:
@@ -6462,6 +6590,8 @@ class AmICitedLinkBuildingApi:
             workspace_id=workspace_id,
             filter=filter,
             rule_id=rule_id,
+            sort=sort,
+            sort_order=sort_order,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -6487,6 +6617,8 @@ class AmICitedLinkBuildingApi:
         workspace_id,
         filter,
         rule_id,
+        sort,
+        sort_order,
         page,
         page_size,
         _request_auth,
@@ -6525,6 +6657,14 @@ class AmICitedLinkBuildingApi:
         if rule_id is not None:
             
             _query_params.append(('rule_id', rule_id))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort.value))
+            
+        if sort_order is not None:
+            
+            _query_params.append(('sort_order', sort_order.value))
             
         if page is not None:
             
@@ -7153,6 +7293,316 @@ class AmICitedLinkBuildingApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v2/amicited/domains/{domain_id}/link-building/suggestions/preview',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def refresh_page_suggestions(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        link_page_refresh_request: LinkPageRefreshRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LinkPageRefreshResponse:
+        """Refresh Page Suggestions
+
+        Queue one explicit page-scoped suggestion regeneration.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param link_page_refresh_request: (required)
+        :type link_page_refresh_request: LinkPageRefreshRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._refresh_page_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            link_page_refresh_request=link_page_refresh_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LinkPageRefreshResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def refresh_page_suggestions_with_http_info(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        link_page_refresh_request: LinkPageRefreshRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LinkPageRefreshResponse]:
+        """Refresh Page Suggestions
+
+        Queue one explicit page-scoped suggestion regeneration.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param link_page_refresh_request: (required)
+        :type link_page_refresh_request: LinkPageRefreshRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._refresh_page_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            link_page_refresh_request=link_page_refresh_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LinkPageRefreshResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def refresh_page_suggestions_without_preload_content(
+        self,
+        domain_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="Workspace scope")],
+        link_page_refresh_request: LinkPageRefreshRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Refresh Page Suggestions
+
+        Queue one explicit page-scoped suggestion regeneration.
+
+        :param domain_id: (required)
+        :type domain_id: str
+        :param workspace_id: Workspace scope (required)
+        :type workspace_id: str
+        :param link_page_refresh_request: (required)
+        :type link_page_refresh_request: LinkPageRefreshRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._refresh_page_suggestions_serialize(
+            domain_id=domain_id,
+            workspace_id=workspace_id,
+            link_page_refresh_request=link_page_refresh_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LinkPageRefreshResponse",
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _refresh_page_suggestions_serialize(
+        self,
+        domain_id,
+        workspace_id,
+        link_page_refresh_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if domain_id is not None:
+            _path_params['domain_id'] = domain_id
+        # process the query parameters
+        if workspace_id is not None:
+            
+            _query_params.append(('workspace_id', workspace_id))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if link_page_refresh_request is not None:
+            _body_params = link_page_refresh_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/amicited/domains/{domain_id}/link-building/suggestions/pages/refresh',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

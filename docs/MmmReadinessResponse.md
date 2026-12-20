@@ -7,7 +7,7 @@ Represent MmmReadinessResponse values.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **str** |  | 
-**checked_at** | **datetime** |  | 
+**checked_at** | **str** |  | 
 **dataset_fingerprint** | **str** |  | 
 **weeks** | **int** |  | 
 **issues** | [**List[MmmReadinessIssueResponse]**](MmmReadinessIssueResponse.md) |  | 

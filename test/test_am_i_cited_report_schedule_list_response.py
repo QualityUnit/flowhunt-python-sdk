@@ -49,10 +49,10 @@ class TestAmICitedReportScheduleListResponse(unittest.TestCase):
                             ''
                             ], 
                         enabled = True, 
-                        last_sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_sent_at = '', 
                         created_by = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', 
+                        updated_at = '', )
                     ]
             )
         else:
@@ -71,10 +71,10 @@ class TestAmICitedReportScheduleListResponse(unittest.TestCase):
                             ''
                             ], 
                         enabled = True, 
-                        last_sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        last_sent_at = '', 
                         created_by = '', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        created_at = '', 
+                        updated_at = '', )
                     ],
         )
         """

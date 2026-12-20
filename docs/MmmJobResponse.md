@@ -11,9 +11,9 @@ Name | Type | Description | Notes
 **kind** | **str** |  | 
 **status** | **str** |  | 
 **model_version_id** | **str** |  | 
-**created_at** | **datetime** |  | 
-**started_at** | **datetime** |  | 
-**finished_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**started_at** | **str** |  | 
+**finished_at** | **str** |  | 
 **error_code** | **str** |  | 
 **error_message** | **str** |  | 
 **progress** | [**MmmJobProgress**](MmmJobProgress.md) |  | [optional] 

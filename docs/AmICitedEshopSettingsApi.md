@@ -1052,7 +1052,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedEshopSettingsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | Domain scope
-    file = 'file_example' # str | CSV matching the export's header
+    file = None # bytearray | CSV matching the export's header
 
     try:
         # Import Eshop Custom Costs
@@ -1072,7 +1072,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| Domain scope | 
- **file** | **str**| CSV matching the export&#39;s header | 
+ **file** | **bytearray**| CSV matching the export&#39;s header | 
 
 ### Return type
 
@@ -1146,7 +1146,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedEshopSettingsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | Domain scope
-    file = 'file_example' # str | CSV matching the export's header
+    file = None # bytearray | CSV matching the export's header
 
     try:
         # Import Eshop Product Costs
@@ -1166,7 +1166,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| Domain scope | 
- **file** | **str**| CSV matching the export&#39;s header | 
+ **file** | **bytearray**| CSV matching the export&#39;s header | 
 
 ### Return type
 
@@ -1237,7 +1237,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     channel_id = 'channel_id_example' # str | 
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | Domain scope
-    file = 'file_example' # str | CSV: date, spend, and optionally sub_label, clicks, ...
+    file = None # bytearray | CSV: date, spend, and optionally sub_label, clicks, ...
 
     try:
         # Import Marketing Channel Days
@@ -1258,7 +1258,7 @@ Name | Type | Description  | Notes
  **channel_id** | **str**|  | 
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| Domain scope | 
- **file** | **str**| CSV: date, spend, and optionally sub_label, clicks, ... | 
+ **file** | **bytearray**| CSV: date, spend, and optionally sub_label, clicks, ... | 
 
 ### Return type
 
@@ -1328,7 +1328,7 @@ with flowhunt.ApiClient(configuration) as api_client:
     api_instance = flowhunt.AmICitedEshopSettingsApi(api_client)
     workspace_id = 'workspace_id_example' # str | Workspace scope
     domain_id = 'domain_id_example' # str | Domain scope
-    file = 'file_example' # str | CSV: name, kind, optional ad_platform
+    file = None # bytearray | CSV: name, kind, optional ad_platform
 
     try:
         # Import Marketing Channels
@@ -1348,7 +1348,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_id** | **str**| Workspace scope | 
  **domain_id** | **str**| Domain scope | 
- **file** | **str**| CSV: name, kind, optional ad_platform | 
+ **file** | **bytearray**| CSV: name, kind, optional ad_platform | 
 
 ### Return type
 

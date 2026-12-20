@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flowhunt.models.am_i_cited_platform import AmICitedPlatform
@@ -35,12 +34,13 @@ class AmICitedPlatformConnectionResponse(BaseModel):
     integration_id: StrictStr
     account_name: Optional[StrictStr] = None
     external_account_id: Optional[StrictStr] = None
+    external_account_ids: Optional[List[StrictStr]] = None
     external_property: Optional[StrictStr] = None
     brand_terms: List[StrictStr]
     auto_indexing_enabled: StrictBool
-    created_at: datetime
-    updated_at: datetime
-    __properties: ClassVar[List[str]] = ["workspace_id", "connection_id", "domain_id", "platform", "integration_id", "account_name", "external_account_id", "external_property", "brand_terms", "auto_indexing_enabled", "created_at", "updated_at"]
+    created_at: StrictStr
+    updated_at: StrictStr
+    __properties: ClassVar[List[str]] = ["workspace_id", "connection_id", "domain_id", "platform", "integration_id", "account_name", "external_account_id", "external_account_ids", "external_property", "brand_terms", "auto_indexing_enabled", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +100,7 @@ class AmICitedPlatformConnectionResponse(BaseModel):
             "integration_id": obj.get("integration_id"),
             "account_name": obj.get("account_name"),
             "external_account_id": obj.get("external_account_id"),
+            "external_account_ids": obj.get("external_account_ids"),
             "external_property": obj.get("external_property"),
             "brand_terms": obj.get("brand_terms"),
             "auto_indexing_enabled": obj.get("auto_indexing_enabled"),

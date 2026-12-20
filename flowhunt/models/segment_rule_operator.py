@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class SegmentRuleOperator(str, Enum):
     """
-    How one predicate compares a mart column to the value beside it.  A closed set, and closed is the point: this enum and the column allowlist are the two things standing between an operator's text box and the SQL the warehouse runs. Anything not named here is rejected rather than passed through, so no operator string can ever reach a statement.  ``CONTAINS`` is the only one that is not a bare comparison, and it is here because \"brand contains 'nike'\" is the question a category or brand filter actually asks -- the mart's ``top_brand`` holds whatever the shop's own feed called it, and an exact match on free text finds nothing.
+    How one predicate compares a mart column to the value beside it.  A closed set, and closed is the point: this enum and the column allowlist are the two things standing between an operator's text box and the SQL the warehouse runs. Anything not named here is rejected rather than passed through, so no operator string can ever reach a statement.  ``contains`` is the only one that is not a bare comparison, and it is here because \"brand contains 'nike'\" is the question a category or brand filter actually asks -- the mart's ``top_brand`` holds whatever the shop's own feed called it, and an exact match on free text finds nothing.
     """
 
     """

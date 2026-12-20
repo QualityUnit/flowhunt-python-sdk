@@ -38,7 +38,7 @@ class ImageInferenceRequest(BaseModel):
     styles: Optional[List[StrictStr]] = Field(default=None, description="The list of styles to use in the inference process")
     effects: Optional[List[StrictStr]] = Field(default=None, description="The list of effects to use in the inference process")
     use_ai_agent: Optional[StrictBool] = Field(default=False, description="Whether to use the AI agent in the inference process")
-    reference_images: Optional[List[StrictStr]] = Field(default=None, description="URLs of reference images for models that support them (GPT-IMAGE-1, NANO_BANANA, GEMINI_2_5_FLASH)")
+    reference_images: Optional[List[StrictStr]] = Field(default=None, description="URLs of reference images for models that support them (GPT-IMAGE-2.6-SUNBURST, NANO_BANANA, GEMINI_2_5_FLASH)")
     reference_videos: Optional[List[StrictStr]] = Field(default=None, description="URLs of reference videos for models that support them.")
     duration: Optional[StrictInt] = Field(default=None, description="Duration in seconds for video models")
     resolution: Optional[StrictStr] = Field(default=None, description="Resolution for video models, e.g., '480p', '720p', '1080p'")

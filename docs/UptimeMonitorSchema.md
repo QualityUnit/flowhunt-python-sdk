@@ -33,12 +33,12 @@ Name | Type | Description | Notes
 **current_status** | **str** |  | 
 **consecutive_failures** | **int** |  | 
 **current_incident_id** | **str** |  | [optional] 
-**last_checked_at** | **datetime** |  | [optional] 
-**next_check_at** | **datetime** |  | [optional] 
+**last_checked_at** | **str** |  | [optional] 
+**next_check_at** | **str** |  | [optional] 
 **sla_target_pct** | **str** |  | [optional] 
 **badge_token** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**created_at** | **str** |  | 
+**updated_at** | **str** |  | 
 
 ## Example
 

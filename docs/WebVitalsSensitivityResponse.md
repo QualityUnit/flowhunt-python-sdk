@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **fcp** | [**WebVitalsSensitivityMetricResponse**](WebVitalsSensitivityMetricResponse.md) |  | 
 **ttfb** | [**WebVitalsSensitivityMetricResponse**](WebVitalsSensitivityMetricResponse.md) |  | 
 **top_urls** | **int** |  | 
-**source_at** | **datetime** |  | [optional] 
-**computed_at** | **datetime** |  | 
+**source_at** | **str** |  | [optional] 
+**computed_at** | **str** |  | 
 **algorithm_version** | **int** |  | 
 
 ## Example

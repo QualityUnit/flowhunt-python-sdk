@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,7 +33,7 @@ class AmICitedBrandOverrideResponse(BaseModel):
     action: StrictStr
     target_name: Optional[StrictStr] = None
     target_normalized: Optional[StrictStr] = None
-    created_at: datetime
+    created_at: StrictStr
     __properties: ClassVar[List[str]] = ["override_id", "domain_id", "brand_name", "brand_normalized", "action", "target_name", "target_normalized", "created_at"]
 
     @field_validator('action')

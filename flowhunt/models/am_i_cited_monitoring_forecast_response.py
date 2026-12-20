@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from flowhunt.models.am_i_cited_monitoring_allowance_response import AmICitedMonitoringAllowanceResponse
@@ -31,8 +30,8 @@ class AmICitedMonitoringForecastResponse(BaseModel):
     Paginated monitoring forecast with allowance and owner-wide aggregate.
     """ # noqa: E501
     scope: StrictStr
-    period_start: datetime
-    period_end: datetime
+    period_start: StrictStr
+    period_end: StrictStr
     billing_mode: StrictStr
     allowance: AmICitedMonitoringAllowanceResponse
     summary: AmICitedMonitoringSummaryResponse

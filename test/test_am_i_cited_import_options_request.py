@@ -37,6 +37,9 @@ class TestAmICitedImportOptionsRequest(unittest.TestCase):
             return AmICitedImportOptionsRequest(
                 integration_id = '',
                 external_account_id = '',
+                external_account_ids = [
+                    ''
+                    ],
                 external_property = ''
             )
         else:
